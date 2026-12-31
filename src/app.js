@@ -1,5 +1,6 @@
 import {GameEngine,restoreTemporaryLevelOverride} from './core/game.js';
 import {NAVIGATION_ICON_MAP,PAGE_SECTION_ICON_MAP,iconMarkup} from './ui/icons.js';
+import {sectionArtworkMarkup} from './ui/section-artwork.js';
 import {sortLowestFirst,sortOwnedRowsLowestFirst} from './core/catalog-sort.js';
 import {money} from './core/constants.js';
 import {canAfford} from './systems/economy.js';
@@ -466,7 +467,7 @@ function pageSectionDescription(card,label){
  const meaningful=[...card.querySelectorAll('p.muted, p.small-note')].find(p=>p.textContent.trim());
  return meaningful?.textContent.trim()||'';
 }
-function pageSectionIcon(label,panelId='',index=-1){const iconId=PAGE_SECTION_ICON_BY_PANEL_INDEX[panelId]?.[index]||PAGE_SECTION_ICONS[label];if(!iconId)throw new Error('Missing graphical icon for page section: '+panelId+' / '+label);return iconMarkup(iconId,'ui-icon page-section-svg');}
+function pageSectionIcon(label,panelId='',index=-1){const iconId=PAGE_SECTION_ICON_BY_PANEL_INDEX[panelId]?.[index]||PAGE_SECTION_ICONS[label];if(!iconId)throw new Error('Missing graphical icon for page section: '+panelId+' / '+label);return sectionArtworkMarkup(iconId,iconMarkup(iconId,'ui-icon page-section-svg'));}
 function renderPageMenus(){
  const containers=[...document.querySelectorAll('.panel, .city-destination, .card')].filter(panel=>panel.querySelector(':scope > .section-head')&&panel.querySelector(':scope > .card'));
  containers.forEach(panel=>{
