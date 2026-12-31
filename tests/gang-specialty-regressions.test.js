@@ -123,7 +123,7 @@ test('monthly promotion generator creates one formatted random-word code per mon
   const directory=mkdtempSync(join(tmpdir(),'buy-the-block-promo-'));
   const catalog=join(directory,'monthly-promotions.js');
   try{
-    writeFileSync(catalog,'export const MONTHLY_PROMOTIONS = [];\\n');
+    writeFileSync(catalog,'export const MONTHLY_PROMOTIONS = [];');
     const run=()=>spawnSync(process.execPath,['scripts/generate-monthly-promo.mjs'],{cwd:process.cwd(),env:{...process.env,PROMO_CATALOG_PATH:catalog},encoding:'utf8'});
     const first=run();assert.equal(first.status,0,first.stderr||first.stdout);
     const read=()=>{const source=readFileSync(catalog,'utf8'),match=source.match(/export const MONTHLY_PROMOTIONS = (\\[[\\s\\S]*\\]);/);assert.ok(match);return JSON.parse(match[1]);};
