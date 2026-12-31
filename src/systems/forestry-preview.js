@@ -1,9 +1,9 @@
 /** Configurable forestry environment artwork and high-DPI scene renderer. */
 export const FORESTRY_SCENES=Object.freeze({
- 'pine-ridge':Object.freeze({image:'./assets/environments/forestry/pine-ridge.webp',focalX:.5,focalY:.5,zoom:1,overlay:.2,label:'Pine Ridge'}),
- 'hardwood-grove':Object.freeze({image:'./assets/environments/forestry/hardwood-grove.webp',focalX:.5,focalY:.5,zoom:1,overlay:.2,label:'Hardwood Grove'}),
- 'old-growth-basin':Object.freeze({image:'./assets/environments/forestry/old-growth-basin.webp',focalX:.5,focalY:.5,zoom:1,overlay:.22,label:'Old Growth Basin'}),
- 'cedar-highlands':Object.freeze({image:'./assets/environments/forestry/cedar-highlands.webp',focalX:.5,focalY:.5,zoom:1,overlay:.2,label:'Cedar Highlands'})
+ 'pine-ridge':Object.freeze({image:'',focalX:.5,focalY:.5,zoom:1,overlay:.2,label:'Pine Ridge'}),
+ 'hardwood-grove':Object.freeze({image:'',focalX:.5,focalY:.5,zoom:1,overlay:.2,label:'Hardwood Grove'}),
+ 'old-growth-basin':Object.freeze({image:'',focalX:.5,focalY:.5,zoom:1,overlay:.22,label:'Old Growth Basin'}),
+ 'cedar-highlands':Object.freeze({image:'',focalX:.5,focalY:.5,zoom:1,overlay:.2,label:'Cedar Highlands'})
 });
 const images=new Map();
 function imageFor(scene,onReady){const key=scene.image;if(!key||typeof key!=='string'||(!key.startsWith('./assets/')&&!key.startsWith('assets/')))return null;let img=images.get(key);if(img)return img;img=new Image();images.set(key,img);img.onload=()=>onReady?.();img.onerror=()=>onReady?.();img.src=key;return img;}
