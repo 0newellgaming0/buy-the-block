@@ -18,7 +18,7 @@ export function transitionNpcState(current, next) {
 }
 export function createNpcMemory(previous = {}, limit = 12) {
   const safeLimit = Math.max(1, Math.min(50, Math.floor(finite(limit, 12))));
-  const interactions = Array.isArray(previous.interactions) ? previous.interactions : [];
+  const interactions = Array.isArray(previous.interactions) ? previous.interactions : Array.isArray(previous.tactics) ? previous.tactics : [];
   return {
     version: 1,
     lastSeenAt: Math.max(0, finite(previous.lastSeenAt)),
