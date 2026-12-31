@@ -30,7 +30,7 @@ test('original navigation artwork remains intact while system icons serve supple
  assert.ok(nav.includes('data-tab="assets">🏡 Home'));
  assert.ok(nav.includes('data-tab="inventory">🎒 Inventory'));
  assert.ok(nav.includes('data-tab="forestry">🌲 Forestry & Lumber'));
- assert.ok(app.includes('return sectionArtworkMarkup(iconId,iconMarkup(iconId))'),'Section artwork must use the dedicated large-artwork renderer');
+ assert.match(app,/function pageSectionIcon\([^)]*\)\{[^}]*return sectionArtworkMarkup\(iconId,iconMarkup\(iconId,'ui-icon page-section-svg'\)\)/,'Section artwork must use the dedicated large-artwork renderer');
  assert.ok(app.includes("import {sectionArtworkMarkup} from './ui/section-artwork.js'"),'Dedicated section artwork renderer must be imported');
 });
 test('original catalog and interface image assets remain present and contain no text artwork',async()=>{
@@ -66,5 +66,5 @@ test('release version is synchronized across package, app shell, README and serv
  const pkg=JSON.parse(await read('package.json'));const html=await read('index.html');const readme=await read('README.md');const worker=await read('sw.js');
  assert.match(html,new RegExp('BUY THE BLOCK '+pkg.version));
  assert.match(readme,new RegExp('^# BUY THE BLOCK '+pkg.version+'\\s*$','m'));
- assert.match(worker,new RegExp("const CACHE_NAME='buy-the-block-"+pkg.version.replaceAll('.','\\\\.')+"-shell-"));
+ assert.match(worker,new RegExp("const CACHE_NAME='buy-the-block-"+pkg.version.replaceAll('.','\\.')+"-shell-"));
 });
