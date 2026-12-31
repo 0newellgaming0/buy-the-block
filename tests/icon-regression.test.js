@@ -20,7 +20,7 @@ test('all city subsystems and source system modules have icon coverage',async()=
 test('page section icon registry has valid, distinctive icon assignments',async()=>{
  assert.ok(Object.keys(PAGE_SECTION_ICON_MAP).length>=40);
  for(const [label,id] of Object.entries(PAGE_SECTION_ICON_MAP))assert.ok(ICON_IDS.includes(id),'Missing section icon: '+label);
- const html=await read('index.html');const headings=[...html.matchAll(/<h3[^>]*>([\\s\\S]*?)<\\/h3>/g)].map(m=>m[1].replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').trim()).filter(Boolean);
+ const html=await read('index.html');const headings=[...html.matchAll(/<h3[^>]*>(.*?)<\/h3>/g)].map(m=>m[1].replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').trim()).filter(Boolean);
  const missing=[...new Set(headings)].filter(label=>!PAGE_SECTION_ICON_MAP[label]);assert.deepEqual(missing,[],'Every static page-section heading needs a registered icon');
 });
 test('navigation icon containers render SVG artwork rather than text placeholders',async()=>{
