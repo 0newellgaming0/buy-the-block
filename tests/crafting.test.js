@@ -36,6 +36,16 @@ test('only explicitly approved manufactured goods are craftable; purchase-only p
  for(const id of ['bandage-roll','gauze-wrap','sports-wrap','folding-chair','side-table','bookshelf','workbench','storage-crate','hammer','wrench','screwdriver','hand-saw','cordless-drill','breakfast-sandwich','barbecue-plate','baked-goods-box','fruit-cup']) {
   assert.ok(craftableIds.has(id),`manifest extension ${id} must have a recipe`);
  }
+ const lootIds=['salvage-crate','lumber-offcuts','steel-scrap-cache','tool-roll-cache','vehicle-parts-cache'];
+ for(const id of lootIds){
+  const loot=ITEMS.find(item=>item.id===id);
+  assert.ok(loot?.foundOnly,`${id} should be loot-only`);
+  assert.equal(craftableIds.has(id),false,`${id} must not be a crafting output`);
+ }
+ for(const path of ['src/app.js','src/content/catalogs/rpg.js','src/content/catalogs/manifest-expansions.js','src/systems/gang-warfare.js','src/systems/inventory.js','src/systems/specialty-store.js']){
+  const source=readFileSync(resolve(process.cwd(),path),'utf8');
+  assert.doesNotMatch(source,/\\p{Emoji_Presentation}/u,`${path} must not use emoji artwork or UI glyphs`);
+ }
  const spriteManifest=JSON.parse(readFileSync(resolve(process.cwd(),'assets/catalog/sprite-manifest.json'),'utf8'));
  assert.equal(spriteManifest.sprites.length,35);
  assert.ok(spriteManifest.sprites.every(sprite=>sprite.image&&sprite.view&&sprite.cell.width===128&&sprite.cell.height===128));
