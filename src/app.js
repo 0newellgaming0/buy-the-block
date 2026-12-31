@@ -430,14 +430,14 @@ const PAGE_SECTION_DESCRIPTIONS={
  'Simulation':'Control optional neighborhood simulation behavior and related world settings.'
 };
 const PAGE_SECTION_ICONS={
- 'Your character':'USER','Energy & stamina recovery':'RECOVERY','Your character type':'TYPE','Needs':'NEEDS','Street reputation & heat':'HEAT','Community standing':'COMMUNITY️','Manual save':'SAVE',
- "Today's choices":'TODAY','Current objective':'GOAL','Available opportunities':'INCOME','Underground progression':'UNDERGROUND️','Neighborhood missions':'LOG',
- 'Employment & career':'CAREER','Banking':'BANK','Recent transactions':'RECORD','Build your future options':'LIBRARY','Gym & physical development':'TRAIN️',
- 'Training facilities':'LEARN','Starter residential property':'HOME','Neighborhood corner store':'STORE','Outside investor interest':'PROGRESS',
- 'Districts & travel':'CITY️','Block activity':'PROMO','Equipped':'GLOVES','Your inventory':'BAG','Neighborhood shops':'MARKET️',
- 'Your contacts':'CONTACT','Crews & organizations':'MEMBER‍CONTACT‍MEMBER','Your vehicles':'CAR','Available vehicles':'WHEEL',"Today's menus":'FOOD',
- 'Order history':'SUPPLY','Your gang':'GEAR️','Fighting characters':'TRAIN','Recruit fighters':'+','Districts & rival gangs':'FLAG',
- 'Active battle':'COMBAT️','War record':'AWARD','Game & saving':'ARCHIVE️','Interface & accessibility':'DESKTOP️','Simulation':'DISTRICT','About settings':'SETTINGS️'
+ 'Your character':'👤','Energy & stamina recovery':'❤️','Your character type':'🧬','Needs':'🍽️','Street reputation & heat':'🔥','Community standing':'🏘️','Manual save':'💾',
+ "Today's choices":'✨','Current objective':'🎯','Available opportunities':'🧭','Underground progression':'🌃','Neighborhood missions':'📋',
+ 'Employment & career':'💼','Banking':'🏦','Recent transactions':'🧾','Build your future options':'🎓','Gym & physical development':'🏋️',
+ 'Training facilities':'📈','Starter residential property':'🏡','Neighborhood corner store':'🏪','Outside investor interest':'📊',
+ 'Districts & travel':'🗺️','Block activity':'📣','Equipped':'🧤','Your inventory':'🎒','Neighborhood shops':'🛍️',
+ 'Your contacts':'🤝','Crews & organizations':'👥','Your vehicles':'🚘','Available vehicles':'🚗',"Today's menus":'🍔',
+ 'Order history':'🧾','Your gang':'⚔️','Fighting characters':'🥊','Recruit fighters':'➕','Districts & rival gangs':'🚩',
+ 'Active battle':'⚔️','War record':'🏆','Game & saving':'💾','Interface & accessibility':'🖥️','Simulation':'🌐','About settings':'⚙️'
 };
 const PAGE_SECTION_TITLE_BY_ID={
  'player-character-card':'Your character','panel-work-reputation':'Street reputation & heat','panel-city-standing':'Community standing',
@@ -467,7 +467,7 @@ function pageSectionDescription(card,label){
  const meaningful=[...card.querySelectorAll('p.muted, p.small-note')].find(p=>p.textContent.trim());
  return meaningful?.textContent.trim()||'';
 }
-function pageSectionIcon(label,panelId='',index=-1){return PAGE_SECTION_ICON_BY_PANEL_INDEX[panelId]?.[index]||PAGE_SECTION_ICONS[label]||'TASKS';}
+function pageSectionIcon(label,panelId='',index=-1){return PAGE_SECTION_ICON_BY_PANEL_INDEX[panelId]?.[index]||PAGE_SECTION_ICONS[label]||'📋';}
 function renderPageMenus(){
  const containers=[...document.querySelectorAll('.panel, .city-destination, .card')].filter(panel=>panel.querySelector(':scope > .section-head')&&panel.querySelector(':scope > .card'));
  containers.forEach(panel=>{
@@ -634,7 +634,7 @@ document.addEventListener('click',event=>{
  if(event.target.closest('[data-studio-restore]')){const v=engine.state.vehicles.owned.find(x=>x.id===engine.state.vehicles.active),last=v?.customization?.savedBuilds?.at(-1);if(v&&last?.snapshot){const saved=last.snapshot;v.customization={...ensureVehicleBuild(v),...saved,savedBuilds:v.customization.savedBuilds};engine.persist();renderSubsystemWorkspace();toast('Saved build restored.');}else toast('No saved build is available.',true);return;}
  if(event.target.closest('[data-studio-reset]')){const v=engine.state.vehicles.owned.find(x=>x.id===engine.state.vehicles.active)||engine.state.vehicles.owned[0]||demoRide;if(v){const savedBuilds=ensureVehicleBuild(v).savedBuilds;v.customization={...structuredClone(STUDIO_DEFAULTS),savedBuilds};if(v!==demoRide)engine.persist();renderSubsystemWorkspace();toast('Appearance reset. Saved snapshots and performance upgrades were preserved.');}return;}
  const cheatAction=event.target.closest('[data-cheat-action]');if(cheatAction){if(!engine.state.settings.cheatMode){toast('Enable Cheat Mode in Settings before using sandbox controls.',true);return;}const cash=Math.max(0,Math.floor(Number($('cheat-cash-input')?.value)||0)),level=Math.max(1,Math.floor(Number($('cheat-level-input')?.value)||1));engine.state.player.cash=cash;engine.state.player.progression.level=level;engine.state.player.progression.xp=0;engine.persist();render();toast('Sandbox values applied.',true);return;}
- const headerToggle=event.target.closest('[data-header-toggle]');if(headerToggle){const nav=$('sticky-navigation');const collapsed=nav.classList.toggle('collapsed');const links=$('sticky-navigation-links');links.hidden=collapsed;headerToggle.setAttribute('aria-expanded',String(!collapsed));headerToggle.querySelector('.nav-toggle-icon').textContent=collapsed?'MENU':'CLOSE';const active=document.querySelector('.tab.active')?.textContent.trim()||'Life';headerToggle.querySelector('.nav-toggle-label').textContent=collapsed?`Menu · ${active}`:'Close menu';return;}
+ const headerToggle=event.target.closest('[data-header-toggle]');if(headerToggle){const nav=$('sticky-navigation');const collapsed=nav.classList.toggle('collapsed');const links=$('sticky-navigation-links');links.hidden=collapsed;headerToggle.setAttribute('aria-expanded',String(!collapsed));headerToggle.querySelector('.nav-toggle-icon').textContent=collapsed?'☰':'✕';headerToggle.setAttribute('aria-label',collapsed?'Open game navigation':'Close game navigation');return;}
  const classChoice=event.target.closest('[data-create-class]');if(classChoice){act('updateCharacterDraft',{characterClass:classChoice.dataset.createClass});return;}
  const traitChoice=event.target.closest('[data-create-trait]');if(traitChoice){act('updateCharacterDraft',{trait:traitChoice.dataset.createTrait});return;}
  const difficultyChoice=event.target.closest('[data-create-difficulty]');if(difficultyChoice){act('updateCharacterDraft',{difficulty:difficultyChoice.dataset.createDifficulty});return;}
@@ -646,7 +646,7 @@ document.addEventListener('click',event=>{
  const profileOpen=event.target.closest('[data-profile-open]');if(profileOpen){$('panel-player-profile').dataset.profilePage=profileOpen.dataset.profileOpen;render();return;}const profileBack=event.target.closest('[data-profile-back]');if(profileBack){delete $('panel-player-profile').dataset.profilePage;$('player-profile-detail')?.classList.remove('dedicated-profile-page');render();return;}
  const sectionOpen=event.target.closest('[data-page-section-open]');if(sectionOpen){const panel=sectionOpen.closest('.panel, .city-destination, .card');if(panel){panel.dataset.currentSection=sectionOpen.dataset.pageSectionOpen;renderPageMenus();}return;}
  const sectionBack=event.target.closest('[data-page-section-back]');if(sectionBack){const panel=sectionBack.closest('.panel, .city-destination, .card');if(panel){delete panel.dataset.currentSection;renderPageMenus();}return;}
- const tab=event.target.closest('[data-tab]');if(tab){if(tab.dataset.tab==='marketplace')showMarketplaceDirectory();showTab(tab.dataset.tab);const nav=$('sticky-navigation'),toggle=nav?.querySelector('[data-header-toggle]');if(nav&&toggle){nav.classList.add('collapsed');$('sticky-navigation-links').hidden=true;toggle.setAttribute('aria-expanded','false');toggle.querySelector('.nav-toggle-icon').textContent='MENU';toggle.querySelector('.nav-toggle-label').textContent=`Menu · ${tab.textContent.trim()}`;}return;}
+ const tab=event.target.closest('[data-tab]');if(tab){if(tab.dataset.tab==='marketplace')showMarketplaceDirectory();showTab(tab.dataset.tab);const nav=$('sticky-navigation'),toggle=nav?.querySelector('[data-header-toggle]');if(nav&&toggle){nav.classList.add('collapsed');$('sticky-navigation-links').hidden=true;toggle.setAttribute('aria-expanded','false');toggle.querySelector('.nav-toggle-icon').textContent='☰';toggle.setAttribute('aria-label','Open game navigation');}return;}
  const cityOpen=event.target.closest('[data-city-open]');if(cityOpen){showTab('city');showCityDestination(cityOpen.dataset.cityOpen);if(cityOpen.dataset.cityOpen==='missions'&&!engine.state.missions.active&&!engine.state.missions.offers.length)act('refreshMission');return;}
  const cityBack=event.target.closest('[data-city-back]');if(cityBack){showCityDestination(cityBack.dataset.cityBack||'home');return;}
  const openCity=event.target.closest('[data-open-city]');if(openCity){activeCityId=openCity.dataset.openCity;showTab('city');showCityDestination('home');render();return;}
