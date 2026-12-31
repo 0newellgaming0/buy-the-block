@@ -23,7 +23,7 @@ export function millLumber(s,recipeId,random=Math.random){
  const outputLoad=outputs.reduce((n,x)=>n+x.qty,0),loadAfter=inventoryLoad(s)-recipe.inputQty+outputLoad;
  if(loadAfter>inventoryCapacity(s))throw new Error('Your carrying capacity is full. Free space before milling lumber.');
  row.qty-=recipe.inputQty;if(!row.qty)s.inventory.items=s.inventory.items.filter(x=>x.qty>0);
- for(const output of outputs)add(s,output.id,output.qty);
+ for(const output of outputs)add(s,output.id,output.qty);awardXp(s,3);
  f.logsMilled=(Number(f.logsMilled)||0)+recipe.inputQty;f.planksProduced=(Number(f.planksProduced)||0)+outputs.find(x=>x.id==='wood-planks').qty;f.boardsProduced=(Number(f.boardsProduced)||0)+outputs.find(x=>x.id==='wood-boards').qty;
  return `${recipe.name}: ${recipe.inputQty} log milled into ${outputs.map(x=>`${x.qty} ${x.id==='wood-planks'?'planks':'boards'}`).join(' and ')}.`;
 }
