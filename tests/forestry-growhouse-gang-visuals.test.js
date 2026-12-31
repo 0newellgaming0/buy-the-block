@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createInitialState} from '../src/core/state.js';
 import {FORESTRY_AREAS} from '../src/content/catalogs/forestry.js';
-import {chopWood,buyLumberMill,processLumber} from '../src/systems/forestry.js';
+import {chopWood,buyLumberMill,upgradeLumberMill,processLumber} from '../src/systems/forestry.js';
 import {DRUG_LABS,LAB_RECIPES} from '../src/content/catalogs/underground-market.js';
 import {buyDrugLab,startLabProduction} from '../src/systems/underground-market.js';
 import {assignGangVehicle,returnGangVehicle,autoEquipGang,payGangHospitalBill} from '../src/systems/world-progression.js';
@@ -29,6 +29,12 @@ test('commercial lumber mill automatically processes logs and scales output with
  assert.equal(result.processed,1);assert.equal(s.inventory.items.find(x=>x.id==='wood-logs'),undefined);
  assert.equal(s.inventory.items.find(x=>x.id==='wood-planks').qty,5);assert.equal(s.inventory.items.find(x=>x.id==='wood-boards').qty,4);
  assert.equal(s.forestry.logsMilled,1);
+});
+test('higher lumber mill tiers process faster and add output per log',()=>{
+ const s=createInitialState();s.player.cash=100000;s.player.progression.level=15;s.forestry.rank=4;s.inventory.items=[{id:'wood-logs',qty:1}];
+ buyLumberMill(s);upgradeLumberMill(s);assert.equal(s.forestry.lumberMill.tier,2);
+ const result=processLumber(s,s.forestry.lumberMill.lastProcessedAt+540000);
+ assert.equal(result.processed,1);assert.equal(s.inventory.items.find(x=>x.id==='wood-planks').qty,7);assert.equal(s.inventory.items.find(x=>x.id==='wood-boards').qty,6);
 });
 test('home wood planer processes one log more slowly at the current home',async()=>{
  const s=createInitialState();s.player.cash=10000;s.inventory.items=[{id:'wood-logs',qty:1}];
