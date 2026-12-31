@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,readdir,access} from 'node:fs/promises';
 import {NAVIGATION_ICON_MAP,PAGE_SECTION_ICON_MAP,SYSTEM_ICON_MAP,ICON_IDS,ICON_GLYPHS} from '../src/ui/icons.js';
+import {SECTION_ARTWORK,SECTION_ARTWORK_FALLBACKS} from '../src/ui/section-artwork.js';
 const root=new URL('../',import.meta.url);
 const read=path=>readFile(new URL(path,root),'utf8');
 test('navigation targets all have restored graphical icon mappings',async()=>{
@@ -23,6 +24,36 @@ test('page section icon registry has valid graphical assignments',async()=>{
  const html=await read('index.html');const headings=[...html.matchAll(/<h3[^>]*>(.*?)<\/h3>/g)].map(m=>m[1].replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').trim()).filter(Boolean);
  const missing=[...new Set(headings)].filter(label=>!PAGE_SECTION_ICON_MAP[label]);assert.deepEqual(missing,[]);
 });
+
+test('every page section uses original high-resolution artwork or one of exactly eight documented emoji fallbacks',async()=>{
+ const sectionIcons=[...new Set(Object.values(PAGE_SECTION_ICON_MAP))];
+ const missing=sectionIcons.filter(id=>!Object.hasOwn(SECTION_ARTWORK,id));
+ assert.deepEqual(missing,[],'Every section icon must resolve to artwork or an explicit fallback');
+ assert.equal(Object.keys(SECTION_ARTWORK_FALLBACKS).length,8,'Only the eight unavailable section images may use emoji');
+ assert.deepEqual(Object.keys(SECTION_ARTWORK_FALLBACKS).filter(id=>SECTION_ARTWORK[id]!==null),[]);
+ for(const [id,entry] of Object.entries(SECTION_ARTWORK)){
+  if(entry===null){assert.ok(SECTION_ARTWORK_FALLBACKS[id],'Missing approved fallback: '+id);continue;}
+  assert.ok(['vector','vehicle','marketplace'].includes(entry.source),'Unknown artwork source: '+id);
+  if(entry.source==='marketplace'){
+   assert.ok(Number.isInteger(entry.column)&&entry.column>=0&&entry.column<4);
+   assert.ok(Number.isInteger(entry.row)&&entry.row>=0&&entry.row<4);
+  }else assert.match(entry.sprite,/^[a-z0-9-]+$/);
+ }
+ const html=await read('src/ui/section-artwork.js');
+ const styles=await read('styles.css');
+ await access(new URL('assets/source/marketplace-items-spritesheet.png',root));
+ const itemAtlas=await read('assets/catalog/item-crafting-sprite-atlas.svg');
+ const vehicleAtlas=await read('assets/catalog/vehicle-sprite-atlas.svg');
+ for(const [id,entry] of Object.entries(SECTION_ARTWORK)){
+  if(!entry||entry.source==='marketplace')continue;
+  const atlas=entry.source==='vehicle'?vehicleAtlas:itemAtlas;
+  assert.ok(atlas.includes('id="view-'+entry.sprite+'"'),'Missing '+entry.source+' sprite for '+id+': '+entry.sprite);
+ }
+ assert.match(html,/marketplace-items-spritesheet/);
+ assert.match(styles,/\.section-artwork-marketplace[^{]*\{[^}]*background-size:400% 400%/);
+ assert.match(styles,/\.section-artwork-marketplace[^{]*\{[^}]*background-position:var\(--artwork-x\) var\(--artwork-y\)/);
+});
+
 test('original navigation artwork remains intact while system icons serve supplemental UI',async()=>{
  const html=await read('index.html');const app=await read('src/app.js');
  const navStart=html.indexOf('<nav class="tabs');const navEnd=html.indexOf('</nav>',navStart);
