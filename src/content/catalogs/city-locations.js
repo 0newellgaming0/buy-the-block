@@ -8,7 +8,7 @@ export const CITY_VENUES = [
     "district": "The Bottom",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "Grandma's House is a residential block in The Bottom. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -20,7 +20,7 @@ export const CITY_VENUES = [
     "district": "East Junction",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "Juniper Court is a corner business in East Junction. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -32,7 +32,7 @@ export const CITY_VENUES = [
     "district": "Cedar Park",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "people-group",
     "description": "The Bottom Bus Stop is a community space in Cedar Park. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -44,7 +44,7 @@ export const CITY_VENUES = [
     "district": "Old Mill",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "Carver Street Corner is a commercial strip in Old Mill. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -56,7 +56,7 @@ export const CITY_VENUES = [
     "district": "South Market",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "Magnolia Row is a public space in South Market. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -68,7 +68,7 @@ export const CITY_VENUES = [
     "district": "Riverside",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "city-map",
     "description": "Old Mill Plaza is a service location in Riverside. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -80,7 +80,7 @@ export const CITY_VENUES = [
     "district": "The Bottom",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "South Market Strip is a residential block in The Bottom. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -92,7 +92,7 @@ export const CITY_VENUES = [
     "district": "East Junction",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "Cedar Park Courts is a corner business in East Junction. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -104,7 +104,7 @@ export const CITY_VENUES = [
     "district": "Cedar Park",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "people-group",
     "description": "Riverside Walk is a community space in Cedar Park. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -116,7 +116,7 @@ export const CITY_VENUES = [
     "district": "Old Mill",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "Booker T. Community Center is a commercial strip in Old Mill. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -128,7 +128,7 @@ export const CITY_VENUES = [
     "district": "South Market",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Rec Center is a public space in South Market. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -140,7 +140,7 @@ export const CITY_VENUES = [
     "district": "Riverside",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "city-map",
     "description": "Dunbar Playground is a service location in Riverside. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -152,7 +152,7 @@ export const CITY_VENUES = [
     "district": "The Bottom",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "East Junction Laundromat is a residential block in The Bottom. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -164,7 +164,7 @@ export const CITY_VENUES = [
     "district": "East Junction",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "Miss Pearl's Kitchen is a corner business in East Junction. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -176,7 +176,7 @@ export const CITY_VENUES = [
     "district": "Cedar Park",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "people-group",
     "description": "Ray's Barbershop is a community space in Cedar Park. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -188,7 +188,7 @@ export const CITY_VENUES = [
     "district": "Old Mill",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "Cornerstone Grocery is a commercial strip in Old Mill. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -200,7 +200,7 @@ export const CITY_VENUES = [
     "district": "South Market",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Family Dollar Lot is a public space in South Market. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -212,7 +212,7 @@ export const CITY_VENUES = [
     "district": "Riverside",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "city-map",
     "description": "The Number 12 Bus Shelter is a service location in Riverside. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -224,7 +224,7 @@ export const CITY_VENUES = [
     "district": "The Bottom",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "Railroad Underpass is a residential block in The Bottom. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -236,7 +236,7 @@ export const CITY_VENUES = [
     "district": "East Junction",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "Willow Creek Park is a corner business in East Junction. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -248,7 +248,7 @@ export const CITY_VENUES = [
     "district": "Cedar Park",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "people-group",
     "description": "Church Street Steps is a community space in Cedar Park. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -260,7 +260,7 @@ export const CITY_VENUES = [
     "district": "Old Mill",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Basketball Courts is a commercial strip in Old Mill. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -272,7 +272,7 @@ export const CITY_VENUES = [
     "district": "South Market",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Community Garden is a public space in South Market. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -284,7 +284,7 @@ export const CITY_VENUES = [
     "district": "Riverside",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "city-map",
     "description": "The Block Club Hall is a service location in Riverside. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -296,7 +296,7 @@ export const CITY_VENUES = [
     "district": "The Bottom",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The VFW Hall is a residential block in The Bottom. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -308,7 +308,7 @@ export const CITY_VENUES = [
     "district": "East Junction",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Beauty Supply is a corner business in East Junction. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -320,7 +320,7 @@ export const CITY_VENUES = [
     "district": "Cedar Park",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "people-group",
     "description": "The Tire Shop is a community space in Cedar Park. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -332,7 +332,7 @@ export const CITY_VENUES = [
     "district": "Old Mill",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Washateria is a commercial strip in Old Mill. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -344,7 +344,7 @@ export const CITY_VENUES = [
     "district": "South Market",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Fish Market is a public space in South Market. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -356,7 +356,7 @@ export const CITY_VENUES = [
     "district": "Riverside",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "city-map",
     "description": "The Liquor Store Parking Lot is a service location in Riverside. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -368,7 +368,7 @@ export const CITY_VENUES = [
     "district": "The Bottom",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Carryout Window is a residential block in The Bottom. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -380,7 +380,7 @@ export const CITY_VENUES = [
     "district": "East Junction",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Used Furniture Store is a corner business in East Junction. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -392,7 +392,7 @@ export const CITY_VENUES = [
     "district": "Cedar Park",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "people-group",
     "description": "The Flea Market is a community space in Cedar Park. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -404,7 +404,7 @@ export const CITY_VENUES = [
     "district": "Old Mill",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Swap Meet is a commercial strip in Old Mill. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -416,7 +416,7 @@ export const CITY_VENUES = [
     "district": "South Market",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Farmers Market is a public space in South Market. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -428,7 +428,7 @@ export const CITY_VENUES = [
     "district": "Riverside",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "city-map",
     "description": "The School Gym is a service location in Riverside. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -440,7 +440,7 @@ export const CITY_VENUES = [
     "district": "The Bottom",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Library Steps is a residential block in The Bottom. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -452,7 +452,7 @@ export const CITY_VENUES = [
     "district": "East Junction",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Senior Center is a corner business in East Junction. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -464,7 +464,7 @@ export const CITY_VENUES = [
     "district": "Cedar Park",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "people-group",
     "description": "The Clinic Entrance is a community space in Cedar Park. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -476,7 +476,7 @@ export const CITY_VENUES = [
     "district": "Old Mill",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Pharmacy Counter is a commercial strip in Old Mill. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -488,7 +488,7 @@ export const CITY_VENUES = [
     "district": "South Market",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Gas Station is a public space in South Market. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -500,7 +500,7 @@ export const CITY_VENUES = [
     "district": "Riverside",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "city-map",
     "description": "The Car Wash is a service location in Riverside. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -512,7 +512,7 @@ export const CITY_VENUES = [
     "district": "The Bottom",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Auto Repair Bay is a residential block in The Bottom. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -524,7 +524,7 @@ export const CITY_VENUES = [
     "district": "East Junction",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Storage Units is a corner business in East Junction. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -536,7 +536,7 @@ export const CITY_VENUES = [
     "district": "Cedar Park",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "people-group",
     "description": "The Apartment Office is a community space in Cedar Park. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -548,7 +548,7 @@ export const CITY_VENUES = [
     "district": "Old Mill",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Duplex Porch is a commercial strip in Old Mill. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -560,7 +560,7 @@ export const CITY_VENUES = [
     "district": "South Market",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Vacant Lot is a public space in South Market. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -572,7 +572,7 @@ export const CITY_VENUES = [
     "district": "Riverside",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "city-map",
     "description": "The Renovation Site is a service location in Riverside. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -584,7 +584,7 @@ export const CITY_VENUES = [
     "district": "The Bottom",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Corner Store is a residential block in The Bottom. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -596,7 +596,7 @@ export const CITY_VENUES = [
     "district": "East Junction",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Check Cashing Store is a corner business in East Junction. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -608,7 +608,7 @@ export const CITY_VENUES = [
     "district": "Cedar Park",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "people-group",
     "description": "The Tax Prep Office is a community space in Cedar Park. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -620,7 +620,7 @@ export const CITY_VENUES = [
     "district": "Old Mill",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Print Shop is a commercial strip in Old Mill. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -632,7 +632,7 @@ export const CITY_VENUES = [
     "district": "South Market",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Recording Room is a public space in South Market. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -644,7 +644,7 @@ export const CITY_VENUES = [
     "district": "Riverside",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "city-map",
     "description": "The Rehearsal Space is a service location in Riverside. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -656,7 +656,7 @@ export const CITY_VENUES = [
     "district": "The Bottom",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Event Hall is a residential block in The Bottom. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -668,7 +668,7 @@ export const CITY_VENUES = [
     "district": "East Junction",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Church Basement is a corner business in East Junction. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -680,7 +680,7 @@ export const CITY_VENUES = [
     "district": "Cedar Park",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "people-group",
     "description": "The Church Parking Lot is a community space in Cedar Park. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -692,7 +692,7 @@ export const CITY_VENUES = [
     "district": "Old Mill",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Food Pantry is a commercial strip in Old Mill. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -704,7 +704,7 @@ export const CITY_VENUES = [
     "district": "South Market",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Donation Center is a public space in South Market. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -716,7 +716,7 @@ export const CITY_VENUES = [
     "district": "Riverside",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "city-map",
     "description": "The Clothing Closet is a service location in Riverside. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -728,7 +728,7 @@ export const CITY_VENUES = [
     "district": "The Bottom",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Boxing Gym is a residential block in The Bottom. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -740,7 +740,7 @@ export const CITY_VENUES = [
     "district": "East Junction",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Dance Studio is a corner business in East Junction. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -752,7 +752,7 @@ export const CITY_VENUES = [
     "district": "Cedar Park",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "people-group",
     "description": "The Nail Salon is a community space in Cedar Park. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -764,7 +764,7 @@ export const CITY_VENUES = [
     "district": "Old Mill",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Barber College is a commercial strip in Old Mill. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -776,7 +776,7 @@ export const CITY_VENUES = [
     "district": "South Market",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Community College is a public space in South Market. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -788,7 +788,7 @@ export const CITY_VENUES = [
     "district": "Riverside",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "city-map",
     "description": "The Daycare is a service location in Riverside. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -800,7 +800,7 @@ export const CITY_VENUES = [
     "district": "The Bottom",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Dog Park is a residential block in The Bottom. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -812,7 +812,7 @@ export const CITY_VENUES = [
     "district": "East Junction",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Transit Hub is a corner business in East Junction. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -824,7 +824,7 @@ export const CITY_VENUES = [
     "district": "Cedar Park",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "people-group",
     "description": "The Train Platform is a community space in Cedar Park. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -836,7 +836,7 @@ export const CITY_VENUES = [
     "district": "Old Mill",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Taxi Stand is a commercial strip in Old Mill. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -848,7 +848,7 @@ export const CITY_VENUES = [
     "district": "South Market",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Food Truck Lot is a public space in South Market. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -860,7 +860,7 @@ export const CITY_VENUES = [
     "district": "Riverside",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "city-map",
     "description": "The Pop-Up Market is a service location in Riverside. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -872,7 +872,7 @@ export const CITY_VENUES = [
     "district": "The Bottom",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Vendor Row is a residential block in The Bottom. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -884,7 +884,7 @@ export const CITY_VENUES = [
     "district": "East Junction",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Mural Wall is a corner business in East Junction. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -896,7 +896,7 @@ export const CITY_VENUES = [
     "district": "Cedar Park",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "people-group",
     "description": "The Skate Spot is a community space in Cedar Park. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -908,7 +908,7 @@ export const CITY_VENUES = [
     "district": "Old Mill",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Bike Trail is a commercial strip in Old Mill. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -920,7 +920,7 @@ export const CITY_VENUES = [
     "district": "South Market",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Riverfront is a public space in South Market. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -932,7 +932,7 @@ export const CITY_VENUES = [
     "district": "Riverside",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "city-map",
     "description": "The Public Pool is a service location in Riverside. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -944,7 +944,7 @@ export const CITY_VENUES = [
     "district": "The Bottom",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Splash Pad is a residential block in The Bottom. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -956,7 +956,7 @@ export const CITY_VENUES = [
     "district": "East Junction",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Basketball League Office is a corner business in East Junction. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -968,7 +968,7 @@ export const CITY_VENUES = [
     "district": "Cedar Park",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "people-group",
     "description": "The Little League Field is a community space in Cedar Park. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -980,7 +980,7 @@ export const CITY_VENUES = [
     "district": "Old Mill",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Football Field is a commercial strip in Old Mill. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -992,7 +992,7 @@ export const CITY_VENUES = [
     "district": "South Market",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The High School Parking Lot is a public space in South Market. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1004,7 +1004,7 @@ export const CITY_VENUES = [
     "district": "Riverside",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "city-map",
     "description": "The Middle School Auditorium is a service location in Riverside. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1016,7 +1016,7 @@ export const CITY_VENUES = [
     "district": "The Bottom",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Elementary School Pickup Zone is a residential block in The Bottom. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1028,7 +1028,7 @@ export const CITY_VENUES = [
     "district": "East Junction",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Apartment Courtyard is a corner business in East Junction. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1040,7 +1040,7 @@ export const CITY_VENUES = [
     "district": "Cedar Park",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "people-group",
     "description": "The Senior Apartments is a community space in Cedar Park. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1052,7 +1052,7 @@ export const CITY_VENUES = [
     "district": "Old Mill",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Housing Office is a commercial strip in Old Mill. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1064,7 +1064,7 @@ export const CITY_VENUES = [
     "district": "South Market",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Tenant Association Room is a public space in South Market. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1076,7 +1076,7 @@ export const CITY_VENUES = [
     "district": "Riverside",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "city-map",
     "description": "The Neighborhood Watch Office is a service location in Riverside. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1088,7 +1088,7 @@ export const CITY_VENUES = [
     "district": "The Bottom",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Block Party Lot is a residential block in The Bottom. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1100,7 +1100,7 @@ export const CITY_VENUES = [
     "district": "East Junction",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Festival Stage is a corner business in East Junction. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1112,7 +1112,7 @@ export const CITY_VENUES = [
     "district": "Cedar Park",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "people-group",
     "description": "The Parade Route is a community space in Cedar Park. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1124,7 +1124,7 @@ export const CITY_VENUES = [
     "district": "Old Mill",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Memorial Garden is a commercial strip in Old Mill. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1136,7 +1136,7 @@ export const CITY_VENUES = [
     "district": "South Market",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Community Notice Board is a public space in South Market. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1148,7 +1148,7 @@ export const CITY_VENUES = [
     "district": "Riverside",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "city-map",
     "description": "The Hardware Store is a service location in Riverside. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1160,7 +1160,7 @@ export const CITY_VENUES = [
     "district": "The Bottom",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Garden Supply Shop is a residential block in The Bottom. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1172,7 +1172,7 @@ export const CITY_VENUES = [
     "district": "East Junction",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Wholesale Club is a corner business in East Junction. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1184,7 +1184,7 @@ export const CITY_VENUES = [
     "district": "Cedar Park",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "people-group",
     "description": "The Restaurant Kitchen is a community space in Cedar Park. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1196,7 +1196,7 @@ export const CITY_VENUES = [
     "district": "Old Mill",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Diner Counter is a commercial strip in Old Mill. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1208,7 +1208,7 @@ export const CITY_VENUES = [
     "district": "South Market",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Bakery is a public space in South Market. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1220,7 +1220,7 @@ export const CITY_VENUES = [
     "district": "Riverside",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "city-map",
     "description": "The Ice Cream Window is a service location in Riverside. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1232,7 +1232,7 @@ export const CITY_VENUES = [
     "district": "The Bottom",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Coffee Shop is a residential block in The Bottom. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1244,7 +1244,7 @@ export const CITY_VENUES = [
     "district": "East Junction",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Corner Deli is a corner business in East Junction. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1256,7 +1256,7 @@ export const CITY_VENUES = [
     "district": "Cedar Park",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "people-group",
     "description": "The Pawn Shop is a community space in Cedar Park. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1268,7 +1268,7 @@ export const CITY_VENUES = [
     "district": "Old Mill",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Thrift Store is a commercial strip in Old Mill. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1280,7 +1280,7 @@ export const CITY_VENUES = [
     "district": "South Market",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Record Shop is a public space in South Market. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1292,7 +1292,7 @@ export const CITY_VENUES = [
     "district": "Riverside",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "city-map",
     "description": "The Phone Repair Kiosk is a service location in Riverside. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1304,7 +1304,7 @@ export const CITY_VENUES = [
     "district": "The Bottom",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Electronics Counter is a residential block in The Bottom. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1316,7 +1316,7 @@ export const CITY_VENUES = [
     "district": "East Junction",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Furniture Warehouse is a corner business in East Junction. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1328,7 +1328,7 @@ export const CITY_VENUES = [
     "district": "Cedar Park",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "people-group",
     "description": "The Loading Dock is a community space in Cedar Park. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1340,7 +1340,7 @@ export const CITY_VENUES = [
     "district": "Old Mill",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Delivery Entrance is a commercial strip in Old Mill. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1352,7 +1352,7 @@ export const CITY_VENUES = [
     "district": "South Market",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Office Supply Store is a public space in South Market. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1364,7 +1364,7 @@ export const CITY_VENUES = [
     "district": "Riverside",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "city-map",
     "description": "The Laundromat Back Room is a service location in Riverside. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1376,7 +1376,7 @@ export const CITY_VENUES = [
     "district": "The Bottom",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Apartment Laundry Room is a residential block in The Bottom. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1388,7 +1388,7 @@ export const CITY_VENUES = [
     "district": "East Junction",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Rooftop Patio is a corner business in East Junction. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1400,7 +1400,7 @@ export const CITY_VENUES = [
     "district": "Cedar Park",
     "access": "public_or_permission_required",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "people-group",
     "description": "The Basement Workshop is a community space in Cedar Park. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1412,7 +1412,7 @@ export const CITY_VENUES = [
     "district": "Old Mill",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "corner-store",
     "description": "The Garage is a commercial strip in Old Mill. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1424,7 +1424,7 @@ export const CITY_VENUES = [
     "district": "South Market",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "neighborhood",
     "description": "The Front Steps is a public space in South Market. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true
@@ -1436,7 +1436,7 @@ export const CITY_VENUES = [
     "district": "Riverside",
     "access": "public",
     "cityId": "newell-metro",
-    "icon": "📍",
+    "icon": "city-map",
     "description": "Front 4 Drive is a service location in Riverside. This destination is listed for future city exploration and remains locked during development.",
     "status": "development-locked",
     "locked": true

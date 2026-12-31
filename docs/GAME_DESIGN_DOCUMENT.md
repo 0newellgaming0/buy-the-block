@@ -40,7 +40,7 @@ See [Forestry and Lumber](development/forestry-and-lumber.md).
 
 Research labs and growhouses are distinct purchasable production facilities. A facility can only start recipes assigned to its facility type. Growhouses produce fictional in-game cultivars through timed batches. Production requires the catalogued seed, grow-medium and nutrient-kit inputs; completed batches add the cultivar output to the player's inventory.
 
-The growhouse progression includes Pine Ridge, Riverfront and Industrial facilities, and the Pine Kush, River Haze, Midnight OG and Citrus Diesel cultivar outputs. Each facility, cultivar and production input has a dedicated local SVG image that follows the same dark catalog tile frame as other game assets.
+The growhouse progression includes Pine Ridge, Riverfront and Industrial facilities, and the Pine Kush, River Haze, Midnight OG and Citrus Diesel cultivar outputs. Facilities, cultivars and production inputs use their retained local WebP or SVG artwork through the shared catalog image renderer; available artwork is never replaced with emoji or text placeholders.
 
 See [Growhouses and Cultivars](development/growhouses-and-cultivars.md).
 

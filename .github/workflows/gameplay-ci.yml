@@ -1,18 +1,18 @@
-name: Gameplay CI
+name: Developer Workspace CI
 on:
   push:
     branches: [main, "automation/**", developer]
   pull_request:
-    branches: [main]
+    branches: [main, developer]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: gameplay-ci-${{ github.ref }}
+  group: developer-workspace-ci-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   validate:
-    name: Content, gameplay tests and deterministic simulation
+    name: Content, gameplay, documentation and workspace package
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -42,7 +42,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
   browser:
-    name: Browser and offline-shell smoke test
+    name: Source and packaged standalone browser smoke tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

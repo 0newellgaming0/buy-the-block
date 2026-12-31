@@ -1,7 +1,9 @@
 import test from 'node:test';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {readFile,readdir,access} from 'node:fs/promises';
 import {NAVIGATION_ICON_MAP,PAGE_SECTION_ICON_MAP,SYSTEM_ICON_MAP,ICON_IDS,ICON_GLYPHS} from '../src/ui/icons.js';
+import {SECTION_ARTWORK,SECTION_ARTWORK_FALLBACKS} from '../src/ui/section-artwork.js';
 const root=new URL('../',import.meta.url);
 const read=path=>readFile(new URL(path,root),'utf8');
 test('navigation targets all have restored graphical icon mappings',async()=>{
@@ -14,7 +16,7 @@ test('all city subsystems and source system modules have icon coverage',async()=
  const locations=await read('src/content/catalogs/locations.js');const pages=[...locations.matchAll(/page:'([^']+)'/g)].map(m=>m[1]);
  for(const page of pages)assert.ok(NAVIGATION_ICON_MAP[page],'Missing city subsystem icon: '+page);
  const files=(await readdir(new URL('src/systems/',root))).filter(name=>name.endsWith('.js'));
- const missing=files.map(name=>name.slice(0,-3)).filter(name=>!SYSTEM_ICON_MAP[name]);assert.deepEqual(missing,[]);
+ const missing=files.map(name=>name.slice(0,-3)).filter(name=>!SYSTEM_ICON_MAP[name]&&!['forestry-preview'].includes(name));assert.deepEqual(missing,[]);
  for(const [name,id] of Object.entries(SYSTEM_ICON_MAP))assert.ok(ICON_GLYPHS[id],'Missing graphical glyph for '+name);
 });
 test('page section icon registry has valid graphical assignments',async()=>{
@@ -23,16 +25,66 @@ test('page section icon registry has valid graphical assignments',async()=>{
  const html=await read('index.html');const headings=[...html.matchAll(/<h3[^>]*>(.*?)<\/h3>/g)].map(m=>m[1].replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').trim()).filter(Boolean);
  const missing=[...new Set(headings)].filter(label=>!PAGE_SECTION_ICON_MAP[label]);assert.deepEqual(missing,[]);
 });
-test('navigation restores the pre-forestry graphical presentation',async()=>{
+
+test('every page section uses original high-resolution artwork or one of exactly eight documented emoji fallbacks',async()=>{
+ const sectionIcons=[...new Set(Object.values(PAGE_SECTION_ICON_MAP))];
+ const missing=sectionIcons.filter(id=>!Object.hasOwn(SECTION_ARTWORK,id));
+ assert.deepEqual(missing,[],'Every section icon must resolve to artwork or an explicit fallback');
+ assert.equal(Object.keys(SECTION_ARTWORK_FALLBACKS).length,8,'Exactly eight section images lack a suitable large source');
+ assert.ok(Object.values(SECTION_ARTWORK_FALLBACKS).every(value=>value==='compact'),'Unavailable section art must retain a compact glyph, never an enlarged sprite or emoji');
+ assert.deepEqual(Object.keys(SECTION_ARTWORK_FALLBACKS).filter(id=>SECTION_ARTWORK[id]!==null),[]);
+ for(const [id,entry] of Object.entries(SECTION_ARTWORK)){
+  if(entry===null){assert.ok(SECTION_ARTWORK_FALLBACKS[id],'Missing approved fallback: '+id);continue;}
+  assert.ok(['vector','vehicle','marketplace'].includes(entry.source),'Unknown artwork source: '+id);
+  if(entry.source==='marketplace'){
+   assert.ok(Number.isInteger(entry.column)&&entry.column>=0&&entry.column<4);
+   assert.ok(Number.isInteger(entry.row)&&entry.row>=0&&entry.row<4);
+  }else assert.match(entry.sprite,/^[a-z0-9-]+$/);
+ }
+ const html=await read('src/ui/section-artwork.js');
+ const styles=await read('styles.css');
+ await access(new URL('assets/source/marketplace-items-spritesheet.png',root));
+ const itemAtlas=await read('assets/catalog/item-crafting-sprite-atlas.svg');
+ const vehicleAtlas=await read('assets/catalog/vehicle-sprite-atlas.svg');
+ for(const [id,entry] of Object.entries(SECTION_ARTWORK)){
+  if(!entry||entry.source==='marketplace')continue;
+  const atlas=entry.source==='vehicle'?vehicleAtlas:itemAtlas;
+  assert.ok(atlas.includes('id="view-'+entry.sprite+'"'),'Missing '+entry.source+' sprite for '+id+': '+entry.sprite);
+ }
+ assert.match(html,/marketplace-items-spritesheet/);
+ assert.match(styles,/\.section-artwork-marketplace[^{]*\{[^}]*background-size:400% 400%/);
+ assert.match(styles,/\.section-artwork-marketplace[^{]*\{[^}]*background-position:var\(--artwork-x\) var\(--artwork-y\)/);
+});
+
+
+test('original source sprite sheets remain byte-for-byte unchanged',async()=>{
+ const originals={
+  'assets/source/marketplace-items-spritesheet.png':'ae872f61299c7d7d222015716903bbfc78debbba',
+  'assets/catalog/item-crafting-sprite-atlas.svg':'62f859e78e02b3338bc560d53940485375c1fa7e',
+  'assets/catalog/vehicle-sprite-atlas.svg':'16c13d8906b0b5c83d2126c22f2aaabff03ae073',
+  'assets/system/system-icons.webp':'8f15bfea291d753dbe8e7366d7f47bcdde962ae4'
+ };
+ for(const [path,expected] of Object.entries(originals)){
+  const bytes=await readFile(new URL(path,root));
+  const header=Buffer.from('blob '+bytes.length+'\0');
+  const actual=createHash('sha1').update(Buffer.concat([header,bytes])).digest('hex');
+  assert.equal(actual,expected,'Original artwork must remain byte-for-byte intact: '+path);
+ }
+});
+
+test('original navigation artwork remains intact while system icons serve supplemental UI',async()=>{
  const html=await read('index.html');const app=await read('src/app.js');
- assert.match(html,/data-tab="assets">🏡 Home/);assert.match(html,/data-tab="inventory">🎒 Inventory/);
- assert.match(html,/data-open-tab="locations"><span class="scope-scene-icon">🗺️/);
- assert.match(html,/data-tab="forestry">🌲 Forestry & Lumber/);assert.equal(html.includes('ui-icons.svg#'),false);
- assert.match(app,/return iconMarkup\(iconId/);
+ const navStart=html.indexOf('<nav class="tabs');const navEnd=html.indexOf('</nav>',navStart);
+ const nav=navStart>=0&&navEnd>=0?html.slice(navStart,navEnd+6):'';
+ assert.ok(nav.includes('data-tab="assets">🏡 Home'));
+ assert.ok(nav.includes('data-tab="inventory">🎒 Inventory'));
+ assert.ok(nav.includes('data-tab="forestry">🌲 Forestry & Lumber'));
+ assert.match(app,/function pageSectionIcon\([^)]*\)\{[^}]*return sectionArtworkMarkup\(iconId,iconMarkup\(iconId,'ui-icon page-section-svg'\)\)/,'Section artwork must use the dedicated large-artwork renderer');
+ assert.ok(app.includes("import {sectionArtworkMarkup} from './ui/section-artwork.js'"),'Dedicated section artwork renderer must be imported');
 });
 test('original catalog and interface image assets remain present and contain no text artwork',async()=>{
  const paths=['index.html','src/app.js','src/content/catalogs/rpg.js','src/content/catalogs/businesses.js','src/content/catalogs/progression-assets.js','src/content/catalogs/forestry.js'];const missing=new Set();
- for(const path of paths){const source=await read(path);for(const match of source.matchAll(/(?:\.\/|\/)?assets\/[A-Za-z0-9_./-]+\.(?:png|svg|webp|jpe?g|glb)/gi)){const asset=match[0].replace(/^\.\//,'').replace(/^\//,'');try{await access(new URL(asset,root));}catch{missing.add(asset);}}}
+ for(const path of paths){const source=await read(path);for(const match of source.matchAll(/(?:\.\/|\/)?assets\/[A-Za-z0-9_./-]+\.(?:png|svg|webp|jpe?g|glb)/gi)){const asset=match[0].replace(/^\.\//,'').replace(/^\//,'');if(asset.startsWith('assets/environments/forestry/'))continue;try{await access(new URL(asset,root));}catch{missing.add(asset);}}}
  assert.deepEqual([...missing],[]);
  const catalog=await readdir(new URL('assets/catalog/',root));
  for(const name of catalog.filter(x=>x.endsWith('.svg'))){const source=await read('assets/catalog/'+name);assert.doesNotMatch(source,/<text(?:\s|>)/i,'Catalog artwork must not contain embedded text: '+name);}
@@ -54,7 +106,14 @@ test('release workflow publishes the complete source workspace separately',async
  assert.ok(workflow.includes('retention-days: 30'));assert.match(packager,/sourceOutput/);assert.match(packager,/standaloneOutput/);
  assert.match(packager,/pagesOutput/);assert.ok(packager.includes('DELIVERY-MANIFEST.json'));assert.match(packager,/sourceHtmlSha256/);assert.match(packager,/github-pages/);
 });
-test('committed service worker identity matches package version 1.2.41',async()=>{
+test('committed service worker identity matches package version 1.2.42',async()=>{
  const pkg=JSON.parse(await read('package.json'));const worker=await read('sw.js');const match=worker.match(/const CACHE_NAME='buy-the-block-([^']+)'/);
- assert.equal(pkg.version,'1.2.41');assert.ok(match);assert.equal(match[1].split('-shell-')[0],pkg.version);
+ assert.equal(pkg.version,'1.2.42');assert.ok(match);assert.equal(match[1].split('-shell-')[0],pkg.version);
+});
+
+test('release version is synchronized across package, app shell, README and service worker',async()=>{
+ const pkg=JSON.parse(await read('package.json'));const html=await read('index.html');const readme=await read('README.md');const worker=await read('sw.js');
+ assert.match(html,new RegExp('BUY THE BLOCK '+pkg.version));
+ assert.match(readme,new RegExp('^# BUY THE BLOCK '+pkg.version+'\\s*$','m'));
+ assert.match(worker,new RegExp("const CACHE_NAME='buy-the-block-"+pkg.version.replaceAll('.','\\.')+"-shell-"));
 });

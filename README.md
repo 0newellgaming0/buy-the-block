@@ -1,4 +1,4 @@
-# BUY THE BLOCK 1.2.41
+# BUY THE BLOCK 1.2.42
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
@@ -472,6 +472,8 @@ Offline availability depends on the assets having been cached successfully. Some
 
 # Help and Troubleshooting
 
+If item or interface artwork appears blank after an update, close the installed web app, reopen the hosted game while online, and allow the service worker to refresh its cached assets. Do not clear browser storage unless you have exported a save backup. Original catalog and branding images are retained; newly added gameplay artwork uses the repository's WebP image standard.
+
 <details>
 <summary><strong>The game does not load</strong></summary>
 
@@ -611,3 +613,8 @@ Build your character. Develop your reputation. Manage your heat. Grow your crew.
 ## Development workspace deliverable
 
 Every successful main-branch Pages release also publishes a downloadable `buy-the-block-development-workspace` artifact in the same GitHub Actions run. It contains the complete editable source and development documentation, a standalone HTML entry point with its local runtime assets, and the exact `github-pages/` directory built and deployed by that release. The artifact is retained for 30 days and includes a manifest identifying the source commit and verifying HTML parity.
+
+
+### Configurable forestry scene artwork
+
+Forestry scene backgrounds are configured in `src/systems/forestry-preview.js`. Add your own WebP artwork under `assets/environments/forestry/` using the documented filenames, then paste its relative path into the Forestry preview's **Adjust scene image** field. The default paths are intentionally blank so the app does not request missing assets before you add them. You can also edit each scene's `focalX`, `focalY`, and `zoom` values to set initial framing. The preview uses a high-DPI canvas and never stretches the source image.
