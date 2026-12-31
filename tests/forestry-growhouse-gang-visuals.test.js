@@ -103,35 +103,27 @@ test('forestry rank and level advance with harvesting and unlock ranked timber s
  assert.doesNotThrow(()=>chopWood(s,'hardwood-grove',()=>0));
 });
 
-test('forestry and navigation use pictogram icons rather than text placeholders',()=>{
+test('forestry and navigation use graphical SVG icons rather than text placeholders',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
- assert.match(html,/data-tab="forestry">🌲 Forestry & Lumber/);
- assert.match(html,/data-open-tab="forestry"><span class="scope-scene-icon" aria-hidden="true">🌲<\/span>/);
- assert.match(html,/<span class="nav-toggle-label">Menu<\/span><span class="nav-toggle-icon" aria-hidden="true">☰<\/span>/);
+ assert.match(html,/data-tab="forestry"><svg[^>]+ui-icons\.svg#tree-pine/);
+ assert.match(html,/data-open-tab="forestry"><span class="scope-scene-icon"[^>]*><svg[^>]+ui-icons\.svg#tree-pine/);
+ assert.match(html,/<span class="nav-toggle-label">Menu<\/span><span class="nav-toggle-icon"[^>]*><svg[^>]+ui-icons\.svg#menu/);
  assert.doesNotMatch(html,/>WOOD<|>CLOSE</);
- assert.match(app,/collapsed\?'☰':'✕'/);
- assert.match(app,/Close game navigation/);
- assert.match(app,/PAGE_SECTION_ICONS[\s\S]*'Your character':'👤'/);
- assert.doesNotMatch(app,/\|\|'TASKS'/);
- assert.match(app,/'Forestry & Lumber':'🌲'/);
- assert.doesNotMatch(app,/(?:PAGE_SECTION_ICONS|PAGE_SECTION_ICON_BY_PANEL_INDEX)[\s\S]{0,1500}(?:'TASKS'|'ZONE'|'TRADE'|'TOOLS️'|'COMMUNITY️')/);
- assert.match(app,/🌲<\/span> Forestry & Lumber/);
- assert.match(app,/🏭<\/span> Commercial Lumber Mill/);
- assert.match(app,/🪚<\/span> Home Wood Planer/);
- assert.match(app,/🪵<\/span> Lumber processing/);
+ assert.match(app,/collapsed\?iconMarkup\('menu'/);
+ assert.match(app,/iconMarkup\('tree-pine'/);
+ assert.match(app,/iconMarkup\('store'\).*Commercial Lumber Mill/);
+ assert.match(app,/iconMarkup\('wrench'\).*Home Wood Planer/);
+ assert.match(app,/iconMarkup\('package'\).*Lumber processing/);
 });
 
-test('primary navigation and every new forestry system retain text pictogram icons',()=>{
+test('primary navigation and forestry subsystem use the shared SVG icon registry',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
- const tabs={assets:'🏡', 'scope-scene':'🧭',life:'🧍','player-profile':'👤',gangs:'⚔️',inventory:'🎒',crafting:'🧵',forestry:'🌲',people:'🤝',orders:'🍔',settings:'⚙️',library:'📂',wiki:'📖'};
- for(const [tab,icon] of Object.entries(tabs)){const start=html.indexOf('data-tab="'+tab+'"');assert.notEqual(start,-1,'Missing primary navigation tab '+tab);const end=html.indexOf('</button>',start);assert.ok(html.slice(start,end).includes(icon),'Missing text pictogram for '+tab);}
- assert.ok(html.includes('<span class="nav-toggle-label">Menu</span>'));
- assert.ok(html.includes('<span class="nav-toggle-icon" aria-hidden="true">☰</span>'));
- for(const icon of ['🌲','🪵','🏭','🪚'])assert.ok(app.includes(icon),'Missing forestry/lumber system icon '+icon);
- assert.ok(app.includes('<h3><span aria-hidden="true">🏭</span> Commercial Lumber Mill</h3>'));
- assert.ok(app.includes('<h3><span aria-hidden="true">🪚</span> Home Wood Planer</h3>'));
+ const tabs=['assets','scope-scene','life','player-profile','gangs','inventory','crafting','forestry','people','orders','settings','library','wiki'];
+ for(const tab of tabs){const start=html.indexOf('data-tab="'+tab+'"');assert.notEqual(start,-1,'Missing primary navigation tab '+tab);const end=html.indexOf('</button>',start);assert.match(html.slice(start,end),/ui-icons\.svg#/,'Missing graphical icon for '+tab);}
+ for(const icon of ['tree-pine','store','wrench','package'])assert.ok(app.includes("iconMarkup('"+icon+"'"),'Missing graphical forestry icon '+icon);
+ assert.match(app,/PAGE_SECTION_ICONS=PAGE_SECTION_ICON_MAP/);
 });
 test('finished boards use their own distinct artwork asset',()=>{
  const manifest=readFileSync(new URL('../src/content/catalogs/manifest-expansions.js',import.meta.url),'utf8');
