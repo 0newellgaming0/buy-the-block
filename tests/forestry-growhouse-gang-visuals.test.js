@@ -11,7 +11,7 @@ import {VEHICLES} from '../src/content/catalogs/rpg.js';
 import {CRAFT_RECIPES} from '../src/systems/inventory.js';
 
 test('repeated wood chopping consumes stamina and adds persistent log inventory',()=>{
- const s=createInitialState();s.player.stamina=30;
+ const s=createInitialState();s.player.stamina=30;assert.ok(FORESTRY_AREAS.every(area=>area.staminaCost===1));
  const first=chopWood(s,'pine-ridge',()=>0.99),second=chopWood(s,'pine-ridge',()=>0.1);
  assert.match(first,/logs/);assert.match(second,/logs/);
  assert.equal(s.inventory.items.find(x=>x.id==='wood-logs').qty,3);
@@ -33,7 +33,7 @@ test('home wood planer processes one log more slowly at the current home',async(
  const s=createInitialState();s.player.cash=10000;s.inventory.items=[{id:'wood-logs',qty:1}];
  const {upgradeHome}=await import('../src/systems/property.js');
  upgradeHome(s,'wood-planer');
- const start=Date.now();const first=processLumber(s,start+1799999);assert.equal(first.processed,0);
+ const start=Date.now();processLumber(s,start);const first=processLumber(s,start+1799999);assert.equal(first.processed,0);
  const next=processLumber(s,start+1800000);assert.equal(next.processed,1);
  assert.equal(s.inventory.items.find(x=>x.id==='wood-planks').qty,3);
 });
