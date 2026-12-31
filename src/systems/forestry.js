@@ -33,11 +33,11 @@ export function processLumber(s,now=Date.now()){
  const f=ensure(s),homePlaner=Number(activeHomeBuffs(s).woodPlaner)||0;
  const ownedMill=!!f.lumberMill?.owned,secondsPerLog=ownedMill?LUMBER_MILL.secondsPerLog:(homePlaner?1800:0);
  if(!secondsPerLog)return {processed:0,progressSeconds:0,secondsPerLog:0};
- const row=s.inventory.items.find(x=>x.id==='wood-logs'&&x.qty>0);
- if(!row)return {processed:0,progressSeconds:Math.max(0,Number(f.lumberMill?.progressSeconds)||0),secondsPerLog};
  const last=Number(f.lumberMill?.lastProcessedAt)||now,elapsed=Math.max(0,Math.min(86400000,now-last));
  f.lumberMill??={owned:false,progressSeconds:0,lastProcessedAt:now};
  f.lumberMill.lastProcessedAt=now;
+ const row=s.inventory.items.find(x=>x.id==='wood-logs'&&x.qty>0);
+ if(!row)return {processed:0,progressSeconds:Math.max(0,Number(f.lumberMill.progressSeconds)||0),secondsPerLog};
  f.lumberMill.progressSeconds=Math.max(0,Number(f.lumberMill.progressSeconds)||0)+elapsed/1000;
  let processed=0;const rate=secondsPerLog;
  while(row.qty>0&&f.lumberMill.progressSeconds>=rate){
