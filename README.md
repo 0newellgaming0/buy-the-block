@@ -617,4 +617,4 @@ Every successful main-branch Pages release also publishes a downloadable `buy-th
 
 ### Configurable forestry scene artwork
 
-Forestry scene backgrounds are configured in `src/systems/forestry-preview.js`. Add your own WebP artwork under `assets/environments/forestry/` using the documented filenames, or edit each scene's `image`, `focalX`, `focalY`, and `zoom` values to use and frame your own local images. The preview uses a high-DPI canvas and never stretches the source image.
+Forestry scene backgrounds are configured in `src/systems/forestry-preview.js`. Add your own WebP artwork under `assets/environments/forestry/` using the documented filenames, then paste its relative path into the Forestry preview's **Adjust scene image** field. The default paths are intentionally blank so the app does not request missing assets before you add them. You can also edit each scene's `focalX`, `focalY`, and `zoom` values to set initial framing. The preview uses a high-DPI canvas and never stretches the source image.
