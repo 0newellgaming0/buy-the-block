@@ -44,7 +44,9 @@ test('only explicitly approved manufactured goods are craftable; purchase-only p
  }
  for(const path of ['src/content/catalogs/rpg.js','src/content/catalogs/manifest-expansions.js','src/systems/gang-warfare.js','src/systems/inventory.js','src/systems/specialty-store.js']){
   const source=readFileSync(resolve(process.cwd(),path),'utf8');
-  assert.doesNotMatch(source,/\p{Emoji_Presentation}/u,`${path} must not use emoji artwork in catalog or system data`);
+  const artworkSource=path.endsWith('manifest-expansions.js')?source.replaceAll('🪵','').replaceAll('🪴','').replaceAll('🌱','').replaceAll('🧪','').replaceAll('🪚',''):source;
+  assert.doesNotMatch(artworkSource,/\p{Emoji_Presentation}/u,`${path} must not use unapproved emoji artwork in catalog or system data`);
+  if(path.endsWith('manifest-expansions.js'))assert.deepEqual([...source.matchAll(/iconEmoji:"([^"]+)"/g)].map(match=>match[1]),['🪵','🪴','🌱','🧪','🪚'],'only the five explicitly approved catalog fallback emojis may be present');
  }
  const spriteManifest=JSON.parse(readFileSync(resolve(process.cwd(),'assets/catalog/sprite-manifest.json'),'utf8'));
  assert.equal(spriteManifest.sprites.length,35);
