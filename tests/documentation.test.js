@@ -26,6 +26,9 @@ test('growhouse documentation matches the catalogs, images and production regres
  for(const id of ['pine-growhouse','river-growhouse','industrial-growhouse','pine-kush','river-haze','midnight-og','citrus-diesel'])assert.ok(catalog.includes(id),`Catalog entry missing: ${id}`);
  for(const id of ['grow-medium','strain-seeds','nutrient-kit'])assert.ok(manifest.includes(id),`Marketplace input missing: ${id}`);
  for(const name of ['growhouse-pine-ridge.svg','growhouse-riverfront.svg','growhouse-industrial.svg','cultivar-pine-kush.svg','cultivar-river-haze.svg','cultivar-midnight-og.svg','cultivar-citrus-diesel.svg','grow-medium.svg','strain-seeds.svg','nutrient-kit.svg']){exists('assets/catalog/'+name);assert.ok(doc.includes(name),`Feature documentation omits artwork: ${name}`);}
+ for(const name of ['cultivar-strain.svg','growhouse.svg'])exists('assets/catalog/'+name);
+ const worker=read('sw.js');for(const name of ['cultivar-strain.svg','growhouse.svg','cultivar-pine-kush.svg','cultivar-river-haze.svg','cultivar-midnight-og.svg','cultivar-citrus-diesel.svg','growhouse-pine-ridge.svg','growhouse-riverfront.svg','growhouse-industrial.svg','grow-medium.svg','strain-seeds.svg','nutrient-kit.svg'])assert.ok(worker.includes('assets/catalog/'+name),`Offline precache omits ${name}`);
+ assert.doesNotMatch(worker,/assets\/icons\/ui-icons\.svg/);
  assert.match(system,/requires a /);assert.match(system,/lab\.facility/);
  exists('tests/forestry-growhouse-gang-visuals.test.js');
 });
