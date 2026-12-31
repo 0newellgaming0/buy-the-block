@@ -34,6 +34,21 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
       - run: npm run build:pages
+      - run: npm run build:workspace
+      - name: Verify packaged standalone entry point in Chromium
+        run: npm run test:browser
+        env:
+          BTB_BROWSER_ROOT: artifacts/BUY_THE_BLOCK_1.2.41_DEVELOPMENT_WORKSPACE/standalone
+      - name: Archive complete development workspace
+        run: |
+          VERSION=$(node -p "JSON.parse(require('node:fs').readFileSync('package.json','utf8')).version")
+          zip -qr "artifacts/BUY_THE_BLOCK_${VERSION}_DEVELOPMENT_WORKSPACE.zip" "artifacts/BUY_THE_BLOCK_${VERSION}_DEVELOPMENT_WORKSPACE"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: buy-the-block-development-workspace
+          path: artifacts/BUY_THE_BLOCK_*_DEVELOPMENT_WORKSPACE.zip
+          if-no-files-found: error
+          retention-days: 30
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
