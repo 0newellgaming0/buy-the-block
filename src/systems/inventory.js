@@ -69,6 +69,7 @@ export const CRAFTING_PROFILES = Object.freeze({
  carrying: Object.freeze({station:'Sewing & assembly bench',category:'Bags & carrying gear',materials:item=>({ 'heavy-fabric':qty(2,recipeTier(item),7),'fastener-kit':qty(1,Math.floor(recipeTier(item)/2),4),packaging:1 })}),
  training: Object.freeze({station:'Training-equipment bench',category:'Training equipment',materials:item=>({ 'heavy-fabric':qty(1,recipeTier(item),4),'foam-padding':qty(1,recipeTier(item),4),'fastener-kit':1 })}),
  furniture: Object.freeze({station:'Carpentry bench',category:'Furniture & storage',materials:item=>({'wood-planks':qty(2,recipeTier(item),8),'fastener-kit':qty(1,Math.floor(recipeTier(item)/2),4),...(item.id==='bookshelf'||item.id==='workbench'?{'steel-stock':1}:{})})}),
+ camping: Object.freeze({station:'Sewing & outdoor bench',category:'Camping & outdoor gear',materials:item=>({'cloth-roll':qty(1,recipeTier(item),4),'thread-spool':1,'wood-planks':item.id==='camp-kit'?2:1,'packaging':1})}),
  medicalWrap: Object.freeze({station:'Medical bench',category:'Bandages & dressings',materials:item=>({'medical-supplies':qty(1,recipeTier(item),4),'heavy-fabric':1,'thread-spool':1,'packaging':1})}),
 
  tools: Object.freeze({station:'Repair workshop',category:'Tools & repair',materials:item=>({ 'scrap-metal':qty(1,recipeTier(item),5),'repair-parts':qty(1,recipeTier(item),5),'fastener-kit':1 })}),
@@ -77,7 +78,8 @@ export const CRAFTING_PROFILES = Object.freeze({
 });
 function profileFor(item){
  if(item.category==='Medical'&&['bandage-roll','gauze-wrap'].includes(item.id))return CRAFTING_PROFILES.medicalWrap;
- if(item.category==='Furniture'||item.category==='Storage'||item.slot==='furniture'||item.slot==='camping')return CRAFTING_PROFILES.furniture;
+ if(item.slot==='camping'||item.id==='camp-kit')return CRAFTING_PROFILES.camping;
+ if(item.category==='Furniture'||item.category==='Storage'||item.slot==='furniture')return CRAFTING_PROFILES.furniture;
  if(item.type==='consumable'&&item.category==='Food')return CRAFTING_PROFILES.food;
  if(item.type==='consumable'&&item.category==='Drink')return CRAFTING_PROFILES.drink;
  if(item.type==='consumable')return CRAFTING_PROFILES.medical;
