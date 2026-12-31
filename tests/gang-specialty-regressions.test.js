@@ -128,7 +128,7 @@ test('monthly promotion generator creates one formatted random-word code per mon
     const first=run();assert.equal(first.status,0,first.stderr||first.stdout);
     const read=()=>{const source=readFileSync(catalog,'utf8'),match=source.match(/export const MONTHLY_PROMOTIONS = (\[[\s\S]*\]);/);assert.ok(match);return JSON.parse(match[1]);}
     const generated=read();assert.equal(generated.length,1);
-    assert.match(generated[0].code,/^[A-Z][a-z]{2}\\.\\d{4}\\.[A-Za-z]+$/);
+    assert.match(generated[0].code,/^[A-Z][a-z]{2}\.\d{4}\.[A-Za-z]+$/);
     assert.equal(generated[0].rewardTokens,8);
     const second=run();assert.equal(second.status,0,second.stderr||second.stdout);
     assert.equal(read().length,1);
