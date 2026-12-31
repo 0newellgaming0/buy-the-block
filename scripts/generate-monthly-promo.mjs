@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { randomInt } from 'node:crypto';
-const path='src/content/catalogs/monthly-promotions.js';
+const path=process.env.PROMO_CATALOG_PATH||'src/content/catalogs/monthly-promotions.js';
 const source=await readFile(path,'utf8');
 const match=source.match(/export const MONTHLY_PROMOTIONS = (\[[\s\S]*\]);?\s*$/);
 if(!match) throw new Error('Could not parse monthly promotions catalog.');

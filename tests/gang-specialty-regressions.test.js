@@ -1,4 +1,8 @@
 import test from 'node:test';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { createInitialState, normalizeState } from '../src/core/state.js';
 import { autoEquipGang } from '../src/systems/world-progression.js';
@@ -113,4 +117,20 @@ test('legacy save normalization preserves token balances and gang training recor
 test('specialty catalog is modular and has multiple premium categories',()=>{
   assert.ok(SPECIALTY_ITEMS.length>=6);
   assert.ok(new Set(SPECIALTY_ITEMS.map(x=>x.category)).size>=4);
+});
+
+test('monthly promotion generator creates one formatted random-word code per month',()=>{
+  const directory=mkdtempSync(join(tmpdir(),'buy-the-block-promo-'));
+  const catalog=join(directory,'monthly-promotions.js');
+  try{
+    writeFileSync(catalog,'export const MONTHLY_PROMOTIONS = [];\\n');
+    const run=()=>spawnSync(process.execPath,['scripts/generate-monthly-promo.mjs'],{cwd:process.cwd(),env:{...process.env,PROMO_CATALOG_PATH:catalog},encoding:'utf8'});
+    const first=run();assert.equal(first.status,0,first.stderr||first.stdout);
+    const read=()=>{const source=readFileSync(catalog,'utf8'),match=source.match(/export const MONTHLY_PROMOTIONS = (\\[[\\s\\S]*\\]);/);assert.ok(match);return JSON.parse(match[1]);};
+    const generated=read();assert.equal(generated.length,1);
+    assert.match(generated[0].code,/^[A-Z][a-z]{2}\\.\\d{4}\\.[A-Za-z]+$/);
+    assert.equal(generated[0].rewardTokens,8);
+    const second=run();assert.equal(second.status,0,second.stderr||second.stdout);
+    assert.equal(read().length,1);
+  }finally{rmSync(directory,{recursive:true,force:true});}
 });
