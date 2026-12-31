@@ -65,7 +65,7 @@ test('original source sprite sheets remain byte-for-byte unchanged',async()=>{
  };
  for(const [path,expected] of Object.entries(originals)){
   const bytes=await readFile(new URL(path,root));
-  const header=Buffer.from('blob '+bytes.length+'\\0');
+  const header=Buffer.from('blob '+bytes.length+'\0');
   const actual=createHash('sha1').update(Buffer.concat([header,bytes])).digest('hex');
   assert.equal(actual,expected,'Original artwork must remain byte-for-byte intact: '+path);
  }
