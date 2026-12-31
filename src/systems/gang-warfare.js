@@ -44,7 +44,7 @@ const squad = g => g.roster.slice(0,4).map(member=>{const base=role(member.role)
 function recordFighterCombat(s,members,{type,opponent,tactic,round,damageDealt=0,damageTaken=0,result='engaged'}){for(const fighter of members||[]){const member=(s.gangs?.roster||[]).find(x=>x.id===fighter.id);if(!member)continue;member.combatHistory||=[];member.combatStats||={bouts:0,wins:0,losses:0,rounds:0,damageDealt:0,damageTaken:0};const stats=member.combatStats;stats.rounds++;stats.damageDealt+=Math.max(0,Number(damageDealt)||0);stats.damageTaken+=Math.max(0,Number(damageTaken)||0);if(result==='win'||result==='loss'){stats.bouts++;if(result==='win')stats.wins++;else stats.losses++;}const summary=`${type} vs ${opponent}: ${tactic} · dealt ${damageDealt} crew damage · took ${damageTaken} crew damage · ${result==='engaged'?'round complete':result}.`;member.combatHistory.unshift({at:Date.now(),type,opponent,tactic,round,damageDealt,damageTaken,result,summary});member.combatHistory=member.combatHistory.slice(0,100);}}
 export function formGang(s,name='Block Union'){
  const g=ensureGang(s);if(g.formed)throw new Error('You already lead a gang.');
- if(s.player.progression.level<2||s.player.progression.streetRep<8)throw new Error('Forming a gang requires Level 2 and 8 street reputation.');
+ if(s.player.progression.level<2)throw new Error('Reach Level 2 to form your gang.');
  g.name=String(name||'Block Union').trim().slice(0,24)||'Block Union';g.formed=true;g.respect=10;if(!g.districts.includes('The Bottom'))g.districts.push('The Bottom');
  s.events.unshift({at:Date.now(),text:`You formed ${g.name}. Recruit a crew before challenging a district.`});return `${g.name} is formed. Recruit fighters to build your roster.`;
 }
