@@ -28,6 +28,12 @@ export const MANIFEST_ITEMS = [
   {id:"leather-hide", image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-leather', name:"Tanned leather hide", type:"material", category:"Materials", price:25, level:2, description:"Tanned leather for durable grips, straps and equipment."},
   {id:"thread-spool", image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-thread', name:"Heavy-duty thread spool", type:"material", category:"Materials", price:8, level:1, description:"Heavy thread for stitching fabric and support wraps."},
   {id:"vehicle-parts", image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-vehicle-parts', name:"Vehicle repair components", type:"material", category:"Materials", price:45, level:3, description:"General service components for vehicle maintenance."}
+
+  {id:'salvage-crate',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-tool-chest',name:'Salvage tool crate',type:'supply',category:'Loot',price:95,level:2,description:'A recovered crate that can be sold or opened for useful workshop supplies.',rarity:'uncommon',foundOnly:true},
+  {id:'lumber-offcuts',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-wood-planks',name:'Recovered lumber offcuts',type:'material',category:'Materials',price:8,level:1,description:'Usable wood recovered from neighborhood salvage.',rarity:'common',foundOnly:true},
+  {id:'steel-scrap-cache',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-steel-stock',name:'Sorted steel scrap cache',type:'material',category:'Materials',price:14,level:2,description:'A bundle of sorted steel recovered from salvage locations.',rarity:'uncommon',foundOnly:true},
+  {id:'tool-roll-cache',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-screwdriver',name:'Recovered tool roll',type:'supply',category:'Loot',price:42,level:2,description:'A recovered roll of assorted hand tools.',rarity:'uncommon',foundOnly:true},
+  {id:'vehicle-parts-cache',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-vehicle-parts',name:'Vehicle parts cache',type:'material',category:'Materials',price:38,level:3,description:'A small cache of serviceable vehicle components.',rarity:'rare',foundOnly:true},
 ];
 
 export const MANIFEST_VEHICLES = [
