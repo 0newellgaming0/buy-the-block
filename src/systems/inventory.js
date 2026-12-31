@@ -56,42 +56,79 @@ export function unequipItem(s,slot){
 }
 
 
-const recipeMaterialsFor = item => {
- const price=Math.max(1,Number(item.price)||1);
- if(item.type==='consumable'&&['Food','Drink'].includes(item.category)){
-  const food=Math.max(1,Math.min(8,Math.ceil(price/8)));
-  return food>=3?{'food-stock':food,packaging:1}:{'food-stock':food};
- }
- if(item.type==='consumable')return {'medical-supplies':Math.max(1,Math.min(3,Math.ceil(price/90))),packaging:1};
- if(item.slot==='device'||/phone|charger|electronic/i.test(item.name||'')){
-  return {'electronic-components':Math.max(1,Math.min(4,Math.ceil(price/450))),'repair-parts':1,packaging:1};
- }
- if(item.slot==='weapon')return {'scrap-metal':Math.max(1,Math.min(4,Math.ceil(price/900))),'repair-parts':1,'fastener-kit':1};
- if(item.type==='equipment'){
-  const protective=['armor','head','arms','legs','hands','feet','training','medical'].includes(item.slot);
-  const materials={'heavy-fabric':Math.max(1,Math.min(4,Math.ceil(price/650))),'fastener-kit':1};
-  if(protective)materials['foam-padding']=1;
-  if(item.slot==='backpack'||item.slot==='belt'||item.slot==='outfit')materials.packaging=1;
-  return materials;
- }
- if(item.type==='supply'){
-  if(/water|food|drink|snack/i.test(item.name||''))return {'food-stock':Math.max(1,Math.min(4,Math.ceil(price/80))),packaging:1};
-  return {'repair-parts':1,packaging:1};
- }
- if(item.type==='collectible')return {'scrap-metal':1,packaging:1};
- return {'repair-parts':Math.max(1,Math.min(4,Math.ceil(price/500))),'fastener-kit':1};
-};
+// Modular recipe profiles keep crafting balanced by item function and unlock tier.
+const recipeTier = item => Math.max(0,Math.floor((Math.max(1,Number(item.level)||1)-1)/4));
+const qty = (base,tier,cap=8) => Math.max(1,Math.min(cap,base+tier));
+export const CRAFTING_PROFILES = Object.freeze({
+ food: Object.freeze({station:'Kitchen',category:'Food & meals',materials:item=>({ 'food-stock':Math.max(1,Math.min(5,Math.ceil(Math.max(8,Number(item.effect?.hunger)||18)/18))),...(Number(item.price)>=10||Number(item.effect?.hunger)>=20?{packaging:1}:{}) })}),
+ drink: Object.freeze({station:'Beverage bench',category:'Drinks & hydration',materials:item=>({ 'food-stock':qty(1,recipeTier(item),3),...(Number(item.price)>=20?{packaging:1}:{}) })}),
+ medical: Object.freeze({station:'Medical bench',category:'Medical supplies',materials:item=>({ 'medical-supplies':Math.max(1,Math.min(4,Math.ceil((Number(item.effect?.health)||18)/18))),packaging:1 })}),
+ electronics: Object.freeze({station:'Electronics bench',category:'Electronics',materials:item=>({ 'electronic-components':qty(1,recipeTier(item),4),'repair-parts':qty(1,Math.floor(recipeTier(item)/2),3),'fastener-kit':1 })}),
+ weapons: Object.freeze({station:'Metal workshop',category:'Weapons & training gear',materials:item=>({ 'scrap-metal':qty(2,recipeTier(item),6),'repair-parts':qty(1,Math.floor(recipeTier(item)/2),4),'fastener-kit':qty(1,Math.floor(recipeTier(item)/2),3) })}),
+ protection: Object.freeze({station:'Protective-gear workshop',category:'Protection & armor',materials:item=>({ 'heavy-fabric':qty(2,recipeTier(item),6),'foam-padding':qty(1,recipeTier(item),4),'fastener-kit':qty(1,Math.floor(recipeTier(item)/2),3) })}),
+ carrying: Object.freeze({station:'Sewing & assembly bench',category:'Bags & carrying gear',materials:item=>({ 'heavy-fabric':qty(2,recipeTier(item),7),'fastener-kit':qty(1,Math.floor(recipeTier(item)/2),4),packaging:1 })}),
+ training: Object.freeze({station:'Training-equipment bench',category:'Training equipment',materials:item=>({ 'heavy-fabric':qty(1,recipeTier(item),4),'foam-padding':qty(1,recipeTier(item),4),'fastener-kit':1 })}),
+ tools: Object.freeze({station:'Repair workshop',category:'Tools & repair',materials:item=>({ 'scrap-metal':qty(1,recipeTier(item),5),'repair-parts':qty(1,recipeTier(item),5),'fastener-kit':1 })}),
+ utility: Object.freeze({station:'General workshop',category:'Utility & supplies',materials:item=>({ 'repair-parts':qty(1,recipeTier(item),5),packaging:1 })}),
+ collectibles: Object.freeze({station:'Finishing bench',category:'Collectibles',materials:item=>({ 'scrap-metal':qty(1,recipeTier(item),3),packaging:1 })})
+});
+function profileFor(item){
+ if(item.type==='consumable'&&item.category==='Food')return CRAFTING_PROFILES.food;
+ if(item.type==='consumable'&&item.category==='Drink')return CRAFTING_PROFILES.drink;
+ if(item.type==='consumable')return CRAFTING_PROFILES.medical;
+ if(item.type==='equipment'&&item.slot==='device')return CRAFTING_PROFILES.electronics;
+ if(item.type==='equipment'&&item.slot==='weapon')return CRAFTING_PROFILES.weapons;
+ if(item.type==='equipment'&&['backpack','belt','outfit'].includes(item.slot))return CRAFTING_PROFILES.carrying;
+ if(item.type==='equipment'&&item.slot==='training')return CRAFTING_PROFILES.training;
+ if(item.type==='equipment'&&['armor','head','arms','legs','hands','feet','medical'].includes(item.slot))return CRAFTING_PROFILES.protection;
+ if(item.type==='equipment'&&item.slot==='tool')return CRAFTING_PROFILES.tools;
+ if(item.type==='supply'&&/water|food|drink|snack/i.test(item.name||''))return CRAFTING_PROFILES.food;
+ if(item.type==='supply')return CRAFTING_PROFILES.utility;
+ if(item.type==='collectible')return CRAFTING_PROFILES.collectibles;
+ return CRAFTING_PROFILES.utility;
+}
+const recipeMaterialsFor = item => profileFor(item).materials(item);
 export const CRAFT_RECIPES = Object.freeze(CATALOG
  .filter(item=>item.type!=='material')
- .map(item=>({
-  id:`crafted-${item.id}`,
-  name:`Craft ${item.name}`,
-  icon:item.icon||({consumable:'🥣',equipment:'🧵',supply:'🧰',collectible:'🏷️'}[item.type]||'🛠️'),
-  description:`Assemble ${item.name.toLowerCase()} from marketplace materials. Requires player level ${item.level||1}.`,
-  level:Math.max(1,Number(item.level)||1),
-  output:item.id,
-  materials:recipeMaterialsFor(item)
- })));
+ .map(item=>{
+  const profile=profileFor(item);
+  return {
+   id:`crafted-${item.id}`,
+   name:`Craft ${item.name}`,
+   icon:item.icon||({consumable:'🥣',equipment:'🧵',supply:'🧰',collectible:'🏷️'}[item.type]||'🛠️'),
+   image:item.image||null,
+   category:profile.category,
+   station:profile.station,
+   description:`Build ${item.name.toLowerCase()} at the ${profile.station.toLowerCase()} using the listed materials.`,
+   level:Math.max(1,Number(item.level)||1),
+   output:item.id,
+   materials:recipeMaterialsFor(item)
+  };
+ }));
 export function inventoryCapacity(s){const packId=s.inventory?.equipped?.backpack;const pack=CATALOG.find(x=>x.id===packId);const beltId=s.inventory?.equipped?.belt;const belt=CATALOG.find(x=>x.id===beltId);return 12+(pack?.capacity||0)+(belt?.capacity||0)+(activeHomeBuffs(s).storage||0)}
 export function inventoryLoad(s){return (s.inventory?.items||[]).reduce((n,row)=>n+Math.max(0,Number(row.qty)||0),0)}
-export function craftItem(s,recipeId){const recipe=CRAFT_RECIPES.find(x=>x.id===recipeId);if(!recipe)throw new Error('Crafting recipe not found.');if(s.player.progression.level<recipe.level)throw new Error(`Reach level ${recipe.level} to craft this item.`);for(const [id,qty] of Object.entries(recipe.materials)){if((s.inventory.items.find(x=>x.id===id)?.qty||0)<qty)throw new Error(`You need ${qty} × ${CATALOG.find(x=>x.id===id)?.name||id}.`);}const loadAfter=inventoryLoad(s)+1-Object.values(recipe.materials).reduce((n,qty)=>n+qty,0);if(loadAfter>inventoryCapacity(s))throw new Error('Your carrying capacity is full. Free an inventory slot before crafting.');for(const [id,qty] of Object.entries(recipe.materials)){const row=s.inventory.items.find(x=>x.id===id);row.qty-=qty;}s.inventory.items=s.inventory.items.filter(x=>x.qty>0);const row=s.inventory.items.find(x=>x.id===recipe.output);if(row)row.qty++;else s.inventory.items.push({id:recipe.output,qty:1});s.events.unshift({at:Date.now(),text:`Crafted ${recipe.name}.`});return `${recipe.name} crafted successfully.`;}
+export function craftItem(s,recipeId){
+ const recipe=CRAFT_RECIPES.find(x=>x.id===recipeId);
+ if(!recipe)throw new Error('Crafting recipe not found.');
+ if((Number(s.player?.progression?.level)||1)<recipe.level)throw new Error(`Reach level ${recipe.level} to craft this item.`);
+ const inventory=s.inventory?.items||[];
+ const requirements=Object.entries(recipe.materials||{});
+ if(!requirements.length)throw new Error('This recipe has no valid material requirements.');
+ for(const [id,required] of requirements){
+  const material=ITEMS.find(x=>x.id===id&&x.type==='material');
+  if(!material||!Number.isInteger(required)||required<1)throw new Error(`Recipe contains an invalid material requirement: ${id}.`);
+  const owned=inventory.find(x=>x.id===id)?.qty||0;
+  if(owned<required)throw new Error(`You need ${required} × ${material.name}.`);
+ }
+ const consumed=requirements.reduce((total,[,required])=>total+required,0);
+ const loadAfter=inventoryLoad(s)+1-consumed;
+ if(loadAfter>inventoryCapacity(s))throw new Error('Your carrying capacity is full. Free an inventory slot before crafting.');
+ for(const [id,required] of requirements)inventory.find(x=>x.id===id).qty-=required;
+ s.inventory.items=inventory.filter(x=>Number(x.qty)>0);
+ const output=s.inventory.items.find(x=>x.id===recipe.output);
+ if(output)output.qty=Math.max(0,Number(output.qty)||0)+1;
+ else s.inventory.items.push({id:recipe.output,qty:1});
+ if(!Array.isArray(s.events))s.events=[];
+ s.events.unshift({at:Date.now(),text:`Crafted ${recipe.name} at the ${recipe.station}.`});
+ return `${recipe.name} crafted successfully.`;
+}

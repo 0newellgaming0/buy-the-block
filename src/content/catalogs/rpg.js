@@ -26,14 +26,14 @@ export const ITEMS = [
  {id:'impact-padding',icon:'🥋',name:'Impact padding set',type:'equipment',slot:'armor',price:880,level:5,description:'Protective sports padding for supervised training and game encounters.',bonus:{defense:8,attack:1},image:'/assets/catalog/impact-padding.webp'},
  {id:'knee-pads',icon:'🦵',name:'Protective knee pads',type:'equipment',slot:'legs',price:115,level:2,description:'Protective pads that improve defensive readiness.',bonus:{defense:2,attack:1},image:'/assets/catalog/knee-pads.webp'},
  {id:'elbow-pads',icon:'🦾',name:'Protective elbow pads',type:'equipment',slot:'arms',price:105,level:2,description:'Protective arm pads for training and rough work.',bonus:{defense:2,attack:1},image:'/assets/catalog/elbow-pads.webp'},
- {id:'training-shoes',name:'Training shoes',icon:'👟',type:'equipment',slot:'feet',price:140,level:2,description:'Supportive footwear that improves speed and movement.',bonus:{combat:1,defense:1}},
- {id:'utility-belt',name:'Utility belt',icon:'🧰',type:'equipment',slot:'belt',price:160,level:2,description:'Organizes small tools and adds 25 carrying capacity.',capacity:25,bonus:{technical:1}},
+ {id:'training-shoes',name:'Training shoes',icon:'👟',type:'equipment',slot:'feet',price:140,level:2,description:'Supportive footwear that improves speed and movement.',bonus:{combat:1,defense:1},image:'/assets/catalog/training-shoes.webp'},
+ {id:'utility-belt',name:'Utility belt',icon:'🧰',type:'equipment',slot:'belt',price:160,level:2,description:'Organizes small tools and adds 25 carrying capacity.',capacity:25,bonus:{technical:1},image:'/assets/catalog/utility-belt.webp'},
  {id:'first-aid-pouch',image:'/assets/catalog/first-aid-pouch.webp',name:'First-aid pouch',icon:'🩹',type:'equipment',slot:'medical',price:125,level:2,description:'A compact medical pouch for emergency readiness.',bonus:{defense:1,mission:1}},
  {id:'snack-pack',image:'/assets/catalog/snack-pack.webp',name:'Sealed snack pack',type:'consumable',category:'Food',price:14,level:1,description:'A compact snack for a quick hunger boost. Restores 12 hunger.',rarity:'common',foundOnly:true,effect:{hunger:12}},
  {id:'bus-pass',name:'Transit pass',type:'supply',price:20,level:1,description:'A useful transit pass with resale value.',rarity:'common',foundOnly:true,image:'/assets/catalog/bus-pass.webp'},
  {id:'collectible-pin',name:'Neighborhood enamel pin',type:'collectible',price:38,level:1,description:'A small local collectible. Finds vary by district.',rarity:'uncommon',foundOnly:true,image:'/assets/catalog/collectible-pin.webp'},
  {id:'phone-charger',name:'Portable phone charger',type:'supply',price:32,level:1,description:'A useful everyday accessory with resale value.',rarity:'uncommon',foundOnly:true,image:'/assets/catalog/phone-charger.webp'},
- {id:'scrap-metal',icon:'♻️',name:'Salvaged metal bundle',type:'material',category:'Materials',price:15,level:1,description:'Reusable metal stock for workshop and equipment recipes.',rarity:'common'},
+ {id:'scrap-metal',icon:'♻️',name:'Salvaged metal bundle',type:'material',category:'Materials',price:15,level:1,description:'Reusable metal stock for workshop and equipment recipes.',rarity:'common',image:'/assets/catalog/scrap-metal.webp'},
  {id:'heavy-fabric',name:'Heavy-duty fabric',type:'material',category:'Materials',price:18,level:1,description:'Durable fabric used in bags and protective clothing.',image:'/assets/catalog/heavy-fabric.webp'},
  {id:'fastener-kit',name:'Fastener and hardware kit',type:'material',category:'Materials',price:12,level:1,description:'Buckles, clips and fittings for equipment assembly.',image:'/assets/catalog/fastener-kit.webp'},
  {id:'foam-padding',name:'Protective foam padding',type:'material',category:'Materials',price:20,level:2,description:'Padding used in protective sports equipment.',image:'/assets/catalog/foam-padding.webp'},
@@ -48,15 +48,15 @@ export const ITEMS = [
  {id:'electronic-components',icon:'🔌',name:'Electronic components',type:'material',category:'Materials',price:18,level:1,description:'General-purpose components used in devices and small electronics.'},
  {id:'packaging',icon:'📦',name:'Packaging supplies',type:'material',category:'Materials',price:1,level:1,description:'Boxes, wraps and seals used to finish and protect crafted goods.'},
  {id:'first-aid-refill',image:'/assets/catalog/first-aid-refill.webp',name:'First-aid refill pack',icon:'🩺',type:'supply',price:85,level:2,description:'Replacement supplies for first-aid kits and medical pouches.'},
- {id:'training-gloves',icon:'🧤',name:'Training gloves',type:'equipment',slot:'hands',price:90,level:1,description:'Protective sports gloves for supervised training.',buff:'Training readiness +2',bonus:{combat:2}},
- {id:'practice-baton',icon:'🦯',name:'Practice baton',type:'equipment',slot:'training',price:180,level:2,description:'A non-lethal training prop for controlled combat drills.',buff:'Training readiness +3',bonus:{combat:3}},
- {id:'focus-mitts',name:'Focus mitts',icon:'🥊',type:'equipment',slot:'training',price:135,level:1,description:'Training mitts for controlled sparring and combat drills.',buff:'Training readiness +3',bonus:{combat:3}},
- {id:'training-shield',name:'Training shield',icon:'🛡️',type:'equipment',slot:'training',price:240,level:2,description:'A padded training shield that improves defensive drills.',buff:'Training defense +3',bonus:{defense:3}},
- {id:'practice-staff',name:'Practice staff',icon:'🥋',type:'equipment',slot:'training',price:310,level:3,description:'A padded staff for supervised martial-arts practice.',buff:'Training readiness +4',bonus:{combat:4}},
- {id:'advanced-training-gloves',icon:'🧤',name:'Competition training gloves',type:'equipment',slot:'hands',price:1250,level:6,description:'High-quality gloves improve combat readiness.',bonus:{combat:5,defense:2}},
+ {id:'training-gloves',icon:'🧤',name:'Training gloves',type:'equipment',slot:'hands',price:90,level:1,description:'Protective sports gloves for supervised training.',buff:'Training readiness +2',bonus:{combat:2},image:'/assets/catalog/training-gloves.webp'},
+ {id:'practice-baton',icon:'🦯',name:'Practice baton',type:'equipment',slot:'training',price:180,level:2,description:'A non-lethal training prop for controlled combat drills.',buff:'Training readiness +3',bonus:{combat:3},image:'/assets/catalog/practice-baton.webp'},
+ {id:'focus-mitts',name:'Focus mitts',icon:'🥊',type:'equipment',slot:'training',price:135,level:1,description:'Training mitts for controlled sparring and combat drills.',buff:'Training readiness +3',bonus:{combat:3},image:'/assets/catalog/focus-mitts.webp'},
+ {id:'training-shield',name:'Training shield',icon:'🛡️',type:'equipment',slot:'training',price:240,level:2,description:'A padded training shield that improves defensive drills.',buff:'Training defense +3',bonus:{defense:3},image:'/assets/catalog/training-shield.webp'},
+ {id:'practice-staff',name:'Practice staff',icon:'🥋',type:'equipment',slot:'training',price:310,level:3,description:'A padded staff for supervised martial-arts practice.',buff:'Training readiness +4',bonus:{combat:4},image:'/assets/catalog/practice-staff.webp'},
+ {id:'advanced-training-gloves',icon:'🧤',name:'Competition training gloves',type:'equipment',slot:'hands',price:1250,level:6,description:'High-quality gloves improve combat readiness.',bonus:{combat:5,defense:2},image:'/assets/catalog/advanced-training-gloves.webp'},
  {id:'reinforced-carry-rig',image:'/assets/catalog/reinforced-carry-rig.webp',name:'Reinforced carry rig',icon:'🎒',type:'equipment',slot:'backpack',price:1850,level:9,description:'A reinforced carry rig adds 42 carrying capacity.',capacity:42,bonus:{mission:4}},
  {id:'elite-protection-suit',image:'/assets/catalog/elite-protection-suit.webp',name:'Elite protective suit',icon:'🦺',type:'equipment',slot:'armor',price:7800,level:12,description:'Advanced protective gear for high-tier encounters.',bonus:{defense:18}},
- {id:'advanced-footwear',name:'Performance footwear',icon:'👟',type:'equipment',slot:'feet',price:2600,level:9,description:'Premium footwear improves movement and defensive balance.',bonus:{combat:4,defense:4,speed:5}},
+ {id:'advanced-footwear',name:'Performance footwear',icon:'👟',type:'equipment',slot:'feet',price:2600,level:9,description:'Premium footwear improves movement and defensive balance.',bonus:{combat:4,defense:4,speed:5},image:'/assets/catalog/advanced-footwear.webp'},
  {id:'specialist-toolkit',image:'/assets/catalog/specialist-toolkit.webp',name:'Specialist tool kit',icon:'🧰',type:'equipment',slot:'tool',price:3400,level:10,description:'A professional kit that improves technical work.',bonus:{technical:7,mission:3}} 
 ];
 
@@ -87,6 +87,32 @@ export const UNDERGROUND_TIERS = [
  {id:'established',name:'Established',minLevel:6,minRep:38,heatCap:100,description:'High-value fictional jobs with stronger rewards and consequences.'},
  {id:'power-player',name:'Power Player',minLevel:10,minRep:65,heatCap:100,description:'Influence, organizations and district-level rivalries.'}
 ];
+export const VEHICLES = [
+ {id:'used-bicycle',image:resolveProgressionAsset('vehicle-initial-1.webp'),name:'Used bicycle',price:120,level:1,speed:1,attack:1,defense:1,capacity:10,description:'Cheap, reliable transport for nearby work.'},
+ {id:'scooter',image:resolveProgressionAsset('vehicle-initial-2.webp'),name:'Used scooter',price:650,level:2,speed:2,attack:2,defense:2,capacity:20,description:'Quick city travel with modest upkeep.'},
+ {id:'sedan',image:resolveProgressionAsset('vehicle-initial-3.webp'),name:'Used sedan',price:2400,level:3,speed:3,attack:4,defense:5,capacity:50,description:'A practical car for longer trips and business errands.'},
+ {id:'cargo-van',image:resolveProgressionAsset('vehicle-initial-4.webp'),name:'Cargo van',price:6200,level:5,speed:2,attack:5,defense:9,capacity:100,description:'Built for deliveries, supply runs and business expansion.'},
+ {id:'sport-coupe',image:resolveProgressionAsset('vehicle-initial-5.webp'),name:'Sport coupe',price:9800,level:7,speed:4,attack:7,defense:6,capacity:20,description:'Fast travel and a status boost, with higher running costs.'}
+];
+export const BUSINESS_UPGRADES = [
+ {id:'pop-up',name:'Weekend pop-up setup',price:4500,level:1,description:'A low-cost way to test products and reach new customers.',effect:{revenue:80}},
+ {id:'delivery',name:'Local delivery service',price:9000,level:2,description:'Adds delivery income; a vehicle improves its results.',effect:{revenue:140}},
+ {id:'second-location',name:'Second location',price:32000,level:5,description:'A larger operation with more customers and more upkeep.',effect:{revenue:280}},
+ {id:'staff-team',name:'Small staff team',price:18000,level:4,description:'Lets the business serve more customers while you pursue other work.',effect:{revenue:180}}
+];
+export const STORY_CHAPTERS = [
+ {id:'first-favor',title:'A Favor Comes Back Around',minLevel:1,minRep:0,description:'A familiar face offers a small job that could become a real connection.',rival:'None yet',reward:80,xp:25},
+ {id:'market-pressure',title:'Market Row Moves',minLevel:2,minRep:10,description:'A new operator is undercutting local sellers. Decide whether to compete, cooperate or walk away.',rival:'Rico Vale',reward:180,xp:55},
+ {id:'the-cut',title:'Lines in The Cut',minLevel:4,minRep:25,description:'Two neighborhood groups are competing for the same opportunities. Your contacts pull you into the middle.',rival:'The Vale Circle',reward:350,xp:90},
+ {id:'riverfront-deal',title:'A Seat at the Table',minLevel:7,minRep:45,description:'A waterfront business coalition is looking for a local partner. Old rivals want the same deal.',rival:'The Vale Circle',reward:750,xp:160}
+];
+
+export const ORGANIZATIONS = [
+ {id:'block-association',name:'Bottom Block Association',kind:'Resident organization',unlockLevel:1,unlockRep:8,fee:20,description:'Residents coordinating events, safety, cleanups and local business support.',perk:'community'},
+ {id:'mutual-aid',name:'Good Neighbor Mutual Aid',kind:'Mutual-aid network',unlockLevel:1,unlockRep:5,fee:10,description:'A practical support network that connects people with resources and referrals.',perk:'referrals'},
+ {id:'merchant-circle',name:'Independent Merchant Circle',kind:'Business organization',unlockLevel:3,unlockRep:20,fee:100,description:'Local owners share supplier leads, promotions and district opportunities.',perk:'business'}
+];
+
 export const VEHICLES = [
  {id:'used-bicycle',image:resolveProgressionAsset('vehicle-initial-1.webp'),name:'Used bicycle',price:120,level:1,speed:1,attack:1,defense:1,capacity:10,description:'Cheap, reliable transport for nearby work.'},
  {id:'scooter',image:resolveProgressionAsset('vehicle-initial-2.webp'),name:'Used scooter',price:650,level:2,speed:2,attack:2,defense:2,capacity:20,description:'Quick city travel with modest upkeep.'},
