@@ -33,7 +33,7 @@ All four outputs are fictional trade goods. Their individual artwork is used in 
 | Cultivar seed packet | $42 | 6 | `assets/catalog/strain-seeds.svg` |
 | Growhouse supply kit | $38 | 6 | `assets/catalog/nutrient-kit.svg` |
 
-These are material items in the Marketplace catalog. Their local images use the same 128 × 128 dark tile frame, rounded corners, muted outline and illustrated center composition used by the existing catalog artwork. No image embeds text.
+These are material items in the Marketplace catalog. Their local images use the same 256 × 256 canvas, rounded dark-green `#18251b` background and illustrated center composition used by dedicated catalog assets such as `assets/catalog/wood-logs.svg`. No image embeds text.
 
 ## Facility compatibility
 
@@ -46,6 +46,8 @@ These are material items in the Marketplace catalog. Their local images use the 
 ## Visual presentation
 
 All facility and cultivar definitions include an `image` path. The interface renders them through the shared `catalogIcon()` function, which creates the same `.catalog-icon-wrap` and `.catalog-item-image` elements used by other catalog assets. This keeps image sizing, object fitting, fallback handling and tile presentation consistent across Marketplace cards, facility cards, owned-facility cards and production outputs.
+
+The original generic artwork files `assets/catalog/cultivar-strain.svg` and `assets/catalog/growhouse.svg` are also retained byte-for-byte for compatibility with existing references and saved/offline asset manifests. The dedicated images below provide the distinct facility and cultivar presentation.
 
 Artwork files:
 
