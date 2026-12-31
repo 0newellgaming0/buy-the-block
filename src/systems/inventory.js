@@ -56,42 +56,114 @@ export function unequipItem(s,slot){
 }
 
 
-const recipeMaterialsFor = item => {
- const price=Math.max(1,Number(item.price)||1);
- if(item.type==='consumable'&&['Food','Drink'].includes(item.category)){
-  const food=Math.max(1,Math.min(8,Math.ceil(price/8)));
-  return food>=3?{'food-stock':food,packaging:1}:{'food-stock':food};
- }
- if(item.type==='consumable')return {'medical-supplies':Math.max(1,Math.min(3,Math.ceil(price/90))),packaging:1};
- if(item.slot==='device'||/phone|charger|electronic/i.test(item.name||'')){
-  return {'electronic-components':Math.max(1,Math.min(4,Math.ceil(price/450))),'repair-parts':1,packaging:1};
- }
- if(item.slot==='weapon')return {'scrap-metal':Math.max(1,Math.min(4,Math.ceil(price/900))),'repair-parts':1,'fastener-kit':1};
- if(item.type==='equipment'){
-  const protective=['armor','head','arms','legs','hands','feet','training','medical'].includes(item.slot);
-  const materials={'heavy-fabric':Math.max(1,Math.min(4,Math.ceil(price/650))),'fastener-kit':1};
-  if(protective)materials['foam-padding']=1;
-  if(item.slot==='backpack'||item.slot==='belt'||item.slot==='outfit')materials.packaging=1;
-  return materials;
- }
+// Modular recipe profiles keep crafting balanced by item function and unlock tier.
+const recipeTier = item => Math.max(0,Math.floor((Math.max(1,Number(item.level)||1)-1)/4));
+const qty = (base,tier,cap=8) => Math.max(1,Math.min(cap,base+tier));
+export const CRAFTING_PROFILES = Object.freeze({
+ food: Object.freeze({station:'Kitchen',category:'Food & meals',materials:item=>({ 'food-stock':Math.max(1,Math.min(5,Math.ceil(Math.max(8,Number(item.effect?.hunger)||18)/18))),...(Number(item.price)>=10||Number(item.effect?.hunger)>=20?{packaging:1}:{}) })}),
+ drink: Object.freeze({station:'Beverage bench',category:'Drinks & hydration',materials:item=>({ 'food-stock':qty(1,recipeTier(item),3),...(Number(item.price)>=20?{packaging:1}:{}) })}),
+ medical: Object.freeze({station:'Medical bench',category:'Medical supplies',materials:item=>({ 'medical-supplies':Math.max(1,Math.min(4,Math.ceil((Number(item.effect?.health)||18)/18))),packaging:1 })}),
+ electronics: Object.freeze({station:'Electronics bench',category:'Electronics',materials:item=>({ 'electronic-components':qty(1,recipeTier(item),4),'repair-parts':qty(1,Math.floor(recipeTier(item)/2),3),'fastener-kit':1 })}),
+ weapons: Object.freeze({station:'Metal workshop',category:'Weapons & training gear',materials:item=>({ 'scrap-metal':qty(2,recipeTier(item),6),'repair-parts':qty(1,Math.floor(recipeTier(item)/2),4),'fastener-kit':qty(1,Math.floor(recipeTier(item)/2),3) })}),
+ protection: Object.freeze({station:'Protective-gear workshop',category:'Protection & armor',materials:item=>({ 'heavy-fabric':qty(2,recipeTier(item),6),'foam-padding':qty(1,recipeTier(item),4),'fastener-kit':qty(1,Math.floor(recipeTier(item)/2),3) })}),
+ carrying: Object.freeze({station:'Sewing & assembly bench',category:'Bags & carrying gear',materials:item=>({ 'heavy-fabric':qty(2,recipeTier(item),7),'fastener-kit':qty(1,Math.floor(recipeTier(item)/2),4),packaging:1 })}),
+ training: Object.freeze({station:'Training-equipment bench',category:'Training equipment',materials:item=>({ 'heavy-fabric':qty(1,recipeTier(item),4),'foam-padding':qty(1,recipeTier(item),4),'fastener-kit':1 })}),
+ furniture: Object.freeze({station:'Carpentry bench',category:'Furniture & storage',materials:item=>({'wood-planks':qty(item.id==='folding-chair'?2:3,recipeTier(item),8),'wood-boards':qty(item.id==='folding-chair'?1:2,recipeTier(item),6),'fastener-kit':qty(1,Math.floor(recipeTier(item)/2),4),...(item.id==='bookshelf'||item.id==='workbench'?{'steel-stock':1}:{})})}),
+ camping: Object.freeze({station:'Sewing & outdoor bench',category:'Camping & outdoor gear',materials:item=>({'cloth-roll':qty(1,recipeTier(item),4),'thread-spool':1,'wood-planks':item.id==='camp-kit'?2:1,'wood-boards':1,'packaging':1})}),
+ medicalWrap: Object.freeze({station:'Medical bench',category:'Bandages & dressings',materials:item=>({'medical-supplies':qty(1,recipeTier(item),4),'heavy-fabric':1,'thread-spool':1,'packaging':1})}),
+
+ tools: Object.freeze({station:'Repair workshop',category:'Tools & repair',materials:item=>({ 'scrap-metal':qty(1,recipeTier(item),5),'repair-parts':qty(1,recipeTier(item),5),'fastener-kit':1,...(['hammer','hand-saw','wrench','screwdriver'].includes(item.id)?{'wood-boards':1}:{}) })}),
+ utility: Object.freeze({station:'General workshop',category:'Utility & supplies',materials:item=>({ 'repair-parts':qty(1,recipeTier(item),5),packaging:1 })}),
+ collectibles: Object.freeze({station:'Finishing bench',category:'Collectibles',materials:item=>({ 'scrap-metal':qty(1,recipeTier(item),3),packaging:1 })})
+});
+function profileFor(item){
+ if(item.category==='Medical'&&['bandage-roll','gauze-wrap'].includes(item.id))return CRAFTING_PROFILES.medicalWrap;
+ if(item.slot==='camping'||item.id==='camp-kit')return CRAFTING_PROFILES.camping;
+ if(item.category==='Furniture'||item.category==='Storage'||item.slot==='furniture')return CRAFTING_PROFILES.furniture;
+ if(item.type==='consumable'&&item.category==='Food')return CRAFTING_PROFILES.food;
+ if(item.type==='consumable'&&item.category==='Drink')return CRAFTING_PROFILES.drink;
+ if(item.type==='consumable')return CRAFTING_PROFILES.medical;
+ if(item.type==='equipment'&&item.slot==='device')return CRAFTING_PROFILES.electronics;
+ if(item.type==='equipment'&&item.slot==='weapon')return CRAFTING_PROFILES.weapons;
+ if(item.type==='equipment'&&['backpack','belt','outfit'].includes(item.slot))return CRAFTING_PROFILES.carrying;
+ if(item.type==='equipment'&&item.slot==='training')return CRAFTING_PROFILES.training;
+ if(item.type==='equipment'&&['armor','head','arms','legs','hands','feet','medical'].includes(item.slot))return CRAFTING_PROFILES.protection;
+ if(item.type==='equipment'&&item.slot==='tool')return CRAFTING_PROFILES.tools;
  if(item.type==='supply'){
-  if(/water|food|drink|snack/i.test(item.name||''))return {'food-stock':Math.max(1,Math.min(4,Math.ceil(price/80))),packaging:1};
-  return {'repair-parts':1,packaging:1};
+  const name=String(item.name||'');
+  if(/water|drink|beverage/i.test(name))return CRAFTING_PROFILES.drink;
+  if(/food|snack|meal/i.test(name))return CRAFTING_PROFILES.food;
+  if(/first.?aid|medical|bandage|health/i.test(name))return CRAFTING_PROFILES.medical;
+  if(/charger|phone|electronic/i.test(name))return CRAFTING_PROFILES.electronics;
+  if(/training|wrap|conditioning/i.test(name))return CRAFTING_PROFILES.training;
+  if(/repair|tool|maintenance/i.test(name))return CRAFTING_PROFILES.tools;
+  return CRAFTING_PROFILES.utility;
  }
- if(item.type==='collectible')return {'scrap-metal':1,packaging:1};
- return {'repair-parts':Math.max(1,Math.min(4,Math.ceil(price/500))),'fastener-kit':1};
-};
+ if(item.type==='collectible')return CRAFTING_PROFILES.collectibles;
+ return CRAFTING_PROFILES.utility;
+}
+const recipeMaterialsFor = item => profileFor(item).materials(item);
+
+// Crafting is opt-in. Marketplace-only products (phones, water, chargers, medical
+// refills and progression/enhancement consumables) must never become recipes merely
+// because they are present in the catalog.
+export const CRAFTABLE_OUTPUT_IDS = Object.freeze(new Set([
+ 'apple','granola-bar','peanut-butter-sandwich','deli-sandwich',
+ 'chicken-rice-bowl','soul-food-plate','family-meal','meal-pack','recovery-meal',
+ 'sports-wraps','repair-kit','toolkit','work-gloves',
+ 'delivery-bag','daypack','courier-pack','field-duffel',
+ 'padded-jacket','reinforced-vest','impact-padding','knee-pads','elbow-pads',
+ 'training-shoes','utility-belt','first-aid-pouch',
+ 'protective-vest','street-baton','utility-blade','reinforced-club','compact-sidearm',
+ 'service-revolver','street-shotgun','patrol-rifle','ballistic-vest','reinforced-helmet',
+ 'heavy-duty-baton','reinforced-impact-gear','elite-training-sidearm','masterwork-rifle',
+ 'advanced-ballistic-vest','brass-knuckles','38-revolver','45-sidearm','50-hand-cannon','ar15-rifle',
+ 'breakfast-sandwich','barbecue-plate','baked-goods-box','fruit-cup',
+ 'bandage-roll','gauze-wrap','sports-wrap','bedroll','folding-chair','side-table','bookshelf','workbench','storage-crate',
+ 'hammer','wrench','screwdriver','hand-saw','cordless-drill','flashlight','tool-chest',
+ 'cleaning-kit','first-aid','camp-kit','training-gloves','practice-baton','focus-mitts','training-shield','practice-staff','advanced-training-gloves','reinforced-carry-rig','advanced-footwear'
+]));
 export const CRAFT_RECIPES = Object.freeze(CATALOG
- .filter(item=>item.type!=='material')
- .map(item=>({
-  id:`crafted-${item.id}`,
-  name:`Craft ${item.name}`,
-  icon:item.icon||({consumable:'🥣',equipment:'🧵',supply:'🧰',collectible:'🏷️'}[item.type]||'🛠️'),
-  description:`Assemble ${item.name.toLowerCase()} from marketplace materials. Requires player level ${item.level||1}.`,
-  level:Math.max(1,Number(item.level)||1),
-  output:item.id,
-  materials:recipeMaterialsFor(item)
- })));
+ .filter(item=>CRAFTABLE_OUTPUT_IDS.has(item.id)&&item.type!=='material'&&!item.foundOnly)
+ .map(item=>{
+  const profile=profileFor(item);
+  return {
+   id:`crafted-${item.id}`,
+   name:`Craft ${item.name}`,
+   icon:null,
+   image:item.image||null,
+   category:profile.category,
+   station:profile.station,
+   description:`Build ${item.name.toLowerCase()} at the ${profile.station.toLowerCase()} using the listed materials.`,
+   level:Math.max(1,Number(item.level)||1),
+   output:item.id,
+   materials:recipeMaterialsFor(item)
+  };
+ }));
 export function inventoryCapacity(s){const packId=s.inventory?.equipped?.backpack;const pack=CATALOG.find(x=>x.id===packId);const beltId=s.inventory?.equipped?.belt;const belt=CATALOG.find(x=>x.id===beltId);return 12+(pack?.capacity||0)+(belt?.capacity||0)+(activeHomeBuffs(s).storage||0)}
 export function inventoryLoad(s){return (s.inventory?.items||[]).reduce((n,row)=>n+Math.max(0,Number(row.qty)||0),0)}
-export function craftItem(s,recipeId){const recipe=CRAFT_RECIPES.find(x=>x.id===recipeId);if(!recipe)throw new Error('Crafting recipe not found.');if(s.player.progression.level<recipe.level)throw new Error(`Reach level ${recipe.level} to craft this item.`);for(const [id,qty] of Object.entries(recipe.materials)){if((s.inventory.items.find(x=>x.id===id)?.qty||0)<qty)throw new Error(`You need ${qty} × ${CATALOG.find(x=>x.id===id)?.name||id}.`);}const loadAfter=inventoryLoad(s)+1-Object.values(recipe.materials).reduce((n,qty)=>n+qty,0);if(loadAfter>inventoryCapacity(s))throw new Error('Your carrying capacity is full. Free an inventory slot before crafting.');for(const [id,qty] of Object.entries(recipe.materials)){const row=s.inventory.items.find(x=>x.id===id);row.qty-=qty;}s.inventory.items=s.inventory.items.filter(x=>x.qty>0);const row=s.inventory.items.find(x=>x.id===recipe.output);if(row)row.qty++;else s.inventory.items.push({id:recipe.output,qty:1});s.events.unshift({at:Date.now(),text:`Crafted ${recipe.name}.`});return `${recipe.name} crafted successfully.`;}
+export function craftItem(s,recipeId){
+ const recipe=CRAFT_RECIPES.find(x=>x.id===recipeId);
+ if(!recipe)throw new Error('Crafting recipe not found.');
+ if((Number(s.player?.progression?.level)||1)<recipe.level)throw new Error(`Reach level ${recipe.level} to craft this item.`);
+ const inventory=s.inventory?.items||[];
+ const requirements=Object.entries(recipe.materials||{});
+ if(!requirements.length)throw new Error('This recipe has no valid material requirements.');
+ for(const [id,required] of requirements){
+  const material=ITEMS.find(x=>x.id===id&&x.type==='material');
+  if(!material||!Number.isInteger(required)||required<1)throw new Error(`Recipe contains an invalid material requirement: ${id}.`);
+  const owned=inventory.find(x=>x.id===id)?.qty||0;
+  if(owned<required)throw new Error(`You need ${required} × ${material.name}.`);
+ }
+ const consumed=requirements.reduce((total,[,required])=>total+required,0);
+ const loadAfter=inventoryLoad(s)+1-consumed;
+ if(loadAfter>inventoryCapacity(s))throw new Error('Your carrying capacity is full. Free an inventory slot before crafting.');
+ for(const [id,required] of requirements)inventory.find(x=>x.id===id).qty-=required;
+ s.inventory.items=inventory.filter(x=>Number(x.qty)>0);
+ const output=s.inventory.items.find(x=>x.id===recipe.output);
+ if(output)output.qty=Math.max(0,Number(output.qty)||0)+1;
+ else s.inventory.items.push({id:recipe.output,qty:1});
+ if(!Array.isArray(s.events))s.events=[];
+ s.events.unshift({at:Date.now(),text:`Crafted ${recipe.name} at the ${recipe.station}.`});
+ return `${recipe.name} crafted successfully.`;
+}

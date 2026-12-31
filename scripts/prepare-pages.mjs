@@ -1,0 +1,16 @@
+import { access, cp, mkdir, readFile, rm } from 'node:fs/promises';
+const output = 'dist';
+const runtime = ['index.html','404.html','manifest.webmanifest','styles.css','sw.js','assets','src','wiki'];
+await rm(output,{recursive:true,force:true});
+await mkdir(output,{recursive:true});
+for (const path of runtime) await cp(path,`${output}/${path}`,{recursive:true});
+const serviceWorker = await readFile(`${output}/sw.js`,'utf8');
+const match = serviceWorker.match(/const PRECACHE_URLS=(\[[\s\S]*?\]);/);
+if (!match) throw new Error('Service worker precache manifest is missing or malformed.');
+const entries = JSON.parse(match[1]);
+if (!entries.length || new Set(entries).size !== entries.length) throw new Error('Service worker precache entries must be non-empty and unique.');
+for (const entry of entries) {
+  try { await access(`${output}/${entry}`); }
+  catch { throw new Error(`Static Pages payload is missing a precached file: ${entry}`); }
+}
+console.log(`Prepared and verified ${entries.length} precached assets in ${output}/.`);

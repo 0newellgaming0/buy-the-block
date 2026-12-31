@@ -1,0 +1,57 @@
+name: Monthly promotional code
+on:
+  schedule:
+    - cron: '0 9 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: monthly-promo-code
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare monthly branch and generate one code
+        run: |
+          MONTH="$(date -u +%Y-%m)"
+          BRANCH="automation/monthly-promo-$MONTH"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then
+            git fetch origin "$BRANCH"
+            git checkout -B "$BRANCH" FETCH_HEAD
+          else
+            git checkout -B "$BRANCH" origin/main
+          fi
+          node scripts/generate-monthly-promo.mjs
+          echo "MONTH=$MONTH" >> "$GITHUB_ENV"
+          echo "BRANCH=$BRANCH" >> "$GITHUB_ENV"
+      - name: Validate generated promotion and gameplay
+        run: npm install --no-audit --no-fund && npm run validate:content && npm test
+      - name: Open or update monthly promotion pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git add src/content/catalogs/monthly-promotions.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Add $MONTH monthly promotional code"
+            git push origin "$BRANCH"
+          else
+            echo "The current month's promotion is already present on the monthly branch."
+          fi
+          BODY="Automated monthly Bus Token promotional code. Review the code and reward before merging so the promotion becomes available to offline players."
+          if gh pr view "$BRANCH" --json number >/dev/null 2>&1; then
+            gh pr edit "$BRANCH" --title "Monthly promotional code · $MONTH" --body "$BODY"
+          else
+            gh pr create --base main --head "$BRANCH" --title "Monthly promotional code · $MONTH" --body "$BODY"
+          fi

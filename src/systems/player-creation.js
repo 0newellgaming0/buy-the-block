@@ -33,7 +33,7 @@ export function createCharacter(s){
  const trait=STARTING_TRAITS.find(t=>t.id===d.trait);if(!trait)throw new Error('Choose one starting trait.');
  if(!Object.hasOwn(DIFFICULTY_PRESETS,d.difficulty))throw new Error('Choose a difficulty.');
  const skills=cleanSkills(d.skills);const total=Object.values(skills).reduce((a,b)=>a+b,0);if(total!==STARTING_SKILL_POINTS)throw new Error(`Allocate all ${STARTING_SKILL_POINTS} starting skill points before continuing. You have allocated ${total}.`);
- renamePlayer(s,name);s.player.characterClass=d.characterClass;s.player.characterClassChosen=true;s.player.traits=[trait.id];s.player.creationSkills=skills;s.player.difficulty=d.difficulty;
+ renamePlayer(s,name);s.player.characterClass=d.characterClass;s.player.characterClassChosen=true;const starter=CHARACTER_CLASSES[d.characterClass].starterStats||{attack:10,defense:10,speed:10};s.player.strength=starter.attack;s.player.defense=starter.defense;s.player.speed=starter.speed;s.player.traits=[trait.id];s.player.creationSkills=skills;s.player.difficulty=d.difficulty;
  for(const key of STARTING_SKILLS)s.player.progression[key]=(Number(s.player.progression[key])||1)+skills[key];
  s.player.progression[trait.skill]=(Number(s.player.progression[trait.skill])||1)+trait.bonus;
  s.player.characterCreation={complete:true,step:3,draft:{...d,name,skills}};
