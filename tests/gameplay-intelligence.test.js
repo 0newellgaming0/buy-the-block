@@ -38,3 +38,22 @@ test('business economy simulations are deterministic and do not mutate catalog d
   assert.deepEqual(a,b); assert.equal(JSON.stringify(definitions),before);
   assert.equal(a.businesses[0].projectedGross,1080);
 });
+
+import { recommendMissionOffer } from '../src/systems/missions.js';
+import { recommendCommunityWorldEvent } from '../src/systems/community.js';
+import { previewBusinessEconomy } from '../src/systems/businesses.js';
+test('existing mission system can recommend an eligible generated offer', () => {
+  const state={player:{progression:{level:3,streetRep:8}},missions:{offers:[{id:'existing-offer',minLevel:2,minReputation:5,difficulty:4}],completed:[],active:null}};
+  assert.equal(recommendMissionOffer(state).offer.id,'existing-offer');
+});
+test('community event recommendation is read-only', () => {
+  const state={community:{condition:20,reputation:35,investorPressure:75},market:{volatility:60}};
+  const before=JSON.stringify(state);
+  assert.ok(recommendCommunityWorldEvent(state,17).id);
+  assert.equal(JSON.stringify(state),before);
+});
+test('business system exposes a read-only economy projection', () => {
+  const projection=previewBusinessEconomy({days:2,seed:99,startingCash:600});
+  assert.equal(projection.businesses.length,9);
+  assert.equal(projection.days,2);
+});
