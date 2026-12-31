@@ -29,12 +29,12 @@ for (const name of Object.keys(manifest.catalogs || {})) {
   catch { check(false, `Manifest catalog missing: ${name}`); }
 }
 const imports = [
-  ['../src/content/catalogs/businesses.js', 'BUSINESS_LISTINGS'],
-  ['../src/content/catalogs/mission-pack.js', 'MISSION_TEMPLATES'],
-  ['../src/content/catalogs/mission-pack.js', 'LOCATIONS'],
-  ['../src/content/catalogs/mission-pack.js', 'TASKS'],
-  ['../src/content/catalogs/mission-pack.js', 'SUPPLIES'],
-  ['../src/content/catalogs/balance.js', 'ECONOMY_BALANCE']
+  ['src/content/catalogs/businesses.js', 'BUSINESS_LISTINGS'],
+  ['src/content/catalogs/mission-pack.js', 'MISSION_TEMPLATES'],
+  ['src/content/catalogs/mission-pack.js', 'LOCATIONS'],
+  ['src/content/catalogs/mission-pack.js', 'TASKS'],
+  ['src/content/catalogs/mission-pack.js', 'SUPPLIES'],
+  ['src/content/catalogs/balance.js', 'ECONOMY_BALANCE']
 ];
 for (const [relative, symbol] of imports) {
   try {
