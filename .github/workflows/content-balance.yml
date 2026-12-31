@@ -4,6 +4,13 @@ on:
     paths:
       - "src/content/**"
       - "src/systems/gameplay-intelligence.js"
+      - "src/systems/npc-director.js"
+      - "src/systems/relationships.js"
+      - "src/systems/missions.js"
+      - "src/systems/community.js"
+      - "src/systems/businesses.js"
+      - "src/systems/economy.js"
+      - "src/core/determinism.js"
       - "scripts/validate-content.mjs"
       - "scripts/run-simulations.mjs"
       - ".github/workflows/content-balance.yml"
