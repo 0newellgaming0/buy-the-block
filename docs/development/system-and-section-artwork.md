@@ -1,19 +1,29 @@
-# System, section, and Forestry artwork
+# System and section artwork
 
-BUY THE BLOCK keeps three visual roles separate:
+BUY THE BLOCK keeps three visual layers separate:
 
-- Navigation glyphs remain compact interface controls.
-- Section artwork uses the existing vector item atlas through its named 256 × 256 view cells. The section card presents these at 88 px on desktop and 72 px on narrow screens, preserving aspect ratio and allowing the browser to rasterize the SVG at device pixel density.
-- Item artwork and the original item sprite sheets remain unchanged.
+- **Navigation artwork:** compact menu glyphs, retaining the original navigation labels and icon presentation.
+- **System icons:** compact supplemental UI glyphs from `assets/system/system-icons.webp`; this small 4×4 sheet is not enlarged for section cards.
+- **Section and subsystem artwork:** large, responsive artwork sourced from the original item and vehicle vector atlases and the original marketplace sprite sheet.
 
-## Why the old system artwork looked blurry
+## Large section artwork
 
-The legacy `assets/system/system-icons.webp` is only 63 × 63 pixels overall. Its 4 × 4 grid therefore contains approximately 16 × 16 pixels per icon. It is suitable only for compact UI glyphs; enlarging it for system or section artwork necessarily magnifies the tiny source.
+The section registry is `src/ui/section-artwork.js`. It uses:
 
-The existing `assets/catalog/item-crafting-sprite-atlas.svg` declares 256 × 256 view cells. Section artwork uses those vector views where a suitable existing asset is available. Sections without a suitable large source retain their small glyph rather than presenting an enlarged low-resolution sprite. This registry is in `src/ui/section-artwork.js`.
+- `assets/source/marketplace-items-spritesheet.png` — the original 4×4 high-resolution marketplace sheet, rendered as individual large cells with CSS background positioning. The source image is not modified.
+- `assets/catalog/item-crafting-sprite-atlas.svg` — 256×256 vector item artwork, addressed through its named SVG view fragments.
+- `assets/catalog/vehicle-sprite-atlas.svg` — 256×256 vector vehicle artwork, addressed through its named SVG view fragments.
+
+Every icon used by `PAGE_SECTION_ICON_MAP` must resolve to one of these large-artwork sources or an explicit approved fallback. Exactly eight section images currently have no suitable source asset and use the documented emoji fallbacks in `SECTION_ARTWORK_FALLBACKS`. The fallback set is regression-tested; it must not grow silently.
+
+The 63px `assets/system/system-icons.webp` remains reserved for compact interface glyphs. It is not stretched into large section artwork. The original marketplace sheet and item images remain separate from this presentation layer.
+
+## Responsive rendering
+
+Section cards use a large artwork tile that scales with the card layout. Vector artwork preserves its native aspect ratio. Marketplace cells use a 4×4 background grid with the original sheet at 400% background sizing, selecting one source cell without modifying or duplicating the original image. CSS keeps the artwork centered and prevents the small system glyph sheet from being used as a large image.
 
 ## Forestry scene artwork
 
 Forestry uses a separate live canvas preview. Each stand has its own saved image path, zoom, and focal-point adjustments. Add high-resolution WebP or PNG images under `assets/environments/forestry/`, then set the path in Forestry's **Adjust scene image** controls. The renderer reports the loaded source dimensions and uses a high-DPI canvas. Aim for at least 1600 × 900 for desktop scenes. No replacement scene art is bundled.
 
-The preview controls and image adjustments are independent of the section artwork registry. Item images and sprite sheets are not modified by either system.
+Forestry preview controls are independent of the section artwork registry. Neither system modifies original item images or sprite sheets.
