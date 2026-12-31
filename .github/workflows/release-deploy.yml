@@ -18,9 +18,12 @@ jobs:
         with:
           node-version: 22
       - run: npm install --no-audit --no-fund
-      - run: npm run verify
+      - run: npm run validate:content
+      - run: npm test
+      - run: npm run simulate -- --seed 20261231 --days 30
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
+      - run: npm run build:pages
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
