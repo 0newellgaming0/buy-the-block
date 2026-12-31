@@ -25,7 +25,7 @@ test('logs are required by multiple carpentry, outdoor and tool recipes',()=>{
 test('lumber milling converts logs into finished planks with capacity-aware inventory',()=>{
  const s=createInitialState();s.inventory.items=[{id:'wood-logs',qty:1}];
  const message=millLumber(s,'mill-softwood',()=>0.99);
- assert.match(message,/planks and boards/);assert.equal(s.inventory.items.find(x=>x.id==='wood-logs'),undefined);
+ assert.match(message,/planks and \\d+ boards/);assert.equal(s.inventory.items.find(x=>x.id==='wood-logs'),undefined);
  assert.equal(s.inventory.items.find(x=>x.id==='wood-planks').qty,5);assert.equal(s.inventory.items.find(x=>x.id==='wood-boards').qty,5);
 });
 test('growhouse facilities only expose and accept fictional strain recipes',()=>{
