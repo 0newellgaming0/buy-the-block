@@ -54,7 +54,7 @@ test('release workflow publishes the complete source workspace separately',async
  assert.ok(workflow.includes('retention-days: 30'));assert.match(packager,/sourceOutput/);assert.match(packager,/standaloneOutput/);
  assert.match(packager,/pagesOutput/);assert.ok(packager.includes('DELIVERY-MANIFEST.json'));assert.match(packager,/sourceHtmlSha256/);assert.match(packager,/github-pages/);
 });
-test('committed service worker identity matches package version 1.2.41',async()=>{
+test('committed service worker identity matches package version 1.2.42',async()=>{
  const pkg=JSON.parse(await read('package.json'));const worker=await read('sw.js');const match=worker.match(/const CACHE_NAME='buy-the-block-([^']+)'/);
- assert.equal(pkg.version,'1.2.41');assert.ok(match);assert.equal(match[1].split('-shell-')[0],pkg.version);
+ assert.equal(pkg.version,'1.2.42');assert.ok(match);assert.equal(match[1].split('-shell-')[0],pkg.version);
 });
