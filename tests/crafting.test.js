@@ -48,7 +48,7 @@ test('only explicitly approved manufactured goods are craftable; purchase-only p
  }
  const spriteManifest=JSON.parse(readFileSync(resolve(process.cwd(),'assets/catalog/sprite-manifest.json'),'utf8'));
  assert.equal(spriteManifest.sprites.length,35);
- assert.ok(spriteManifest.sprites.every(sprite=>sprite.image&&sprite.view&&sprite.cell.width===128&&sprite.cell.height===128));
+ assert.ok(spriteManifest.sprites.every(sprite=>sprite.image&&sprite.view&&sprite.cell.width===256&&sprite.cell.height===256));
  for(const item of catalog.filter(item=>item.image?.includes('sprite-atlas.svg'))) {
   const atlas=item.image.split('#')[0].replace(/^\//,'');
   assert.equal(existsSync(resolve(process.cwd(),atlas)),true,`missing sprite atlas for ${item.id}`);
