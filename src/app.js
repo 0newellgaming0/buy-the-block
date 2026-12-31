@@ -648,7 +648,7 @@ document.addEventListener('click',event=>{
  const sectionBack=event.target.closest('[data-page-section-back]');if(sectionBack){const panel=sectionBack.closest('.panel, .city-destination, .card');if(panel){delete panel.dataset.currentSection;renderPageMenus();}return;}
  const tab=event.target.closest('[data-tab]');if(tab){if(tab.dataset.tab==='marketplace')showMarketplaceDirectory();showTab(tab.dataset.tab);const nav=$('sticky-navigation'),toggle=nav?.querySelector('[data-header-toggle]');if(nav&&toggle){nav.classList.add('collapsed');$('sticky-navigation-links').hidden=true;toggle.setAttribute('aria-expanded','false');toggle.querySelector('.nav-toggle-icon').textContent='MENU';toggle.querySelector('.nav-toggle-label').textContent=`Menu · ${tab.textContent.trim()}`;}return;}
  const cityOpen=event.target.closest('[data-city-open]');if(cityOpen){showTab('city');showCityDestination(cityOpen.dataset.cityOpen);if(cityOpen.dataset.cityOpen==='missions'&&!engine.state.missions.active&&!engine.state.missions.offers.length)act('refreshMission');return;}
- const cityBack=event.target.closest('[data-city-back]');if(cityBack){showCityDestination('home');return;}
+ const cityBack=event.target.closest('[data-city-back]');if(cityBack){showCityDestination(cityBack.dataset.cityBack||'home');return;}
  const openCity=event.target.closest('[data-open-city]');if(openCity){activeCityId=openCity.dataset.openCity;showTab('city');showCityDestination('home');render();return;}
  const vehicleProfile=event.target.closest('[data-vehicle-profile]');if(vehicleProfile){
   const vehicle=VEHICLES.find(v=>v.id===vehicleProfile.dataset.vehicleProfile)||engine.state.vehicles.owned.find(v=>v.id===vehicleProfile.dataset.vehicleProfile);if(!vehicle)return;
