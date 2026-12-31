@@ -17,6 +17,7 @@ on:
       - "src/systems/missions.js"
       - "src/systems/community.js"
       - "src/systems/businesses.js"
+      - "src/systems/inventory.js"
       - "src/systems/economy.js"
       - "src/core/determinism.js"
       - "scripts/validate-content.mjs"
@@ -34,6 +35,7 @@ on:
       - "src/systems/milestones.js"
       - "src/systems/vehicles.js"
       - "src/core/state.js"
+      - "src/systems/inventory.js"
       - "scripts/validate-content.mjs"
       - "scripts/run-simulations.mjs"
   workflow_dispatch:
