@@ -14,15 +14,17 @@ test('new growhouse and forestry artwork fallbacks are isolated to the eight una
  const facilities=DRUG_LABS.filter(x=>x.facility==='growhouse');
  assert.deepEqual(facilities.map(x=>x.id),['pine-growhouse','river-growhouse','industrial-growhouse']);
  assert.ok(facilities.find(x=>x.id==='pine-growhouse').image.endsWith('.webp'));
- assert.equal(facilities.find(x=>x.id==='river-growhouse').iconEmoji,'🏡');
- assert.equal(facilities.find(x=>x.id==='industrial-growhouse').iconEmoji,'🏭');
+ assert.equal(facilities.find(x=>x.id==='river-growhouse').image,'/assets/catalog/growhouse-riverfront.svg');
+ assert.equal(facilities.find(x=>x.id==='industrial-growhouse').image,'/assets/catalog/growhouse-industrial.svg');
+ for(const facility of facilities){assert.ok(facility.image,'Every growhouse facility must use its existing artwork');assert.equal(facility.iconEmoji,undefined,'Available facility artwork must not be replaced with emoji');}
  const strains=TRADE_GOODS.filter(x=>x.category==='Cultivated strain');
  assert.deepEqual(strains.map(x=>x.id),['pine-kush','river-haze','midnight-og','citrus-diesel']);
  for(const strain of strains){assert.ok(strain.image);assert.match(strain.image,/\.webp$/);}
- for(const [id,emoji] of [['grow-medium','🪴'],['strain-seeds','🌱'],['nutrient-kit','🧪'],['wood-logs','🪵'],['wood-boards','🪚']]){
+ for(const [id,path] of [['grow-medium','grow-medium.svg'],['strain-seeds','strain-seeds.svg'],['nutrient-kit','nutrient-kit.svg'],['wood-logs','wood-logs.svg'],['wood-boards','wood-boards.svg']]){
   const item=MANIFEST_ITEMS.find(x=>x.id===id);
-  assert.equal(item?.iconEmoji,emoji,id+' must use its designated temporary fallback');
-  assert.equal(item?.image,undefined,id+' must not request a missing WebP file');
+  assert.equal(item?.image,'/assets/catalog/'+path,id+' must use its existing original artwork');
+  assert.equal(item?.iconEmoji,undefined,id+' must not replace available artwork with emoji');
+  assert.doesNotThrow(()=>readFileSync(new URL('../assets/catalog/'+path,import.meta.url)),id+' artwork must exist');
  }
  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
  const preview=readFileSync(new URL('../src/systems/forestry-preview.js',import.meta.url),'utf8');
