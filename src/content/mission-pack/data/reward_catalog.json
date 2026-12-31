@@ -1,0 +1,722 @@
+[
+  {
+    "id": "reward-001",
+    "type": "cash",
+    "amount": 1,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-002",
+    "type": "customer_reputation",
+    "amount": 2,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-003",
+    "type": "relationship_affinity",
+    "amount": 3,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-004",
+    "type": "business_lead",
+    "amount": 4,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-005",
+    "type": "item",
+    "amount": 5,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-006",
+    "type": "community_reputation",
+    "amount": 6,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-007",
+    "type": "experience",
+    "amount": 7,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-008",
+    "type": "discount",
+    "amount": 8,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-009",
+    "type": "cash",
+    "amount": 9,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-010",
+    "type": "customer_reputation",
+    "amount": 10,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-011",
+    "type": "relationship_affinity",
+    "amount": 1,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-012",
+    "type": "business_lead",
+    "amount": 2,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-013",
+    "type": "item",
+    "amount": 3,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-014",
+    "type": "community_reputation",
+    "amount": 4,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-015",
+    "type": "experience",
+    "amount": 5,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-016",
+    "type": "discount",
+    "amount": 6,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-017",
+    "type": "cash",
+    "amount": 7,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-018",
+    "type": "customer_reputation",
+    "amount": 8,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-019",
+    "type": "relationship_affinity",
+    "amount": 9,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-020",
+    "type": "business_lead",
+    "amount": 10,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-021",
+    "type": "item",
+    "amount": 1,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-022",
+    "type": "community_reputation",
+    "amount": 2,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-023",
+    "type": "experience",
+    "amount": 3,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-024",
+    "type": "discount",
+    "amount": 4,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-025",
+    "type": "cash",
+    "amount": 5,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-026",
+    "type": "customer_reputation",
+    "amount": 6,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-027",
+    "type": "relationship_affinity",
+    "amount": 7,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-028",
+    "type": "business_lead",
+    "amount": 8,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-029",
+    "type": "item",
+    "amount": 9,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-030",
+    "type": "community_reputation",
+    "amount": 10,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-031",
+    "type": "experience",
+    "amount": 1,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-032",
+    "type": "discount",
+    "amount": 2,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-033",
+    "type": "cash",
+    "amount": 3,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-034",
+    "type": "customer_reputation",
+    "amount": 4,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-035",
+    "type": "relationship_affinity",
+    "amount": 5,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-036",
+    "type": "business_lead",
+    "amount": 6,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-037",
+    "type": "item",
+    "amount": 7,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-038",
+    "type": "community_reputation",
+    "amount": 8,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-039",
+    "type": "experience",
+    "amount": 9,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-040",
+    "type": "discount",
+    "amount": 10,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-041",
+    "type": "cash",
+    "amount": 1,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-042",
+    "type": "customer_reputation",
+    "amount": 2,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-043",
+    "type": "relationship_affinity",
+    "amount": 3,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-044",
+    "type": "business_lead",
+    "amount": 4,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-045",
+    "type": "item",
+    "amount": 5,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-046",
+    "type": "community_reputation",
+    "amount": 6,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-047",
+    "type": "experience",
+    "amount": 7,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-048",
+    "type": "discount",
+    "amount": 8,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-049",
+    "type": "cash",
+    "amount": 9,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-050",
+    "type": "customer_reputation",
+    "amount": 10,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-051",
+    "type": "relationship_affinity",
+    "amount": 1,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-052",
+    "type": "business_lead",
+    "amount": 2,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-053",
+    "type": "item",
+    "amount": 3,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-054",
+    "type": "community_reputation",
+    "amount": 4,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-055",
+    "type": "experience",
+    "amount": 5,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-056",
+    "type": "discount",
+    "amount": 6,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-057",
+    "type": "cash",
+    "amount": 7,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-058",
+    "type": "customer_reputation",
+    "amount": 8,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-059",
+    "type": "relationship_affinity",
+    "amount": 9,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-060",
+    "type": "business_lead",
+    "amount": 10,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-061",
+    "type": "item",
+    "amount": 1,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-062",
+    "type": "community_reputation",
+    "amount": 2,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-063",
+    "type": "experience",
+    "amount": 3,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-064",
+    "type": "discount",
+    "amount": 4,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-065",
+    "type": "cash",
+    "amount": 5,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-066",
+    "type": "customer_reputation",
+    "amount": 6,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-067",
+    "type": "relationship_affinity",
+    "amount": 7,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-068",
+    "type": "business_lead",
+    "amount": 8,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-069",
+    "type": "item",
+    "amount": 9,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-070",
+    "type": "community_reputation",
+    "amount": 10,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-071",
+    "type": "experience",
+    "amount": 1,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-072",
+    "type": "discount",
+    "amount": 2,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-073",
+    "type": "cash",
+    "amount": 3,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-074",
+    "type": "customer_reputation",
+    "amount": 4,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-075",
+    "type": "relationship_affinity",
+    "amount": 5,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-076",
+    "type": "business_lead",
+    "amount": 6,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-077",
+    "type": "item",
+    "amount": 7,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-078",
+    "type": "community_reputation",
+    "amount": 8,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-079",
+    "type": "experience",
+    "amount": 9,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-080",
+    "type": "discount",
+    "amount": 10,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-081",
+    "type": "cash",
+    "amount": 1,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-082",
+    "type": "customer_reputation",
+    "amount": 2,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-083",
+    "type": "relationship_affinity",
+    "amount": 3,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-084",
+    "type": "business_lead",
+    "amount": 4,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-085",
+    "type": "item",
+    "amount": 5,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-086",
+    "type": "community_reputation",
+    "amount": 6,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-087",
+    "type": "experience",
+    "amount": 7,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-088",
+    "type": "discount",
+    "amount": 8,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-089",
+    "type": "cash",
+    "amount": 9,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-090",
+    "type": "customer_reputation",
+    "amount": 10,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-091",
+    "type": "relationship_affinity",
+    "amount": 1,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-092",
+    "type": "business_lead",
+    "amount": 2,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-093",
+    "type": "item",
+    "amount": 3,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-094",
+    "type": "community_reputation",
+    "amount": 4,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-095",
+    "type": "experience",
+    "amount": 5,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-096",
+    "type": "discount",
+    "amount": 6,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-097",
+    "type": "cash",
+    "amount": 7,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-098",
+    "type": "customer_reputation",
+    "amount": 8,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-099",
+    "type": "relationship_affinity",
+    "amount": 9,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-100",
+    "type": "business_lead",
+    "amount": 10,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-101",
+    "type": "item",
+    "amount": 1,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-102",
+    "type": "community_reputation",
+    "amount": 2,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-103",
+    "type": "experience",
+    "amount": 3,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-104",
+    "type": "discount",
+    "amount": 4,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-105",
+    "type": "cash",
+    "amount": 5,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-106",
+    "type": "customer_reputation",
+    "amount": 6,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-107",
+    "type": "relationship_affinity",
+    "amount": 7,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-108",
+    "type": "business_lead",
+    "amount": 8,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-109",
+    "type": "item",
+    "amount": 9,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-110",
+    "type": "community_reputation",
+    "amount": 10,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-111",
+    "type": "experience",
+    "amount": 1,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-112",
+    "type": "discount",
+    "amount": 2,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-113",
+    "type": "cash",
+    "amount": 3,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-114",
+    "type": "customer_reputation",
+    "amount": 4,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-115",
+    "type": "relationship_affinity",
+    "amount": 5,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-116",
+    "type": "business_lead",
+    "amount": 6,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-117",
+    "type": "item",
+    "amount": 7,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-118",
+    "type": "community_reputation",
+    "amount": 8,
+    "condition": "quality_scaled"
+  },
+  {
+    "id": "reward-119",
+    "type": "experience",
+    "amount": 9,
+    "condition": "on_success"
+  },
+  {
+    "id": "reward-120",
+    "type": "discount",
+    "amount": 10,
+    "condition": "on_success"
+  }
+]

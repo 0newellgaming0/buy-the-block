@@ -1,0 +1,7063 @@
+[
+  {
+    "id": "item-001",
+    "name": "car wash",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-001"
+    ],
+    "source_slot_start": 1,
+    "source_slot_end": 1,
+    "source_names": [
+      "car wash"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-002",
+    "name": "interior car cleaning",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-002"
+    ],
+    "source_slot_start": 2,
+    "source_slot_end": 2,
+    "source_names": [
+      "interior car cleaning"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-003",
+    "name": "full car detail",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-003"
+    ],
+    "source_slot_start": 3,
+    "source_slot_end": 3,
+    "source_names": [
+      "full car detail"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-004",
+    "name": "lawn cut",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-004"
+    ],
+    "source_slot_start": 4,
+    "source_slot_end": 4,
+    "source_names": [
+      "lawn cut"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-005",
+    "name": "yard cleanup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-005"
+    ],
+    "source_slot_start": 5,
+    "source_slot_end": 5,
+    "source_names": [
+      "yard cleanup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-006",
+    "name": "leaf removal",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-006"
+    ],
+    "source_slot_start": 6,
+    "source_slot_end": 6,
+    "source_names": [
+      "leaf removal"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-007",
+    "name": "snow shoveling",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-007"
+    ],
+    "source_slot_start": 7,
+    "source_slot_end": 7,
+    "source_names": [
+      "snow shoveling"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-008",
+    "name": "pressure washing",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-008"
+    ],
+    "source_slot_start": 8,
+    "source_slot_end": 8,
+    "source_names": [
+      "pressure washing"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-009",
+    "name": "window cleaning",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-009"
+    ],
+    "source_slot_start": 9,
+    "source_slot_end": 9,
+    "source_names": [
+      "window cleaning"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-010",
+    "name": "porch cleaning",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-010"
+    ],
+    "source_slot_start": 10,
+    "source_slot_end": 10,
+    "source_names": [
+      "porch cleaning"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-011",
+    "name": "gutter cleaning",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-011"
+    ],
+    "source_slot_start": 11,
+    "source_slot_end": 11,
+    "source_names": [
+      "gutter cleaning"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-012",
+    "name": "trash haul",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-012"
+    ],
+    "source_slot_start": 12,
+    "source_slot_end": 12,
+    "source_names": [
+      "trash haul"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-013",
+    "name": "recycling pickup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-013"
+    ],
+    "source_slot_start": 13,
+    "source_slot_end": 13,
+    "source_names": [
+      "recycling pickup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-014",
+    "name": "moving help",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-014"
+    ],
+    "source_slot_start": 14,
+    "source_slot_end": 14,
+    "source_names": [
+      "moving help"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-015",
+    "name": "furniture assembly",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-015"
+    ],
+    "source_slot_start": 15,
+    "source_slot_end": 15,
+    "source_names": [
+      "furniture assembly"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-016",
+    "name": "shelf installation",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-016"
+    ],
+    "source_slot_start": 16,
+    "source_slot_end": 16,
+    "source_names": [
+      "shelf installation"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-017",
+    "name": "picture hanging",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-017"
+    ],
+    "source_slot_start": 17,
+    "source_slot_end": 17,
+    "source_names": [
+      "picture hanging"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-018",
+    "name": "minor home repair",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-018"
+    ],
+    "source_slot_start": 18,
+    "source_slot_end": 18,
+    "source_names": [
+      "minor home repair"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-019",
+    "name": "paint touch-up",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-019"
+    ],
+    "source_slot_start": 19,
+    "source_slot_end": 19,
+    "source_names": [
+      "paint touch-up"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-020",
+    "name": "bike repair",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-020"
+    ],
+    "source_slot_start": 20,
+    "source_slot_end": 20,
+    "source_names": [
+      "bike repair"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-021",
+    "name": "flat tire repair",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-021"
+    ],
+    "source_slot_start": 21,
+    "source_slot_end": 21,
+    "source_names": [
+      "flat tire repair"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-022",
+    "name": "jump-start service",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-022"
+    ],
+    "source_slot_start": 22,
+    "source_slot_end": 22,
+    "source_names": [
+      "jump-start service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-023",
+    "name": "basic car check",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-023"
+    ],
+    "source_slot_start": 23,
+    "source_slot_end": 23,
+    "source_names": [
+      "basic car check"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-024",
+    "name": "pet walking",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-024"
+    ],
+    "source_slot_start": 24,
+    "source_slot_end": 24,
+    "source_names": [
+      "pet walking"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-025",
+    "name": "pet sitting",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-025"
+    ],
+    "source_slot_start": 25,
+    "source_slot_end": 25,
+    "source_names": [
+      "pet sitting"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-026",
+    "name": "house sitting",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-026"
+    ],
+    "source_slot_start": 26,
+    "source_slot_end": 26,
+    "source_names": [
+      "house sitting"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-027",
+    "name": "babysitting hour",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-027"
+    ],
+    "source_slot_start": 27,
+    "source_slot_end": 27,
+    "source_names": [
+      "babysitting hour"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-028",
+    "name": "elder check-in",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-028"
+    ],
+    "source_slot_start": 28,
+    "source_slot_end": 28,
+    "source_names": [
+      "elder check-in"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-029",
+    "name": "grocery run",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-029"
+    ],
+    "source_slot_start": 29,
+    "source_slot_end": 29,
+    "source_names": [
+      "grocery run"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-030",
+    "name": "meal delivery",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-030"
+    ],
+    "source_slot_start": 30,
+    "source_slot_end": 30,
+    "source_names": [
+      "meal delivery"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-031",
+    "name": "food tray",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-031"
+    ],
+    "source_slot_start": 31,
+    "source_slot_end": 31,
+    "source_names": [
+      "food tray"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-032",
+    "name": "lunch plate",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-032"
+    ],
+    "source_slot_start": 32,
+    "source_slot_end": 32,
+    "source_names": [
+      "lunch plate"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-033",
+    "name": "barbecue plate",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-033"
+    ],
+    "source_slot_start": 33,
+    "source_slot_end": 33,
+    "source_names": [
+      "barbecue plate"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-034",
+    "name": "breakfast sandwich",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-034"
+    ],
+    "source_slot_start": 34,
+    "source_slot_end": 34,
+    "source_names": [
+      "breakfast sandwich"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-035",
+    "name": "baked goods box",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-035"
+    ],
+    "source_slot_start": 35,
+    "source_slot_end": 35,
+    "source_names": [
+      "baked goods box"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-036",
+    "name": "cupcake dozen",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-036"
+    ],
+    "source_slot_start": 36,
+    "source_slot_end": 36,
+    "source_names": [
+      "cupcake dozen"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-037",
+    "name": "cookie box",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-037"
+    ],
+    "source_slot_start": 37,
+    "source_slot_end": 37,
+    "source_names": [
+      "cookie box"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-038",
+    "name": "lemonade jug",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-038"
+    ],
+    "source_slot_start": 38,
+    "source_slot_end": 38,
+    "source_names": [
+      "lemonade jug"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-039",
+    "name": "iced tea jug",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-039"
+    ],
+    "source_slot_start": 39,
+    "source_slot_end": 39,
+    "source_names": [
+      "iced tea jug"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-040",
+    "name": "snack bundle",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-040"
+    ],
+    "source_slot_start": 40,
+    "source_slot_end": 40,
+    "source_names": [
+      "snack bundle"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-041",
+    "name": "fruit cup batch",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-041"
+    ],
+    "source_slot_start": 41,
+    "source_slot_end": 41,
+    "source_names": [
+      "fruit cup batch"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-042",
+    "name": "meal prep order",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-042"
+    ],
+    "source_slot_start": 42,
+    "source_slot_end": 42,
+    "source_names": [
+      "meal prep order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-043",
+    "name": "catering setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-043"
+    ],
+    "source_slot_start": 43,
+    "source_slot_end": 43,
+    "source_names": [
+      "catering setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-044",
+    "name": "dishwashing help",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-044"
+    ],
+    "source_slot_start": 44,
+    "source_slot_end": 44,
+    "source_names": [
+      "dishwashing help"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-045",
+    "name": "event cleanup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-045"
+    ],
+    "source_slot_start": 45,
+    "source_slot_end": 45,
+    "source_names": [
+      "event cleanup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-046",
+    "name": "event setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-046"
+    ],
+    "source_slot_start": 46,
+    "source_slot_end": 46,
+    "source_names": [
+      "event setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-047",
+    "name": "chair setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-047"
+    ],
+    "source_slot_start": 47,
+    "source_slot_end": 47,
+    "source_names": [
+      "chair setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-048",
+    "name": "table setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-048"
+    ],
+    "source_slot_start": 48,
+    "source_slot_end": 48,
+    "source_names": [
+      "table setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-049",
+    "name": "party decoration",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-049"
+    ],
+    "source_slot_start": 49,
+    "source_slot_end": 49,
+    "source_names": [
+      "party decoration"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-050",
+    "name": "balloon arrangement",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-050"
+    ],
+    "source_slot_start": 50,
+    "source_slot_end": 50,
+    "source_names": [
+      "balloon arrangement"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-051",
+    "name": "DJ set",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-051"
+    ],
+    "source_slot_start": 51,
+    "source_slot_end": 51,
+    "source_names": [
+      "DJ set"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-052",
+    "name": "music performance",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-052"
+    ],
+    "source_slot_start": 52,
+    "source_slot_end": 52,
+    "source_names": [
+      "music performance"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-053",
+    "name": "beat production",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-053"
+    ],
+    "source_slot_start": 53,
+    "source_slot_end": 53,
+    "source_names": [
+      "beat production"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-054",
+    "name": "recording session",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-054"
+    ],
+    "source_slot_start": 54,
+    "source_slot_end": 54,
+    "source_names": [
+      "recording session"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-055",
+    "name": "vocal recording",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-055"
+    ],
+    "source_slot_start": 55,
+    "source_slot_end": 55,
+    "source_names": [
+      "vocal recording"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-056",
+    "name": "mixing session",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-056"
+    ],
+    "source_slot_start": 56,
+    "source_slot_end": 56,
+    "source_names": [
+      "mixing session"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-057",
+    "name": "photo session",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-057"
+    ],
+    "source_slot_start": 57,
+    "source_slot_end": 57,
+    "source_names": [
+      "photo session"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-058",
+    "name": "event photography",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-058"
+    ],
+    "source_slot_start": 58,
+    "source_slot_end": 58,
+    "source_names": [
+      "event photography"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-059",
+    "name": "short video shoot",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-059"
+    ],
+    "source_slot_start": 59,
+    "source_slot_end": 59,
+    "source_names": [
+      "short video shoot"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-060",
+    "name": "video edit",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-060"
+    ],
+    "source_slot_start": 60,
+    "source_slot_end": 60,
+    "source_names": [
+      "video edit"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-061",
+    "name": "flyer design",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-061"
+    ],
+    "source_slot_start": 61,
+    "source_slot_end": 61,
+    "source_names": [
+      "flyer design"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-062",
+    "name": "logo design",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-062"
+    ],
+    "source_slot_start": 62,
+    "source_slot_end": 62,
+    "source_names": [
+      "logo design"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-063",
+    "name": "menu design",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-063"
+    ],
+    "source_slot_start": 63,
+    "source_slot_end": 63,
+    "source_names": [
+      "menu design"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-064",
+    "name": "social media post package",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-064"
+    ],
+    "source_slot_start": 64,
+    "source_slot_end": 64,
+    "source_names": [
+      "social media post package"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-065",
+    "name": "product photography",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-065"
+    ],
+    "source_slot_start": 65,
+    "source_slot_end": 65,
+    "source_names": [
+      "product photography"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-066",
+    "name": "resume formatting",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-066"
+    ],
+    "source_slot_start": 66,
+    "source_slot_end": 66,
+    "source_names": [
+      "resume formatting"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-067",
+    "name": "tutoring session",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-067"
+    ],
+    "source_slot_start": 67,
+    "source_slot_end": 67,
+    "source_names": [
+      "tutoring session"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-068",
+    "name": "music lesson",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-068"
+    ],
+    "source_slot_start": 68,
+    "source_slot_end": 68,
+    "source_names": [
+      "music lesson"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-069",
+    "name": "dance lesson",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-069"
+    ],
+    "source_slot_start": 69,
+    "source_slot_end": 69,
+    "source_names": [
+      "dance lesson"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-070",
+    "name": "computer setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-070"
+    ],
+    "source_slot_start": 70,
+    "source_slot_end": 70,
+    "source_names": [
+      "computer setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-071",
+    "name": "phone setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-071"
+    ],
+    "source_slot_start": 71,
+    "source_slot_end": 71,
+    "source_names": [
+      "phone setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-072",
+    "name": "printer setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-072"
+    ],
+    "source_slot_start": 72,
+    "source_slot_end": 72,
+    "source_names": [
+      "printer setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-073",
+    "name": "document scanning",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-073"
+    ],
+    "source_slot_start": 73,
+    "source_slot_end": 73,
+    "source_names": [
+      "document scanning"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-074",
+    "name": "application assistance",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-074"
+    ],
+    "source_slot_start": 74,
+    "source_slot_end": 74,
+    "source_names": [
+      "application assistance"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-075",
+    "name": "errand bundle",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-075"
+    ],
+    "source_slot_start": 75,
+    "source_slot_end": 75,
+    "source_names": [
+      "errand bundle"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-076",
+    "name": "delivery route",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-076"
+    ],
+    "source_slot_start": 76,
+    "source_slot_end": 76,
+    "source_names": [
+      "delivery route"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-077",
+    "name": "package delivery",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-077"
+    ],
+    "source_slot_start": 77,
+    "source_slot_end": 77,
+    "source_names": [
+      "package delivery"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-078",
+    "name": "supply pickup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-078"
+    ],
+    "source_slot_start": 78,
+    "source_slot_end": 78,
+    "source_names": [
+      "supply pickup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-079",
+    "name": "market booth shift",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-079"
+    ],
+    "source_slot_start": 79,
+    "source_slot_end": 79,
+    "source_names": [
+      "market booth shift"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-080",
+    "name": "vendor table setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-080"
+    ],
+    "source_slot_start": 80,
+    "source_slot_end": 80,
+    "source_names": [
+      "vendor table setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-081",
+    "name": "pop-up sales shift",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-081"
+    ],
+    "source_slot_start": 81,
+    "source_slot_end": 81,
+    "source_names": [
+      "pop-up sales shift"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-082",
+    "name": "yard sale assistance",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-082"
+    ],
+    "source_slot_start": 82,
+    "source_slot_end": 82,
+    "source_names": [
+      "yard sale assistance"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-083",
+    "name": "resale listing",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-083"
+    ],
+    "source_slot_start": 83,
+    "source_slot_end": 83,
+    "source_names": [
+      "resale listing"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-084",
+    "name": "resale delivery",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-084"
+    ],
+    "source_slot_start": 84,
+    "source_slot_end": 84,
+    "source_names": [
+      "resale delivery"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-085",
+    "name": "thrift clothing bundle",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-085"
+    ],
+    "source_slot_start": 85,
+    "source_slot_end": 85,
+    "source_names": [
+      "thrift clothing bundle"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-086",
+    "name": "sneaker cleaning",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-086"
+    ],
+    "source_slot_start": 86,
+    "source_slot_end": 86,
+    "source_names": [
+      "sneaker cleaning"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-087",
+    "name": "shoe restoration",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-087"
+    ],
+    "source_slot_start": 87,
+    "source_slot_end": 87,
+    "source_names": [
+      "shoe restoration"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-088",
+    "name": "clothing alteration",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-088"
+    ],
+    "source_slot_start": 88,
+    "source_slot_end": 88,
+    "source_names": [
+      "clothing alteration"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-089",
+    "name": "hemming job",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-089"
+    ],
+    "source_slot_start": 89,
+    "source_slot_end": 89,
+    "source_names": [
+      "hemming job"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-090",
+    "name": "braiding appointment",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-090"
+    ],
+    "source_slot_start": 90,
+    "source_slot_end": 90,
+    "source_names": [
+      "braiding appointment"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-091",
+    "name": "hair styling appointment",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-091"
+    ],
+    "source_slot_start": 91,
+    "source_slot_end": 91,
+    "source_names": [
+      "hair styling appointment"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-092",
+    "name": "barber shop cleanup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-092"
+    ],
+    "source_slot_start": 92,
+    "source_slot_end": 92,
+    "source_names": [
+      "barber shop cleanup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-093",
+    "name": "nail service appointment",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-093"
+    ],
+    "source_slot_start": 93,
+    "source_slot_end": 93,
+    "source_names": [
+      "nail service appointment"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-094",
+    "name": "laundry pickup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-094"
+    ],
+    "source_slot_start": 94,
+    "source_slot_end": 94,
+    "source_names": [
+      "laundry pickup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-095",
+    "name": "wash-and-fold order",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-095"
+    ],
+    "source_slot_start": 95,
+    "source_slot_end": 95,
+    "source_names": [
+      "wash-and-fold order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-096",
+    "name": "ironing bundle",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-096"
+    ],
+    "source_slot_start": 96,
+    "source_slot_end": 96,
+    "source_names": [
+      "ironing bundle"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-097",
+    "name": "gift basket",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-097"
+    ],
+    "source_slot_start": 97,
+    "source_slot_end": 97,
+    "source_names": [
+      "gift basket"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-098",
+    "name": "custom T-shirt batch",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-098"
+    ],
+    "source_slot_start": 98,
+    "source_slot_end": 98,
+    "source_names": [
+      "custom T-shirt batch"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-099",
+    "name": "printed flyer batch",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-099"
+    ],
+    "source_slot_start": 99,
+    "source_slot_end": 99,
+    "source_names": [
+      "printed flyer batch"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-100",
+    "name": "party favor bundle",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-100"
+    ],
+    "source_slot_start": 100,
+    "source_slot_end": 100,
+    "source_names": [
+      "party favor bundle"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-101",
+    "name": "flower arrangement",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-101"
+    ],
+    "source_slot_start": 101,
+    "source_slot_end": 101,
+    "source_names": [
+      "flower arrangement"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-102",
+    "name": "plant potting service",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-102"
+    ],
+    "source_slot_start": 102,
+    "source_slot_end": 102,
+    "source_names": [
+      "plant potting service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-103",
+    "name": "garden bed planting",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-103"
+    ],
+    "source_slot_start": 103,
+    "source_slot_end": 103,
+    "source_names": [
+      "garden bed planting"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-104",
+    "name": "mulch spreading",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-104"
+    ],
+    "source_slot_start": 104,
+    "source_slot_end": 104,
+    "source_names": [
+      "mulch spreading"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-105",
+    "name": "weeding service",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-105"
+    ],
+    "source_slot_start": 105,
+    "source_slot_end": 105,
+    "source_names": [
+      "weeding service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-106",
+    "name": "grass edging",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-106"
+    ],
+    "source_slot_start": 106,
+    "source_slot_end": 106,
+    "source_names": [
+      "grass edging"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-107",
+    "name": "hedge trimming",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-107"
+    ],
+    "source_slot_start": 107,
+    "source_slot_end": 107,
+    "source_names": [
+      "hedge trimming"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-108",
+    "name": "fence painting",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-108"
+    ],
+    "source_slot_start": 108,
+    "source_slot_end": 108,
+    "source_names": [
+      "fence painting"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-109",
+    "name": "porch painting",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-109"
+    ],
+    "source_slot_start": 109,
+    "source_slot_end": 109,
+    "source_names": [
+      "porch painting"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-110",
+    "name": "vacant unit cleaning",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-110"
+    ],
+    "source_slot_start": 110,
+    "source_slot_end": 110,
+    "source_names": [
+      "vacant unit cleaning"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-111",
+    "name": "move-out cleaning",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-111"
+    ],
+    "source_slot_start": 111,
+    "source_slot_end": 111,
+    "source_names": [
+      "move-out cleaning"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-112",
+    "name": "rental showing assistance",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-112"
+    ],
+    "source_slot_start": 112,
+    "source_slot_end": 112,
+    "source_names": [
+      "rental showing assistance"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-113",
+    "name": "property photo package",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-113"
+    ],
+    "source_slot_start": 113,
+    "source_slot_end": 113,
+    "source_names": [
+      "property photo package"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-114",
+    "name": "tenant move assistance",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-114"
+    ],
+    "source_slot_start": 114,
+    "source_slot_end": 114,
+    "source_names": [
+      "tenant move assistance"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-115",
+    "name": "store shelf restock",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-115"
+    ],
+    "source_slot_start": 115,
+    "source_slot_end": 115,
+    "source_names": [
+      "store shelf restock"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-116",
+    "name": "inventory counting",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-116"
+    ],
+    "source_slot_start": 116,
+    "source_slot_end": 116,
+    "source_names": [
+      "inventory counting"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-117",
+    "name": "product labeling",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-117"
+    ],
+    "source_slot_start": 117,
+    "source_slot_end": 117,
+    "source_names": [
+      "product labeling"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-118",
+    "name": "window display setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-118"
+    ],
+    "source_slot_start": 118,
+    "source_slot_end": 118,
+    "source_names": [
+      "window display setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-119",
+    "name": "menu board update",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-119"
+    ],
+    "source_slot_start": 119,
+    "source_slot_end": 119,
+    "source_names": [
+      "menu board update"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-120",
+    "name": "cashier coverage hour",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-120"
+    ],
+    "source_slot_start": 120,
+    "source_slot_end": 120,
+    "source_names": [
+      "cashier coverage hour"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-121",
+    "name": "shop cleanup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-121"
+    ],
+    "source_slot_start": 121,
+    "source_slot_end": 121,
+    "source_names": [
+      "shop cleanup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-122",
+    "name": "food truck prep",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-122"
+    ],
+    "source_slot_start": 122,
+    "source_slot_end": 122,
+    "source_names": [
+      "food truck prep"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-123",
+    "name": "market day sales",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-123"
+    ],
+    "source_slot_start": 123,
+    "source_slot_end": 123,
+    "source_names": [
+      "market day sales"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-124",
+    "name": "cold drink cooler restock",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-124"
+    ],
+    "source_slot_start": 124,
+    "source_slot_end": 124,
+    "source_names": [
+      "cold drink cooler restock"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-125",
+    "name": "ice delivery",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-125"
+    ],
+    "source_slot_start": 125,
+    "source_slot_end": 125,
+    "source_names": [
+      "ice delivery"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-126",
+    "name": "event ticket sales",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-126"
+    ],
+    "source_slot_start": 126,
+    "source_slot_end": 126,
+    "source_names": [
+      "event ticket sales"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-127",
+    "name": "raffle ticket bundle",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-127"
+    ],
+    "source_slot_start": 127,
+    "source_slot_end": 127,
+    "source_names": [
+      "raffle ticket bundle"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-128",
+    "name": "community fundraiser setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-128"
+    ],
+    "source_slot_start": 128,
+    "source_slot_end": 128,
+    "source_names": [
+      "community fundraiser setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-129",
+    "name": "block party vendor shift",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-129"
+    ],
+    "source_slot_start": 129,
+    "source_slot_end": 129,
+    "source_names": [
+      "block party vendor shift"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-130",
+    "name": "open mic hosting",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-130"
+    ],
+    "source_slot_start": 130,
+    "source_slot_end": 130,
+    "source_names": [
+      "open mic hosting"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-131",
+    "name": "game night hosting",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-131"
+    ],
+    "source_slot_start": 131,
+    "source_slot_end": 131,
+    "source_names": [
+      "game night hosting"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-132",
+    "name": "cookout catering",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-132"
+    ],
+    "source_slot_start": 132,
+    "source_slot_end": 132,
+    "source_names": [
+      "cookout catering"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-133",
+    "name": "reunion setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-133"
+    ],
+    "source_slot_start": 133,
+    "source_slot_end": 133,
+    "source_names": [
+      "reunion setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-134",
+    "name": "sports event concessions",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-134"
+    ],
+    "source_slot_start": 134,
+    "source_slot_end": 134,
+    "source_names": [
+      "sports event concessions"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-135",
+    "name": "team uniform order",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-135"
+    ],
+    "source_slot_start": 135,
+    "source_slot_end": 135,
+    "source_names": [
+      "team uniform order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-136",
+    "name": "custom poster batch",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-136"
+    ],
+    "source_slot_start": 136,
+    "source_slot_end": 136,
+    "source_names": [
+      "custom poster batch"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-137",
+    "name": "mural assistance",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-137"
+    ],
+    "source_slot_start": 137,
+    "source_slot_end": 137,
+    "source_names": [
+      "mural assistance"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-138",
+    "name": "garden produce bundle",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-138"
+    ],
+    "source_slot_start": 138,
+    "source_slot_end": 138,
+    "source_names": [
+      "garden produce bundle"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-139",
+    "name": "seedling tray",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-139"
+    ],
+    "source_slot_start": 139,
+    "source_slot_end": 139,
+    "source_names": [
+      "seedling tray"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-140",
+    "name": "firewood bundle",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-140"
+    ],
+    "source_slot_start": 140,
+    "source_slot_end": 140,
+    "source_names": [
+      "firewood bundle"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-141",
+    "name": "scrap sorting",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-141"
+    ],
+    "source_slot_start": 141,
+    "source_slot_end": 141,
+    "source_names": [
+      "scrap sorting"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-142",
+    "name": "donation sorting",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-142"
+    ],
+    "source_slot_start": 142,
+    "source_slot_end": 142,
+    "source_names": [
+      "donation sorting"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-143",
+    "name": "clothing closet shift",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-143"
+    ],
+    "source_slot_start": 143,
+    "source_slot_end": 143,
+    "source_names": [
+      "clothing closet shift"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-144",
+    "name": "pantry box packing",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-144"
+    ],
+    "source_slot_start": 144,
+    "source_slot_end": 144,
+    "source_names": [
+      "pantry box packing"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-145",
+    "name": "furniture flipping",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-145"
+    ],
+    "source_slot_start": 145,
+    "source_slot_end": 145,
+    "source_names": [
+      "furniture flipping"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-146",
+    "name": "small appliance resale",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-146"
+    ],
+    "source_slot_start": 146,
+    "source_slot_end": 146,
+    "source_names": [
+      "small appliance resale"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-147",
+    "name": "used phone resale",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-147"
+    ],
+    "source_slot_start": 147,
+    "source_slot_end": 147,
+    "source_names": [
+      "used phone resale"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-148",
+    "name": "bike resale",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-148"
+    ],
+    "source_slot_start": 148,
+    "source_slot_end": 148,
+    "source_names": [
+      "bike resale"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-149",
+    "name": "record resale",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-149"
+    ],
+    "source_slot_start": 149,
+    "source_slot_end": 149,
+    "source_names": [
+      "record resale"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-150",
+    "name": "book bundle resale",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-150"
+    ],
+    "source_slot_start": 150,
+    "source_slot_end": 150,
+    "source_names": [
+      "book bundle resale"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-151",
+    "name": "collectible resale",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-151"
+    ],
+    "source_slot_start": 151,
+    "source_slot_end": 151,
+    "source_names": [
+      "collectible resale"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-152",
+    "name": "handmade candle batch",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-152"
+    ],
+    "source_slot_start": 152,
+    "source_slot_end": 152,
+    "source_names": [
+      "handmade candle batch"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-153",
+    "name": "handmade jewelry batch",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-153"
+    ],
+    "source_slot_start": 153,
+    "source_slot_end": 153,
+    "source_names": [
+      "handmade jewelry batch"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-154",
+    "name": "custom art commission",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-154"
+    ],
+    "source_slot_start": 154,
+    "source_slot_end": 154,
+    "source_names": [
+      "custom art commission"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-155",
+    "name": "portrait drawing",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-155"
+    ],
+    "source_slot_start": 155,
+    "source_slot_end": 155,
+    "source_names": [
+      "portrait drawing"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-156",
+    "name": "digital art commission",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-156"
+    ],
+    "source_slot_start": 156,
+    "source_slot_end": 156,
+    "source_names": [
+      "digital art commission"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-157",
+    "name": "voice-over recording",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-157"
+    ],
+    "source_slot_start": 157,
+    "source_slot_end": 157,
+    "source_names": [
+      "voice-over recording"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-158",
+    "name": "MC booking",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-158"
+    ],
+    "source_slot_start": 158,
+    "source_slot_end": 158,
+    "source_names": [
+      "MC booking"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-159",
+    "name": "party host booking",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-159"
+    ],
+    "source_slot_start": 159,
+    "source_slot_end": 159,
+    "source_names": [
+      "party host booking"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-160",
+    "name": "sound system rental",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-160"
+    ],
+    "source_slot_start": 160,
+    "source_slot_end": 160,
+    "source_names": [
+      "sound system rental"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-161",
+    "name": "speaker setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-161"
+    ],
+    "source_slot_start": 161,
+    "source_slot_end": 161,
+    "source_names": [
+      "speaker setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-162",
+    "name": "folding chair rental",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-162"
+    ],
+    "source_slot_start": 162,
+    "source_slot_end": 162,
+    "source_names": [
+      "folding chair rental"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-163",
+    "name": "canopy rental",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-163"
+    ],
+    "source_slot_start": 163,
+    "source_slot_end": 163,
+    "source_names": [
+      "canopy rental"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-164",
+    "name": "tool rental",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-164"
+    ],
+    "source_slot_start": 164,
+    "source_slot_end": 164,
+    "source_names": [
+      "tool rental"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-165",
+    "name": "cooler rental",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-165"
+    ],
+    "source_slot_start": 165,
+    "source_slot_end": 165,
+    "source_names": [
+      "cooler rental"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-166",
+    "name": "table rental",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-166"
+    ],
+    "source_slot_start": 166,
+    "source_slot_end": 166,
+    "source_names": [
+      "table rental"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-167",
+    "name": "storage space rental",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-167"
+    ],
+    "source_slot_start": 167,
+    "source_slot_end": 167,
+    "source_names": [
+      "storage space rental"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-168",
+    "name": "parking space rental",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-168"
+    ],
+    "source_slot_start": 168,
+    "source_slot_end": 168,
+    "source_names": [
+      "parking space rental"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-169",
+    "name": "equipment delivery",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-169"
+    ],
+    "source_slot_start": 169,
+    "source_slot_end": 169,
+    "source_names": [
+      "equipment delivery"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-170",
+    "name": "cleaning supply bundle",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-170"
+    ],
+    "source_slot_start": 170,
+    "source_slot_end": 170,
+    "source_names": [
+      "cleaning supply bundle"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-171",
+    "name": "car detailing supply bundle",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-171"
+    ],
+    "source_slot_start": 171,
+    "source_slot_end": 171,
+    "source_names": [
+      "car detailing supply bundle"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-172",
+    "name": "garden supply bundle",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-172"
+    ],
+    "source_slot_start": 172,
+    "source_slot_end": 172,
+    "source_names": [
+      "garden supply bundle"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-173",
+    "name": "party supply bundle",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-173"
+    ],
+    "source_slot_start": 173,
+    "source_slot_end": 173,
+    "source_names": [
+      "party supply bundle"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-174",
+    "name": "bulk snack order",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-174"
+    ],
+    "source_slot_start": 174,
+    "source_slot_end": 174,
+    "source_names": [
+      "bulk snack order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-175",
+    "name": "bulk beverage order",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-175"
+    ],
+    "source_slot_start": 175,
+    "source_slot_end": 175,
+    "source_names": [
+      "bulk beverage order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-176",
+    "name": "wholesale pickup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-176"
+    ],
+    "source_slot_start": 176,
+    "source_slot_end": 176,
+    "source_names": [
+      "wholesale pickup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-177",
+    "name": "customer referral lead",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-177"
+    ],
+    "source_slot_start": 177,
+    "source_slot_end": 177,
+    "source_names": [
+      "customer referral lead"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-178",
+    "name": "repeat service booking",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-178"
+    ],
+    "source_slot_start": 178,
+    "source_slot_end": 178,
+    "source_names": [
+      "repeat service booking"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-179",
+    "name": "weekly lawn route",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-179"
+    ],
+    "source_slot_start": 179,
+    "source_slot_end": 179,
+    "source_names": [
+      "weekly lawn route"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-180",
+    "name": "weekly cleaning route",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-180"
+    ],
+    "source_slot_start": 180,
+    "source_slot_end": 180,
+    "source_names": [
+      "weekly cleaning route"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-181",
+    "name": "regular delivery route",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-181"
+    ],
+    "source_slot_start": 181,
+    "source_slot_end": 181,
+    "source_names": [
+      "regular delivery route"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-182",
+    "name": "monthly event contract",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-182"
+    ],
+    "source_slot_start": 182,
+    "source_slot_end": 182,
+    "source_names": [
+      "monthly event contract"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-183",
+    "name": "small business social media help",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-183"
+    ],
+    "source_slot_start": 183,
+    "source_slot_end": 183,
+    "source_names": [
+      "small business social media help"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-184",
+    "name": "shop promotion campaign",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-184"
+    ],
+    "source_slot_start": 184,
+    "source_slot_end": 184,
+    "source_names": [
+      "shop promotion campaign"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-185",
+    "name": "neighborhood flyer route",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-185"
+    ],
+    "source_slot_start": 185,
+    "source_slot_end": 185,
+    "source_names": [
+      "neighborhood flyer route"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-186",
+    "name": "local sponsor outreach",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-186"
+    ],
+    "source_slot_start": 186,
+    "source_slot_end": 186,
+    "source_names": [
+      "local sponsor outreach"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-187",
+    "name": "vendor recruitment",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-187"
+    ],
+    "source_slot_start": 187,
+    "source_slot_end": 187,
+    "source_names": [
+      "vendor recruitment"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-188",
+    "name": "event vendor coordination",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-188"
+    ],
+    "source_slot_start": 188,
+    "source_slot_end": 188,
+    "source_names": [
+      "event vendor coordination"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-189",
+    "name": "community class registration",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-189"
+    ],
+    "source_slot_start": 189,
+    "source_slot_end": 189,
+    "source_names": [
+      "community class registration"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-190",
+    "name": "sports practice coaching",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-190"
+    ],
+    "source_slot_start": 190,
+    "source_slot_end": 190,
+    "source_names": [
+      "sports practice coaching"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-191",
+    "name": "youth activity assistance",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-191"
+    ],
+    "source_slot_start": 191,
+    "source_slot_end": 191,
+    "source_names": [
+      "youth activity assistance"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-192",
+    "name": "senior errand service",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-192"
+    ],
+    "source_slot_start": 192,
+    "source_slot_end": 192,
+    "source_names": [
+      "senior errand service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-193",
+    "name": "school pickup assistance",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-193"
+    ],
+    "source_slot_start": 193,
+    "source_slot_end": 193,
+    "source_names": [
+      "school pickup assistance"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-194",
+    "name": "after-school snack order",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-194"
+    ],
+    "source_slot_start": 194,
+    "source_slot_end": 194,
+    "source_names": [
+      "after-school snack order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-195",
+    "name": "holiday decoration service",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-195"
+    ],
+    "source_slot_start": 195,
+    "source_slot_end": 195,
+    "source_names": [
+      "holiday decoration service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-196",
+    "name": "seasonal yard service",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-196"
+    ],
+    "source_slot_start": 196,
+    "source_slot_end": 196,
+    "source_names": [
+      "seasonal yard service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-197",
+    "name": "storm debris cleanup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-197"
+    ],
+    "source_slot_start": 197,
+    "source_slot_end": 197,
+    "source_names": [
+      "storm debris cleanup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-198",
+    "name": "furniture pickup coordination",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-198"
+    ],
+    "source_slot_start": 198,
+    "source_slot_end": 198,
+    "source_names": [
+      "furniture pickup coordination"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-199",
+    "name": "market stall sales",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-199"
+    ],
+    "source_slot_start": 199,
+    "source_slot_end": 199,
+    "source_names": [
+      "market stall sales"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-200",
+    "name": "consignment item intake",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-200"
+    ],
+    "source_slot_start": 200,
+    "source_slot_end": 200,
+    "source_names": [
+      "consignment item intake"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-201",
+    "name": "consignment sales batch",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-201"
+    ],
+    "source_slot_start": 201,
+    "source_slot_end": 201,
+    "source_names": [
+      "consignment sales batch"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-202",
+    "name": "local delivery contract",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-202"
+    ],
+    "source_slot_start": 202,
+    "source_slot_end": 202,
+    "source_names": [
+      "local delivery contract"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-203",
+    "name": "restaurant prep shift",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-203"
+    ],
+    "source_slot_start": 203,
+    "source_slot_end": 203,
+    "source_names": [
+      "restaurant prep shift"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-204",
+    "name": "bakery order",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-204"
+    ],
+    "source_slot_start": 204,
+    "source_slot_end": 204,
+    "source_names": [
+      "bakery order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-205",
+    "name": "coffee thermos service",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-205"
+    ],
+    "source_slot_start": 205,
+    "source_slot_end": 205,
+    "source_names": [
+      "coffee thermos service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-206",
+    "name": "water cooler refill",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-206"
+    ],
+    "source_slot_start": 206,
+    "source_slot_end": 206,
+    "source_names": [
+      "water cooler refill"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-207",
+    "name": "office snack restock",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-207"
+    ],
+    "source_slot_start": 207,
+    "source_slot_end": 207,
+    "source_names": [
+      "office snack restock"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-208",
+    "name": "worksite lunch delivery",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-208"
+    ],
+    "source_slot_start": 208,
+    "source_slot_end": 208,
+    "source_names": [
+      "worksite lunch delivery"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-209",
+    "name": "construction site cleanup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-209"
+    ],
+    "source_slot_start": 209,
+    "source_slot_end": 209,
+    "source_names": [
+      "construction site cleanup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-210",
+    "name": "painting crew helper",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-210"
+    ],
+    "source_slot_start": 210,
+    "source_slot_end": 210,
+    "source_names": [
+      "painting crew helper"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-211",
+    "name": "moving crew helper",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-211"
+    ],
+    "source_slot_start": 211,
+    "source_slot_end": 211,
+    "source_names": [
+      "moving crew helper"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-212",
+    "name": "event security usher",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-212"
+    ],
+    "source_slot_start": 212,
+    "source_slot_end": 212,
+    "source_names": [
+      "event security usher"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-213",
+    "name": "parking attendant shift",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-213"
+    ],
+    "source_slot_start": 213,
+    "source_slot_end": 213,
+    "source_names": [
+      "parking attendant shift"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-214",
+    "name": "ticket scanning shift",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-214"
+    ],
+    "source_slot_start": 214,
+    "source_slot_end": 214,
+    "source_names": [
+      "ticket scanning shift"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-215",
+    "name": "coat check service",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-215"
+    ],
+    "source_slot_start": 215,
+    "source_slot_end": 215,
+    "source_names": [
+      "coat check service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-216",
+    "name": "photobooth attendant",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-216"
+    ],
+    "source_slot_start": 216,
+    "source_slot_end": 216,
+    "source_names": [
+      "photobooth attendant"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-217",
+    "name": "party equipment breakdown",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-217"
+    ],
+    "source_slot_start": 217,
+    "source_slot_end": 217,
+    "source_names": [
+      "party equipment breakdown"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-218",
+    "name": "stagehand assistance",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-218"
+    ],
+    "source_slot_start": 218,
+    "source_slot_end": 218,
+    "source_names": [
+      "stagehand assistance"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-219",
+    "name": "sound check assistance",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-219"
+    ],
+    "source_slot_start": 219,
+    "source_slot_end": 219,
+    "source_names": [
+      "sound check assistance"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-220",
+    "name": "rehearsal room booking",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-220"
+    ],
+    "source_slot_start": 220,
+    "source_slot_end": 220,
+    "source_names": [
+      "rehearsal room booking"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-221",
+    "name": "studio assistant hour",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-221"
+    ],
+    "source_slot_start": 221,
+    "source_slot_end": 221,
+    "source_names": [
+      "studio assistant hour"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-222",
+    "name": "instrument setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-222"
+    ],
+    "source_slot_start": 222,
+    "source_slot_end": 222,
+    "source_names": [
+      "instrument setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-223",
+    "name": "music lesson package",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-223"
+    ],
+    "source_slot_start": 223,
+    "source_slot_end": 223,
+    "source_names": [
+      "music lesson package"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-224",
+    "name": "dance class signup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-224"
+    ],
+    "source_slot_start": 224,
+    "source_slot_end": 224,
+    "source_names": [
+      "dance class signup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-225",
+    "name": "fitness coaching session",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-225"
+    ],
+    "source_slot_start": 225,
+    "source_slot_end": 225,
+    "source_names": [
+      "fitness coaching session"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-226",
+    "name": "personal training session",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-226"
+    ],
+    "source_slot_start": 226,
+    "source_slot_end": 226,
+    "source_names": [
+      "personal training session"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-227",
+    "name": "bike ride guide",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-227"
+    ],
+    "source_slot_start": 227,
+    "source_slot_end": 227,
+    "source_names": [
+      "bike ride guide"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-228",
+    "name": "walking tour booking",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-228"
+    ],
+    "source_slot_start": 228,
+    "source_slot_end": 228,
+    "source_names": [
+      "walking tour booking"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-229",
+    "name": "neighborhood history tour",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-229"
+    ],
+    "source_slot_start": 229,
+    "source_slot_end": 229,
+    "source_names": [
+      "neighborhood history tour"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-230",
+    "name": "local guide service",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-230"
+    ],
+    "source_slot_start": 230,
+    "source_slot_end": 230,
+    "source_names": [
+      "local guide service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-231",
+    "name": "translation assistance",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-231"
+    ],
+    "source_slot_start": 231,
+    "source_slot_end": 231,
+    "source_names": [
+      "translation assistance"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-232",
+    "name": "typing service",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-232"
+    ],
+    "source_slot_start": 232,
+    "source_slot_end": 232,
+    "source_names": [
+      "typing service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-233",
+    "name": "proofreading job",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-233"
+    ],
+    "source_slot_start": 233,
+    "source_slot_end": 233,
+    "source_names": [
+      "proofreading job"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-234",
+    "name": "basic bookkeeping session",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-234"
+    ],
+    "source_slot_start": 234,
+    "source_slot_end": 234,
+    "source_names": [
+      "basic bookkeeping session"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-235",
+    "name": "receipt organization",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-235"
+    ],
+    "source_slot_start": 235,
+    "source_slot_end": 235,
+    "source_names": [
+      "receipt organization"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-236",
+    "name": "invoice preparation",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-236"
+    ],
+    "source_slot_start": 236,
+    "source_slot_end": 236,
+    "source_names": [
+      "invoice preparation"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-237",
+    "name": "small business filing help",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-237"
+    ],
+    "source_slot_start": 237,
+    "source_slot_end": 237,
+    "source_names": [
+      "small business filing help"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-238",
+    "name": "product packing order",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-238"
+    ],
+    "source_slot_start": 238,
+    "source_slot_end": 238,
+    "source_names": [
+      "product packing order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-239",
+    "name": "online order fulfillment",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-239"
+    ],
+    "source_slot_start": 239,
+    "source_slot_end": 239,
+    "source_names": [
+      "online order fulfillment"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-240",
+    "name": "return pickup service",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-240"
+    ],
+    "source_slot_start": 240,
+    "source_slot_end": 240,
+    "source_names": [
+      "return pickup service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-241",
+    "name": "custom gift wrapping",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-241"
+    ],
+    "source_slot_start": 241,
+    "source_slot_end": 241,
+    "source_names": [
+      "custom gift wrapping"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-242",
+    "name": "holiday gift basket",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-242"
+    ],
+    "source_slot_start": 242,
+    "source_slot_end": 242,
+    "source_names": [
+      "holiday gift basket"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-243",
+    "name": "back-to-school supply bundle",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-243"
+    ],
+    "source_slot_start": 243,
+    "source_slot_end": 243,
+    "source_names": [
+      "back-to-school supply bundle"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-244",
+    "name": "school fundraiser order",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-244"
+    ],
+    "source_slot_start": 244,
+    "source_slot_end": 244,
+    "source_names": [
+      "school fundraiser order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-245",
+    "name": "team snack order",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-245"
+    ],
+    "source_slot_start": 245,
+    "source_slot_end": 245,
+    "source_names": [
+      "team snack order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-246",
+    "name": "church event meal order",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-246"
+    ],
+    "source_slot_start": 246,
+    "source_slot_end": 246,
+    "source_names": [
+      "church event meal order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-247",
+    "name": "community meeting setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-247"
+    ],
+    "source_slot_start": 247,
+    "source_slot_end": 247,
+    "source_names": [
+      "community meeting setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-248",
+    "name": "block club cleanup contract",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-248"
+    ],
+    "source_slot_start": 248,
+    "source_slot_end": 248,
+    "source_names": [
+      "block club cleanup contract"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-249",
+    "name": "garden watering route",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-249"
+    ],
+    "source_slot_start": 249,
+    "source_slot_end": 249,
+    "source_names": [
+      "garden watering route"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-250",
+    "name": "vacant property check",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-250"
+    ],
+    "source_slot_start": 250,
+    "source_slot_end": 250,
+    "source_names": [
+      "vacant property check"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-251",
+    "name": "property photo inspection",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-251"
+    ],
+    "source_slot_start": 251,
+    "source_slot_end": 251,
+    "source_names": [
+      "property photo inspection"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-252",
+    "name": "maintenance request follow-up",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-252"
+    ],
+    "source_slot_start": 252,
+    "source_slot_end": 252,
+    "source_names": [
+      "maintenance request follow-up"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-253",
+    "name": "key handoff service",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-253"
+    ],
+    "source_slot_start": 253,
+    "source_slot_end": 253,
+    "source_names": [
+      "key handoff service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-254",
+    "name": "tenant welcome kit",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-254"
+    ],
+    "source_slot_start": 254,
+    "source_slot_end": 254,
+    "source_names": [
+      "tenant welcome kit"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-255",
+    "name": "rental turnover supply run",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-255"
+    ],
+    "source_slot_start": 255,
+    "source_slot_end": 255,
+    "source_names": [
+      "rental turnover supply run"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-256",
+    "name": "apartment common-area cleanup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-256"
+    ],
+    "source_slot_start": 256,
+    "source_slot_end": 256,
+    "source_names": [
+      "apartment common-area cleanup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-257",
+    "name": "storefront sidewalk cleanup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-257"
+    ],
+    "source_slot_start": 257,
+    "source_slot_end": 257,
+    "source_names": [
+      "storefront sidewalk cleanup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-258",
+    "name": "graffiti removal with permission",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-258"
+    ],
+    "source_slot_start": 258,
+    "source_slot_end": 258,
+    "source_names": [
+      "graffiti removal with permission"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-259",
+    "name": "community mural supply run",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-259"
+    ],
+    "source_slot_start": 259,
+    "source_slot_end": 259,
+    "source_names": [
+      "community mural supply run"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-260",
+    "name": "local artist merch table",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-260"
+    ],
+    "source_slot_start": 260,
+    "source_slot_end": 260,
+    "source_names": [
+      "local artist merch table"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-261",
+    "name": "artist merch fulfillment",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-261"
+    ],
+    "source_slot_start": 261,
+    "source_slot_end": 261,
+    "source_names": [
+      "artist merch fulfillment"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-262",
+    "name": "record pop-up sales",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-262"
+    ],
+    "source_slot_start": 262,
+    "source_slot_end": 262,
+    "source_names": [
+      "record pop-up sales"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-263",
+    "name": "sneaker pop-up sales",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-263"
+    ],
+    "source_slot_start": 263,
+    "source_slot_end": 263,
+    "source_names": [
+      "sneaker pop-up sales"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-264",
+    "name": "streetwear pop-up sales",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-264"
+    ],
+    "source_slot_start": 264,
+    "source_slot_end": 264,
+    "source_names": [
+      "streetwear pop-up sales"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-265",
+    "name": "vintage clothing rack",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-265"
+    ],
+    "source_slot_start": 265,
+    "source_slot_end": 265,
+    "source_names": [
+      "vintage clothing rack"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-266",
+    "name": "custom cap order",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-266"
+    ],
+    "source_slot_start": 266,
+    "source_slot_end": 266,
+    "source_names": [
+      "custom cap order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-267",
+    "name": "screen-print batch",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-267"
+    ],
+    "source_slot_start": 267,
+    "source_slot_end": 267,
+    "source_names": [
+      "screen-print batch"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-268",
+    "name": "embroidery pickup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-268"
+    ],
+    "source_slot_start": 268,
+    "source_slot_end": 268,
+    "source_names": [
+      "embroidery pickup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-269",
+    "name": "tailoring pickup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-269"
+    ],
+    "source_slot_start": 269,
+    "source_slot_end": 269,
+    "source_names": [
+      "tailoring pickup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-270",
+    "name": "shoe shine appointment",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-270"
+    ],
+    "source_slot_start": 270,
+    "source_slot_end": 270,
+    "source_names": [
+      "shoe shine appointment"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-271",
+    "name": "car interior refresh",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-271"
+    ],
+    "source_slot_start": 271,
+    "source_slot_end": 271,
+    "source_names": [
+      "car interior refresh"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-272",
+    "name": "headlight cleaning",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-272"
+    ],
+    "source_slot_start": 272,
+    "source_slot_end": 272,
+    "source_names": [
+      "headlight cleaning"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-273",
+    "name": "mobile tire air service",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-273"
+    ],
+    "source_slot_start": 273,
+    "source_slot_end": 273,
+    "source_names": [
+      "mobile tire air service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-274",
+    "name": "bike delivery service",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-274"
+    ],
+    "source_slot_start": 274,
+    "source_slot_end": 274,
+    "source_names": [
+      "bike delivery service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-275",
+    "name": "small parcel courier run",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-275"
+    ],
+    "source_slot_start": 275,
+    "source_slot_end": 275,
+    "source_names": [
+      "small parcel courier run"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-276",
+    "name": "document courier run",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-276"
+    ],
+    "source_slot_start": 276,
+    "source_slot_end": 276,
+    "source_names": [
+      "document courier run"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-277",
+    "name": "pharmacy pickup errand",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-277"
+    ],
+    "source_slot_start": 277,
+    "source_slot_end": 277,
+    "source_names": [
+      "pharmacy pickup errand"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-278",
+    "name": "elder grocery delivery",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-278"
+    ],
+    "source_slot_start": 278,
+    "source_slot_end": 278,
+    "source_names": [
+      "elder grocery delivery"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-279",
+    "name": "meal train delivery",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-279"
+    ],
+    "source_slot_start": 279,
+    "source_slot_end": 279,
+    "source_names": [
+      "meal train delivery"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-280",
+    "name": "pet supply delivery",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-280"
+    ],
+    "source_slot_start": 280,
+    "source_slot_end": 280,
+    "source_names": [
+      "pet supply delivery"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-281",
+    "name": "plant watering visit",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-281"
+    ],
+    "source_slot_start": 281,
+    "source_slot_end": 281,
+    "source_names": [
+      "plant watering visit"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-282",
+    "name": "holiday pet sitting",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-282"
+    ],
+    "source_slot_start": 282,
+    "source_slot_end": 282,
+    "source_names": [
+      "holiday pet sitting"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-283",
+    "name": "weekend house check",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-283"
+    ],
+    "source_slot_start": 283,
+    "source_slot_end": 283,
+    "source_names": [
+      "weekend house check"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-284",
+    "name": "event cleanup crew booking",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-284"
+    ],
+    "source_slot_start": 284,
+    "source_slot_end": 284,
+    "source_names": [
+      "event cleanup crew booking"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-285",
+    "name": "neighborhood cleanout booking",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-285"
+    ],
+    "source_slot_start": 285,
+    "source_slot_end": 285,
+    "source_names": [
+      "neighborhood cleanout booking"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-286",
+    "name": "garage organization job",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-286"
+    ],
+    "source_slot_start": 286,
+    "source_slot_end": 286,
+    "source_names": [
+      "garage organization job"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-287",
+    "name": "basement cleanout help",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-287"
+    ],
+    "source_slot_start": 287,
+    "source_slot_end": 287,
+    "source_names": [
+      "basement cleanout help"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-288",
+    "name": "storage unit organizing",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-288"
+    ],
+    "source_slot_start": 288,
+    "source_slot_end": 288,
+    "source_names": [
+      "storage unit organizing"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-289",
+    "name": "donation drop-off run",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-289"
+    ],
+    "source_slot_start": 289,
+    "source_slot_end": 289,
+    "source_names": [
+      "donation drop-off run"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-290",
+    "name": "furniture donation pickup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-290"
+    ],
+    "source_slot_start": 290,
+    "source_slot_end": 290,
+    "source_names": [
+      "furniture donation pickup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-291",
+    "name": "appliance delivery coordination",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-291"
+    ],
+    "source_slot_start": 291,
+    "source_slot_end": 291,
+    "source_names": [
+      "appliance delivery coordination"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-292",
+    "name": "yard sale pricing service",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-292"
+    ],
+    "source_slot_start": 292,
+    "source_slot_end": 292,
+    "source_names": [
+      "yard sale pricing service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-293",
+    "name": "estate sale setup assistance",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-293"
+    ],
+    "source_slot_start": 293,
+    "source_slot_end": 293,
+    "source_names": [
+      "estate sale setup assistance"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-294",
+    "name": "community swap table setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-294"
+    ],
+    "source_slot_start": 294,
+    "source_slot_end": 294,
+    "source_names": [
+      "community swap table setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-295",
+    "name": "flea market vendor shift",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-295"
+    ],
+    "source_slot_start": 295,
+    "source_slot_end": 295,
+    "source_names": [
+      "flea market vendor shift"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-296",
+    "name": "farmers market vendor shift",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-296"
+    ],
+    "source_slot_start": 296,
+    "source_slot_end": 296,
+    "source_names": [
+      "farmers market vendor shift"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-297",
+    "name": "food stall sales",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-297"
+    ],
+    "source_slot_start": 297,
+    "source_slot_end": 297,
+    "source_names": [
+      "food stall sales"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-298",
+    "name": "homemade sauce batch",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-298"
+    ],
+    "source_slot_start": 298,
+    "source_slot_end": 298,
+    "source_names": [
+      "homemade sauce batch"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-299",
+    "name": "spice mix batch",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-299"
+    ],
+    "source_slot_start": 299,
+    "source_slot_end": 299,
+    "source_names": [
+      "spice mix batch"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-300",
+    "name": "snack mix batch",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-300"
+    ],
+    "source_slot_start": 300,
+    "source_slot_end": 300,
+    "source_names": [
+      "snack mix batch"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-301",
+    "name": "dessert tray",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-301"
+    ],
+    "source_slot_start": 301,
+    "source_slot_end": 301,
+    "source_names": [
+      "dessert tray"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-302",
+    "name": "coffee service station",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-302"
+    ],
+    "source_slot_start": 302,
+    "source_slot_end": 302,
+    "source_names": [
+      "coffee service station"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-303",
+    "name": "lemonade stand shift",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-303"
+    ],
+    "source_slot_start": 303,
+    "source_slot_end": 303,
+    "source_names": [
+      "lemonade stand shift"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-304",
+    "name": "cold treat cart shift",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-304"
+    ],
+    "source_slot_start": 304,
+    "source_slot_end": 304,
+    "source_names": [
+      "cold treat cart shift"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-305",
+    "name": "ice cream cooler sales",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-305"
+    ],
+    "source_slot_start": 305,
+    "source_slot_end": 305,
+    "source_names": [
+      "ice cream cooler sales"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-306",
+    "name": "breakfast plate order",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-306"
+    ],
+    "source_slot_start": 306,
+    "source_slot_end": 306,
+    "source_names": [
+      "breakfast plate order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-307",
+    "name": "lunch catering order",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-307"
+    ],
+    "source_slot_start": 307,
+    "source_slot_end": 307,
+    "source_names": [
+      "lunch catering order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-308",
+    "name": "late-night food order",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-308"
+    ],
+    "source_slot_start": 308,
+    "source_slot_end": 308,
+    "source_names": [
+      "late-night food order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-309",
+    "name": "party tray order",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-309"
+    ],
+    "source_slot_start": 309,
+    "source_slot_end": 309,
+    "source_names": [
+      "party tray order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-310",
+    "name": "family meal bundle",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-310"
+    ],
+    "source_slot_start": 310,
+    "source_slot_end": 310,
+    "source_names": [
+      "family meal bundle"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-311",
+    "name": "weekly meal subscription trial",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-311"
+    ],
+    "source_slot_start": 311,
+    "source_slot_end": 311,
+    "source_names": [
+      "weekly meal subscription trial"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-312",
+    "name": "local business referral",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-312"
+    ],
+    "source_slot_start": 312,
+    "source_slot_end": 312,
+    "source_names": [
+      "local business referral"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-313",
+    "name": "customer follow-up route",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-313"
+    ],
+    "source_slot_start": 313,
+    "source_slot_end": 313,
+    "source_names": [
+      "customer follow-up route"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-314",
+    "name": "review request campaign",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-314"
+    ],
+    "source_slot_start": 314,
+    "source_slot_end": 314,
+    "source_names": [
+      "review request campaign"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-315",
+    "name": "loyalty card setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-315"
+    ],
+    "source_slot_start": 315,
+    "source_slot_end": 315,
+    "source_names": [
+      "loyalty card setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-316",
+    "name": "simple website update",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-316"
+    ],
+    "source_slot_start": 316,
+    "source_slot_end": 316,
+    "source_names": [
+      "simple website update"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-317",
+    "name": "online store product upload",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-317"
+    ],
+    "source_slot_start": 317,
+    "source_slot_end": 317,
+    "source_names": [
+      "online store product upload"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-318",
+    "name": "marketplace listing package",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-318"
+    ],
+    "source_slot_start": 318,
+    "source_slot_end": 318,
+    "source_names": [
+      "marketplace listing package"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-319",
+    "name": "product description writing",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-319"
+    ],
+    "source_slot_start": 319,
+    "source_slot_end": 319,
+    "source_names": [
+      "product description writing"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-320",
+    "name": "business card design",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-320"
+    ],
+    "source_slot_start": 320,
+    "source_slot_end": 320,
+    "source_names": [
+      "business card design"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-321",
+    "name": "price list design",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-321"
+    ],
+    "source_slot_start": 321,
+    "source_slot_end": 321,
+    "source_names": [
+      "price list design"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-322",
+    "name": "window sign lettering",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-322"
+    ],
+    "source_slot_start": 322,
+    "source_slot_end": 322,
+    "source_names": [
+      "window sign lettering"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-323",
+    "name": "banner setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-323"
+    ],
+    "source_slot_start": 323,
+    "source_slot_end": 323,
+    "source_names": [
+      "banner setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-324",
+    "name": "yard sign installation with permission",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-324"
+    ],
+    "source_slot_start": 324,
+    "source_slot_end": 324,
+    "source_names": [
+      "yard sign installation with permission"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-325",
+    "name": "event photography package",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-325"
+    ],
+    "source_slot_start": 325,
+    "source_slot_end": 325,
+    "source_names": [
+      "event photography package"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-326",
+    "name": "graduation photo session",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-326"
+    ],
+    "source_slot_start": 326,
+    "source_slot_end": 326,
+    "source_names": [
+      "graduation photo session"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-327",
+    "name": "family portrait session",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-327"
+    ],
+    "source_slot_start": 327,
+    "source_slot_end": 327,
+    "source_names": [
+      "family portrait session"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-328",
+    "name": "birthday party photo set",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-328"
+    ],
+    "source_slot_start": 328,
+    "source_slot_end": 328,
+    "source_names": [
+      "birthday party photo set"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-329",
+    "name": "sports team photo set",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-329"
+    ],
+    "source_slot_start": 329,
+    "source_slot_end": 329,
+    "source_names": [
+      "sports team photo set"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-330",
+    "name": "graduation video edit",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-330"
+    ],
+    "source_slot_start": 330,
+    "source_slot_end": 330,
+    "source_names": [
+      "graduation video edit"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-331",
+    "name": "music video assist",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-331"
+    ],
+    "source_slot_start": 331,
+    "source_slot_end": 331,
+    "source_names": [
+      "music video assist"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-332",
+    "name": "podcast recording assist",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-332"
+    ],
+    "source_slot_start": 332,
+    "source_slot_end": 332,
+    "source_names": [
+      "podcast recording assist"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-333",
+    "name": "podcast editing session",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-333"
+    ],
+    "source_slot_start": 333,
+    "source_slot_end": 333,
+    "source_names": [
+      "podcast editing session"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-334",
+    "name": "live stream setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-334"
+    ],
+    "source_slot_start": 334,
+    "source_slot_end": 334,
+    "source_names": [
+      "live stream setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-335",
+    "name": "community radio guest booking",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-335"
+    ],
+    "source_slot_start": 335,
+    "source_slot_end": 335,
+    "source_names": [
+      "community radio guest booking"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-336",
+    "name": "local showcase ticket bundle",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-336"
+    ],
+    "source_slot_start": 336,
+    "source_slot_end": 336,
+    "source_names": [
+      "local showcase ticket bundle"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-337",
+    "name": "open mic vendor slot",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-337"
+    ],
+    "source_slot_start": 337,
+    "source_slot_end": 337,
+    "source_names": [
+      "open mic vendor slot"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-338",
+    "name": "talent show registration drive",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-338"
+    ],
+    "source_slot_start": 338,
+    "source_slot_end": 338,
+    "source_names": [
+      "talent show registration drive"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-339",
+    "name": "dance event promotion",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-339"
+    ],
+    "source_slot_start": 339,
+    "source_slot_end": 339,
+    "source_names": [
+      "dance event promotion"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-340",
+    "name": "neighborhood tournament concessions",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-340"
+    ],
+    "source_slot_start": 340,
+    "source_slot_end": 340,
+    "source_names": [
+      "neighborhood tournament concessions"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-341",
+    "name": "basketball referee shift",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-341"
+    ],
+    "source_slot_start": 341,
+    "source_slot_end": 341,
+    "source_names": [
+      "basketball referee shift"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-342",
+    "name": "scorekeeping shift",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-342"
+    ],
+    "source_slot_start": 342,
+    "source_slot_end": 342,
+    "source_names": [
+      "scorekeeping shift"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-343",
+    "name": "youth league equipment setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-343"
+    ],
+    "source_slot_start": 343,
+    "source_slot_end": 343,
+    "source_names": [
+      "youth league equipment setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-344",
+    "name": "sports field cleanup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-344"
+    ],
+    "source_slot_start": 344,
+    "source_slot_end": 344,
+    "source_names": [
+      "sports field cleanup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-345",
+    "name": "team travel snack order",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-345"
+    ],
+    "source_slot_start": 345,
+    "source_slot_end": 345,
+    "source_names": [
+      "team travel snack order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-346",
+    "name": "school event setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-346"
+    ],
+    "source_slot_start": 346,
+    "source_slot_end": 346,
+    "source_names": [
+      "school event setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-347",
+    "name": "graduation party setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-347"
+    ],
+    "source_slot_start": 347,
+    "source_slot_end": 347,
+    "source_names": [
+      "graduation party setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-348",
+    "name": "baby shower setup",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-348"
+    ],
+    "source_slot_start": 348,
+    "source_slot_end": 348,
+    "source_names": [
+      "baby shower setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-349",
+    "name": "repast meal service",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-349"
+    ],
+    "source_slot_start": 349,
+    "source_slot_end": 349,
+    "source_names": [
+      "repast meal service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-350",
+    "name": "family reunion catering help",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-350"
+    ],
+    "source_slot_start": 350,
+    "source_slot_end": 350,
+    "source_names": [
+      "family reunion catering help"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-351",
+    "name": "church dinner service",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-351"
+    ],
+    "source_slot_start": 351,
+    "source_slot_end": 351,
+    "source_names": [
+      "church dinner service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-352",
+    "name": "community festival vendor slot",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-352"
+    ],
+    "source_slot_start": 352,
+    "source_slot_end": 352,
+    "source_names": [
+      "community festival vendor slot"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-353",
+    "name": "holiday market booth",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-353"
+    ],
+    "source_slot_start": 353,
+    "source_slot_end": 353,
+    "source_names": [
+      "holiday market booth"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-354",
+    "name": "winter coat sale",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-354"
+    ],
+    "source_slot_start": 354,
+    "source_slot_end": 354,
+    "source_names": [
+      "winter coat sale"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-355",
+    "name": "school uniform resale",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-355"
+    ],
+    "source_slot_start": 355,
+    "source_slot_end": 355,
+    "source_names": [
+      "school uniform resale"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-356",
+    "name": "used textbook resale",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-356"
+    ],
+    "source_slot_start": 356,
+    "source_slot_end": 356,
+    "source_names": [
+      "used textbook resale"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-357",
+    "name": "calculator rental",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-357"
+    ],
+    "source_slot_start": 357,
+    "source_slot_end": 357,
+    "source_names": [
+      "calculator rental"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-358",
+    "name": "bike tune-up package",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-358"
+    ],
+    "source_slot_start": 358,
+    "source_slot_end": 358,
+    "source_names": [
+      "bike tune-up package"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-359",
+    "name": "lawn tool rental",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-359"
+    ],
+    "source_slot_start": 359,
+    "source_slot_end": 359,
+    "source_names": [
+      "lawn tool rental"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-360",
+    "name": "pressure washer rental",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-360"
+    ],
+    "source_slot_start": 360,
+    "source_slot_end": 360,
+    "source_names": [
+      "pressure washer rental"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-361",
+    "name": "party cooler rental",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-361"
+    ],
+    "source_slot_start": 361,
+    "source_slot_end": 361,
+    "source_names": [
+      "party cooler rental"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-362",
+    "name": "portable speaker rental",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-362"
+    ],
+    "source_slot_start": 362,
+    "source_slot_end": 362,
+    "source_names": [
+      "portable speaker rental"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-363",
+    "name": "folding table rental",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-363"
+    ],
+    "source_slot_start": 363,
+    "source_slot_end": 363,
+    "source_names": [
+      "folding table rental"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-364",
+    "name": "moving dolly rental",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-364"
+    ],
+    "source_slot_start": 364,
+    "source_slot_end": 364,
+    "source_names": [
+      "moving dolly rental"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-365",
+    "name": "ladder rental",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-365"
+    ],
+    "source_slot_start": 365,
+    "source_slot_end": 365,
+    "source_names": [
+      "ladder rental"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-366",
+    "name": "sewing machine service",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-366"
+    ],
+    "source_slot_start": 366,
+    "source_slot_end": 366,
+    "source_names": [
+      "sewing machine service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-367",
+    "name": "clothing repair batch",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-367"
+    ],
+    "source_slot_start": 367,
+    "source_slot_end": 367,
+    "source_names": [
+      "clothing repair batch"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-368",
+    "name": "curtain hemming order",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-368"
+    ],
+    "source_slot_start": 368,
+    "source_slot_end": 368,
+    "source_names": [
+      "curtain hemming order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-369",
+    "name": "custom costume repair",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-369"
+    ],
+    "source_slot_start": 369,
+    "source_slot_end": 369,
+    "source_names": [
+      "custom costume repair"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-370",
+    "name": "uniform patch sewing",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-370"
+    ],
+    "source_slot_start": 370,
+    "source_slot_end": 370,
+    "source_names": [
+      "uniform patch sewing"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-371",
+    "name": "shoe lace replacement bundle",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-371"
+    ],
+    "source_slot_start": 371,
+    "source_slot_end": 371,
+    "source_names": [
+      "shoe lace replacement bundle"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-372",
+    "name": "sneaker lace color swap",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-372"
+    ],
+    "source_slot_start": 372,
+    "source_slot_end": 372,
+    "source_names": [
+      "sneaker lace color swap"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-373",
+    "name": "watch battery service referral",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-373"
+    ],
+    "source_slot_start": 373,
+    "source_slot_end": 373,
+    "source_names": [
+      "watch battery service referral"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-374",
+    "name": "phone screen repair referral",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-374"
+    ],
+    "source_slot_start": 374,
+    "source_slot_end": 374,
+    "source_names": [
+      "phone screen repair referral"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-375",
+    "name": "computer repair referral",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-375"
+    ],
+    "source_slot_start": 375,
+    "source_slot_end": 375,
+    "source_names": [
+      "computer repair referral"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-376",
+    "name": "appliance repair referral",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-376"
+    ],
+    "source_slot_start": 376,
+    "source_slot_end": 376,
+    "source_names": [
+      "appliance repair referral"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-377",
+    "name": "plumbing service referral",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-377"
+    ],
+    "source_slot_start": 377,
+    "source_slot_end": 377,
+    "source_names": [
+      "plumbing service referral"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-378",
+    "name": "electrical service referral",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-378"
+    ],
+    "source_slot_start": 378,
+    "source_slot_end": 378,
+    "source_names": [
+      "electrical service referral"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-379",
+    "name": "licensed contractor lead",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-379"
+    ],
+    "source_slot_start": 379,
+    "source_slot_end": 379,
+    "source_names": [
+      "licensed contractor lead"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-380",
+    "name": "handyman referral lead",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-380"
+    ],
+    "source_slot_start": 380,
+    "source_slot_end": 380,
+    "source_names": [
+      "handyman referral lead"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-381",
+    "name": "cleaner referral lead",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-381"
+    ],
+    "source_slot_start": 381,
+    "source_slot_end": 381,
+    "source_names": [
+      "cleaner referral lead"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-382",
+    "name": "landscaper referral lead",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-382"
+    ],
+    "source_slot_start": 382,
+    "source_slot_end": 382,
+    "source_names": [
+      "landscaper referral lead"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-383",
+    "name": "photographer referral lead",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-383"
+    ],
+    "source_slot_start": 383,
+    "source_slot_end": 383,
+    "source_names": [
+      "photographer referral lead"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-384",
+    "name": "DJ referral lead",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-384"
+    ],
+    "source_slot_start": 384,
+    "source_slot_end": 384,
+    "source_names": [
+      "DJ referral lead"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-385",
+    "name": "caterer referral lead",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-385"
+    ],
+    "source_slot_start": 385,
+    "source_slot_end": 385,
+    "source_names": [
+      "caterer referral lead"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-386",
+    "name": "event decorator referral lead",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-386"
+    ],
+    "source_slot_start": 386,
+    "source_slot_end": 386,
+    "source_names": [
+      "event decorator referral lead"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-387",
+    "name": "barber appointment referral",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-387"
+    ],
+    "source_slot_start": 387,
+    "source_slot_end": 387,
+    "source_names": [
+      "barber appointment referral"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-388",
+    "name": "beauty appointment referral",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-388"
+    ],
+    "source_slot_start": 388,
+    "source_slot_end": 388,
+    "source_names": [
+      "beauty appointment referral"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-389",
+    "name": "tutor referral booking",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-389"
+    ],
+    "source_slot_start": 389,
+    "source_slot_end": 389,
+    "source_names": [
+      "tutor referral booking"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-390",
+    "name": "music teacher referral",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-390"
+    ],
+    "source_slot_start": 390,
+    "source_slot_end": 390,
+    "source_names": [
+      "music teacher referral"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-391",
+    "name": "pet sitter referral",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-391"
+    ],
+    "source_slot_start": 391,
+    "source_slot_end": 391,
+    "source_names": [
+      "pet sitter referral"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-392",
+    "name": "moving service referral",
+    "income_path": "hustle_opportunity",
+    "source_ids": [
+      "item-392"
+    ],
+    "source_slot_start": 392,
+    "source_slot_end": 392,
+    "source_names": [
+      "moving service referral"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "item-393",
+    "source_ids": [
+      "item-393"
+    ],
+    "source_slot_start": 1,
+    "source_slot_end": 1,
+    "source_names": [
+      "groceries"
+    ],
+    "name": "groceries",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-394",
+    "source_ids": [
+      "item-394",
+      "item-395"
+    ],
+    "source_slot_start": 2,
+    "source_slot_end": 3,
+    "source_names": [
+      "bottled",
+      "water"
+    ],
+    "name": "bottled water",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-396",
+    "source_ids": [
+      "item-396",
+      "item-397"
+    ],
+    "source_slot_start": 4,
+    "source_slot_end": 5,
+    "source_names": [
+      "sandwich",
+      "lunch"
+    ],
+    "name": "sandwich lunch",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-398",
+    "source_ids": [
+      "item-398",
+      "item-399"
+    ],
+    "source_slot_start": 6,
+    "source_slot_end": 7,
+    "source_names": [
+      "plate",
+      "baked"
+    ],
+    "name": "baked goods",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-400",
+    "source_ids": [
+      "item-400"
+    ],
+    "source_slot_start": 8,
+    "source_slot_end": 8,
+    "source_names": [
+      "goods"
+    ],
+    "name": "cupcakes",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-401",
+    "source_ids": [
+      "item-401"
+    ],
+    "source_slot_start": 9,
+    "source_slot_end": 9,
+    "source_names": [
+      "cupcakes"
+    ],
+    "name": "cookies",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-402",
+    "source_ids": [
+      "item-402"
+    ],
+    "source_slot_start": 10,
+    "source_slot_end": 10,
+    "source_names": [
+      "cookies"
+    ],
+    "name": "lemonade",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-403",
+    "source_ids": [
+      "item-403",
+      "item-404"
+    ],
+    "source_slot_start": 11,
+    "source_slot_end": 12,
+    "source_names": [
+      "lemonade",
+      "iced"
+    ],
+    "name": "iced tea",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-405",
+    "source_ids": [
+      "item-405"
+    ],
+    "source_slot_start": 13,
+    "source_slot_end": 13,
+    "source_names": [
+      "tea"
+    ],
+    "name": "coffee",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-406",
+    "source_ids": [
+      "item-406",
+      "item-407"
+    ],
+    "source_slot_start": 14,
+    "source_slot_end": 15,
+    "source_names": [
+      "coffee",
+      "hot"
+    ],
+    "name": "hot cocoa",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-408",
+    "source_ids": [
+      "item-408",
+      "item-409"
+    ],
+    "source_slot_start": 16,
+    "source_slot_end": 17,
+    "source_names": [
+      "cocoa",
+      "fruit"
+    ],
+    "name": "fruit cups",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-410",
+    "source_ids": [
+      "item-410",
+      "item-411"
+    ],
+    "source_slot_start": 18,
+    "source_slot_end": 19,
+    "source_names": [
+      "cups",
+      "snack"
+    ],
+    "name": "snack bags",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-412",
+    "source_ids": [
+      "item-412",
+      "item-413"
+    ],
+    "source_slot_start": 20,
+    "source_slot_end": 21,
+    "source_names": [
+      "bags",
+      "barbecue"
+    ],
+    "name": "barbecue plates",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-414",
+    "source_ids": [
+      "item-414",
+      "item-415"
+    ],
+    "source_slot_start": 22,
+    "source_slot_end": 23,
+    "source_names": [
+      "plates",
+      "meal"
+    ],
+    "name": "meal preparation trays",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-416",
+    "source_ids": [
+      "item-416"
+    ],
+    "source_slot_start": 24,
+    "source_slot_end": 24,
+    "source_names": [
+      "prep"
+    ],
+    "name": "flowers",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-417",
+    "source_ids": [
+      "item-417",
+      "item-418"
+    ],
+    "source_slot_start": 25,
+    "source_slot_end": 26,
+    "source_names": [
+      "trays",
+      "flowers"
+    ],
+    "name": "potted plants",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-419",
+    "source_ids": [
+      "item-419"
+    ],
+    "source_slot_start": 27,
+    "source_slot_end": 27,
+    "source_names": [
+      "potted"
+    ],
+    "name": "seedlings",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-420",
+    "source_ids": [
+      "item-420",
+      "item-421"
+    ],
+    "source_slot_start": 28,
+    "source_slot_end": 29,
+    "source_names": [
+      "plants",
+      "seedlings"
+    ],
+    "name": "handmade candles",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-422",
+    "source_ids": [
+      "item-422",
+      "item-423"
+    ],
+    "source_slot_start": 30,
+    "source_slot_end": 31,
+    "source_names": [
+      "handmade",
+      "candles"
+    ],
+    "name": "greeting cards",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-424",
+    "source_ids": [
+      "item-424",
+      "item-425"
+    ],
+    "source_slot_start": 32,
+    "source_slot_end": 33,
+    "source_names": [
+      "greeting",
+      "cards"
+    ],
+    "name": "custom shirts",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-426",
+    "source_ids": [
+      "item-426",
+      "item-427"
+    ],
+    "source_slot_start": 34,
+    "source_slot_end": 35,
+    "source_names": [
+      "custom",
+      "shirts"
+    ],
+    "name": "printed flyers",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-428",
+    "source_ids": [
+      "item-428"
+    ],
+    "source_slot_start": 36,
+    "source_slot_end": 36,
+    "source_names": [
+      "printed"
+    ],
+    "name": "posters",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-429",
+    "source_ids": [
+      "item-429",
+      "item-430"
+    ],
+    "source_slot_start": 37,
+    "source_slot_end": 38,
+    "source_names": [
+      "flyers",
+      "posters"
+    ],
+    "name": "party favors",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-431",
+    "source_ids": [
+      "item-431"
+    ],
+    "source_slot_start": 39,
+    "source_slot_end": 39,
+    "source_names": [
+      "party"
+    ],
+    "name": "balloons",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-432",
+    "source_ids": [
+      "item-432",
+      "item-433"
+    ],
+    "source_slot_start": 40,
+    "source_slot_end": 41,
+    "source_names": [
+      "favors",
+      "balloons"
+    ],
+    "name": "gift baskets",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-434",
+    "source_ids": [
+      "item-434",
+      "item-435"
+    ],
+    "source_slot_start": 42,
+    "source_slot_end": 43,
+    "source_names": [
+      "gift",
+      "baskets"
+    ],
+    "name": "thrift clothing",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-436",
+    "source_ids": [
+      "item-436"
+    ],
+    "source_slot_start": 44,
+    "source_slot_end": 44,
+    "source_names": [
+      "thrift"
+    ],
+    "name": "shoes",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-437",
+    "source_ids": [
+      "item-437"
+    ],
+    "source_slot_start": 45,
+    "source_slot_end": 45,
+    "source_names": [
+      "clothing"
+    ],
+    "name": "handbags",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-438",
+    "source_ids": [
+      "item-438"
+    ],
+    "source_slot_start": 46,
+    "source_slot_end": 46,
+    "source_names": [
+      "shoes"
+    ],
+    "name": "books",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-439",
+    "source_ids": [
+      "item-439",
+      "item-440"
+    ],
+    "source_slot_start": 47,
+    "source_slot_end": 48,
+    "source_names": [
+      "handbags",
+      "books"
+    ],
+    "name": "vinyl records",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-441",
+    "source_ids": [
+      "item-441",
+      "item-442"
+    ],
+    "source_slot_start": 49,
+    "source_slot_end": 50,
+    "source_names": [
+      "vinyl",
+      "records"
+    ],
+    "name": "used electronics",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-443",
+    "source_ids": [
+      "item-443",
+      "item-444"
+    ],
+    "source_slot_start": 51,
+    "source_slot_end": 52,
+    "source_names": [
+      "used",
+      "electronics"
+    ],
+    "name": "phone cases",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-445",
+    "source_ids": [
+      "item-445",
+      "item-446"
+    ],
+    "source_slot_start": 53,
+    "source_slot_end": 54,
+    "source_names": [
+      "phone",
+      "cases"
+    ],
+    "name": "charging cables",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-447",
+    "source_ids": [
+      "item-447"
+    ],
+    "source_slot_start": 55,
+    "source_slot_end": 55,
+    "source_names": [
+      "charging"
+    ],
+    "name": "headphones",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-448",
+    "source_ids": [
+      "item-448",
+      "item-449"
+    ],
+    "source_slot_start": 56,
+    "source_slot_end": 57,
+    "source_names": [
+      "cables",
+      "headphones"
+    ],
+    "name": "small appliances",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-450",
+    "source_ids": [
+      "item-450"
+    ],
+    "source_slot_start": 58,
+    "source_slot_end": 58,
+    "source_names": [
+      "small"
+    ],
+    "name": "furniture",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-451",
+    "source_ids": [
+      "item-451"
+    ],
+    "source_slot_start": 59,
+    "source_slot_end": 59,
+    "source_names": [
+      "appliances"
+    ],
+    "name": "lamps",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-452",
+    "source_ids": [
+      "item-452"
+    ],
+    "source_slot_start": 60,
+    "source_slot_end": 60,
+    "source_names": [
+      "furniture"
+    ],
+    "name": "chairs",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-453",
+    "source_ids": [
+      "item-453"
+    ],
+    "source_slot_start": 61,
+    "source_slot_end": 61,
+    "source_names": [
+      "lamps"
+    ],
+    "name": "tables",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-454",
+    "source_ids": [
+      "item-454"
+    ],
+    "source_slot_start": 62,
+    "source_slot_end": 62,
+    "source_names": [
+      "chairs"
+    ],
+    "name": "bicycles",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-455",
+    "source_ids": [
+      "item-455",
+      "item-456"
+    ],
+    "source_slot_start": 63,
+    "source_slot_end": 64,
+    "source_names": [
+      "tables",
+      "bicycles"
+    ],
+    "name": "bike parts",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-457",
+    "source_ids": [
+      "item-457",
+      "item-458"
+    ],
+    "source_slot_start": 65,
+    "source_slot_end": 66,
+    "source_names": [
+      "bike",
+      "parts"
+    ],
+    "name": "car wash vouchers",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-459",
+    "source_ids": [
+      "item-459",
+      "item-460"
+    ],
+    "source_slot_start": 67,
+    "source_slot_end": 68,
+    "source_names": [
+      "car",
+      "wash"
+    ],
+    "name": "vehicle detailing packages",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-461",
+    "source_ids": [
+      "item-461",
+      "item-462"
+    ],
+    "source_slot_start": 69,
+    "source_slot_end": 70,
+    "source_names": [
+      "vouchers",
+      "detailing"
+    ],
+    "name": "lawn care bundles",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-463",
+    "source_ids": [
+      "item-463",
+      "item-464"
+    ],
+    "source_slot_start": 71,
+    "source_slot_end": 72,
+    "source_names": [
+      "packages",
+      "lawn"
+    ],
+    "name": "cleaning services",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-465",
+    "source_ids": [
+      "item-465",
+      "item-466"
+    ],
+    "source_slot_start": 73,
+    "source_slot_end": 74,
+    "source_names": [
+      "care",
+      "bundles"
+    ],
+    "name": "moving assistance",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-467",
+    "source_ids": [
+      "item-467",
+      "item-468"
+    ],
+    "source_slot_start": 75,
+    "source_slot_end": 76,
+    "source_names": [
+      "cleaning",
+      "services"
+    ],
+    "name": "tutoring hours",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-469",
+    "source_ids": [
+      "item-469",
+      "item-470"
+    ],
+    "source_slot_start": 77,
+    "source_slot_end": 78,
+    "source_names": [
+      "moving",
+      "help"
+    ],
+    "name": "music lessons",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-471",
+    "source_ids": [
+      "item-471",
+      "item-472"
+    ],
+    "source_slot_start": 79,
+    "source_slot_end": 80,
+    "source_names": [
+      "tutoring",
+      "hours"
+    ],
+    "name": "DJ services",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-473",
+    "source_ids": [
+      "item-473",
+      "item-474"
+    ],
+    "source_slot_start": 81,
+    "source_slot_end": 82,
+    "source_names": [
+      "music",
+      "lessons"
+    ],
+    "name": "photography sessions",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-475",
+    "source_ids": [
+      "item-475",
+      "item-476"
+    ],
+    "source_slot_start": 83,
+    "source_slot_end": 84,
+    "source_names": [
+      "DJ",
+      "set"
+    ],
+    "name": "video editing",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-477",
+    "source_ids": [
+      "item-477",
+      "item-478"
+    ],
+    "source_slot_start": 85,
+    "source_slot_end": 86,
+    "source_names": [
+      "photography",
+      "session"
+    ],
+    "name": "logo design",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-479",
+    "source_ids": [
+      "item-479",
+      "item-480"
+    ],
+    "source_slot_start": 87,
+    "source_slot_end": 88,
+    "source_names": [
+      "video",
+      "edit"
+    ],
+    "name": "social media flyers",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-481",
+    "source_ids": [
+      "item-481",
+      "item-482"
+    ],
+    "source_slot_start": 89,
+    "source_slot_end": 90,
+    "source_names": [
+      "logo",
+      "design"
+    ],
+    "name": "event tickets",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-483",
+    "source_ids": [
+      "item-483",
+      "item-484"
+    ],
+    "source_slot_start": 91,
+    "source_slot_end": 92,
+    "source_names": [
+      "social",
+      "media"
+    ],
+    "name": "raffle prizes",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-485",
+    "source_ids": [
+      "item-485",
+      "item-486"
+    ],
+    "source_slot_start": 93,
+    "source_slot_end": 94,
+    "source_names": [
+      "flyer",
+      "event"
+    ],
+    "name": "vendor booth space",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-487",
+    "source_ids": [
+      "item-487",
+      "item-488"
+    ],
+    "source_slot_start": 95,
+    "source_slot_end": 96,
+    "source_names": [
+      "tickets",
+      "raffle"
+    ],
+    "name": "serving tray rental",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-489",
+    "source_ids": [
+      "item-489",
+      "item-490"
+    ],
+    "source_slot_start": 97,
+    "source_slot_end": 98,
+    "source_names": [
+      "vendor",
+      "booth"
+    ],
+    "name": "canopy rental",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-491",
+    "source_ids": [
+      "item-491",
+      "item-492"
+    ],
+    "source_slot_start": 99,
+    "source_slot_end": 100,
+    "source_names": [
+      "space",
+      "tray"
+    ],
+    "name": "speaker rental",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-493",
+    "source_ids": [
+      "item-493",
+      "item-494"
+    ],
+    "source_slot_start": 101,
+    "source_slot_end": 102,
+    "source_names": [
+      "rental",
+      "canopy"
+    ],
+    "name": "tool storage",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-495",
+    "source_ids": [
+      "item-495",
+      "item-496"
+    ],
+    "source_slot_start": 103,
+    "source_slot_end": 104,
+    "source_names": [
+      "speaker",
+      "tool"
+    ],
+    "name": "parking space",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-497",
+    "source_ids": [
+      "item-497",
+      "item-498"
+    ],
+    "source_slot_start": 105,
+    "source_slot_end": 106,
+    "source_names": [
+      "storage",
+      "parking"
+    ],
+    "name": "laundry service",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-499",
+    "source_ids": [
+      "item-499",
+      "item-500"
+    ],
+    "source_slot_start": 107,
+    "source_slot_end": 108,
+    "source_names": [
+      "laundry",
+      "service"
+    ],
+    "name": "clothing alterations",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-501",
+    "source_ids": [
+      "item-501",
+      "item-502"
+    ],
+    "source_slot_start": 109,
+    "source_slot_end": 110,
+    "source_names": [
+      "alterations",
+      "shoe"
+    ],
+    "name": "shoe repair",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-503",
+    "source_ids": [
+      "item-503",
+      "item-504"
+    ],
+    "source_slot_start": 111,
+    "source_slot_end": 112,
+    "source_names": [
+      "pet",
+      "walking"
+    ],
+    "name": "pet walking",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-505",
+    "source_ids": [
+      "item-505",
+      "item-506"
+    ],
+    "source_slot_start": 113,
+    "source_slot_end": 114,
+    "source_names": [
+      "dog",
+      "sitting"
+    ],
+    "name": "dog sitting",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-507",
+    "source_ids": [
+      "item-507",
+      "item-508"
+    ],
+    "source_slot_start": 115,
+    "source_slot_end": 116,
+    "source_names": [
+      "house",
+      "babysitting"
+    ],
+    "name": "house sitting",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-509",
+    "source_ids": [
+      "item-509"
+    ],
+    "source_slot_start": 117,
+    "source_slot_end": 117,
+    "source_names": [
+      "elder"
+    ],
+    "name": "babysitting",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-510",
+    "source_ids": [
+      "item-510",
+      "item-511"
+    ],
+    "source_slot_start": 118,
+    "source_slot_end": 119,
+    "source_names": [
+      "check-in",
+      "rideshare"
+    ],
+    "name": "elder check-in",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-512",
+    "source_ids": [
+      "item-512",
+      "item-513"
+    ],
+    "source_slot_start": 120,
+    "source_slot_end": 121,
+    "source_names": [
+      "trip",
+      "delivery"
+    ],
+    "name": "rideshare trip",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-514",
+    "source_ids": [
+      "item-514",
+      "item-515"
+    ],
+    "source_slot_start": 122,
+    "source_slot_end": 123,
+    "source_names": [
+      "run",
+      "grocery"
+    ],
+    "name": "delivery run",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-516",
+    "source_ids": [
+      "item-516",
+      "item-517"
+    ],
+    "source_slot_start": 124,
+    "source_slot_end": 125,
+    "source_names": [
+      "pickup",
+      "prescription"
+    ],
+    "name": "grocery pickup",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-518",
+    "source_ids": [
+      "item-518",
+      "item-519"
+    ],
+    "source_slot_start": 126,
+    "source_slot_end": 127,
+    "source_names": [
+      "assembly",
+      "picture"
+    ],
+    "name": "prescription pickup",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-520",
+    "source_ids": [
+      "item-520",
+      "item-521"
+    ],
+    "source_slot_start": 128,
+    "source_slot_end": 129,
+    "source_names": [
+      "hanging",
+      "shelf"
+    ],
+    "name": "furniture assembly",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-522",
+    "source_ids": [
+      "item-522",
+      "item-523"
+    ],
+    "source_slot_start": 130,
+    "source_slot_end": 131,
+    "source_names": [
+      "installation",
+      "faucet"
+    ],
+    "name": "picture hanging",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-524",
+    "source_ids": [
+      "item-524",
+      "item-525"
+    ],
+    "source_slot_start": 132,
+    "source_slot_end": 133,
+    "source_names": [
+      "replacement",
+      "light"
+    ],
+    "name": "shelf installation",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-526",
+    "source_ids": [
+      "item-526",
+      "item-527"
+    ],
+    "source_slot_start": 134,
+    "source_slot_end": 135,
+    "source_names": [
+      "fixture",
+      "swap"
+    ],
+    "name": "faucet replacement",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-528",
+    "source_ids": [
+      "item-528",
+      "item-529"
+    ],
+    "source_slot_start": 136,
+    "source_slot_end": 137,
+    "source_names": [
+      "yard",
+      "cleanup"
+    ],
+    "name": "light fixture replacement",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-530",
+    "source_ids": [
+      "item-530",
+      "item-531"
+    ],
+    "source_slot_start": 138,
+    "source_slot_end": 139,
+    "source_names": [
+      "leaf",
+      "removal"
+    ],
+    "name": "yard cleanup",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-532",
+    "source_ids": [
+      "item-532",
+      "item-533"
+    ],
+    "source_slot_start": 140,
+    "source_slot_end": 141,
+    "source_names": [
+      "snow",
+      "shoveling"
+    ],
+    "name": "leaf removal",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-534",
+    "source_ids": [
+      "item-534",
+      "item-535"
+    ],
+    "source_slot_start": 142,
+    "source_slot_end": 143,
+    "source_names": [
+      "pressure",
+      "washing"
+    ],
+    "name": "snow shoveling",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-536",
+    "source_ids": [
+      "item-536",
+      "item-537"
+    ],
+    "source_slot_start": 144,
+    "source_slot_end": 145,
+    "source_names": [
+      "window",
+      "trash"
+    ],
+    "name": "pressure washing",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-538",
+    "source_ids": [
+      "item-538",
+      "item-539"
+    ],
+    "source_slot_start": 146,
+    "source_slot_end": 147,
+    "source_names": [
+      "hauling",
+      "recycling"
+    ],
+    "name": "window cleaning",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-540",
+    "source_ids": [
+      "item-540",
+      "item-541"
+    ],
+    "source_slot_start": 148,
+    "source_slot_end": 149,
+    "source_names": [
+      "painting",
+      "touch-up"
+    ],
+    "name": "trash hauling",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-542",
+    "source_ids": [
+      "item-542",
+      "item-543"
+    ],
+    "source_slot_start": 150,
+    "source_slot_end": 151,
+    "source_names": [
+      "patch",
+      "repair"
+    ],
+    "name": "recycling pickup",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-544",
+    "source_ids": [
+      "item-544",
+      "item-545"
+    ],
+    "source_slot_start": 152,
+    "source_slot_end": 153,
+    "source_names": [
+      "computer",
+      "setup"
+    ],
+    "name": "painting touch-up",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-546",
+    "source_ids": [
+      "item-546",
+      "item-547"
+    ],
+    "source_slot_start": 154,
+    "source_slot_end": 155,
+    "source_names": [
+      "resume",
+      "review"
+    ],
+    "name": "drywall patch repair",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-548",
+    "source_ids": [
+      "item-548",
+      "item-549"
+    ],
+    "source_slot_start": 156,
+    "source_slot_end": 157,
+    "source_names": [
+      "application",
+      "tax"
+    ],
+    "name": "computer setup",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-550",
+    "source_ids": [
+      "item-550",
+      "item-551"
+    ],
+    "source_slot_start": 158,
+    "source_slot_end": 159,
+    "source_names": [
+      "document",
+      "sorting"
+    ],
+    "name": "resume review",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-552",
+    "source_ids": [
+      "item-552",
+      "item-553"
+    ],
+    "source_slot_start": 160,
+    "source_slot_end": 161,
+    "source_names": [
+      "catering",
+      "serving"
+    ],
+    "name": "job application assistance",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-554",
+    "source_ids": [
+      "item-554",
+      "item-555"
+    ],
+    "source_slot_start": 162,
+    "source_slot_end": 163,
+    "source_names": [
+      "shift",
+      "dishwashing"
+    ],
+    "name": "tax document sorting",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-556",
+    "source_ids": [
+      "item-556",
+      "item-557"
+    ],
+    "source_slot_start": 164,
+    "source_slot_end": 165,
+    "source_names": [
+      "kitchen",
+      "barber"
+    ],
+    "name": "catering service",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-558",
+    "source_ids": [
+      "item-558",
+      "item-559"
+    ],
+    "source_slot_start": 166,
+    "source_slot_end": 167,
+    "source_names": [
+      "appointment",
+      "braid"
+    ],
+    "name": "serving shift",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-560",
+    "source_ids": [
+      "item-560"
+    ],
+    "source_slot_start": 168,
+    "source_slot_end": 168,
+    "source_names": [
+      "nail"
+    ],
+    "name": "dishwashing service",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-561",
+    "source_ids": [
+      "item-561"
+    ],
+    "source_slot_start": 169,
+    "source_slot_end": 169,
+    "source_names": [
+      "interior"
+    ],
+    "name": "kitchen assistance",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-562",
+    "source_ids": [
+      "item-562"
+    ],
+    "source_slot_start": 170,
+    "source_slot_end": 170,
+    "source_names": [
+      "tire"
+    ],
+    "name": "barber appointment",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-563",
+    "source_ids": [
+      "item-563"
+    ],
+    "source_slot_start": 171,
+    "source_slot_end": 171,
+    "source_names": [
+      "air"
+    ],
+    "name": "braid appointment",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-564",
+    "source_ids": [
+      "item-564"
+    ],
+    "source_slot_start": 172,
+    "source_slot_end": 172,
+    "source_names": [
+      "check"
+    ],
+    "name": "nail appointment",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-565",
+    "source_ids": [
+      "item-565",
+      "item-566",
+      "item-567"
+    ],
+    "source_slot_start": 173,
+    "source_slot_end": 175,
+    "source_names": [
+      "jump-start",
+      "assistance",
+      "tune-up"
+    ],
+    "name": "interior tire air check",
+    "source_record_count": 3
+  },
+  {
+    "id": "item-568",
+    "source_ids": [
+      "item-568"
+    ],
+    "source_slot_start": 176,
+    "source_slot_end": 176,
+    "source_names": [
+      "sewing"
+    ],
+    "name": "jump-start assistance",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-569",
+    "source_ids": [
+      "item-569"
+    ],
+    "source_slot_start": 177,
+    "source_slot_end": 177,
+    "source_names": [
+      "hemming"
+    ],
+    "name": "vehicle tune-up",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-570",
+    "source_ids": [
+      "item-570"
+    ],
+    "source_slot_start": 178,
+    "source_slot_end": 178,
+    "source_names": [
+      "poster"
+    ],
+    "name": "sewing service",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-571",
+    "source_ids": [
+      "item-571"
+    ],
+    "source_slot_start": 179,
+    "source_slot_end": 179,
+    "source_names": [
+      "beat"
+    ],
+    "name": "hemming service",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-572",
+    "source_ids": [
+      "item-572"
+    ],
+    "source_slot_start": 180,
+    "source_slot_end": 180,
+    "source_names": [
+      "lease"
+    ],
+    "name": "poster design",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-573",
+    "source_ids": [
+      "item-573",
+      "item-574"
+    ],
+    "source_slot_start": 181,
+    "source_slot_end": 182,
+    "source_names": [
+      "studio",
+      "hour"
+    ],
+    "name": "music beat lease",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-575",
+    "source_ids": [
+      "item-575"
+    ],
+    "source_slot_start": 183,
+    "source_slot_end": 183,
+    "source_names": [
+      "rehearsal"
+    ],
+    "name": "studio hour",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-576",
+    "source_ids": [
+      "item-576"
+    ],
+    "source_slot_start": 184,
+    "source_slot_end": 184,
+    "source_names": [
+      "open"
+    ],
+    "name": "rehearsal session",
+    "source_record_count": 1
+  },
+  {
+    "id": "item-577",
+    "source_ids": [
+      "item-577",
+      "item-578"
+    ],
+    "source_slot_start": 185,
+    "source_slot_end": 186,
+    "source_names": [
+      "mic",
+      "slot"
+    ],
+    "name": "open mic slot",
+    "source_record_count": 2
+  },
+  {
+    "id": "item-579",
+    "source_ids": [
+      "item-579"
+    ],
+    "source_slot_start": 187,
+    "source_slot_end": 187,
+    "source_names": [
+      "table"
+    ],
+    "name": "table rental",
+    "source_record_count": 1
+  }
+]

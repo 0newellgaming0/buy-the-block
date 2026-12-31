@@ -1,0 +1,2859 @@
+[
+  {
+    "id": "complication-001",
+    "source_ids": [
+      "complication-001",
+      "complication-002",
+      "complication-003",
+      "complication-004",
+      "complication-005"
+    ],
+    "source_slot_start": 1,
+    "source_slot_end": 5,
+    "source_names": [
+      "customer",
+      "arrives",
+      "late",
+      "supplies",
+      "are"
+    ],
+    "name": "A customer arrives late, shortening the available handoff window.",
+    "source_record_count": 5,
+    "scenario": "A customer arrives late, shortening the available handoff window.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm the updated arrival time and adjust the schedule.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-006",
+    "source_ids": [
+      "complication-006",
+      "complication-007",
+      "complication-008",
+      "complication-009",
+      "complication-010",
+      "complication-011",
+      "complication-012",
+      "complication-013"
+    ],
+    "source_slot_start": 6,
+    "source_slot_end": 13,
+    "source_names": [
+      "incomplete",
+      "light",
+      "rain",
+      "begins",
+      "heavy",
+      "rain",
+      "begins",
+      "heat"
+    ],
+    "name": "The supplied materials are incomplete, so the planned work cannot begin as listed.",
+    "source_record_count": 8,
+    "scenario": "The supplied materials are incomplete, so the planned work cannot begin as listed.",
+    "context": "hustle assignment",
+    "mitigation": "Check the inventory and obtain the missing supplies before proceeding.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-014",
+    "source_ids": [
+      "complication-014",
+      "complication-015",
+      "complication-016",
+      "complication-017",
+      "complication-018"
+    ],
+    "source_slot_start": 14,
+    "source_slot_end": 18,
+    "source_names": [
+      "reduces",
+      "work",
+      "pace",
+      "a",
+      "tool"
+    ],
+    "name": "Light rain begins while outdoor work is underway.",
+    "source_record_count": 5,
+    "scenario": "Light rain begins while outdoor work is underway.",
+    "context": "hustle assignment",
+    "mitigation": "Protect exposed materials and move delicate work under cover.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-019",
+    "source_ids": [
+      "complication-019",
+      "complication-020",
+      "complication-021",
+      "complication-022",
+      "complication-023",
+      "complication-024"
+    ],
+    "source_slot_start": 19,
+    "source_slot_end": 24,
+    "source_names": [
+      "breaks",
+      "a",
+      "tool",
+      "is",
+      "missing",
+      "the"
+    ],
+    "name": "Heavy rain begins and makes the outdoor work area unsuitable.",
+    "source_record_count": 6,
+    "scenario": "Heavy rain begins and makes the outdoor work area unsuitable.",
+    "context": "hustle assignment",
+    "mitigation": "Pause exposed work and agree on a safe revised time.",
+    "severity": "high"
+  },
+  {
+    "id": "complication-025",
+    "source_ids": [
+      "complication-025",
+      "complication-026",
+      "complication-027",
+      "complication-028",
+      "complication-029"
+    ],
+    "source_slot_start": 25,
+    "source_slot_end": 29,
+    "source_names": [
+      "customer",
+      "changes",
+      "the",
+      "request",
+      "a"
+    ],
+    "name": "High heat slows the work pace and increases fatigue.",
+    "source_record_count": 5,
+    "scenario": "High heat slows the work pace and increases fatigue.",
+    "context": "hustle assignment",
+    "mitigation": "Take a short recovery break and keep water available.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-030",
+    "source_ids": [
+      "complication-030",
+      "complication-031",
+      "complication-032",
+      "complication-033"
+    ],
+    "source_slot_start": 30,
+    "source_slot_end": 33,
+    "source_names": [
+      "second",
+      "customer",
+      "asks",
+      "for"
+    ],
+    "name": "A required tool breaks during the assignment.",
+    "source_record_count": 4,
+    "scenario": "A required tool breaks during the assignment.",
+    "context": "hustle assignment",
+    "mitigation": "Use an approved backup tool or arrange a replacement.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-034",
+    "source_ids": [
+      "complication-034",
+      "complication-035",
+      "complication-036",
+      "complication-037",
+      "complication-038"
+    ],
+    "source_slot_start": 34,
+    "source_slot_end": 38,
+    "source_names": [
+      "help",
+      "a",
+      "neighbor",
+      "offers",
+      "assistance"
+    ],
+    "name": "A required tool is missing from the supply kit.",
+    "source_record_count": 5,
+    "scenario": "A required tool is missing from the supply kit.",
+    "context": "hustle assignment",
+    "mitigation": "Check the kit inventory and source a suitable replacement.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-039",
+    "source_ids": [
+      "complication-039",
+      "complication-040",
+      "complication-041",
+      "complication-042",
+      "complication-043"
+    ],
+    "source_slot_start": 39,
+    "source_slot_end": 43,
+    "source_names": [
+      "a",
+      "repeat",
+      "customer",
+      "adds",
+      "a"
+    ],
+    "name": "The customer changes the original request after work begins.",
+    "source_record_count": 5,
+    "scenario": "The customer changes the original request after work begins.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm the revised scope and agree on any price or timing change.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-044",
+    "source_ids": [
+      "complication-044",
+      "complication-045",
+      "complication-046",
+      "complication-047",
+      "complication-048",
+      "complication-049",
+      "complication-050"
+    ],
+    "source_slot_start": 44,
+    "source_slot_end": 50,
+    "source_names": [
+      "tip",
+      "a",
+      "payment",
+      "is",
+      "delayed",
+      "a",
+      "payment"
+    ],
+    "name": "A second customer asks for help while the current job is underway.",
+    "source_record_count": 7,
+    "scenario": "A second customer asks for help while the current job is underway.",
+    "context": "hustle assignment",
+    "mitigation": "Finish or safely pause the current task before accepting more work.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-051",
+    "source_ids": [
+      "complication-051",
+      "complication-052",
+      "complication-053",
+      "complication-054",
+      "complication-055"
+    ],
+    "source_slot_start": 51,
+    "source_slot_end": 55,
+    "source_names": [
+      "method",
+      "fails",
+      "the",
+      "location",
+      "is"
+    ],
+    "name": "A neighbor offers assistance that could shorten the assignment.",
+    "source_record_count": 5,
+    "scenario": "A neighbor offers assistance that could shorten the assignment.",
+    "context": "hustle assignment",
+    "mitigation": "Agree on a clear role and confirm the handoff responsibilities.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-056",
+    "source_ids": [
+      "complication-056",
+      "complication-057",
+      "complication-058",
+      "complication-059",
+      "complication-060",
+      "complication-061"
+    ],
+    "source_slot_start": 56,
+    "source_slot_end": 61,
+    "source_names": [
+      "busy",
+      "parking",
+      "is",
+      "unavailable",
+      "transit",
+      "is"
+    ],
+    "name": "A repeat customer adds an unexpected tip for good service.",
+    "source_record_count": 6,
+    "scenario": "A repeat customer adds an unexpected tip for good service.",
+    "context": "hustle assignment",
+    "mitigation": "Record the tip separately from the agreed payment.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-062",
+    "source_ids": [
+      "complication-062",
+      "complication-063",
+      "complication-064"
+    ],
+    "source_slot_start": 62,
+    "source_slot_end": 64,
+    "source_names": [
+      "delayed",
+      "a",
+      "delivery"
+    ],
+    "name": "The expected payment is delayed.",
+    "source_record_count": 3,
+    "scenario": "The expected payment is delayed.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm the payment status and document the revised arrangement.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-065",
+    "source_ids": [
+      "complication-065",
+      "complication-066",
+      "complication-067",
+      "complication-068"
+    ],
+    "source_slot_start": 65,
+    "source_slot_end": 68,
+    "source_names": [
+      "address",
+      "is",
+      "unclear",
+      "the"
+    ],
+    "name": "The selected payment method fails at checkout.",
+    "source_record_count": 4,
+    "scenario": "The selected payment method fails at checkout.",
+    "context": "hustle assignment",
+    "mitigation": "Offer an approved alternative and verify payment before closing the job.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-069",
+    "source_ids": [
+      "complication-069",
+      "complication-070",
+      "complication-071",
+      "complication-072"
+    ],
+    "source_slot_start": 69,
+    "source_slot_end": 72,
+    "source_names": [
+      "item",
+      "is",
+      "out",
+      "of"
+    ],
+    "name": "The work location is busier than expected.",
+    "source_record_count": 4,
+    "scenario": "The work location is busier than expected.",
+    "context": "hustle assignment",
+    "mitigation": "Allow extra space and coordinate a safe work window.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-073",
+    "source_ids": [
+      "complication-073",
+      "complication-074",
+      "complication-075",
+      "complication-076"
+    ],
+    "source_slot_start": 73,
+    "source_slot_end": 76,
+    "source_names": [
+      "stock",
+      "the",
+      "item",
+      "is"
+    ],
+    "name": "Parking is unavailable near the destination.",
+    "source_record_count": 4,
+    "scenario": "Parking is unavailable near the destination.",
+    "context": "hustle assignment",
+    "mitigation": "Use an approved nearby parking area and update the arrival estimate.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-077",
+    "source_ids": [
+      "complication-077",
+      "complication-078",
+      "complication-079",
+      "complication-080",
+      "complication-081"
+    ],
+    "source_slot_start": 77,
+    "source_slot_end": 81,
+    "source_names": [
+      "damaged",
+      "the",
+      "order",
+      "quantity",
+      "changes"
+    ],
+    "name": "Public transit is delayed and affects the planned arrival.",
+    "source_record_count": 5,
+    "scenario": "Public transit is delayed and affects the planned arrival.",
+    "context": "hustle assignment",
+    "mitigation": "Notify the requester and agree on a revised handoff time.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-082",
+    "source_ids": [
+      "complication-082",
+      "complication-083",
+      "complication-084",
+      "complication-085"
+    ],
+    "source_slot_start": 82,
+    "source_slot_end": 85,
+    "source_names": [
+      "a",
+      "helper",
+      "cancels",
+      "a"
+    ],
+    "name": "The delivery address is unclear or incomplete.",
+    "source_record_count": 4,
+    "scenario": "The delivery address is unclear or incomplete.",
+    "context": "hustle assignment",
+    "mitigation": "Contact the requester and verify the destination before travelling.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-086",
+    "source_ids": [
+      "complication-086",
+      "complication-087",
+      "complication-088",
+      "complication-089"
+    ],
+    "source_slot_start": 86,
+    "source_slot_end": 89,
+    "source_names": [
+      "helper",
+      "arrives",
+      "early",
+      "the"
+    ],
+    "name": "The requested item is out of stock.",
+    "source_record_count": 4,
+    "scenario": "The requested item is out of stock.",
+    "context": "hustle assignment",
+    "mitigation": "Offer an available substitute or confirm a revised fulfillment date.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-090",
+    "source_ids": [
+      "complication-090",
+      "complication-091",
+      "complication-092",
+      "complication-093"
+    ],
+    "source_slot_start": 90,
+    "source_slot_end": 93,
+    "source_names": [
+      "job",
+      "takes",
+      "less",
+      "time"
+    ],
+    "name": "The requested item is damaged before handoff.",
+    "source_record_count": 4,
+    "scenario": "The requested item is damaged before handoff.",
+    "context": "hustle assignment",
+    "mitigation": "Document the condition and arrange a suitable replacement.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-094",
+    "source_ids": [
+      "complication-094",
+      "complication-095",
+      "complication-096",
+      "complication-097"
+    ],
+    "source_slot_start": 94,
+    "source_slot_end": 97,
+    "source_names": [
+      "than",
+      "expected",
+      "the",
+      "job"
+    ],
+    "name": "The customer changes the order quantity.",
+    "source_record_count": 4,
+    "scenario": "The customer changes the order quantity.",
+    "context": "hustle assignment",
+    "mitigation": "Recheck stock and confirm the updated total before proceeding.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-098",
+    "source_ids": [
+      "complication-098",
+      "complication-099",
+      "complication-100",
+      "complication-101",
+      "complication-102"
+    ],
+    "source_slot_start": 98,
+    "source_slot_end": 102,
+    "source_names": [
+      "takes",
+      "longer",
+      "than",
+      "expected",
+      "the"
+    ],
+    "name": "A scheduled helper cancels shortly before the start.",
+    "source_record_count": 5,
+    "scenario": "A scheduled helper cancels shortly before the start.",
+    "context": "hustle assignment",
+    "mitigation": "Reassign the work or revise the schedule to fit the available team.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-103",
+    "source_ids": [
+      "complication-103",
+      "complication-104",
+      "complication-105",
+      "complication-106"
+    ],
+    "source_slot_start": 103,
+    "source_slot_end": 106,
+    "source_names": [
+      "customer",
+      "is",
+      "dissatisfied",
+      "the"
+    ],
+    "name": "A helper arrives earlier than expected.",
+    "source_record_count": 4,
+    "scenario": "A helper arrives earlier than expected.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm the work plan and make sure the area is ready.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-107",
+    "source_ids": [
+      "complication-107",
+      "complication-108",
+      "complication-109",
+      "complication-110"
+    ],
+    "source_slot_start": 107,
+    "source_slot_end": 110,
+    "source_names": [
+      "customer",
+      "is",
+      "pleased",
+      "a"
+    ],
+    "name": "The job takes less time than expected.",
+    "source_record_count": 4,
+    "scenario": "The job takes less time than expected.",
+    "context": "hustle assignment",
+    "mitigation": "Complete the quality check and confirm whether the customer wants any remaining work.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-111",
+    "source_ids": [
+      "complication-111",
+      "complication-112",
+      "complication-113",
+      "complication-114"
+    ],
+    "source_slot_start": 111,
+    "source_slot_end": 114,
+    "source_names": [
+      "nearby",
+      "event",
+      "increases",
+      "demand"
+    ],
+    "name": "The job takes longer than expected.",
+    "source_record_count": 4,
+    "scenario": "The job takes longer than expected.",
+    "context": "hustle assignment",
+    "mitigation": "Explain the delay and confirm any change to the agreed completion time.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-115",
+    "source_ids": [
+      "complication-115",
+      "complication-116",
+      "complication-117",
+      "complication-118",
+      "complication-119"
+    ],
+    "source_slot_start": 115,
+    "source_slot_end": 119,
+    "source_names": [
+      "a",
+      "nearby",
+      "event",
+      "blocks",
+      "access"
+    ],
+    "name": "The customer is dissatisfied with part of the result.",
+    "source_record_count": 5,
+    "scenario": "The customer is dissatisfied with part of the result.",
+    "context": "hustle assignment",
+    "mitigation": "Ask what needs correction and agree on a reasonable remedy.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-120",
+    "source_ids": [
+      "complication-120",
+      "complication-121",
+      "complication-122",
+      "complication-123",
+      "complication-124"
+    ],
+    "source_slot_start": 120,
+    "source_slot_end": 124,
+    "source_names": [
+      "a",
+      "resident",
+      "shares",
+      "a",
+      "useful"
+    ],
+    "name": "The customer is pleased and asks about future bookings.",
+    "source_record_count": 5,
+    "scenario": "The customer is pleased and asks about future bookings.",
+    "context": "hustle assignment",
+    "mitigation": "Record the follow-up request and offer an available appointment.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-125",
+    "source_ids": [
+      "complication-125",
+      "complication-126",
+      "complication-127",
+      "complication-128",
+      "complication-129"
+    ],
+    "source_slot_start": 125,
+    "source_slot_end": 129,
+    "source_names": [
+      "lead",
+      "a",
+      "resident",
+      "disputes",
+      "the"
+    ],
+    "name": "A nearby event increases demand for the service.",
+    "source_record_count": 5,
+    "scenario": "A nearby event increases demand for the service.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm capacity before accepting additional requests.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-130",
+    "source_ids": [
+      "complication-130",
+      "complication-131",
+      "complication-132",
+      "complication-133",
+      "complication-134",
+      "complication-135"
+    ],
+    "source_slot_start": 130,
+    "source_slot_end": 135,
+    "source_names": [
+      "price",
+      "a",
+      "property",
+      "manager",
+      "requests",
+      "proof"
+    ],
+    "name": "A nearby event blocks access to the usual work area.",
+    "source_record_count": 6,
+    "scenario": "A nearby event blocks access to the usual work area.",
+    "context": "hustle assignment",
+    "mitigation": "Use an approved alternate route or reschedule the affected work.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-136",
+    "source_ids": [
+      "complication-136",
+      "complication-137",
+      "complication-138",
+      "complication-139"
+    ],
+    "source_slot_start": 136,
+    "source_slot_end": 139,
+    "source_names": [
+      "of",
+      "work",
+      "a",
+      "permit"
+    ],
+    "name": "A resident shares a useful customer lead.",
+    "source_record_count": 4,
+    "scenario": "A resident shares a useful customer lead.",
+    "context": "hustle assignment",
+    "mitigation": "Thank the resident and confirm permission before contacting the lead.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-140",
+    "source_ids": [
+      "complication-140",
+      "complication-141",
+      "complication-142",
+      "complication-143"
+    ],
+    "source_slot_start": 140,
+    "source_slot_end": 143,
+    "source_names": [
+      "is",
+      "required",
+      "the",
+      "task"
+    ],
+    "name": "A resident disputes the proposed price.",
+    "source_record_count": 4,
+    "scenario": "A resident disputes the proposed price.",
+    "context": "hustle assignment",
+    "mitigation": "Review the agreed scope and explain the estimate clearly.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-144",
+    "source_ids": [
+      "complication-144",
+      "complication-145",
+      "complication-146",
+      "complication-147",
+      "complication-148",
+      "complication-149"
+    ],
+    "source_slot_start": 144,
+    "source_slot_end": 149,
+    "source_names": [
+      "needs",
+      "owner",
+      "approval",
+      "a",
+      "safety",
+      "check"
+    ],
+    "name": "A property manager requests proof that the work was completed.",
+    "source_record_count": 6,
+    "scenario": "A property manager requests proof that the work was completed.",
+    "context": "hustle assignment",
+    "mitigation": "Provide the completion note and any requested photos or receipts.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-150",
+    "source_ids": [
+      "complication-150",
+      "complication-151",
+      "complication-152",
+      "complication-153",
+      "complication-154",
+      "complication-155"
+    ],
+    "source_slot_start": 150,
+    "source_slot_end": 155,
+    "source_names": [
+      "pauses",
+      "work",
+      "a",
+      "minor",
+      "injury",
+      "requires"
+    ],
+    "name": "A permit is required before the planned activity can proceed.",
+    "source_record_count": 6,
+    "scenario": "A permit is required before the planned activity can proceed.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm the authorization and postpone work until it is valid.",
+    "severity": "high"
+  },
+  {
+    "id": "complication-156",
+    "source_ids": [
+      "complication-156",
+      "complication-157",
+      "complication-158",
+      "complication-159",
+      "complication-160"
+    ],
+    "source_slot_start": 156,
+    "source_slot_end": 160,
+    "source_names": [
+      "a",
+      "break",
+      "the",
+      "player",
+      "feels"
+    ],
+    "name": "The task requires approval from the property owner.",
+    "source_record_count": 5,
+    "scenario": "The task requires approval from the property owner.",
+    "context": "hustle assignment",
+    "mitigation": "Obtain approval before entering or changing the property.",
+    "severity": "high"
+  },
+  {
+    "id": "complication-161",
+    "source_ids": [
+      "complication-161",
+      "complication-162",
+      "complication-163",
+      "complication-164"
+    ],
+    "source_slot_start": 161,
+    "source_slot_end": 164,
+    "source_names": [
+      "tired",
+      "the",
+      "player",
+      "needs"
+    ],
+    "name": "A safety check pauses the work.",
+    "source_record_count": 4,
+    "scenario": "A safety check pauses the work.",
+    "context": "hustle assignment",
+    "mitigation": "Resolve the identified concern before restarting.",
+    "severity": "high"
+  },
+  {
+    "id": "complication-165",
+    "source_ids": [
+      "complication-165",
+      "complication-166",
+      "complication-167",
+      "complication-168",
+      "complication-169",
+      "complication-170"
+    ],
+    "source_slot_start": 165,
+    "source_slot_end": 170,
+    "source_names": [
+      "food",
+      "a",
+      "phone",
+      "battery",
+      "runs",
+      "low"
+    ],
+    "name": "A minor injury requires the worker to take a break.",
+    "source_record_count": 6,
+    "scenario": "A minor injury requires the worker to take a break.",
+    "context": "hustle assignment",
+    "mitigation": "Stop the task, address the injury appropriately and resume only when safe.",
+    "severity": "high"
+  },
+  {
+    "id": "complication-171",
+    "source_ids": [
+      "complication-171",
+      "complication-172",
+      "complication-173",
+      "complication-174",
+      "complication-175"
+    ],
+    "source_slot_start": 171,
+    "source_slot_end": 175,
+    "source_names": [
+      "the",
+      "weather",
+      "clears",
+      "a",
+      "customer"
+    ],
+    "name": "The player feels unusually tired during the assignment.",
+    "source_record_count": 5,
+    "scenario": "The player feels unusually tired during the assignment.",
+    "context": "hustle assignment",
+    "mitigation": "Take a recovery break and avoid rushing the remaining work.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-176",
+    "source_ids": [
+      "complication-176",
+      "complication-177",
+      "complication-178",
+      "complication-179"
+    ],
+    "source_slot_start": 176,
+    "source_slot_end": 179,
+    "source_names": [
+      "refers",
+      "a",
+      "friend",
+      "a"
+    ],
+    "name": "The player needs food before continuing.",
+    "source_record_count": 4,
+    "scenario": "The player needs food before continuing.",
+    "context": "hustle assignment",
+    "mitigation": "Pause for a meal break and update the expected finish time.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-180",
+    "source_ids": [
+      "complication-180",
+      "complication-181",
+      "complication-182",
+      "complication-183",
+      "complication-184"
+    ],
+    "source_slot_start": 180,
+    "source_slot_end": 184,
+    "source_names": [
+      "competitor",
+      "offers",
+      "a",
+      "lower",
+      "price"
+    ],
+    "name": "The phone battery is running low before the handoff.",
+    "source_record_count": 5,
+    "scenario": "The phone battery is running low before the handoff.",
+    "context": "hustle assignment",
+    "mitigation": "Conserve power and arrange an alternate way to contact the requester.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-185",
+    "source_ids": [
+      "complication-185",
+      "complication-186",
+      "complication-187",
+      "complication-188"
+    ],
+    "source_slot_start": 185,
+    "source_slot_end": 188,
+    "source_names": [
+      "a",
+      "supplier",
+      "offers",
+      "a"
+    ],
+    "name": "The weather clears earlier than forecast.",
+    "source_record_count": 4,
+    "scenario": "The weather clears earlier than forecast.",
+    "context": "hustle assignment",
+    "mitigation": "Recheck the work area before resuming outdoor tasks.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-189",
+    "source_ids": [
+      "complication-189",
+      "complication-190",
+      "complication-191",
+      "complication-192",
+      "complication-193",
+      "complication-194"
+    ],
+    "source_slot_start": 189,
+    "source_slot_end": 194,
+    "source_names": [
+      "discount",
+      "a",
+      "supplier",
+      "raises",
+      "prices",
+      "the"
+    ],
+    "name": "A customer refers a friend who wants the same service.",
+    "source_record_count": 6,
+    "scenario": "A customer refers a friend who wants the same service.",
+    "context": "hustle assignment",
+    "mitigation": "Record the referral and confirm the new customer’s scope separately.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-195",
+    "source_ids": [
+      "complication-195",
+      "complication-196",
+      "complication-197",
+      "complication-198",
+      "complication-199"
+    ],
+    "source_slot_start": 195,
+    "source_slot_end": 199,
+    "source_names": [
+      "customer",
+      "requests",
+      "an",
+      "invoice",
+      "the"
+    ],
+    "name": "A competitor offers the customer a lower price.",
+    "source_record_count": 5,
+    "scenario": "A competitor offers the customer a lower price.",
+    "context": "hustle assignment",
+    "mitigation": "Review the value and scope of the offer without making an unsustainable promise.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-200",
+    "source_ids": [
+      "complication-200",
+      "complication-201",
+      "complication-202",
+      "complication-203",
+      "complication-204"
+    ],
+    "source_slot_start": 200,
+    "source_slot_end": 204,
+    "source_names": [
+      "customer",
+      "requests",
+      "a",
+      "receipt",
+      "a"
+    ],
+    "name": "A supplier offers a discount on the required materials.",
+    "source_record_count": 5,
+    "scenario": "A supplier offers a discount on the required materials.",
+    "context": "hustle assignment",
+    "mitigation": "Verify the final price and keep the purchase receipt.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-205",
+    "source_ids": [
+      "complication-205",
+      "complication-206",
+      "complication-207",
+      "complication-208",
+      "complication-209"
+    ],
+    "source_slot_start": 205,
+    "source_slot_end": 209,
+    "source_names": [
+      "cash",
+      "shortage",
+      "requires",
+      "renegotiation",
+      "a"
+    ],
+    "name": "A supplier raises prices before the order is placed.",
+    "source_record_count": 5,
+    "scenario": "A supplier raises prices before the order is placed.",
+    "context": "hustle assignment",
+    "mitigation": "Recalculate the cost and confirm whether the customer accepts the change.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-210",
+    "source_ids": [
+      "complication-210",
+      "complication-211",
+      "complication-212",
+      "complication-213"
+    ],
+    "source_slot_start": 210,
+    "source_slot_end": 213,
+    "source_names": [
+      "lost",
+      "item",
+      "is",
+      "found"
+    ],
+    "name": "The customer requests an invoice before payment.",
+    "source_record_count": 4,
+    "scenario": "The customer requests an invoice before payment.",
+    "context": "hustle assignment",
+    "mitigation": "Prepare an accurate invoice with the agreed scope and total.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-214",
+    "source_ids": [
+      "complication-214",
+      "complication-215",
+      "complication-216",
+      "complication-217",
+      "complication-218"
+    ],
+    "source_slot_start": 214,
+    "source_slot_end": 218,
+    "source_names": [
+      "a",
+      "rumor",
+      "causes",
+      "confusion",
+      "a"
+    ],
+    "name": "The customer requests a receipt for the transaction.",
+    "source_record_count": 5,
+    "scenario": "The customer requests a receipt for the transaction.",
+    "context": "hustle assignment",
+    "mitigation": "Issue a receipt and record the payment in the ledger.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-219",
+    "source_ids": [
+      "complication-219",
+      "complication-220",
+      "complication-221",
+      "complication-222",
+      "complication-223",
+      "complication-224"
+    ],
+    "source_slot_start": 219,
+    "source_slot_end": 224,
+    "source_names": [
+      "community",
+      "group",
+      "offers",
+      "support",
+      "a",
+      "resident"
+    ],
+    "name": "A cash shortage requires the parties to renegotiate the scope.",
+    "source_record_count": 6,
+    "scenario": "A cash shortage requires the parties to renegotiate the scope.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm a revised agreement before spending or purchasing supplies.",
+    "severity": "high"
+  },
+  {
+    "id": "complication-225",
+    "source_ids": [
+      "complication-225",
+      "complication-226",
+      "complication-227",
+      "complication-228",
+      "complication-229",
+      "complication-230"
+    ],
+    "source_slot_start": 225,
+    "source_slot_end": 230,
+    "source_names": [
+      "requests",
+      "privacy",
+      "a",
+      "family",
+      "obligation",
+      "interrupts"
+    ],
+    "name": "A previously missing item is found in the work area.",
+    "source_record_count": 6,
+    "scenario": "A previously missing item is found in the work area.",
+    "context": "hustle assignment",
+    "mitigation": "Check ownership and condition before returning it to the inventory.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-231",
+    "source_ids": [
+      "complication-231",
+      "complication-232",
+      "complication-233",
+      "complication-234"
+    ],
+    "source_slot_start": 231,
+    "source_slot_end": 234,
+    "source_names": [
+      "a",
+      "business",
+      "calls",
+      "back"
+    ],
+    "name": "A rumor causes confusion about the assignment.",
+    "source_record_count": 4,
+    "scenario": "A rumor causes confusion about the assignment.",
+    "context": "hustle assignment",
+    "mitigation": "Clarify the facts with the requester and avoid sharing unverified details.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-235",
+    "source_ids": [
+      "complication-235",
+      "complication-236",
+      "complication-237",
+      "complication-238",
+      "complication-239"
+    ],
+    "source_slot_start": 235,
+    "source_slot_end": 239,
+    "source_names": [
+      "a",
+      "vehicle",
+      "is",
+      "unavailable",
+      "a"
+    ],
+    "name": "A community group offers support for the assignment.",
+    "source_record_count": 5,
+    "scenario": "A community group offers support for the assignment.",
+    "context": "hustle assignment",
+    "mitigation": "Agree on a specific contribution and record who is responsible.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-240",
+    "source_ids": [
+      "complication-240",
+      "complication-241",
+      "complication-242",
+      "complication-243",
+      "complication-244",
+      "complication-245"
+    ],
+    "source_slot_start": 240,
+    "source_slot_end": 245,
+    "source_names": [
+      "route",
+      "is",
+      "blocked",
+      "a",
+      "bus",
+      "arrives"
+    ],
+    "name": "A resident requests privacy while the work is taking place.",
+    "source_record_count": 6,
+    "scenario": "A resident requests privacy while the work is taking place.",
+    "context": "hustle assignment",
+    "mitigation": "Respect the request and keep personal details out of public updates.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-246",
+    "source_ids": [
+      "complication-246",
+      "complication-247",
+      "complication-248",
+      "complication-249",
+      "complication-250"
+    ],
+    "source_slot_start": 246,
+    "source_slot_end": 250,
+    "source_names": [
+      "early",
+      "a",
+      "bus",
+      "is",
+      "missed"
+    ],
+    "name": "A family obligation interrupts the planned work period.",
+    "source_record_count": 5,
+    "scenario": "A family obligation interrupts the planned work period.",
+    "context": "hustle assignment",
+    "mitigation": "Notify the requester and arrange a realistic continuation time.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-251",
+    "source_ids": [
+      "complication-251",
+      "complication-252",
+      "complication-253",
+      "complication-254",
+      "complication-255"
+    ],
+    "source_slot_start": 251,
+    "source_slot_end": 255,
+    "source_names": [
+      "inventory",
+      "spoils",
+      "a",
+      "cooler",
+      "loses"
+    ],
+    "name": "A business calls back with a follow-up request.",
+    "source_record_count": 5,
+    "scenario": "A business calls back with a follow-up request.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm the new scope and schedule it separately from the current job.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-256",
+    "source_ids": [
+      "complication-256",
+      "complication-257",
+      "complication-258"
+    ],
+    "source_slot_start": 256,
+    "source_slot_end": 258,
+    "source_names": [
+      "power",
+      "a",
+      "venue"
+    ],
+    "name": "The assigned vehicle is unavailable.",
+    "source_record_count": 3,
+    "scenario": "The assigned vehicle is unavailable.",
+    "context": "hustle assignment",
+    "mitigation": "Arrange another suitable transport option or revise the schedule.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-259",
+    "source_ids": [
+      "complication-259",
+      "complication-260",
+      "complication-261"
+    ],
+    "source_slot_start": 259,
+    "source_slot_end": 261,
+    "source_names": [
+      "changes",
+      "its",
+      "schedule"
+    ],
+    "name": "The planned route is blocked.",
+    "source_record_count": 3,
+    "scenario": "The planned route is blocked.",
+    "context": "hustle assignment",
+    "mitigation": "Choose a safe alternate route and notify the requester of any delay.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-262",
+    "source_ids": [
+      "complication-262",
+      "complication-263",
+      "complication-264",
+      "complication-265"
+    ],
+    "source_slot_start": 262,
+    "source_slot_end": 265,
+    "source_names": [
+      "a",
+      "sound",
+      "system",
+      "fails"
+    ],
+    "name": "A bus arrives earlier than expected.",
+    "source_record_count": 4,
+    "scenario": "A bus arrives earlier than expected.",
+    "context": "hustle assignment",
+    "mitigation": "Check the route information and make sure the correct service is boarded.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-266",
+    "source_ids": [
+      "complication-266",
+      "complication-267",
+      "complication-268"
+    ],
+    "source_slot_start": 266,
+    "source_slot_end": 268,
+    "source_names": [
+      "a",
+      "volunteer",
+      "is"
+    ],
+    "name": "The planned bus is missed.",
+    "source_record_count": 3,
+    "scenario": "The planned bus is missed.",
+    "context": "hustle assignment",
+    "mitigation": "Check the next departure and update the arrival estimate.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-269",
+    "source_ids": [
+      "complication-269",
+      "complication-270",
+      "complication-271",
+      "complication-272",
+      "complication-273"
+    ],
+    "source_slot_start": 269,
+    "source_slot_end": 273,
+    "source_names": [
+      "absent",
+      "a",
+      "venue",
+      "offers",
+      "extra"
+    ],
+    "name": "Some inventory spoils before it can be used.",
+    "source_record_count": 5,
+    "scenario": "Some inventory spoils before it can be used.",
+    "context": "hustle assignment",
+    "mitigation": "Remove unusable stock and update the inventory count.",
+    "severity": "high"
+  },
+  {
+    "id": "complication-274",
+    "source_ids": [
+      "complication-274",
+      "complication-275",
+      "complication-276",
+      "complication-277",
+      "complication-278",
+      "complication-279"
+    ],
+    "source_slot_start": 274,
+    "source_slot_end": 279,
+    "source_names": [
+      "time",
+      "a",
+      "landlord",
+      "requests",
+      "cleanup",
+      "a"
+    ],
+    "name": "The cooler loses power and the stored items warm up.",
+    "source_record_count": 6,
+    "scenario": "The cooler loses power and the stored items warm up.",
+    "context": "hustle assignment",
+    "mitigation": "Check product safety and replace anything that cannot be used.",
+    "severity": "high"
+  },
+  {
+    "id": "complication-280",
+    "source_ids": [
+      "complication-280",
+      "complication-281",
+      "complication-282",
+      "complication-283",
+      "complication-284",
+      "complication-285"
+    ],
+    "source_slot_start": 280,
+    "source_slot_end": 285,
+    "source_names": [
+      "tenant",
+      "reports",
+      "a",
+      "maintenance",
+      "issue",
+      "a"
+    ],
+    "name": "The venue changes its schedule after the assignment is booked.",
+    "source_record_count": 6,
+    "scenario": "The venue changes its schedule after the assignment is booked.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm the new time and update the setup plan.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-286",
+    "source_ids": [
+      "complication-286",
+      "complication-287",
+      "complication-288",
+      "complication-289"
+    ],
+    "source_slot_start": 286,
+    "source_slot_end": 289,
+    "source_names": [
+      "neighbor",
+      "complains",
+      "about",
+      "noise"
+    ],
+    "name": "The sound system fails during event preparation.",
+    "source_record_count": 4,
+    "scenario": "The sound system fails during event preparation.",
+    "context": "hustle assignment",
+    "mitigation": "Check the connections and arrange a backup system if needed.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-290",
+    "source_ids": [
+      "complication-290",
+      "complication-291",
+      "complication-292"
+    ],
+    "source_slot_start": 290,
+    "source_slot_end": 292,
+    "source_names": [
+      "a",
+      "customer",
+      "requests"
+    ],
+    "name": "A scheduled volunteer is absent.",
+    "source_record_count": 3,
+    "scenario": "A scheduled volunteer is absent.",
+    "context": "hustle assignment",
+    "mitigation": "Redistribute the remaining tasks among available helpers.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-293",
+    "source_ids": [
+      "complication-293",
+      "complication-294",
+      "complication-295",
+      "complication-296",
+      "complication-297"
+    ],
+    "source_slot_start": 293,
+    "source_slot_end": 297,
+    "source_names": [
+      "a",
+      "refund",
+      "the",
+      "work",
+      "passes"
+    ],
+    "name": "The venue offers additional time for setup or service.",
+    "source_record_count": 5,
+    "scenario": "The venue offers additional time for setup or service.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm the revised access window and use only the approved time.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-298",
+    "source_ids": [
+      "complication-298",
+      "complication-299",
+      "complication-300",
+      "complication-301",
+      "complication-302",
+      "complication-303"
+    ],
+    "source_slot_start": 298,
+    "source_slot_end": 303,
+    "source_names": [
+      "inspection",
+      "the",
+      "work",
+      "needs",
+      "rework",
+      "the"
+    ],
+    "name": "A landlord requests cleanup before the property can be shown.",
+    "source_record_count": 6,
+    "scenario": "A landlord requests cleanup before the property can be shown.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm the requested areas and document the completed cleanup.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-304",
+    "source_ids": [
+      "complication-304",
+      "complication-305",
+      "complication-306",
+      "complication-307",
+      "complication-308"
+    ],
+    "source_slot_start": 304,
+    "source_slot_end": 308,
+    "source_names": [
+      "job",
+      "is",
+      "canceled",
+      "before",
+      "start"
+    ],
+    "name": "A tenant reports a maintenance issue during the visit.",
+    "source_record_count": 5,
+    "scenario": "A tenant reports a maintenance issue during the visit.",
+    "context": "hustle assignment",
+    "mitigation": "Record the issue and refer it to the authorized property contact.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-309",
+    "source_ids": [
+      "complication-309",
+      "complication-310",
+      "complication-311",
+      "complication-312",
+      "complication-313"
+    ],
+    "source_slot_start": 309,
+    "source_slot_end": 313,
+    "source_names": [
+      "the",
+      "job",
+      "is",
+      "canceled",
+      "after"
+    ],
+    "name": "A neighbor complains about noise from the work area.",
+    "source_record_count": 5,
+    "scenario": "A neighbor complains about noise from the work area.",
+    "context": "hustle assignment",
+    "mitigation": "Reduce noise and agree on suitable working hours.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-314",
+    "source_ids": [
+      "complication-314",
+      "complication-315",
+      "complication-316"
+    ],
+    "source_slot_start": 314,
+    "source_slot_end": 316,
+    "source_names": [
+      "start",
+      "an",
+      "unexpected"
+    ],
+    "name": "A customer requests a refund.",
+    "source_record_count": 3,
+    "scenario": "A customer requests a refund.",
+    "context": "hustle assignment",
+    "mitigation": "Review the agreed service and payment record before resolving the request.",
+    "severity": "high"
+  },
+  {
+    "id": "complication-317",
+    "source_ids": [
+      "complication-317",
+      "complication-318",
+      "complication-319"
+    ],
+    "source_slot_start": 317,
+    "source_slot_end": 319,
+    "source_names": [
+      "fee",
+      "appears",
+      "a"
+    ],
+    "name": "The completed work passes inspection.",
+    "source_record_count": 3,
+    "scenario": "The completed work passes inspection.",
+    "context": "hustle assignment",
+    "mitigation": "Record the approval and notify the requester.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-320",
+    "source_ids": [
+      "complication-320",
+      "complication-321",
+      "complication-322",
+      "complication-323",
+      "complication-324",
+      "complication-325"
+    ],
+    "source_slot_start": 320,
+    "source_slot_end": 325,
+    "source_names": [
+      "small",
+      "bonus",
+      "is",
+      "offered",
+      "a",
+      "donation"
+    ],
+    "name": "The work requires a correction before it can be accepted.",
+    "source_record_count": 6,
+    "scenario": "The work requires a correction before it can be accepted.",
+    "context": "hustle assignment",
+    "mitigation": "Review the inspection notes and complete the agreed rework.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-326",
+    "source_ids": [
+      "complication-326",
+      "complication-327",
+      "complication-328",
+      "complication-329"
+    ],
+    "source_slot_start": 326,
+    "source_slot_end": 329,
+    "source_names": [
+      "is",
+      "offered",
+      "a",
+      "partner"
+    ],
+    "name": "The job is canceled before work starts.",
+    "source_record_count": 4,
+    "scenario": "The job is canceled before work starts.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm the cancellation and settle any approved preparation costs.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-330",
+    "source_ids": [
+      "complication-330",
+      "complication-331",
+      "complication-332",
+      "complication-333",
+      "complication-334"
+    ],
+    "source_slot_start": 330,
+    "source_slot_end": 334,
+    "source_names": [
+      "requests",
+      "a",
+      "split",
+      "payment",
+      "a"
+    ],
+    "name": "The job is canceled after work has started.",
+    "source_record_count": 5,
+    "scenario": "The job is canceled after work has started.",
+    "context": "hustle assignment",
+    "mitigation": "Stop safely, document completed work and confirm the remaining payment terms.",
+    "severity": "high"
+  },
+  {
+    "id": "complication-335",
+    "source_ids": [
+      "complication-335",
+      "complication-336",
+      "complication-337",
+      "complication-338"
+    ],
+    "source_slot_start": 335,
+    "source_slot_end": 338,
+    "source_names": [
+      "customer",
+      "pays",
+      "in",
+      "cash"
+    ],
+    "name": "An unexpected fee appears during the transaction.",
+    "source_record_count": 4,
+    "scenario": "An unexpected fee appears during the transaction.",
+    "context": "hustle assignment",
+    "mitigation": "Verify the fee and obtain approval before paying it.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-339",
+    "source_ids": [
+      "complication-339",
+      "complication-340",
+      "complication-341",
+      "complication-342",
+      "complication-343",
+      "complication-344"
+    ],
+    "source_slot_start": 339,
+    "source_slot_end": 344,
+    "source_names": [
+      "a",
+      "customer",
+      "asks",
+      "to",
+      "pay",
+      "later"
+    ],
+    "name": "A small bonus is offered for completing the work early.",
+    "source_record_count": 6,
+    "scenario": "A small bonus is offered for completing the work early.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm the bonus terms and record it separately from the base payment.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-345",
+    "source_ids": [
+      "complication-345",
+      "complication-346",
+      "complication-347",
+      "complication-348",
+      "complication-349",
+      "complication-350",
+      "complication-351"
+    ],
+    "source_slot_start": 345,
+    "source_slot_end": 351,
+    "source_names": [
+      "the",
+      "customer",
+      "asks",
+      "for",
+      "a",
+      "discount",
+      "the"
+    ],
+    "name": "A donation is offered to support the community portion of the work.",
+    "source_record_count": 7,
+    "scenario": "A donation is offered to support the community portion of the work.",
+    "context": "hustle assignment",
+    "mitigation": "Record the donation and use it only for the agreed purpose.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-352",
+    "source_ids": [
+      "complication-352",
+      "complication-353",
+      "complication-354",
+      "complication-355",
+      "complication-356"
+    ],
+    "source_slot_start": 352,
+    "source_slot_end": 356,
+    "source_names": [
+      "customer",
+      "increases",
+      "the",
+      "order",
+      "a"
+    ],
+    "name": "A partner requests that the payment be split.",
+    "source_record_count": 5,
+    "scenario": "A partner requests that the payment be split.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm each party’s share and record the arrangement.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-357",
+    "source_ids": [
+      "complication-357",
+      "complication-358",
+      "complication-359"
+    ],
+    "source_slot_start": 357,
+    "source_slot_end": 359,
+    "source_names": [
+      "family",
+      "member",
+      "lends"
+    ],
+    "name": "The customer pays in cash.",
+    "source_record_count": 3,
+    "scenario": "The customer pays in cash.",
+    "context": "hustle assignment",
+    "mitigation": "Count the payment and issue a receipt.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-360",
+    "source_ids": [
+      "complication-360",
+      "complication-361",
+      "complication-362",
+      "complication-363",
+      "complication-364"
+    ],
+    "source_slot_start": 360,
+    "source_slot_end": 364,
+    "source_names": [
+      "equipment",
+      "a",
+      "family",
+      "member",
+      "needs"
+    ],
+    "name": "The customer asks to pay at a later date.",
+    "source_record_count": 5,
+    "scenario": "The customer asks to pay at a later date.",
+    "context": "hustle assignment",
+    "mitigation": "Agree on a clear due date and record the outstanding balance.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-365",
+    "source_ids": [
+      "complication-365",
+      "complication-366",
+      "complication-367",
+      "complication-368",
+      "complication-369",
+      "complication-370"
+    ],
+    "source_slot_start": 365,
+    "source_slot_end": 370,
+    "source_names": [
+      "help",
+      "a",
+      "community",
+      "meeting",
+      "runs",
+      "late"
+    ],
+    "name": "The customer asks for a discount after the work is agreed.",
+    "source_record_count": 6,
+    "scenario": "The customer asks for a discount after the work is agreed.",
+    "context": "hustle assignment",
+    "mitigation": "Review the scope and decide whether a revised price is sustainable.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-371",
+    "source_ids": [
+      "complication-371",
+      "complication-372",
+      "complication-373",
+      "complication-374",
+      "complication-375"
+    ],
+    "source_slot_start": 371,
+    "source_slot_end": 375,
+    "source_names": [
+      "a",
+      "power",
+      "outage",
+      "pauses",
+      "work"
+    ],
+    "name": "The customer increases the order after preparation has begun.",
+    "source_record_count": 5,
+    "scenario": "The customer increases the order after preparation has begun.",
+    "context": "hustle assignment",
+    "mitigation": "Check available stock and confirm the revised total and timing.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-376",
+    "source_ids": [
+      "complication-376",
+      "complication-377",
+      "complication-378",
+      "complication-379",
+      "complication-380"
+    ],
+    "source_slot_start": 376,
+    "source_slot_end": 380,
+    "source_names": [
+      "a",
+      "water",
+      "supply",
+      "is",
+      "unavailable"
+    ],
+    "name": "A family member lends equipment for the assignment.",
+    "source_record_count": 5,
+    "scenario": "A family member lends equipment for the assignment.",
+    "context": "hustle assignment",
+    "mitigation": "Check the equipment condition and agree on its return.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-381",
+    "source_ids": [
+      "complication-381",
+      "complication-382",
+      "complication-383",
+      "complication-384",
+      "complication-385",
+      "complication-386"
+    ],
+    "source_slot_start": 381,
+    "source_slot_end": 386,
+    "source_names": [
+      "a",
+      "nearby",
+      "shop",
+      "closes",
+      "early",
+      "a"
+    ],
+    "name": "A family member needs help during the scheduled work period.",
+    "source_record_count": 6,
+    "scenario": "A family member needs help during the scheduled work period.",
+    "context": "hustle assignment",
+    "mitigation": "Pause and agree on a realistic schedule before committing further time.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-387",
+    "source_ids": [
+      "complication-387",
+      "complication-388",
+      "complication-389",
+      "complication-390"
+    ],
+    "source_slot_start": 387,
+    "source_slot_end": 390,
+    "source_names": [
+      "nearby",
+      "shop",
+      "extends",
+      "hours"
+    ],
+    "name": "A community meeting runs later than planned.",
+    "source_record_count": 4,
+    "scenario": "A community meeting runs later than planned.",
+    "context": "hustle assignment",
+    "mitigation": "Update the organizer and adjust the remaining schedule.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-391",
+    "source_ids": [
+      "complication-391",
+      "complication-392",
+      "complication-393",
+      "complication-394"
+    ],
+    "source_slot_start": 391,
+    "source_slot_end": 394,
+    "source_names": [
+      "a",
+      "public",
+      "space",
+      "is"
+    ],
+    "name": "A power outage pauses the work.",
+    "source_record_count": 4,
+    "scenario": "A power outage pauses the work.",
+    "context": "hustle assignment",
+    "mitigation": "Protect equipment and wait until the area is safe to continue.",
+    "severity": "high"
+  },
+  {
+    "id": "complication-395",
+    "source_ids": [
+      "complication-395",
+      "complication-396",
+      "complication-397",
+      "complication-398",
+      "complication-399"
+    ],
+    "source_slot_start": 395,
+    "source_slot_end": 399,
+    "source_names": [
+      "reserved",
+      "a",
+      "location",
+      "is",
+      "double-booked"
+    ],
+    "name": "The water supply is unavailable at the work location.",
+    "source_record_count": 5,
+    "scenario": "The water supply is unavailable at the work location.",
+    "context": "hustle assignment",
+    "mitigation": "Arrange an approved alternative or postpone tasks that require water.",
+    "severity": "high"
+  },
+  {
+    "id": "complication-400",
+    "source_ids": [
+      "complication-400",
+      "complication-401",
+      "complication-402",
+      "complication-403"
+    ],
+    "source_slot_start": 400,
+    "source_slot_end": 403,
+    "source_names": [
+      "an",
+      "event",
+      "gains",
+      "extra"
+    ],
+    "name": "A nearby shop closes earlier than expected.",
+    "source_record_count": 4,
+    "scenario": "A nearby shop closes earlier than expected.",
+    "context": "hustle assignment",
+    "mitigation": "Find an alternate supplier or update the customer about the delay.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-404",
+    "source_ids": [
+      "complication-404",
+      "complication-405",
+      "complication-406",
+      "complication-407"
+    ],
+    "source_slot_start": 404,
+    "source_slot_end": 407,
+    "source_names": [
+      "attendees",
+      "an",
+      "event",
+      "has"
+    ],
+    "name": "A nearby shop extends its hours.",
+    "source_record_count": 4,
+    "scenario": "A nearby shop extends its hours.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm stock and opening details before changing the supply plan.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-408",
+    "source_ids": [
+      "complication-408",
+      "complication-409",
+      "complication-410",
+      "complication-411",
+      "complication-412"
+    ],
+    "source_slot_start": 408,
+    "source_slot_end": 412,
+    "source_names": [
+      "low",
+      "attendance",
+      "a",
+      "delivery",
+      "is"
+    ],
+    "name": "A public space has been reserved by another group.",
+    "source_record_count": 5,
+    "scenario": "A public space has been reserved by another group.",
+    "context": "hustle assignment",
+    "mitigation": "Verify the reservation and arrange an authorized alternate location.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-413",
+    "source_ids": [
+      "complication-413",
+      "complication-414",
+      "complication-415"
+    ],
+    "source_slot_start": 413,
+    "source_slot_end": 415,
+    "source_names": [
+      "returned",
+      "an",
+      "item"
+    ],
+    "name": "The work location is double-booked.",
+    "source_record_count": 3,
+    "scenario": "The work location is double-booked.",
+    "context": "hustle assignment",
+    "mitigation": "Contact the parties involved and confirm an available time or place.",
+    "severity": "high"
+  },
+  {
+    "id": "complication-416",
+    "source_ids": [
+      "complication-416",
+      "complication-417",
+      "complication-418",
+      "complication-419"
+    ],
+    "source_slot_start": 416,
+    "source_slot_end": 419,
+    "source_names": [
+      "is",
+      "miscounted",
+      "a",
+      "cash"
+    ],
+    "name": "An event gains more attendees than expected.",
+    "source_record_count": 4,
+    "scenario": "An event gains more attendees than expected.",
+    "context": "hustle assignment",
+    "mitigation": "Check supplies and capacity before accepting additional work.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-420",
+    "source_ids": [
+      "complication-420",
+      "complication-421",
+      "complication-422",
+      "complication-423"
+    ],
+    "source_slot_start": 420,
+    "source_slot_end": 423,
+    "source_names": [
+      "box",
+      "is",
+      "short",
+      "a"
+    ],
+    "name": "An event has lower attendance than expected.",
+    "source_record_count": 4,
+    "scenario": "An event has lower attendance than expected.",
+    "context": "hustle assignment",
+    "mitigation": "Adjust quantities carefully and avoid unnecessary purchases.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-424",
+    "source_ids": [
+      "complication-424",
+      "complication-425",
+      "complication-426",
+      "complication-427"
+    ],
+    "source_slot_start": 424,
+    "source_slot_end": 427,
+    "source_names": [
+      "cash",
+      "box",
+      "has",
+      "extra"
+    ],
+    "name": "A delivery is returned to the sender.",
+    "source_record_count": 4,
+    "scenario": "A delivery is returned to the sender.",
+    "context": "hustle assignment",
+    "mitigation": "Check the address and contact the requester before attempting another handoff.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-428",
+    "source_ids": [
+      "complication-428",
+      "complication-429",
+      "complication-430",
+      "complication-431"
+    ],
+    "source_slot_start": 428,
+    "source_slot_end": 431,
+    "source_names": [
+      "change",
+      "a",
+      "receipt",
+      "is"
+    ],
+    "name": "An item is miscounted during preparation.",
+    "source_record_count": 4,
+    "scenario": "An item is miscounted during preparation.",
+    "context": "hustle assignment",
+    "mitigation": "Recount the stock and correct the order record.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-432",
+    "source_ids": [
+      "complication-432",
+      "complication-433",
+      "complication-434",
+      "complication-435",
+      "complication-436",
+      "complication-437"
+    ],
+    "source_slot_start": 432,
+    "source_slot_end": 437,
+    "source_names": [
+      "missing",
+      "a",
+      "record",
+      "needs",
+      "correction",
+      "a"
+    ],
+    "name": "The cash box is short at the end of the shift.",
+    "source_record_count": 6,
+    "scenario": "The cash box is short at the end of the shift.",
+    "context": "hustle assignment",
+    "mitigation": "Reconcile receipts and transactions before closing the ledger.",
+    "severity": "high"
+  },
+  {
+    "id": "complication-438",
+    "source_ids": [
+      "complication-438",
+      "complication-439",
+      "complication-440",
+      "complication-441",
+      "complication-442"
+    ],
+    "source_slot_start": 438,
+    "source_slot_end": 442,
+    "source_names": [
+      "customer",
+      "leaves",
+      "a",
+      "positive",
+      "review"
+    ],
+    "name": "The cash box contains more change than expected.",
+    "source_record_count": 5,
+    "scenario": "The cash box contains more change than expected.",
+    "context": "hustle assignment",
+    "mitigation": "Recount the float and record the discrepancy.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-443",
+    "source_ids": [
+      "complication-443",
+      "complication-444",
+      "complication-445",
+      "complication-446",
+      "complication-447"
+    ],
+    "source_slot_start": 443,
+    "source_slot_end": 447,
+    "source_names": [
+      "a",
+      "customer",
+      "posts",
+      "a",
+      "complaint"
+    ],
+    "name": "A receipt is missing from the transaction records.",
+    "source_record_count": 5,
+    "scenario": "A receipt is missing from the transaction records.",
+    "context": "hustle assignment",
+    "mitigation": "Reconstruct the record from verified payment details and note the missing receipt.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-448",
+    "source_ids": [
+      "complication-448",
+      "complication-449",
+      "complication-450"
+    ],
+    "source_slot_start": 448,
+    "source_slot_end": 450,
+    "source_names": [
+      "a",
+      "new",
+      "opportunity"
+    ],
+    "name": "A work record needs correction.",
+    "source_record_count": 3,
+    "scenario": "A work record needs correction.",
+    "context": "hustle assignment",
+    "mitigation": "Check the original details and update the record with an audit note.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-451",
+    "source_ids": [
+      "complication-451",
+      "complication-452",
+      "complication-453",
+      "complication-454"
+    ],
+    "source_slot_start": 451,
+    "source_slot_end": 454,
+    "source_names": [
+      "appears",
+      "a",
+      "rival",
+      "offers"
+    ],
+    "name": "A customer leaves a positive review.",
+    "source_record_count": 4,
+    "scenario": "A customer leaves a positive review.",
+    "context": "hustle assignment",
+    "mitigation": "Thank the customer and record the feedback.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-455",
+    "source_ids": [
+      "complication-455",
+      "complication-456",
+      "complication-457",
+      "complication-458",
+      "complication-459"
+    ],
+    "source_slot_start": 455,
+    "source_slot_end": 459,
+    "source_names": [
+      "collaboration",
+      "a",
+      "resident",
+      "asks",
+      "for"
+    ],
+    "name": "A customer posts a complaint about the service.",
+    "source_record_count": 5,
+    "scenario": "A customer posts a complaint about the service.",
+    "context": "hustle assignment",
+    "mitigation": "Review the issue and respond with a clear, factual resolution.",
+    "severity": "high"
+  },
+  {
+    "id": "complication-460",
+    "source_ids": [
+      "complication-460",
+      "complication-461",
+      "complication-462",
+      "complication-463",
+      "complication-464",
+      "complication-465"
+    ],
+    "source_slot_start": 460,
+    "source_slot_end": 465,
+    "source_names": [
+      "a",
+      "quote",
+      "a",
+      "customer",
+      "asks",
+      "for"
+    ],
+    "name": "A new opportunity appears while the current job is active.",
+    "source_record_count": 6,
+    "scenario": "A new opportunity appears while the current job is active.",
+    "context": "hustle assignment",
+    "mitigation": "Record the lead and finish the current commitment before accepting it.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-466",
+    "source_ids": [
+      "complication-466",
+      "complication-467",
+      "complication-468",
+      "complication-469",
+      "complication-470"
+    ],
+    "source_slot_start": 466,
+    "source_slot_end": 470,
+    "source_names": [
+      "recurring",
+      "service",
+      "a",
+      "job",
+      "becomes"
+    ],
+    "name": "A rival offers to collaborate on the assignment.",
+    "source_record_count": 5,
+    "scenario": "A rival offers to collaborate on the assignment.",
+    "context": "hustle assignment",
+    "mitigation": "Agree on responsibilities and payment before sharing the work.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-471",
+    "source_ids": [
+      "complication-471",
+      "complication-472",
+      "complication-473",
+      "complication-474",
+      "complication-475"
+    ],
+    "source_slot_start": 471,
+    "source_slot_end": 475,
+    "source_names": [
+      "a",
+      "two-person",
+      "task",
+      "a",
+      "job"
+    ],
+    "name": "A resident asks for a quote for additional work.",
+    "source_record_count": 5,
+    "scenario": "A resident asks for a quote for additional work.",
+    "context": "hustle assignment",
+    "mitigation": "Inspect the requested scope and provide a separate estimate.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-476",
+    "source_ids": [
+      "complication-476",
+      "complication-477",
+      "complication-478",
+      "complication-479"
+    ],
+    "source_slot_start": 476,
+    "source_slot_end": 479,
+    "source_names": [
+      "can",
+      "be",
+      "split",
+      "into"
+    ],
+    "name": "A customer asks about recurring service.",
+    "source_record_count": 4,
+    "scenario": "A customer asks about recurring service.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm the frequency and terms before scheduling repeat visits.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-480",
+    "source_ids": [
+      "complication-480",
+      "complication-481",
+      "complication-482",
+      "complication-483"
+    ],
+    "source_slot_start": 480,
+    "source_slot_end": 483,
+    "source_names": [
+      "stages",
+      "a",
+      "job",
+      "requires"
+    ],
+    "name": "The job becomes a two-person task.",
+    "source_record_count": 4,
+    "scenario": "The job becomes a two-person task.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm the second worker’s role and revise the work plan.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-484",
+    "source_ids": [
+      "complication-484",
+      "complication-485",
+      "complication-486",
+      "complication-487",
+      "complication-488"
+    ],
+    "source_slot_start": 484,
+    "source_slot_end": 488,
+    "source_names": [
+      "a",
+      "specialist",
+      "a",
+      "specialist",
+      "is"
+    ],
+    "name": "The job can be split into separate stages.",
+    "source_record_count": 5,
+    "scenario": "The job can be split into separate stages.",
+    "context": "hustle assignment",
+    "mitigation": "Agree on stage boundaries and confirm when each part will be reviewed.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-489",
+    "source_ids": [
+      "complication-489",
+      "complication-490",
+      "complication-491"
+    ],
+    "source_slot_start": 489,
+    "source_slot_end": 491,
+    "source_names": [
+      "available",
+      "a",
+      "specialist"
+    ],
+    "name": "The job requires a specialist.",
+    "source_record_count": 3,
+    "scenario": "The job requires a specialist.",
+    "context": "hustle assignment",
+    "mitigation": "Pause the specialist portion until a qualified person is available.",
+    "severity": "high"
+  },
+  {
+    "id": "complication-492",
+    "source_ids": [
+      "complication-492",
+      "complication-493",
+      "complication-494"
+    ],
+    "source_slot_start": 492,
+    "source_slot_end": 494,
+    "source_names": [
+      "is",
+      "unavailable",
+      "a"
+    ],
+    "name": "A suitable specialist becomes available.",
+    "source_record_count": 3,
+    "scenario": "A suitable specialist becomes available.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm the specialist’s scope and schedule before proceeding.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-495",
+    "source_ids": [
+      "complication-495",
+      "complication-496",
+      "complication-497"
+    ],
+    "source_slot_start": 495,
+    "source_slot_end": 497,
+    "source_names": [
+      "safety",
+      "boundary",
+      "is"
+    ],
+    "name": "The required specialist is unavailable.",
+    "source_record_count": 3,
+    "scenario": "The required specialist is unavailable.",
+    "context": "hustle assignment",
+    "mitigation": "Reschedule the specialist work or agree on an approved alternative.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-498",
+    "source_ids": [
+      "complication-498",
+      "complication-499",
+      "complication-500",
+      "complication-501",
+      "complication-502"
+    ],
+    "source_slot_start": 498,
+    "source_slot_end": 502,
+    "source_names": [
+      "unclear",
+      "a",
+      "manager",
+      "requests",
+      "a"
+    ],
+    "name": "A safety boundary is unclear at the work site.",
+    "source_record_count": 5,
+    "scenario": "A safety boundary is unclear at the work site.",
+    "context": "hustle assignment",
+    "mitigation": "Clarify the restricted area with the authorized contact before entering.",
+    "severity": "high"
+  },
+  {
+    "id": "complication-503",
+    "source_ids": [
+      "complication-503",
+      "complication-504",
+      "complication-505",
+      "complication-506",
+      "complication-507",
+      "complication-508"
+    ],
+    "source_slot_start": 503,
+    "source_slot_end": 508,
+    "source_names": [
+      "status",
+      "update",
+      "a",
+      "resident",
+      "offers",
+      "a"
+    ],
+    "name": "A manager requests a status update before the job is finished.",
+    "source_record_count": 6,
+    "scenario": "A manager requests a status update before the job is finished.",
+    "context": "hustle assignment",
+    "mitigation": "Provide a concise progress report and a realistic completion estimate.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-509",
+    "source_ids": [
+      "complication-509",
+      "complication-510",
+      "complication-511",
+      "complication-512",
+      "complication-513"
+    ],
+    "source_slot_start": 509,
+    "source_slot_end": 513,
+    "source_names": [
+      "meal",
+      "a",
+      "resident",
+      "offers",
+      "a"
+    ],
+    "name": "A resident offers a meal during the work period.",
+    "source_record_count": 5,
+    "scenario": "A resident offers a meal during the work period.",
+    "context": "hustle assignment",
+    "mitigation": "Accept only if appropriate and update the planned break time.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-514",
+    "source_ids": [
+      "complication-514",
+      "complication-515",
+      "complication-516",
+      "complication-517",
+      "complication-518"
+    ],
+    "source_slot_start": 514,
+    "source_slot_end": 518,
+    "source_names": [
+      "ride",
+      "a",
+      "resident",
+      "offers",
+      "storage"
+    ],
+    "name": "A resident offers a ride to the next location.",
+    "source_record_count": 5,
+    "scenario": "A resident offers a ride to the next location.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm the destination and use the ride only if it is safe and appropriate.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-519",
+    "source_ids": [
+      "complication-519",
+      "complication-520",
+      "complication-521",
+      "complication-522",
+      "complication-523"
+    ],
+    "source_slot_start": 519,
+    "source_slot_end": 523,
+    "source_names": [
+      "a",
+      "resident",
+      "offers",
+      "a",
+      "referral"
+    ],
+    "name": "A resident offers temporary storage for the supplies.",
+    "source_record_count": 5,
+    "scenario": "A resident offers temporary storage for the supplies.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm permission and keep the stored items secure and inventoried.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-524",
+    "source_ids": [
+      "complication-524",
+      "complication-525",
+      "complication-526",
+      "complication-527",
+      "complication-528"
+    ],
+    "source_slot_start": 524,
+    "source_slot_end": 528,
+    "source_names": [
+      "a",
+      "local",
+      "group",
+      "offers",
+      "a"
+    ],
+    "name": "A resident offers a referral to another customer.",
+    "source_record_count": 5,
+    "scenario": "A resident offers a referral to another customer.",
+    "context": "hustle assignment",
+    "mitigation": "Record the referral and request permission before making contact.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-529",
+    "source_ids": [
+      "complication-529",
+      "complication-530",
+      "complication-531",
+      "complication-532",
+      "complication-533",
+      "complication-534"
+    ],
+    "source_slot_start": 529,
+    "source_slot_end": 534,
+    "source_names": [
+      "small",
+      "grant",
+      "a",
+      "neighborhood",
+      "event",
+      "needs"
+    ],
+    "name": "A local group offers a small grant for the community project.",
+    "source_record_count": 6,
+    "scenario": "A local group offers a small grant for the community project.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm the grant terms and document the approved use.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-535",
+    "source_ids": [
+      "complication-535",
+      "complication-536",
+      "complication-537",
+      "complication-538"
+    ],
+    "source_slot_start": 535,
+    "source_slot_end": 538,
+    "source_names": [
+      "cleanup",
+      "a",
+      "public",
+      "notice"
+    ],
+    "name": "A neighborhood event needs additional cleanup.",
+    "source_record_count": 4,
+    "scenario": "A neighborhood event needs additional cleanup.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm the area and available supplies before expanding the assignment.",
+    "severity": "moderate"
+  },
+  {
+    "id": "complication-539",
+    "source_ids": [
+      "complication-539",
+      "complication-540",
+      "complication-541",
+      "complication-542",
+      "complication-543"
+    ],
+    "source_slot_start": 539,
+    "source_slot_end": 543,
+    "source_names": [
+      "needs",
+      "updating",
+      "a",
+      "community",
+      "garden"
+    ],
+    "name": "A public notice needs updating before the event.",
+    "source_record_count": 5,
+    "scenario": "A public notice needs updating before the event.",
+    "context": "hustle assignment",
+    "mitigation": "Verify the current details and replace the outdated notice.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-544",
+    "source_ids": [
+      "complication-544",
+      "complication-545",
+      "complication-546"
+    ],
+    "source_slot_start": 544,
+    "source_slot_end": 546,
+    "source_names": [
+      "needs",
+      "watering",
+      "a"
+    ],
+    "name": "A community garden needs watering.",
+    "source_record_count": 3,
+    "scenario": "A community garden needs watering.",
+    "context": "hustle assignment",
+    "mitigation": "Confirm access and water the agreed garden areas.",
+    "severity": "low"
+  },
+  {
+    "id": "complication-547",
+    "source_ids": [
+      "complication-547",
+      "complication-548",
+      "complication-549",
+      "complication-550",
+      "complication-551"
+    ],
+    "source_slot_start": 547,
+    "source_slot_end": 551,
+    "source_names": [
+      "storefront",
+      "needs",
+      "a",
+      "quick",
+      "restock"
+    ],
+    "name": "A storefront needs a quick restock before opening.",
+    "source_record_count": 5,
+    "scenario": "A storefront needs a quick restock before opening.",
+    "context": "hustle assignment",
+    "mitigation": "Check the stock list and replenish only the approved items.",
+    "severity": "moderate"
+  }
+]

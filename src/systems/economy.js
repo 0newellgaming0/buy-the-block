@@ -1,0 +1,13 @@
+import {characterMultiplier} from './character-bonuses.js';
+import {ECONOMY_BALANCE} from '../content/catalogs/balance.js';
+import {money} from '../core/constants.js';
+import {scaleIncome,scaleCost} from './difficulty.js';
+import {recordMilestoneProgress} from './milestones.js';
+export function totalFunds(s){return s.player.cash+s.player.bank}
+export function canAfford(s,amount){if(s.settings?.cheats?.infiniteMoney)return true;if(!Number.isFinite(amount)||amount<0)return false;return totalFunds(s)>=scaleCost(s,amount)}
+export function record(s,label,amount,kind='expense'){s.ledger.unshift({at:Date.now(),label,amount,kind});s.ledger=s.ledger.slice(0,ECONOMY_BALANCE.ledgerLimit)}
+export function spend(s,amount,label){if(!Number.isFinite(amount)||amount<0)throw new Error('Invalid transaction amount.');if(s.settings?.cheats?.infiniteMoney){record(s,label,0);return true}const adjusted=scaleCost(s,amount);if(totalFunds(s)<adjusted)throw new Error(`You need ${money(adjusted)} for this. You have ${money(totalFunds(s))}.`);const cash=Math.min(s.player.cash,adjusted);s.player.cash-=cash;s.player.bank-=adjusted-cash;record(s,label,-adjusted);return true}
+export function earn(s,amount,label){if(!Number.isFinite(amount)||amount<0)throw new Error('Invalid income amount.');const classMultiplier=s.player.characterClassChosen?characterMultiplier(s,'income'):1;const paid=scaleIncome(s,amount*classMultiplier);s.player.cash+=paid;record(s,label,paid,'income');recordMilestoneProgress(s,'cashEarned',paid);return paid}
+export function transfer(s,direction,amount=ECONOMY_BALANCE.defaultTransfer){if(!Number.isFinite(amount)||amount<=0)throw new Error('Transfer amount must be greater than zero.');if(direction==='deposit'){if(s.player.cash<amount)throw new Error('Not enough cash to deposit.');s.player.cash-=amount;s.player.bank+=amount;record(s,'Deposit to bank',-amount,'transfer')}else if(direction==='withdraw'){if(s.player.bank<amount)throw new Error('Not enough bank balance.');s.player.bank-=amount;s.player.cash+=amount;record(s,'Withdrawal from bank',amount,'transfer')}else throw new Error('Unknown transfer.');return `Transferred ${money(amount)} ${direction==='deposit'?'to your bank':'to your wallet'}.`}
+export function netWorth(s){return totalFunds(s)+s.assets.reduce((n,a)=>n+(a.value||0),0)+(s.business?.value||0)+(s.vehicles?.owned||[]).reduce((n,v)=>n+(v.value||0),0)}
+export function charge(s,amount,label){amount=scaleCost(s,amount);const paid=Math.min(totalFunds(s),amount);const cash=Math.min(s.player.cash,paid);s.player.cash-=cash;s.player.bank-=paid-cash;record(s,label,-paid);return amount-paid}

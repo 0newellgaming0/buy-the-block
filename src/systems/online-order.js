@@ -1,0 +1,12 @@
+import {spend} from './economy.js';
+import {clamp,money} from '../core/constants.js';
+import {activeHomeBuffs} from './property.js';
+export const ONLINE_MENU=[
+ {id:'corner-combo',name:'Corner combo',image:'/assets/catalog/deli-sandwich.webp',price:14,hunger:22,health:1,description:'A sandwich, side and a drink.'},
+ {id:'late-night-wrap',name:'Late-night chicken wrap',icon:'🌯',price:10,hunger:18,health:0,description:'A quick grilled chicken wrap for a light meal.'},
+ {id:'fresh-bowl',name:'Fresh market bowl',image:'/assets/catalog/chicken-rice-bowl.webp',price:16,hunger:28,health:2,description:'A balanced bowl with grains, vegetables and protein.'},
+ {id:'chicken-plate',name:'Chicken dinner plate',image:'/assets/catalog/soul-food-plate.webp',price:19,hunger:36,health:3,description:'A hot chicken dinner with two sides.'},
+ {id:'soul-food-plate',name:'Home-style dinner plate',image:'/assets/catalog/family-meal.webp',price:22,hunger:40,health:3,description:'A hearty home-style dinner with a main and sides.'},
+ {id:'family-tray',name:'Family meal tray',image:'/assets/catalog/meal-pack.webp',price:34,hunger:55,health:4,description:'A generous meal tray with enough food for a full hunger refill.'}
+];
+export function orderOnline(s,id){const item=ONLINE_MENU.find(x=>x.id===id);if(!item)throw new Error('Menu item not found.');const fee=4;const vouchers=s.missions?.rewardRecords?.discounts||[];const voucher=vouchers.find(x=>!x.used);const discountPercent=voucher?Math.max(0,Math.min(50,Number(voucher.percent)||0)):0;const discountAmount=Math.floor(item.price*discountPercent/100);const subtotal=item.price-discountAmount;const total=subtotal+fee;spend(s,total,`Online order: ${item.name}${voucher?` (${discountPercent}% mission voucher)`:''}`);if(voucher){voucher.used=true;voucher.usedAt=Date.now();}s.player.hunger=clamp(s.player.hunger+item.hunger+(activeHomeBuffs(s).hunger||0));s.player.health=clamp(s.player.health+item.health,0,s.player.maxHealth||100);s.flags.firstMeal=true;s.orders.history.unshift({at:Date.now(),item:item.name,total,subtotal,deliveryFee:fee,discountPercent,discountAmount,voucherId:voucher?.id||null});s.orders.history=s.orders.history.slice(0,20);s.events.unshift({at:Date.now(),text:`You ordered ${item.name} online. Delivery arrived.${voucher?` A ${discountPercent}% mission voucher saved ${money(discountAmount)}.`:''}`});return `${item.name} delivered. ${voucher?`${discountPercent}% voucher saved ${money(discountAmount)}. `:''}Total ${money(total)}.`}

@@ -1,0 +1,2897 @@
+[
+  {
+    "id": "item-001",
+    "name": "car wash",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-002",
+    "name": "interior car cleaning",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-003",
+    "name": "full car detail",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-004",
+    "name": "lawn cut",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-005",
+    "name": "yard cleanup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-006",
+    "name": "leaf removal",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-007",
+    "name": "snow shoveling",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-008",
+    "name": "pressure washing",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-009",
+    "name": "window cleaning",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-010",
+    "name": "porch cleaning",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-011",
+    "name": "gutter cleaning",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-012",
+    "name": "trash haul",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-013",
+    "name": "recycling pickup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-014",
+    "name": "moving help",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-015",
+    "name": "furniture assembly",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-016",
+    "name": "shelf installation",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-017",
+    "name": "picture hanging",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-018",
+    "name": "minor home repair",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-019",
+    "name": "paint touch-up",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-020",
+    "name": "bike repair",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-021",
+    "name": "flat tire repair",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-022",
+    "name": "jump-start service",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-023",
+    "name": "basic car check",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-024",
+    "name": "pet walking",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-025",
+    "name": "pet sitting",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-026",
+    "name": "house sitting",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-027",
+    "name": "babysitting hour",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-028",
+    "name": "elder check-in",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-029",
+    "name": "grocery run",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-030",
+    "name": "meal delivery",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-031",
+    "name": "food tray",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-032",
+    "name": "lunch plate",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-033",
+    "name": "barbecue plate",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-034",
+    "name": "breakfast sandwich",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-035",
+    "name": "baked goods box",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-036",
+    "name": "cupcake dozen",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-037",
+    "name": "cookie box",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-038",
+    "name": "lemonade jug",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-039",
+    "name": "iced tea jug",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-040",
+    "name": "snack bundle",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-041",
+    "name": "fruit cup batch",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-042",
+    "name": "meal prep order",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-043",
+    "name": "catering setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-044",
+    "name": "dishwashing help",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-045",
+    "name": "event cleanup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-046",
+    "name": "event setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-047",
+    "name": "chair setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-048",
+    "name": "table setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-049",
+    "name": "party decoration",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-050",
+    "name": "balloon arrangement",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-051",
+    "name": "DJ set",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-052",
+    "name": "music performance",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-053",
+    "name": "beat production",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-054",
+    "name": "recording session",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-055",
+    "name": "vocal recording",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-056",
+    "name": "mixing session",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-057",
+    "name": "photo session",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-058",
+    "name": "event photography",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-059",
+    "name": "short video shoot",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-060",
+    "name": "video edit",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-061",
+    "name": "flyer design",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-062",
+    "name": "logo design",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-063",
+    "name": "menu design",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-064",
+    "name": "social media post package",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-065",
+    "name": "product photography",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-066",
+    "name": "resume formatting",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-067",
+    "name": "tutoring session",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-068",
+    "name": "music lesson",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-069",
+    "name": "dance lesson",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-070",
+    "name": "computer setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-071",
+    "name": "phone setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-072",
+    "name": "printer setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-073",
+    "name": "document scanning",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-074",
+    "name": "application assistance",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-075",
+    "name": "errand bundle",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-076",
+    "name": "delivery route",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-077",
+    "name": "package delivery",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-078",
+    "name": "supply pickup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-079",
+    "name": "market booth shift",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-080",
+    "name": "vendor table setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-081",
+    "name": "pop-up sales shift",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-082",
+    "name": "yard sale assistance",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-083",
+    "name": "resale listing",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-084",
+    "name": "resale delivery",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-085",
+    "name": "thrift clothing bundle",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-086",
+    "name": "sneaker cleaning",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-087",
+    "name": "shoe restoration",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-088",
+    "name": "clothing alteration",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-089",
+    "name": "hemming job",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-090",
+    "name": "braiding appointment",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-091",
+    "name": "hair styling appointment",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-092",
+    "name": "barber shop cleanup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-093",
+    "name": "nail service appointment",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-094",
+    "name": "laundry pickup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-095",
+    "name": "wash-and-fold order",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-096",
+    "name": "ironing bundle",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-097",
+    "name": "gift basket",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-098",
+    "name": "custom T-shirt batch",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-099",
+    "name": "printed flyer batch",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-100",
+    "name": "party favor bundle",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-101",
+    "name": "flower arrangement",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-102",
+    "name": "plant potting service",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-103",
+    "name": "garden bed planting",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-104",
+    "name": "mulch spreading",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-105",
+    "name": "weeding service",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-106",
+    "name": "grass edging",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-107",
+    "name": "hedge trimming",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-108",
+    "name": "fence painting",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-109",
+    "name": "porch painting",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-110",
+    "name": "vacant unit cleaning",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-111",
+    "name": "move-out cleaning",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-112",
+    "name": "rental showing assistance",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-113",
+    "name": "property photo package",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-114",
+    "name": "tenant move assistance",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-115",
+    "name": "store shelf restock",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-116",
+    "name": "inventory counting",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-117",
+    "name": "product labeling",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-118",
+    "name": "window display setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-119",
+    "name": "menu board update",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-120",
+    "name": "cashier coverage hour",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-121",
+    "name": "shop cleanup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-122",
+    "name": "food truck prep",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-123",
+    "name": "market day sales",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-124",
+    "name": "cold drink cooler restock",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-125",
+    "name": "ice delivery",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-126",
+    "name": "event ticket sales",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-127",
+    "name": "raffle ticket bundle",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-128",
+    "name": "community fundraiser setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-129",
+    "name": "block party vendor shift",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-130",
+    "name": "open mic hosting",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-131",
+    "name": "game night hosting",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-132",
+    "name": "cookout catering",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-133",
+    "name": "reunion setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-134",
+    "name": "sports event concessions",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-135",
+    "name": "team uniform order",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-136",
+    "name": "custom poster batch",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-137",
+    "name": "mural assistance",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-138",
+    "name": "garden produce bundle",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-139",
+    "name": "seedling tray",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-140",
+    "name": "firewood bundle",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-141",
+    "name": "scrap sorting",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-142",
+    "name": "donation sorting",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-143",
+    "name": "clothing closet shift",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-144",
+    "name": "pantry box packing",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-145",
+    "name": "furniture flipping",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-146",
+    "name": "small appliance resale",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-147",
+    "name": "used phone resale",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-148",
+    "name": "bike resale",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-149",
+    "name": "record resale",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-150",
+    "name": "book bundle resale",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-151",
+    "name": "collectible resale",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-152",
+    "name": "handmade candle batch",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-153",
+    "name": "handmade jewelry batch",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-154",
+    "name": "custom art commission",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-155",
+    "name": "portrait drawing",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-156",
+    "name": "digital art commission",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-157",
+    "name": "voice-over recording",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-158",
+    "name": "MC booking",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-159",
+    "name": "party host booking",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-160",
+    "name": "sound system rental",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-161",
+    "name": "speaker setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-162",
+    "name": "folding chair rental",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-163",
+    "name": "canopy rental",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-164",
+    "name": "tool rental",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-165",
+    "name": "cooler rental",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-166",
+    "name": "table rental",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-167",
+    "name": "storage space rental",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-168",
+    "name": "parking space rental",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-169",
+    "name": "equipment delivery",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-170",
+    "name": "cleaning supply bundle",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-171",
+    "name": "car detailing supply bundle",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-172",
+    "name": "garden supply bundle",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-173",
+    "name": "party supply bundle",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-174",
+    "name": "bulk snack order",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-175",
+    "name": "bulk beverage order",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-176",
+    "name": "wholesale pickup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-177",
+    "name": "customer referral lead",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-178",
+    "name": "repeat service booking",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-179",
+    "name": "weekly lawn route",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-180",
+    "name": "weekly cleaning route",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-181",
+    "name": "regular delivery route",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-182",
+    "name": "monthly event contract",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-183",
+    "name": "small business social media help",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-184",
+    "name": "shop promotion campaign",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-185",
+    "name": "neighborhood flyer route",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-186",
+    "name": "local sponsor outreach",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-187",
+    "name": "vendor recruitment",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-188",
+    "name": "event vendor coordination",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-189",
+    "name": "community class registration",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-190",
+    "name": "sports practice coaching",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-191",
+    "name": "youth activity assistance",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-192",
+    "name": "senior errand service",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-193",
+    "name": "school pickup assistance",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-194",
+    "name": "after-school snack order",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-195",
+    "name": "holiday decoration service",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-196",
+    "name": "seasonal yard service",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-197",
+    "name": "storm debris cleanup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-198",
+    "name": "furniture pickup coordination",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-199",
+    "name": "market stall sales",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-200",
+    "name": "consignment item intake",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-201",
+    "name": "consignment sales batch",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-202",
+    "name": "local delivery contract",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-203",
+    "name": "restaurant prep shift",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-204",
+    "name": "bakery order",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-205",
+    "name": "coffee thermos service",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-206",
+    "name": "water cooler refill",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-207",
+    "name": "office snack restock",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-208",
+    "name": "worksite lunch delivery",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-209",
+    "name": "construction site cleanup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-210",
+    "name": "painting crew helper",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-211",
+    "name": "moving crew helper",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-212",
+    "name": "event security usher",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-213",
+    "name": "parking attendant shift",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-214",
+    "name": "ticket scanning shift",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-215",
+    "name": "coat check service",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-216",
+    "name": "photobooth attendant",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-217",
+    "name": "party equipment breakdown",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-218",
+    "name": "stagehand assistance",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-219",
+    "name": "sound check assistance",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-220",
+    "name": "rehearsal room booking",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-221",
+    "name": "studio assistant hour",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-222",
+    "name": "instrument setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-223",
+    "name": "music lesson package",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-224",
+    "name": "dance class signup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-225",
+    "name": "fitness coaching session",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-226",
+    "name": "personal training session",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-227",
+    "name": "bike ride guide",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-228",
+    "name": "walking tour booking",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-229",
+    "name": "neighborhood history tour",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-230",
+    "name": "local guide service",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-231",
+    "name": "translation assistance",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-232",
+    "name": "typing service",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-233",
+    "name": "proofreading job",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-234",
+    "name": "basic bookkeeping session",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-235",
+    "name": "receipt organization",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-236",
+    "name": "invoice preparation",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-237",
+    "name": "small business filing help",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-238",
+    "name": "product packing order",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-239",
+    "name": "online order fulfillment",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-240",
+    "name": "return pickup service",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-241",
+    "name": "custom gift wrapping",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-242",
+    "name": "holiday gift basket",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-243",
+    "name": "back-to-school supply bundle",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-244",
+    "name": "school fundraiser order",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-245",
+    "name": "team snack order",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-246",
+    "name": "church event meal order",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-247",
+    "name": "community meeting setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-248",
+    "name": "block club cleanup contract",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-249",
+    "name": "garden watering route",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-250",
+    "name": "vacant property check",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-251",
+    "name": "property photo inspection",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-252",
+    "name": "maintenance request follow-up",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-253",
+    "name": "key handoff service",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-254",
+    "name": "tenant welcome kit",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-255",
+    "name": "rental turnover supply run",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-256",
+    "name": "apartment common-area cleanup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-257",
+    "name": "storefront sidewalk cleanup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-258",
+    "name": "graffiti removal with permission",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-259",
+    "name": "community mural supply run",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-260",
+    "name": "local artist merch table",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-261",
+    "name": "artist merch fulfillment",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-262",
+    "name": "record pop-up sales",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-263",
+    "name": "sneaker pop-up sales",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-264",
+    "name": "streetwear pop-up sales",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-265",
+    "name": "vintage clothing rack",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-266",
+    "name": "custom cap order",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-267",
+    "name": "screen-print batch",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-268",
+    "name": "embroidery pickup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-269",
+    "name": "tailoring pickup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-270",
+    "name": "shoe shine appointment",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-271",
+    "name": "car interior refresh",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-272",
+    "name": "headlight cleaning",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-273",
+    "name": "mobile tire air service",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-274",
+    "name": "bike delivery service",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-275",
+    "name": "small parcel courier run",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-276",
+    "name": "document courier run",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-277",
+    "name": "pharmacy pickup errand",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-278",
+    "name": "elder grocery delivery",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-279",
+    "name": "meal train delivery",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-280",
+    "name": "pet supply delivery",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-281",
+    "name": "plant watering visit",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-282",
+    "name": "holiday pet sitting",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-283",
+    "name": "weekend house check",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-284",
+    "name": "event cleanup crew booking",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-285",
+    "name": "neighborhood cleanout booking",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-286",
+    "name": "garage organization job",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-287",
+    "name": "basement cleanout help",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-288",
+    "name": "storage unit organizing",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-289",
+    "name": "donation drop-off run",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-290",
+    "name": "furniture donation pickup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-291",
+    "name": "appliance delivery coordination",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-292",
+    "name": "yard sale pricing service",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-293",
+    "name": "estate sale setup assistance",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-294",
+    "name": "community swap table setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-295",
+    "name": "flea market vendor shift",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-296",
+    "name": "farmers market vendor shift",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-297",
+    "name": "food stall sales",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-298",
+    "name": "homemade sauce batch",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-299",
+    "name": "spice mix batch",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-300",
+    "name": "snack mix batch",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-301",
+    "name": "dessert tray",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-302",
+    "name": "coffee service station",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-303",
+    "name": "lemonade stand shift",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-304",
+    "name": "cold treat cart shift",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-305",
+    "name": "ice cream cooler sales",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-306",
+    "name": "breakfast plate order",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-307",
+    "name": "lunch catering order",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-308",
+    "name": "late-night food order",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-309",
+    "name": "party tray order",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-310",
+    "name": "family meal bundle",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-311",
+    "name": "weekly meal subscription trial",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-312",
+    "name": "local business referral",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-313",
+    "name": "customer follow-up route",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-314",
+    "name": "review request campaign",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-315",
+    "name": "loyalty card setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-316",
+    "name": "simple website update",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-317",
+    "name": "online store product upload",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-318",
+    "name": "marketplace listing package",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-319",
+    "name": "product description writing",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-320",
+    "name": "business card design",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-321",
+    "name": "price list design",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-322",
+    "name": "window sign lettering",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-323",
+    "name": "banner setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-324",
+    "name": "yard sign installation with permission",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-325",
+    "name": "event photography package",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-326",
+    "name": "graduation photo session",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-327",
+    "name": "family portrait session",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-328",
+    "name": "birthday party photo set",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-329",
+    "name": "sports team photo set",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-330",
+    "name": "graduation video edit",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-331",
+    "name": "music video assist",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-332",
+    "name": "podcast recording assist",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-333",
+    "name": "podcast editing session",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-334",
+    "name": "live stream setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-335",
+    "name": "community radio guest booking",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-336",
+    "name": "local showcase ticket bundle",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-337",
+    "name": "open mic vendor slot",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-338",
+    "name": "talent show registration drive",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-339",
+    "name": "dance event promotion",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-340",
+    "name": "neighborhood tournament concessions",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-341",
+    "name": "basketball referee shift",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-342",
+    "name": "scorekeeping shift",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-343",
+    "name": "youth league equipment setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-344",
+    "name": "sports field cleanup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-345",
+    "name": "team travel snack order",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-346",
+    "name": "school event setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-347",
+    "name": "graduation party setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-348",
+    "name": "baby shower setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-349",
+    "name": "repast meal service",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-350",
+    "name": "family reunion catering help",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-351",
+    "name": "church dinner service",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-352",
+    "name": "community festival vendor slot",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-353",
+    "name": "holiday market booth",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-354",
+    "name": "winter coat sale",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-355",
+    "name": "school uniform resale",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-356",
+    "name": "used textbook resale",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-357",
+    "name": "calculator rental",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-358",
+    "name": "bike tune-up package",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-359",
+    "name": "lawn tool rental",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-360",
+    "name": "pressure washer rental",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-361",
+    "name": "party cooler rental",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-362",
+    "name": "portable speaker rental",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-363",
+    "name": "folding table rental",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-364",
+    "name": "moving dolly rental",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-365",
+    "name": "ladder rental",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-366",
+    "name": "sewing machine service",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-367",
+    "name": "clothing repair batch",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-368",
+    "name": "curtain hemming order",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-369",
+    "name": "custom costume repair",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-370",
+    "name": "uniform patch sewing",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-371",
+    "name": "shoe lace replacement bundle",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-372",
+    "name": "sneaker lace color swap",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-373",
+    "name": "watch battery service referral",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-374",
+    "name": "phone screen repair referral",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-375",
+    "name": "computer repair referral",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-376",
+    "name": "appliance repair referral",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-377",
+    "name": "plumbing service referral",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-378",
+    "name": "electrical service referral",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-379",
+    "name": "licensed contractor lead",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-380",
+    "name": "handyman referral lead",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-381",
+    "name": "cleaner referral lead",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-382",
+    "name": "landscaper referral lead",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-383",
+    "name": "photographer referral lead",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-384",
+    "name": "DJ referral lead",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-385",
+    "name": "caterer referral lead",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-386",
+    "name": "event decorator referral lead",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-387",
+    "name": "barber appointment referral",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-388",
+    "name": "beauty appointment referral",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-389",
+    "name": "tutor referral booking",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-390",
+    "name": "music teacher referral",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-391",
+    "name": "pet sitter referral",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-392",
+    "name": "moving service referral",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-393",
+    "name": "groceries",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-394",
+    "name": "bottled",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-395",
+    "name": "water",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-396",
+    "name": "sandwich",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-397",
+    "name": "lunch",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-398",
+    "name": "plate",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-399",
+    "name": "baked",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-400",
+    "name": "goods",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-401",
+    "name": "cupcakes",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-402",
+    "name": "cookies",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-403",
+    "name": "lemonade",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-404",
+    "name": "iced",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-405",
+    "name": "tea",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-406",
+    "name": "coffee",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-407",
+    "name": "hot",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-408",
+    "name": "cocoa",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-409",
+    "name": "fruit",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-410",
+    "name": "cups",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-411",
+    "name": "snack",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-412",
+    "name": "bags",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-413",
+    "name": "barbecue",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-414",
+    "name": "plates",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-415",
+    "name": "meal",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-416",
+    "name": "prep",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-417",
+    "name": "trays",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-418",
+    "name": "flowers",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-419",
+    "name": "potted",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-420",
+    "name": "plants",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-421",
+    "name": "seedlings",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-422",
+    "name": "handmade",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-423",
+    "name": "candles",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-424",
+    "name": "greeting",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-425",
+    "name": "cards",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-426",
+    "name": "custom",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-427",
+    "name": "shirts",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-428",
+    "name": "printed",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-429",
+    "name": "flyers",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-430",
+    "name": "posters",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-431",
+    "name": "party",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-432",
+    "name": "favors",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-433",
+    "name": "balloons",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-434",
+    "name": "gift",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-435",
+    "name": "baskets",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-436",
+    "name": "thrift",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-437",
+    "name": "clothing",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-438",
+    "name": "shoes",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-439",
+    "name": "handbags",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-440",
+    "name": "books",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-441",
+    "name": "vinyl",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-442",
+    "name": "records",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-443",
+    "name": "used",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-444",
+    "name": "electronics",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-445",
+    "name": "phone",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-446",
+    "name": "cases",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-447",
+    "name": "charging",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-448",
+    "name": "cables",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-449",
+    "name": "headphones",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-450",
+    "name": "small",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-451",
+    "name": "appliances",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-452",
+    "name": "furniture",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-453",
+    "name": "lamps",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-454",
+    "name": "chairs",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-455",
+    "name": "tables",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-456",
+    "name": "bicycles",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-457",
+    "name": "bike",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-458",
+    "name": "parts",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-459",
+    "name": "car",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-460",
+    "name": "wash",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-461",
+    "name": "vouchers",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-462",
+    "name": "detailing",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-463",
+    "name": "packages",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-464",
+    "name": "lawn",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-465",
+    "name": "care",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-466",
+    "name": "bundles",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-467",
+    "name": "cleaning",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-468",
+    "name": "services",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-469",
+    "name": "moving",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-470",
+    "name": "help",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-471",
+    "name": "tutoring",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-472",
+    "name": "hours",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-473",
+    "name": "music",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-474",
+    "name": "lessons",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-475",
+    "name": "DJ",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-476",
+    "name": "set",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-477",
+    "name": "photography",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-478",
+    "name": "session",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-479",
+    "name": "video",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-480",
+    "name": "edit",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-481",
+    "name": "logo",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-482",
+    "name": "design",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-483",
+    "name": "social",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-484",
+    "name": "media",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-485",
+    "name": "flyer",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-486",
+    "name": "event",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-487",
+    "name": "tickets",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-488",
+    "name": "raffle",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-489",
+    "name": "vendor",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-490",
+    "name": "booth",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-491",
+    "name": "space",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-492",
+    "name": "tray",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-493",
+    "name": "rental",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-494",
+    "name": "canopy",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-495",
+    "name": "speaker",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-496",
+    "name": "tool",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-497",
+    "name": "storage",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-498",
+    "name": "parking",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-499",
+    "name": "laundry",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-500",
+    "name": "service",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-501",
+    "name": "alterations",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-502",
+    "name": "shoe",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-503",
+    "name": "pet",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-504",
+    "name": "walking",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-505",
+    "name": "dog",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-506",
+    "name": "sitting",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-507",
+    "name": "house",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-508",
+    "name": "babysitting",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-509",
+    "name": "elder",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-510",
+    "name": "check-in",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-511",
+    "name": "rideshare",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-512",
+    "name": "trip",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-513",
+    "name": "delivery",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-514",
+    "name": "run",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-515",
+    "name": "grocery",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-516",
+    "name": "pickup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-517",
+    "name": "prescription",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-518",
+    "name": "assembly",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-519",
+    "name": "picture",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-520",
+    "name": "hanging",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-521",
+    "name": "shelf",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-522",
+    "name": "installation",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-523",
+    "name": "faucet",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-524",
+    "name": "replacement",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-525",
+    "name": "light",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-526",
+    "name": "fixture",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-527",
+    "name": "swap",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-528",
+    "name": "yard",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-529",
+    "name": "cleanup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-530",
+    "name": "leaf",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-531",
+    "name": "removal",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-532",
+    "name": "snow",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-533",
+    "name": "shoveling",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-534",
+    "name": "pressure",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-535",
+    "name": "washing",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-536",
+    "name": "window",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-537",
+    "name": "trash",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-538",
+    "name": "hauling",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-539",
+    "name": "recycling",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-540",
+    "name": "painting",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-541",
+    "name": "touch-up",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-542",
+    "name": "patch",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-543",
+    "name": "repair",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-544",
+    "name": "computer",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-545",
+    "name": "setup",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-546",
+    "name": "resume",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-547",
+    "name": "review",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-548",
+    "name": "application",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-549",
+    "name": "tax",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-550",
+    "name": "document",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-551",
+    "name": "sorting",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-552",
+    "name": "catering",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-553",
+    "name": "serving",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-554",
+    "name": "shift",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-555",
+    "name": "dishwashing",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-556",
+    "name": "kitchen",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-557",
+    "name": "barber",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-558",
+    "name": "appointment",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-559",
+    "name": "braid",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-560",
+    "name": "nail",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-561",
+    "name": "interior",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-562",
+    "name": "tire",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-563",
+    "name": "air",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-564",
+    "name": "check",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-565",
+    "name": "jump-start",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-566",
+    "name": "assistance",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-567",
+    "name": "tune-up",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-568",
+    "name": "sewing",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-569",
+    "name": "hemming",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-570",
+    "name": "poster",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-571",
+    "name": "beat",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-572",
+    "name": "lease",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-573",
+    "name": "studio",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-574",
+    "name": "hour",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-575",
+    "name": "rehearsal",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-576",
+    "name": "open",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-577",
+    "name": "mic",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-578",
+    "name": "slot",
+    "income_path": "hustle_opportunity"
+  },
+  {
+    "id": "item-579",
+    "name": "table",
+    "income_path": "hustle_opportunity"
+  }
+]

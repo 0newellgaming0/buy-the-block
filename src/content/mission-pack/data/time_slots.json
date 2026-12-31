@@ -1,0 +1,602 @@
+[
+  {
+    "id": "time-001",
+    "clock": "00:00",
+    "period": "overnight"
+  },
+  {
+    "id": "time-002",
+    "clock": "00:03",
+    "period": "overnight"
+  },
+  {
+    "id": "time-003",
+    "clock": "00:06",
+    "period": "overnight"
+  },
+  {
+    "id": "time-004",
+    "clock": "00:09",
+    "period": "overnight"
+  },
+  {
+    "id": "time-005",
+    "clock": "00:12",
+    "period": "overnight"
+  },
+  {
+    "id": "time-006",
+    "clock": "01:00",
+    "period": "overnight"
+  },
+  {
+    "id": "time-007",
+    "clock": "01:03",
+    "period": "overnight"
+  },
+  {
+    "id": "time-008",
+    "clock": "01:06",
+    "period": "overnight"
+  },
+  {
+    "id": "time-009",
+    "clock": "01:09",
+    "period": "overnight"
+  },
+  {
+    "id": "time-010",
+    "clock": "01:12",
+    "period": "overnight"
+  },
+  {
+    "id": "time-011",
+    "clock": "02:00",
+    "period": "overnight"
+  },
+  {
+    "id": "time-012",
+    "clock": "02:03",
+    "period": "overnight"
+  },
+  {
+    "id": "time-013",
+    "clock": "02:06",
+    "period": "overnight"
+  },
+  {
+    "id": "time-014",
+    "clock": "02:09",
+    "period": "overnight"
+  },
+  {
+    "id": "time-015",
+    "clock": "02:12",
+    "period": "overnight"
+  },
+  {
+    "id": "time-016",
+    "clock": "03:00",
+    "period": "overnight"
+  },
+  {
+    "id": "time-017",
+    "clock": "03:03",
+    "period": "overnight"
+  },
+  {
+    "id": "time-018",
+    "clock": "03:06",
+    "period": "overnight"
+  },
+  {
+    "id": "time-019",
+    "clock": "03:09",
+    "period": "overnight"
+  },
+  {
+    "id": "time-020",
+    "clock": "03:12",
+    "period": "overnight"
+  },
+  {
+    "id": "time-021",
+    "clock": "04:00",
+    "period": "overnight"
+  },
+  {
+    "id": "time-022",
+    "clock": "04:03",
+    "period": "overnight"
+  },
+  {
+    "id": "time-023",
+    "clock": "04:06",
+    "period": "overnight"
+  },
+  {
+    "id": "time-024",
+    "clock": "04:09",
+    "period": "overnight"
+  },
+  {
+    "id": "time-025",
+    "clock": "04:12",
+    "period": "overnight"
+  },
+  {
+    "id": "time-026",
+    "clock": "05:00",
+    "period": "overnight"
+  },
+  {
+    "id": "time-027",
+    "clock": "05:03",
+    "period": "overnight"
+  },
+  {
+    "id": "time-028",
+    "clock": "05:06",
+    "period": "overnight"
+  },
+  {
+    "id": "time-029",
+    "clock": "05:09",
+    "period": "overnight"
+  },
+  {
+    "id": "time-030",
+    "clock": "05:12",
+    "period": "overnight"
+  },
+  {
+    "id": "time-031",
+    "clock": "06:00",
+    "period": "morning"
+  },
+  {
+    "id": "time-032",
+    "clock": "06:03",
+    "period": "morning"
+  },
+  {
+    "id": "time-033",
+    "clock": "06:06",
+    "period": "morning"
+  },
+  {
+    "id": "time-034",
+    "clock": "06:09",
+    "period": "morning"
+  },
+  {
+    "id": "time-035",
+    "clock": "06:12",
+    "period": "morning"
+  },
+  {
+    "id": "time-036",
+    "clock": "07:00",
+    "period": "morning"
+  },
+  {
+    "id": "time-037",
+    "clock": "07:03",
+    "period": "morning"
+  },
+  {
+    "id": "time-038",
+    "clock": "07:06",
+    "period": "morning"
+  },
+  {
+    "id": "time-039",
+    "clock": "07:09",
+    "period": "morning"
+  },
+  {
+    "id": "time-040",
+    "clock": "07:12",
+    "period": "morning"
+  },
+  {
+    "id": "time-041",
+    "clock": "08:00",
+    "period": "morning"
+  },
+  {
+    "id": "time-042",
+    "clock": "08:03",
+    "period": "morning"
+  },
+  {
+    "id": "time-043",
+    "clock": "08:06",
+    "period": "morning"
+  },
+  {
+    "id": "time-044",
+    "clock": "08:09",
+    "period": "morning"
+  },
+  {
+    "id": "time-045",
+    "clock": "08:12",
+    "period": "morning"
+  },
+  {
+    "id": "time-046",
+    "clock": "09:00",
+    "period": "morning"
+  },
+  {
+    "id": "time-047",
+    "clock": "09:03",
+    "period": "morning"
+  },
+  {
+    "id": "time-048",
+    "clock": "09:06",
+    "period": "morning"
+  },
+  {
+    "id": "time-049",
+    "clock": "09:09",
+    "period": "morning"
+  },
+  {
+    "id": "time-050",
+    "clock": "09:12",
+    "period": "morning"
+  },
+  {
+    "id": "time-051",
+    "clock": "10:00",
+    "period": "morning"
+  },
+  {
+    "id": "time-052",
+    "clock": "10:03",
+    "period": "morning"
+  },
+  {
+    "id": "time-053",
+    "clock": "10:06",
+    "period": "morning"
+  },
+  {
+    "id": "time-054",
+    "clock": "10:09",
+    "period": "morning"
+  },
+  {
+    "id": "time-055",
+    "clock": "10:12",
+    "period": "morning"
+  },
+  {
+    "id": "time-056",
+    "clock": "11:00",
+    "period": "morning"
+  },
+  {
+    "id": "time-057",
+    "clock": "11:03",
+    "period": "morning"
+  },
+  {
+    "id": "time-058",
+    "clock": "11:06",
+    "period": "morning"
+  },
+  {
+    "id": "time-059",
+    "clock": "11:09",
+    "period": "morning"
+  },
+  {
+    "id": "time-060",
+    "clock": "11:12",
+    "period": "morning"
+  },
+  {
+    "id": "time-061",
+    "clock": "12:00",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-062",
+    "clock": "12:03",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-063",
+    "clock": "12:06",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-064",
+    "clock": "12:09",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-065",
+    "clock": "12:12",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-066",
+    "clock": "13:00",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-067",
+    "clock": "13:03",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-068",
+    "clock": "13:06",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-069",
+    "clock": "13:09",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-070",
+    "clock": "13:12",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-071",
+    "clock": "14:00",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-072",
+    "clock": "14:03",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-073",
+    "clock": "14:06",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-074",
+    "clock": "14:09",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-075",
+    "clock": "14:12",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-076",
+    "clock": "15:00",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-077",
+    "clock": "15:03",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-078",
+    "clock": "15:06",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-079",
+    "clock": "15:09",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-080",
+    "clock": "15:12",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-081",
+    "clock": "16:00",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-082",
+    "clock": "16:03",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-083",
+    "clock": "16:06",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-084",
+    "clock": "16:09",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-085",
+    "clock": "16:12",
+    "period": "afternoon"
+  },
+  {
+    "id": "time-086",
+    "clock": "17:00",
+    "period": "evening"
+  },
+  {
+    "id": "time-087",
+    "clock": "17:03",
+    "period": "evening"
+  },
+  {
+    "id": "time-088",
+    "clock": "17:06",
+    "period": "evening"
+  },
+  {
+    "id": "time-089",
+    "clock": "17:09",
+    "period": "evening"
+  },
+  {
+    "id": "time-090",
+    "clock": "17:12",
+    "period": "evening"
+  },
+  {
+    "id": "time-091",
+    "clock": "18:00",
+    "period": "evening"
+  },
+  {
+    "id": "time-092",
+    "clock": "18:03",
+    "period": "evening"
+  },
+  {
+    "id": "time-093",
+    "clock": "18:06",
+    "period": "evening"
+  },
+  {
+    "id": "time-094",
+    "clock": "18:09",
+    "period": "evening"
+  },
+  {
+    "id": "time-095",
+    "clock": "18:12",
+    "period": "evening"
+  },
+  {
+    "id": "time-096",
+    "clock": "19:00",
+    "period": "evening"
+  },
+  {
+    "id": "time-097",
+    "clock": "19:03",
+    "period": "evening"
+  },
+  {
+    "id": "time-098",
+    "clock": "19:06",
+    "period": "evening"
+  },
+  {
+    "id": "time-099",
+    "clock": "19:09",
+    "period": "evening"
+  },
+  {
+    "id": "time-100",
+    "clock": "19:12",
+    "period": "evening"
+  },
+  {
+    "id": "time-101",
+    "clock": "20:00",
+    "period": "evening"
+  },
+  {
+    "id": "time-102",
+    "clock": "20:03",
+    "period": "evening"
+  },
+  {
+    "id": "time-103",
+    "clock": "20:06",
+    "period": "evening"
+  },
+  {
+    "id": "time-104",
+    "clock": "20:09",
+    "period": "evening"
+  },
+  {
+    "id": "time-105",
+    "clock": "20:12",
+    "period": "evening"
+  },
+  {
+    "id": "time-106",
+    "clock": "21:00",
+    "period": "night"
+  },
+  {
+    "id": "time-107",
+    "clock": "21:03",
+    "period": "night"
+  },
+  {
+    "id": "time-108",
+    "clock": "21:06",
+    "period": "night"
+  },
+  {
+    "id": "time-109",
+    "clock": "21:09",
+    "period": "night"
+  },
+  {
+    "id": "time-110",
+    "clock": "21:12",
+    "period": "night"
+  },
+  {
+    "id": "time-111",
+    "clock": "22:00",
+    "period": "night"
+  },
+  {
+    "id": "time-112",
+    "clock": "22:03",
+    "period": "night"
+  },
+  {
+    "id": "time-113",
+    "clock": "22:06",
+    "period": "night"
+  },
+  {
+    "id": "time-114",
+    "clock": "22:09",
+    "period": "night"
+  },
+  {
+    "id": "time-115",
+    "clock": "22:12",
+    "period": "night"
+  },
+  {
+    "id": "time-116",
+    "clock": "23:00",
+    "period": "night"
+  },
+  {
+    "id": "time-117",
+    "clock": "23:03",
+    "period": "night"
+  },
+  {
+    "id": "time-118",
+    "clock": "23:06",
+    "period": "night"
+  },
+  {
+    "id": "time-119",
+    "clock": "23:09",
+    "period": "night"
+  },
+  {
+    "id": "time-120",
+    "clock": "23:12",
+    "period": "night"
+  }
+]

@@ -1,0 +1,722 @@
+[
+  {
+    "id": "weather-001",
+    "condition": "clear",
+    "effect": "no_effect",
+    "weight": 1
+  },
+  {
+    "id": "weather-002",
+    "condition": "cloudy",
+    "effect": "outdoor_duration_plus_10_percent",
+    "weight": 2
+  },
+  {
+    "id": "weather-003",
+    "condition": "light_rain",
+    "effect": "outdoor_duration_plus_25_percent",
+    "weight": 3
+  },
+  {
+    "id": "weather-004",
+    "condition": "heavy_rain",
+    "effect": "demand_increase",
+    "weight": 4
+  },
+  {
+    "id": "weather-005",
+    "condition": "heat_wave",
+    "effect": "demand_decrease",
+    "weight": 5
+  },
+  {
+    "id": "weather-006",
+    "condition": "cold_snap",
+    "effect": "travel_delay",
+    "weight": 1
+  },
+  {
+    "id": "weather-007",
+    "condition": "windy",
+    "effect": "no_effect",
+    "weight": 2
+  },
+  {
+    "id": "weather-008",
+    "condition": "fog",
+    "effect": "outdoor_duration_plus_10_percent",
+    "weight": 3
+  },
+  {
+    "id": "weather-009",
+    "condition": "thunderstorm",
+    "effect": "outdoor_duration_plus_25_percent",
+    "weight": 4
+  },
+  {
+    "id": "weather-010",
+    "condition": "humid",
+    "effect": "demand_increase",
+    "weight": 5
+  },
+  {
+    "id": "weather-011",
+    "condition": "clear",
+    "effect": "demand_decrease",
+    "weight": 1
+  },
+  {
+    "id": "weather-012",
+    "condition": "cloudy",
+    "effect": "travel_delay",
+    "weight": 2
+  },
+  {
+    "id": "weather-013",
+    "condition": "light_rain",
+    "effect": "no_effect",
+    "weight": 3
+  },
+  {
+    "id": "weather-014",
+    "condition": "heavy_rain",
+    "effect": "outdoor_duration_plus_10_percent",
+    "weight": 4
+  },
+  {
+    "id": "weather-015",
+    "condition": "heat_wave",
+    "effect": "outdoor_duration_plus_25_percent",
+    "weight": 5
+  },
+  {
+    "id": "weather-016",
+    "condition": "cold_snap",
+    "effect": "demand_increase",
+    "weight": 1
+  },
+  {
+    "id": "weather-017",
+    "condition": "windy",
+    "effect": "demand_decrease",
+    "weight": 2
+  },
+  {
+    "id": "weather-018",
+    "condition": "fog",
+    "effect": "travel_delay",
+    "weight": 3
+  },
+  {
+    "id": "weather-019",
+    "condition": "thunderstorm",
+    "effect": "no_effect",
+    "weight": 4
+  },
+  {
+    "id": "weather-020",
+    "condition": "humid",
+    "effect": "outdoor_duration_plus_10_percent",
+    "weight": 5
+  },
+  {
+    "id": "weather-021",
+    "condition": "clear",
+    "effect": "outdoor_duration_plus_25_percent",
+    "weight": 1
+  },
+  {
+    "id": "weather-022",
+    "condition": "cloudy",
+    "effect": "demand_increase",
+    "weight": 2
+  },
+  {
+    "id": "weather-023",
+    "condition": "light_rain",
+    "effect": "demand_decrease",
+    "weight": 3
+  },
+  {
+    "id": "weather-024",
+    "condition": "heavy_rain",
+    "effect": "travel_delay",
+    "weight": 4
+  },
+  {
+    "id": "weather-025",
+    "condition": "heat_wave",
+    "effect": "no_effect",
+    "weight": 5
+  },
+  {
+    "id": "weather-026",
+    "condition": "cold_snap",
+    "effect": "outdoor_duration_plus_10_percent",
+    "weight": 1
+  },
+  {
+    "id": "weather-027",
+    "condition": "windy",
+    "effect": "outdoor_duration_plus_25_percent",
+    "weight": 2
+  },
+  {
+    "id": "weather-028",
+    "condition": "fog",
+    "effect": "demand_increase",
+    "weight": 3
+  },
+  {
+    "id": "weather-029",
+    "condition": "thunderstorm",
+    "effect": "demand_decrease",
+    "weight": 4
+  },
+  {
+    "id": "weather-030",
+    "condition": "humid",
+    "effect": "travel_delay",
+    "weight": 5
+  },
+  {
+    "id": "weather-031",
+    "condition": "clear",
+    "effect": "no_effect",
+    "weight": 1
+  },
+  {
+    "id": "weather-032",
+    "condition": "cloudy",
+    "effect": "outdoor_duration_plus_10_percent",
+    "weight": 2
+  },
+  {
+    "id": "weather-033",
+    "condition": "light_rain",
+    "effect": "outdoor_duration_plus_25_percent",
+    "weight": 3
+  },
+  {
+    "id": "weather-034",
+    "condition": "heavy_rain",
+    "effect": "demand_increase",
+    "weight": 4
+  },
+  {
+    "id": "weather-035",
+    "condition": "heat_wave",
+    "effect": "demand_decrease",
+    "weight": 5
+  },
+  {
+    "id": "weather-036",
+    "condition": "cold_snap",
+    "effect": "travel_delay",
+    "weight": 1
+  },
+  {
+    "id": "weather-037",
+    "condition": "windy",
+    "effect": "no_effect",
+    "weight": 2
+  },
+  {
+    "id": "weather-038",
+    "condition": "fog",
+    "effect": "outdoor_duration_plus_10_percent",
+    "weight": 3
+  },
+  {
+    "id": "weather-039",
+    "condition": "thunderstorm",
+    "effect": "outdoor_duration_plus_25_percent",
+    "weight": 4
+  },
+  {
+    "id": "weather-040",
+    "condition": "humid",
+    "effect": "demand_increase",
+    "weight": 5
+  },
+  {
+    "id": "weather-041",
+    "condition": "clear",
+    "effect": "demand_decrease",
+    "weight": 1
+  },
+  {
+    "id": "weather-042",
+    "condition": "cloudy",
+    "effect": "travel_delay",
+    "weight": 2
+  },
+  {
+    "id": "weather-043",
+    "condition": "light_rain",
+    "effect": "no_effect",
+    "weight": 3
+  },
+  {
+    "id": "weather-044",
+    "condition": "heavy_rain",
+    "effect": "outdoor_duration_plus_10_percent",
+    "weight": 4
+  },
+  {
+    "id": "weather-045",
+    "condition": "heat_wave",
+    "effect": "outdoor_duration_plus_25_percent",
+    "weight": 5
+  },
+  {
+    "id": "weather-046",
+    "condition": "cold_snap",
+    "effect": "demand_increase",
+    "weight": 1
+  },
+  {
+    "id": "weather-047",
+    "condition": "windy",
+    "effect": "demand_decrease",
+    "weight": 2
+  },
+  {
+    "id": "weather-048",
+    "condition": "fog",
+    "effect": "travel_delay",
+    "weight": 3
+  },
+  {
+    "id": "weather-049",
+    "condition": "thunderstorm",
+    "effect": "no_effect",
+    "weight": 4
+  },
+  {
+    "id": "weather-050",
+    "condition": "humid",
+    "effect": "outdoor_duration_plus_10_percent",
+    "weight": 5
+  },
+  {
+    "id": "weather-051",
+    "condition": "clear",
+    "effect": "outdoor_duration_plus_25_percent",
+    "weight": 1
+  },
+  {
+    "id": "weather-052",
+    "condition": "cloudy",
+    "effect": "demand_increase",
+    "weight": 2
+  },
+  {
+    "id": "weather-053",
+    "condition": "light_rain",
+    "effect": "demand_decrease",
+    "weight": 3
+  },
+  {
+    "id": "weather-054",
+    "condition": "heavy_rain",
+    "effect": "travel_delay",
+    "weight": 4
+  },
+  {
+    "id": "weather-055",
+    "condition": "heat_wave",
+    "effect": "no_effect",
+    "weight": 5
+  },
+  {
+    "id": "weather-056",
+    "condition": "cold_snap",
+    "effect": "outdoor_duration_plus_10_percent",
+    "weight": 1
+  },
+  {
+    "id": "weather-057",
+    "condition": "windy",
+    "effect": "outdoor_duration_plus_25_percent",
+    "weight": 2
+  },
+  {
+    "id": "weather-058",
+    "condition": "fog",
+    "effect": "demand_increase",
+    "weight": 3
+  },
+  {
+    "id": "weather-059",
+    "condition": "thunderstorm",
+    "effect": "demand_decrease",
+    "weight": 4
+  },
+  {
+    "id": "weather-060",
+    "condition": "humid",
+    "effect": "travel_delay",
+    "weight": 5
+  },
+  {
+    "id": "weather-061",
+    "condition": "clear",
+    "effect": "no_effect",
+    "weight": 1
+  },
+  {
+    "id": "weather-062",
+    "condition": "cloudy",
+    "effect": "outdoor_duration_plus_10_percent",
+    "weight": 2
+  },
+  {
+    "id": "weather-063",
+    "condition": "light_rain",
+    "effect": "outdoor_duration_plus_25_percent",
+    "weight": 3
+  },
+  {
+    "id": "weather-064",
+    "condition": "heavy_rain",
+    "effect": "demand_increase",
+    "weight": 4
+  },
+  {
+    "id": "weather-065",
+    "condition": "heat_wave",
+    "effect": "demand_decrease",
+    "weight": 5
+  },
+  {
+    "id": "weather-066",
+    "condition": "cold_snap",
+    "effect": "travel_delay",
+    "weight": 1
+  },
+  {
+    "id": "weather-067",
+    "condition": "windy",
+    "effect": "no_effect",
+    "weight": 2
+  },
+  {
+    "id": "weather-068",
+    "condition": "fog",
+    "effect": "outdoor_duration_plus_10_percent",
+    "weight": 3
+  },
+  {
+    "id": "weather-069",
+    "condition": "thunderstorm",
+    "effect": "outdoor_duration_plus_25_percent",
+    "weight": 4
+  },
+  {
+    "id": "weather-070",
+    "condition": "humid",
+    "effect": "demand_increase",
+    "weight": 5
+  },
+  {
+    "id": "weather-071",
+    "condition": "clear",
+    "effect": "demand_decrease",
+    "weight": 1
+  },
+  {
+    "id": "weather-072",
+    "condition": "cloudy",
+    "effect": "travel_delay",
+    "weight": 2
+  },
+  {
+    "id": "weather-073",
+    "condition": "light_rain",
+    "effect": "no_effect",
+    "weight": 3
+  },
+  {
+    "id": "weather-074",
+    "condition": "heavy_rain",
+    "effect": "outdoor_duration_plus_10_percent",
+    "weight": 4
+  },
+  {
+    "id": "weather-075",
+    "condition": "heat_wave",
+    "effect": "outdoor_duration_plus_25_percent",
+    "weight": 5
+  },
+  {
+    "id": "weather-076",
+    "condition": "cold_snap",
+    "effect": "demand_increase",
+    "weight": 1
+  },
+  {
+    "id": "weather-077",
+    "condition": "windy",
+    "effect": "demand_decrease",
+    "weight": 2
+  },
+  {
+    "id": "weather-078",
+    "condition": "fog",
+    "effect": "travel_delay",
+    "weight": 3
+  },
+  {
+    "id": "weather-079",
+    "condition": "thunderstorm",
+    "effect": "no_effect",
+    "weight": 4
+  },
+  {
+    "id": "weather-080",
+    "condition": "humid",
+    "effect": "outdoor_duration_plus_10_percent",
+    "weight": 5
+  },
+  {
+    "id": "weather-081",
+    "condition": "clear",
+    "effect": "outdoor_duration_plus_25_percent",
+    "weight": 1
+  },
+  {
+    "id": "weather-082",
+    "condition": "cloudy",
+    "effect": "demand_increase",
+    "weight": 2
+  },
+  {
+    "id": "weather-083",
+    "condition": "light_rain",
+    "effect": "demand_decrease",
+    "weight": 3
+  },
+  {
+    "id": "weather-084",
+    "condition": "heavy_rain",
+    "effect": "travel_delay",
+    "weight": 4
+  },
+  {
+    "id": "weather-085",
+    "condition": "heat_wave",
+    "effect": "no_effect",
+    "weight": 5
+  },
+  {
+    "id": "weather-086",
+    "condition": "cold_snap",
+    "effect": "outdoor_duration_plus_10_percent",
+    "weight": 1
+  },
+  {
+    "id": "weather-087",
+    "condition": "windy",
+    "effect": "outdoor_duration_plus_25_percent",
+    "weight": 2
+  },
+  {
+    "id": "weather-088",
+    "condition": "fog",
+    "effect": "demand_increase",
+    "weight": 3
+  },
+  {
+    "id": "weather-089",
+    "condition": "thunderstorm",
+    "effect": "demand_decrease",
+    "weight": 4
+  },
+  {
+    "id": "weather-090",
+    "condition": "humid",
+    "effect": "travel_delay",
+    "weight": 5
+  },
+  {
+    "id": "weather-091",
+    "condition": "clear",
+    "effect": "no_effect",
+    "weight": 1
+  },
+  {
+    "id": "weather-092",
+    "condition": "cloudy",
+    "effect": "outdoor_duration_plus_10_percent",
+    "weight": 2
+  },
+  {
+    "id": "weather-093",
+    "condition": "light_rain",
+    "effect": "outdoor_duration_plus_25_percent",
+    "weight": 3
+  },
+  {
+    "id": "weather-094",
+    "condition": "heavy_rain",
+    "effect": "demand_increase",
+    "weight": 4
+  },
+  {
+    "id": "weather-095",
+    "condition": "heat_wave",
+    "effect": "demand_decrease",
+    "weight": 5
+  },
+  {
+    "id": "weather-096",
+    "condition": "cold_snap",
+    "effect": "travel_delay",
+    "weight": 1
+  },
+  {
+    "id": "weather-097",
+    "condition": "windy",
+    "effect": "no_effect",
+    "weight": 2
+  },
+  {
+    "id": "weather-098",
+    "condition": "fog",
+    "effect": "outdoor_duration_plus_10_percent",
+    "weight": 3
+  },
+  {
+    "id": "weather-099",
+    "condition": "thunderstorm",
+    "effect": "outdoor_duration_plus_25_percent",
+    "weight": 4
+  },
+  {
+    "id": "weather-100",
+    "condition": "humid",
+    "effect": "demand_increase",
+    "weight": 5
+  },
+  {
+    "id": "weather-101",
+    "condition": "clear",
+    "effect": "demand_decrease",
+    "weight": 1
+  },
+  {
+    "id": "weather-102",
+    "condition": "cloudy",
+    "effect": "travel_delay",
+    "weight": 2
+  },
+  {
+    "id": "weather-103",
+    "condition": "light_rain",
+    "effect": "no_effect",
+    "weight": 3
+  },
+  {
+    "id": "weather-104",
+    "condition": "heavy_rain",
+    "effect": "outdoor_duration_plus_10_percent",
+    "weight": 4
+  },
+  {
+    "id": "weather-105",
+    "condition": "heat_wave",
+    "effect": "outdoor_duration_plus_25_percent",
+    "weight": 5
+  },
+  {
+    "id": "weather-106",
+    "condition": "cold_snap",
+    "effect": "demand_increase",
+    "weight": 1
+  },
+  {
+    "id": "weather-107",
+    "condition": "windy",
+    "effect": "demand_decrease",
+    "weight": 2
+  },
+  {
+    "id": "weather-108",
+    "condition": "fog",
+    "effect": "travel_delay",
+    "weight": 3
+  },
+  {
+    "id": "weather-109",
+    "condition": "thunderstorm",
+    "effect": "no_effect",
+    "weight": 4
+  },
+  {
+    "id": "weather-110",
+    "condition": "humid",
+    "effect": "outdoor_duration_plus_10_percent",
+    "weight": 5
+  },
+  {
+    "id": "weather-111",
+    "condition": "clear",
+    "effect": "outdoor_duration_plus_25_percent",
+    "weight": 1
+  },
+  {
+    "id": "weather-112",
+    "condition": "cloudy",
+    "effect": "demand_increase",
+    "weight": 2
+  },
+  {
+    "id": "weather-113",
+    "condition": "light_rain",
+    "effect": "demand_decrease",
+    "weight": 3
+  },
+  {
+    "id": "weather-114",
+    "condition": "heavy_rain",
+    "effect": "travel_delay",
+    "weight": 4
+  },
+  {
+    "id": "weather-115",
+    "condition": "heat_wave",
+    "effect": "no_effect",
+    "weight": 5
+  },
+  {
+    "id": "weather-116",
+    "condition": "cold_snap",
+    "effect": "outdoor_duration_plus_10_percent",
+    "weight": 1
+  },
+  {
+    "id": "weather-117",
+    "condition": "windy",
+    "effect": "outdoor_duration_plus_25_percent",
+    "weight": 2
+  },
+  {
+    "id": "weather-118",
+    "condition": "fog",
+    "effect": "demand_increase",
+    "weight": 3
+  },
+  {
+    "id": "weather-119",
+    "condition": "thunderstorm",
+    "effect": "demand_decrease",
+    "weight": 4
+  },
+  {
+    "id": "weather-120",
+    "condition": "humid",
+    "effect": "travel_delay",
+    "weight": 5
+  }
+]

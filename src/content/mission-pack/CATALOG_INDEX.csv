@@ -1,0 +1,15 @@
+document,record_count,purpose
+names.json,160,Fictional resident/requester names
+locations.json,120,Neighborhood destinations
+time_slots.json,120,3-minute local time slots
+supplies.json,304,Tools and consumables
+items_for_requests.json,579,Requested/saleable goods and services
+tasks.json,517,Mission action/task descriptions
+requester_titles.json,106,Requester roles/titles
+mission_templates.json,120,Parameterized mission sentence templates
+event_hooks.json,120,Random event triggers and weights
+action_durations.json,5,Real-time mission durations capped at five minutes
+complications.json,551,Possible modifiers
+risk_catalog.json,120,Abstract contextual risks
+reward_catalog.json,120,Reward categories
+weather_events.json,120,Weather event modifiers

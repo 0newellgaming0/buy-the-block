@@ -1,0 +1,32 @@
+[
+  {
+    "id": "duration-001",
+    "duration_minutes": 1,
+    "label": "1 minute",
+    "class": "short"
+  },
+  {
+    "id": "duration-002",
+    "duration_minutes": 2,
+    "label": "2 minutes",
+    "class": "short"
+  },
+  {
+    "id": "duration-003",
+    "duration_minutes": 3,
+    "label": "3 minutes",
+    "class": "standard"
+  },
+  {
+    "id": "duration-004",
+    "duration_minutes": 4,
+    "label": "4 minutes",
+    "class": "standard"
+  },
+  {
+    "id": "duration-005",
+    "duration_minutes": 5,
+    "label": "5 minutes",
+    "class": "standard"
+  }
+]

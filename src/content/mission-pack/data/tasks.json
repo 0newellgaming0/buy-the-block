@@ -1,0 +1,2587 @@
+[
+  {
+    "id": "task-001",
+    "name": "find a customer for a service",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-002",
+    "name": "turn a referral into a paid booking",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-003",
+    "name": "quote a small job",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-004",
+    "name": "negotiate a fair price",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-005",
+    "name": "collect a deposit",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-006",
+    "name": "complete a quick service gig",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-007",
+    "name": "finish a repeat customer's order",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-008",
+    "name": "build a weekly customer route",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-009",
+    "name": "advertise a service on the block",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-010",
+    "name": "hand out business flyers",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-011",
+    "name": "post an offer on the community board",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-012",
+    "name": "ask a satisfied customer for a referral",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-013",
+    "name": "follow up on an unpaid invoice",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-014",
+    "name": "collect payment for completed work",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-015",
+    "name": "reinvest earnings in supplies",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-016",
+    "name": "compare wholesale prices",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-017",
+    "name": "buy inventory for resale",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-018",
+    "name": "price secondhand goods",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-019",
+    "name": "clean and photograph resale stock",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-020",
+    "name": "list merchandise for sale",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-021",
+    "name": "meet a buyer at a public location",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-022",
+    "name": "deliver a paid order",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-023",
+    "name": "coordinate a bulk order",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-024",
+    "name": "split a large job with a helper",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-025",
+    "name": "pay a helper their agreed share",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-026",
+    "name": "build a customer contact list with permission",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-027",
+    "name": "schedule repeat appointments",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-028",
+    "name": "organize a pop-up sale",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-029",
+    "name": "set up a sidewalk vendor table where permitted",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-030",
+    "name": "sell food at a community event where permitted",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-031",
+    "name": "secure a vendor space",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-032",
+    "name": "promote a neighborhood event",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-033",
+    "name": "book a DJ or performer",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-034",
+    "name": "sell event tickets",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-035",
+    "name": "coordinate event vendors",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-036",
+    "name": "collect vendor fees",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-037",
+    "name": "run a concession stand",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-038",
+    "name": "restock a cooler",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-039",
+    "name": "prepare a batch order",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-040",
+    "name": "package customer orders",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-041",
+    "name": "deliver catering trays",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-042",
+    "name": "take preorders",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-043",
+    "name": "confirm customer quantities",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-044",
+    "name": "source low-cost supplies",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-045",
+    "name": "repair and resell an item",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-046",
+    "name": "flip used furniture",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-047",
+    "name": "restore a bicycle for resale",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-048",
+    "name": "clean sneakers for a customer",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-049",
+    "name": "offer a mobile car wash",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-050",
+    "name": "build a lawn-care route",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-051",
+    "name": "bundle several nearby errands",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-052",
+    "name": "offer senior assistance for pay",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-053",
+    "name": "offer pet care services",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-054",
+    "name": "book a tutoring session",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-055",
+    "name": "teach a music lesson",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-056",
+    "name": "record a local artist",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-057",
+    "name": "edit a promotional video",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-058",
+    "name": "design a business flyer",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-059",
+    "name": "photograph products for a shop",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-060",
+    "name": "help a shop promote a sale",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-061",
+    "name": "negotiate a small business service contract",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-062",
+    "name": "earn a commission for a qualified referral",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-063",
+    "name": "connect a customer with a local service provider",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-064",
+    "name": "coordinate a neighborhood clean-up contract",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-065",
+    "name": "bid on a permitted cleanup job",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-066",
+    "name": "secure permission before property work",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-067",
+    "name": "purchase protective equipment",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-068",
+    "name": "replace worn tools",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-069",
+    "name": "maintain business equipment",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-070",
+    "name": "track job expenses",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-071",
+    "name": "record cash sales",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-072",
+    "name": "separate business money from personal money",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-073",
+    "name": "set aside money for taxes",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-074",
+    "name": "save toward better equipment",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-075",
+    "name": "rent equipment for a large job",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-076",
+    "name": "borrow equipment with permission",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-077",
+    "name": "return borrowed equipment on time",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-078",
+    "name": "resolve a customer complaint",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-079",
+    "name": "redo unsatisfactory work",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-080",
+    "name": "offer a partial refund",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-081",
+    "name": "earn a positive customer review",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-082",
+    "name": "build a reputation for reliable work",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-083",
+    "name": "join a local vendor network",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-084",
+    "name": "partner with another neighborhood hustler",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-085",
+    "name": "share a paid lead with a partner",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-086",
+    "name": "negotiate a revenue split",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-087",
+    "name": "hire temporary event help",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-088",
+    "name": "pay a supplier",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-089",
+    "name": "settle a tab",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-090",
+    "name": "collect money owed by a customer",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-091",
+    "name": "recover a returned deposit",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-092",
+    "name": "replace damaged inventory",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-093",
+    "name": "discount slow-moving stock",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-094",
+    "name": "bundle products to increase sales",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-095",
+    "name": "test a new product at a pop-up",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-096",
+    "name": "survey customers about demand",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-097",
+    "name": "spot an unmet neighborhood need",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-098",
+    "name": "turn a one-time request into a recurring service",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-099",
+    "name": "save profits toward a storefront",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-100",
+    "name": "rent a booth for market day",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-101",
+    "name": "negotiate a short-term shop display",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-102",
+    "name": "sell merchandise at a showcase",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-103",
+    "name": "organize a community fundraiser",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-104",
+    "name": "earn money providing event setup",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-105",
+    "name": "earn money providing event cleanup",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-106",
+    "name": "offer moving assistance by the hour",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-107",
+    "name": "offer furniture assembly by the item",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-108",
+    "name": "offer yard work by the job",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-109",
+    "name": "offer cleaning by the room",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-110",
+    "name": "offer delivery by the route",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-111",
+    "name": "offer laundry pickup by the bag",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-112",
+    "name": "offer meal prep by the tray",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-113",
+    "name": "offer party setup by the package",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-114",
+    "name": "offer photo coverage by the hour",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-115",
+    "name": "offer editing by the project",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-116",
+    "name": "offer lessons by the session",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-117",
+    "name": "offer repairs after inspection",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-118",
+    "name": "build a small service brand",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-119",
+    "name": "create a simple price sheet",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-120",
+    "name": "print business cards",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-121",
+    "name": "make a sample product batch",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-122",
+    "name": "test a new service with one customer",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-123",
+    "name": "ask a mentor for business advice",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-124",
+    "name": "attend a local networking event",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-125",
+    "name": "pitch a service to a shop owner",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-126",
+    "name": "pitch a food order to an event organizer",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-127",
+    "name": "pitch a cleanup contract to a property manager",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-128",
+    "name": "respond to a community request",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-129",
+    "name": "claim an available gig before it expires",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-130",
+    "name": "complete a gig before its deadline",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-131",
+    "name": "manage two compatible gigs in one route",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-132",
+    "name": "decline an unprofitable job",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-133",
+    "name": "renegotiate when supplies cost more",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-134",
+    "name": "request a higher rate for urgent work",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-135",
+    "name": "accept a lower rate for a repeat contract",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-136",
+    "name": "protect earnings by confirming terms",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-137",
+    "name": "check customer references for a large job",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-138",
+    "name": "verify a buyer before handing over goods",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-139",
+    "name": "use a receipt for a cash transaction",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-140",
+    "name": "resolve a payment disagreement",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-141",
+    "name": "replace lost sales with a new customer lead",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-142",
+    "name": "turn a hobby into a paid service",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-143",
+    "name": "sell original creative work",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-144",
+    "name": "book a paid performance",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-145",
+    "name": "organize a neighborhood game night",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-146",
+    "name": "run a paid workshop",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-147",
+    "name": "sell handmade goods",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-148",
+    "name": "sell garden produce",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-149",
+    "name": "sell seasonal items",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-150",
+    "name": "resell refurbished electronics",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-151",
+    "name": "resell vintage clothing",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-152",
+    "name": "coordinate a group purchase",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-153",
+    "name": "organize a community market stall",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-154",
+    "name": "build a small emergency business fund",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-155",
+    "name": "reinvest a portion of each payout",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-156",
+    "name": "save toward a business license or permit",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-157",
+    "name": "check local rules before vending",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-158",
+    "name": "obtain required permission for a location",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-159",
+    "name": "build trust with nearby residents",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-160",
+    "name": "help a neighbor in exchange for a future referral",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-161",
+    "name": "trade services with another resident",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-162",
+    "name": "accept a non-cash barter agreement",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-163",
+    "name": "turn a barter contact into a paying customer",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-164",
+    "name": "expand from one block to a nearby district",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-165",
+    "name": "hire a reliable assistant for a busy day",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-166",
+    "name": "train a helper on service quality",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-167",
+    "name": "track repeat customer frequency",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-168",
+    "name": "raise prices after demand increases",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-169",
+    "name": "offer a loyalty discount",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-170",
+    "name": "create a bundle deal",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-171",
+    "name": "run a limited-time promotion",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-172",
+    "name": "recover from a slow sales day",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-173",
+    "name": "find a second supplier",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-174",
+    "name": "compare product margins",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-175",
+    "name": "reduce waste and spoilage",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-176",
+    "name": "plan stock for a weekend rush",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-177",
+    "name": "negotiate a bulk purchase discount",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-178",
+    "name": "coordinate a shared delivery to reduce costs",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-179",
+    "name": "rent out owned equipment",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-180",
+    "name": "rent out a parking space where permitted",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-181",
+    "name": "earn income from a legal room rental",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-182",
+    "name": "manage a tenant service request",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-183",
+    "name": "organize a yard sale for a commission",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-184",
+    "name": "help a family member sell unused items",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-185",
+    "name": "find buyers for a local maker",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-186",
+    "name": "promote a local artist's merchandise",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-187",
+    "name": "collect a fair commission on a sale",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-188",
+    "name": "organize a paid neighborhood tour",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-189",
+    "name": "host a small ticketed showcase",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-190",
+    "name": "run a local sports concession",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-191",
+    "name": "offer event photography at a tournament",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-192",
+    "name": "sell snacks at a permitted public event",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-193",
+    "name": "help a small shop with inventory counts",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-194",
+    "name": "take a temporary retail shift",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-195",
+    "name": "compare a job offer with a gig offer",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-196",
+    "name": "choose a hustle over a conventional shift",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-197",
+    "name": "build income without taking a conventional job",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-198",
+    "name": "balance hustle income with family obligations",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-199",
+    "name": "wash",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-200",
+    "name": "a",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-201",
+    "name": "car",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-202",
+    "name": "vacuum",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-203",
+    "name": "clean",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-204",
+    "name": "windows",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-205",
+    "name": "detail",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-206",
+    "name": "an",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-207",
+    "name": "interior",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-208",
+    "name": "cut",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-209",
+    "name": "lawn",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-210",
+    "name": "edge",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-211",
+    "name": "yard",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-212",
+    "name": "rake",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-213",
+    "name": "leaves",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-214",
+    "name": "bag",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-215",
+    "name": "waste",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-216",
+    "name": "water",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-217",
+    "name": "plants",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-218",
+    "name": "weed",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-219",
+    "name": "garden",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-220",
+    "name": "beds",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-221",
+    "name": "plant",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-222",
+    "name": "seedlings",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-223",
+    "name": "spread",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-224",
+    "name": "mulch",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-225",
+    "name": "porch",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-226",
+    "name": "sweep",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-227",
+    "name": "sidewalk",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-228",
+    "name": "mop",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-229",
+    "name": "kitchen",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-230",
+    "name": "sanitize",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-231",
+    "name": "bathroom",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-232",
+    "name": "gutters",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-233",
+    "name": "assemble",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-234",
+    "name": "shelf",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-235",
+    "name": "mount",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-236",
+    "name": "picture",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-237",
+    "name": "hang",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-238",
+    "name": "curtains",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-239",
+    "name": "patch",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-240",
+    "name": "drywall",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-241",
+    "name": "touch",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-242",
+    "name": "up",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-243",
+    "name": "paint",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-244",
+    "name": "replace",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-245",
+    "name": "door",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-246",
+    "name": "handle",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-247",
+    "name": "tighten",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-248",
+    "name": "cabinet",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-249",
+    "name": "hardware",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-250",
+    "name": "change",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-251",
+    "name": "air",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-252",
+    "name": "filter",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-253",
+    "name": "organize",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-254",
+    "name": "garage",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-255",
+    "name": "move",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-256",
+    "name": "couch",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-257",
+    "name": "load",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-258",
+    "name": "truck",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-259",
+    "name": "unload",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-260",
+    "name": "boxes",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-261",
+    "name": "carry",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-262",
+    "name": "groceries",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-263",
+    "name": "deliver",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-264",
+    "name": "meal",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-265",
+    "name": "pick",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-266",
+    "name": "supplies",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-267",
+    "name": "run",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-268",
+    "name": "errand",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-269",
+    "name": "walk",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-270",
+    "name": "dog",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-271",
+    "name": "feed",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-272",
+    "name": "pet",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-273",
+    "name": "litter",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-274",
+    "name": "box",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-275",
+    "name": "check",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-276",
+    "name": "on",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-277",
+    "name": "older",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-278",
+    "name": "neighbor",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-279",
+    "name": "babysit",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-280",
+    "name": "for",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-281",
+    "name": "hour",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-282",
+    "name": "tutor",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-283",
+    "name": "student",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-284",
+    "name": "help",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-285",
+    "name": "with",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-286",
+    "name": "homework",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-287",
+    "name": "teach",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-288",
+    "name": "music",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-289",
+    "name": "lesson",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-290",
+    "name": "photograph",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-291",
+    "name": "family",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-292",
+    "name": "event",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-293",
+    "name": "record",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-294",
+    "name": "short",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-295",
+    "name": "video",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-296",
+    "name": "edit",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-297",
+    "name": "design",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-298",
+    "name": "flyer",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-299",
+    "name": "print",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-300",
+    "name": "invitations",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-301",
+    "name": "set",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-302",
+    "name": "folding",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-303",
+    "name": "tables",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-304",
+    "name": "arrange",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-305",
+    "name": "chairs",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-306",
+    "name": "decorate",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-307",
+    "name": "party",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-308",
+    "name": "operate",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-309",
+    "name": "speaker",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-310",
+    "name": "serve",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-311",
+    "name": "food",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-312",
+    "name": "prepare",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-313",
+    "name": "snack",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-314",
+    "name": "trays",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-315",
+    "name": "dishes",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-316",
+    "name": "after",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-317",
+    "name": "sell",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-318",
+    "name": "baked",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-319",
+    "name": "goods",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-320",
+    "name": "cold",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-321",
+    "name": "drinks",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-322",
+    "name": "flowers",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-323",
+    "name": "thrift",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-324",
+    "name": "clothing",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-325",
+    "name": "list",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-326",
+    "name": "item",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-327",
+    "name": "resale",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-328",
+    "name": "inventory",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-329",
+    "name": "order",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-330",
+    "name": "repair",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-331",
+    "name": "bicycle",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-332",
+    "name": "tire",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-333",
+    "name": "inflate",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-334",
+    "name": "tires",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-335",
+    "name": "someone",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-336",
+    "name": "jump-start",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-337",
+    "name": "sort",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-338",
+    "name": "donations",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-339",
+    "name": "closet",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-340",
+    "name": "stock",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-341",
+    "name": "shelves",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-342",
+    "name": "count",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-343",
+    "name": "label",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-344",
+    "name": "products",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-345",
+    "name": "delivery",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-346",
+    "name": "package",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-347",
+    "name": "orders",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-348",
+    "name": "make",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-349",
+    "name": "gift",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-350",
+    "name": "baskets",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-351",
+    "name": "wrap",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-352",
+    "name": "gifts",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-353",
+    "name": "sew",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-354",
+    "name": "button",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-355",
+    "name": "hem",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-356",
+    "name": "pants",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-357",
+    "name": "polish",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-358",
+    "name": "shoes",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-359",
+    "name": "sneakers",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-360",
+    "name": "braid",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-361",
+    "name": "hair",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-362",
+    "name": "style",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-363",
+    "name": "assist",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-364",
+    "name": "at",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-365",
+    "name": "barber",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-366",
+    "name": "shop",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-367",
+    "name": "salon",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-368",
+    "name": "floor",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-369",
+    "name": "prep",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-370",
+    "name": "ingredients",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-371",
+    "name": "cater",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-372",
+    "name": "small",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-373",
+    "name": "gathering",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-374",
+    "name": "DJ",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-375",
+    "name": "neighborhood",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-376",
+    "name": "host",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-377",
+    "name": "open",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-378",
+    "name": "mic",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-379",
+    "name": "perform",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-380",
+    "name": "rehearse",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-381",
+    "name": "band",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-382",
+    "name": "dance",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-383",
+    "name": "mural",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-384",
+    "name": "permission",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-385",
+    "name": "community",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-386",
+    "name": "bed",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-387",
+    "name": "park",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-388",
+    "name": "pickup",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-389",
+    "name": "repaint",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-390",
+    "name": "room",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-391",
+    "name": "distribute",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-392",
+    "name": "flyers",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-393",
+    "name": "collect",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-394",
+    "name": "RSVPs",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-395",
+    "name": "staff",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-396",
+    "name": "vendor",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-397",
+    "name": "table",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-398",
+    "name": "market",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-399",
+    "name": "booth",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-400",
+    "name": "take",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-401",
+    "name": "payments",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-402",
+    "name": "resident",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-403",
+    "name": "fill",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-404",
+    "name": "out",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-405",
+    "name": "form",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-406",
+    "name": "scan",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-407",
+    "name": "documents",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-408",
+    "name": "receipts",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-409",
+    "name": "update",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-410",
+    "name": "resume",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-411",
+    "name": "practice",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-412",
+    "name": "interview",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-413",
+    "name": "questions",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-414",
+    "name": "phone",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-415",
+    "name": "install",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-416",
+    "name": "approved",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-417",
+    "name": "apps",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-418",
+    "name": "troubleshoot",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-419",
+    "name": "printer",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-420",
+    "name": "laptop",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-421",
+    "name": "back",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-422",
+    "name": "photos",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-423",
+    "name": "desk",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-424",
+    "name": "screen",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-425",
+    "name": "unclog",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-426",
+    "name": "sink",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-427",
+    "name": "showerhead",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-428",
+    "name": "apartment",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-429",
+    "name": "between",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-430",
+    "name": "tenants",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-431",
+    "name": "vacant",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-432",
+    "name": "unit",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-433",
+    "name": "inspection",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-434",
+    "name": "rental",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-435",
+    "name": "listing",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-436",
+    "name": "show",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-437",
+    "name": "authorization",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-438",
+    "name": "tenant",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-439",
+    "name": "maintenance",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-440",
+    "name": "request",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-441",
+    "name": "donated",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-442",
+    "name": "pantry",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-443",
+    "name": "pack",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-444",
+    "name": "block",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-445",
+    "name": "meeting",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-446",
+    "name": "notes",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-447",
+    "name": "canvass",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-448",
+    "name": "property",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-449",
+    "name": "exterior",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-450",
+    "name": "report",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-451",
+    "name": "broken",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-452",
+    "name": "streetlight",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-453",
+    "name": "document",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-454",
+    "name": "hazard",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-455",
+    "name": "local",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-456",
+    "name": "social",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-457",
+    "name": "posts",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-458",
+    "name": "menu",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-459",
+    "name": "price",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-460",
+    "name": "create",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-461",
+    "name": "product",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-462",
+    "name": "labels",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-463",
+    "name": "items",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-464",
+    "name": "pop-up",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-465",
+    "name": "coordinate",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-466",
+    "name": "day",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-467",
+    "name": "sale",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-468",
+    "name": "secondhand",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-469",
+    "name": "swap",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-470",
+    "name": "game",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-471",
+    "name": "night",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-472",
+    "name": "cookout",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-473",
+    "name": "reunion",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-474",
+    "name": "holiday",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-475",
+    "name": "seasonal",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-476",
+    "name": "lights",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-477",
+    "name": "remove",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-478",
+    "name": "decorations",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-479",
+    "name": "shovel",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-480",
+    "name": "walkway",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-481",
+    "name": "clear",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-482",
+    "name": "storm",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-483",
+    "name": "debris",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-484",
+    "name": "secure",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-485",
+    "name": "outdoor",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-486",
+    "name": "furniture",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-487",
+    "name": "pets",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-488",
+    "name": "during",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-489",
+    "name": "bad",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-490",
+    "name": "weather",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-491",
+    "name": "transport",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-492",
+    "name": "schedule",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-493",
+    "name": "service",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-494",
+    "name": "appointment",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-495",
+    "name": "accompany",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-496",
+    "name": "to",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-497",
+    "name": "signed",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-498",
+    "name": "receipt",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-499",
+    "name": "reconcile",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-500",
+    "name": "cash",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-501",
+    "name": "simple",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-502",
+    "name": "invoice",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-503",
+    "name": "follow",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-504",
+    "name": "customer",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-505",
+    "name": "review",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-506",
+    "name": "restock",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-507",
+    "name": "cooler",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-508",
+    "name": "rotate",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-509",
+    "name": "perishable",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-510",
+    "name": "dates",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-511",
+    "name": "storefront",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-512",
+    "name": "display",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-513",
+    "name": "window",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-514",
+    "name": "displays",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-515",
+    "name": "promotional",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-516",
+    "name": "packets",
+    "category": "hustle_first"
+  },
+  {
+    "id": "task-517",
+    "name": "notices",
+    "category": "hustle_first"
+  }
+]

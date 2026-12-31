@@ -1,0 +1,20 @@
+{
+  "normalization_version": "1.2.3",
+  "source_pack": "BUY_THE_BLOCK_RANDOM_EVENT_CONTENT_PACK 0.1.1",
+  "source_record_counts": {
+    "items_for_requests": 579,
+    "tasks": 517,
+    "supplies": 304,
+    "complications": 551
+  },
+  "normalized_record_counts": {
+    "items_for_requests": 501,
+    "tasks": 343,
+    "supplies": 178,
+    "complications": 117
+  },
+  "source_id_policy": "Every normalized record carries source_ids and source_names. IDs are the original 0.1.1 IDs; no HF0111 replacement identifiers are used.",
+  "method": "Complete original phrases and metadata are retained. Word-fragment streams are editorially regrouped into readable gameplay phrases/scenarios. The unmodified 0.1.1 source pack is preserved separately.",
+  "source_mapping_method": "For each token stream, normalized phrases are editorial reconstructions. Source IDs/names are preserved and mapped to contiguous source spans using phrase-length allocation; the original pack did not include phrase-boundary metadata, so these associations are not claimed to reproduce the original intended segmentation.",
+  "limitations": "The source IDs and original tokens are preserved. Editorial display phrases/scenarios are reconstructed and should be treated as game-ready normalized content, not as verbatim recovery of missing original sentences."
+}

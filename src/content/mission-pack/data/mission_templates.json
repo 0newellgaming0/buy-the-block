@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "template-001",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "quick_gig",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 1,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-002",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "repeat_customer",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 2,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-003",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "small_sale",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 3,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-004",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "bulk_order",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 4,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-005",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "event_opportunity",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 5,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-006",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "referral",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 6,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-007",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "restock_request",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 7,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-008",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "creative_booking",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 8,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-009",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "service_booking",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 9,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-010",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "community_contract",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 10,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-011",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "quick_gig",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 11,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-012",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "repeat_customer",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 12,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-013",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "small_sale",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 1,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-014",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "bulk_order",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 2,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-015",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "event_opportunity",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 3,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-016",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "referral",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 4,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-017",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "restock_request",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 5,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-018",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "creative_booking",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 6,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-019",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "service_booking",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 7,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-020",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "community_contract",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 8,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-021",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "quick_gig",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 9,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-022",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "repeat_customer",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 10,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-023",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "small_sale",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 11,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-024",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "bulk_order",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 12,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-025",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "event_opportunity",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 1,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-026",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "referral",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 2,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-027",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "restock_request",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 3,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-028",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "creative_booking",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 4,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-029",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "service_booking",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 5,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-030",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "community_contract",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 6,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-031",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "quick_gig",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 7,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-032",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "repeat_customer",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 8,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-033",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "small_sale",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 9,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-034",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "bulk_order",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 10,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-035",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "event_opportunity",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 11,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-036",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "referral",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 12,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-037",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "restock_request",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 1,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-038",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "creative_booking",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 2,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-039",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "service_booking",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 3,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-040",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "community_contract",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 4,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-041",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "quick_gig",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 5,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-042",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "repeat_customer",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 6,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-043",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "small_sale",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 7,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-044",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "bulk_order",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 8,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-045",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "event_opportunity",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 9,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-046",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "referral",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 10,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-047",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "restock_request",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 11,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-048",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "creative_booking",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 12,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-049",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "service_booking",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 1,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-050",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "community_contract",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 2,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-051",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "quick_gig",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 3,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-052",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "repeat_customer",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 4,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-053",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "small_sale",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 5,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-054",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "bulk_order",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 6,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-055",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "event_opportunity",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 7,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-056",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "referral",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 8,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-057",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "restock_request",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 9,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-058",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "creative_booking",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 10,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-059",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "service_booking",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 11,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-060",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "community_contract",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 12,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-061",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "quick_gig",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 1,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-062",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "repeat_customer",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 2,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-063",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "small_sale",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 3,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-064",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "bulk_order",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 4,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-065",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "event_opportunity",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 5,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-066",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "referral",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 6,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-067",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "restock_request",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 7,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-068",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "creative_booking",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 8,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-069",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "service_booking",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 9,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-070",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "community_contract",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 10,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-071",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "quick_gig",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 11,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-072",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "repeat_customer",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 12,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-073",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "small_sale",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 1,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-074",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "bulk_order",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 2,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-075",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "event_opportunity",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 3,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-076",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "referral",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 4,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-077",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "restock_request",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 5,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-078",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "creative_booking",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 6,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-079",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "service_booking",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 7,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-080",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "community_contract",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 8,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-081",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "quick_gig",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 9,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-082",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "repeat_customer",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 10,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-083",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "small_sale",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 11,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-084",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "bulk_order",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 12,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-085",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "event_opportunity",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 1,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-086",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "referral",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 2,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-087",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "restock_request",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 3,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-088",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "creative_booking",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 4,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-089",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "service_booking",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 5,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-090",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "community_contract",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 6,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-091",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "quick_gig",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 7,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-092",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "repeat_customer",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 8,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-093",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "small_sale",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 9,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-094",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "bulk_order",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 10,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-095",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "event_opportunity",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 11,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-096",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "referral",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 12,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-097",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "restock_request",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 1,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-098",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "creative_booking",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 2,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-099",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "service_booking",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 3,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-100",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "community_contract",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 4,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-101",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "quick_gig",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 5,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-102",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "repeat_customer",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 6,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-103",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "small_sale",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 7,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-104",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "bulk_order",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 8,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-105",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "event_opportunity",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 9,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-106",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "referral",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 10,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-107",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "restock_request",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 11,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-108",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "creative_booking",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 12,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-109",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "service_booking",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 1,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-110",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "community_contract",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 2,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-111",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "quick_gig",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 3,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-112",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "repeat_customer",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 4,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-113",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "small_sale",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 5,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-114",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "bulk_order",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 6,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-115",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "event_opportunity",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 7,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-116",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "referral",
+    "weight": 1,
+    "min_quantity": 1,
+    "max_quantity": 8,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-117",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "restock_request",
+    "weight": 2,
+    "min_quantity": 1,
+    "max_quantity": 9,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-118",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "creative_booking",
+    "weight": 3,
+    "min_quantity": 1,
+    "max_quantity": 10,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-119",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "service_booking",
+    "weight": 4,
+    "min_quantity": 1,
+    "max_quantity": 11,
+    "requires_payment_offer": true
+  },
+  {
+    "id": "template-120",
+    "template": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+    "context_tag": "community_contract",
+    "weight": 5,
+    "min_quantity": 1,
+    "max_quantity": 12,
+    "requires_payment_offer": true
+  }
+]

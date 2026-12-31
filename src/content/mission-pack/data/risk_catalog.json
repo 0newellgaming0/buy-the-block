@@ -1,0 +1,842 @@
+[
+  {
+    "id": "risk-001",
+    "type": "financial",
+    "severity": "low",
+    "description": "Possible financial consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-002",
+    "type": "reputation",
+    "severity": "moderate",
+    "description": "Possible reputation consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-003",
+    "type": "time",
+    "severity": "high",
+    "description": "Possible time consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-004",
+    "type": "health",
+    "severity": "low",
+    "description": "Possible health consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-005",
+    "type": "property",
+    "severity": "moderate",
+    "description": "Possible property consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-006",
+    "type": "legal",
+    "severity": "high",
+    "description": "Possible legal consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-007",
+    "type": "relationship",
+    "severity": "low",
+    "description": "Possible relationship consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-008",
+    "type": "inventory",
+    "severity": "moderate",
+    "description": "Possible inventory consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-009",
+    "type": "weather",
+    "severity": "high",
+    "description": "Possible weather consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-010",
+    "type": "transport",
+    "severity": "low",
+    "description": "Possible transport consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-011",
+    "type": "financial",
+    "severity": "moderate",
+    "description": "Possible financial consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-012",
+    "type": "reputation",
+    "severity": "high",
+    "description": "Possible reputation consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-013",
+    "type": "time",
+    "severity": "low",
+    "description": "Possible time consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-014",
+    "type": "health",
+    "severity": "moderate",
+    "description": "Possible health consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-015",
+    "type": "property",
+    "severity": "high",
+    "description": "Possible property consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-016",
+    "type": "legal",
+    "severity": "low",
+    "description": "Possible legal consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-017",
+    "type": "relationship",
+    "severity": "moderate",
+    "description": "Possible relationship consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-018",
+    "type": "inventory",
+    "severity": "high",
+    "description": "Possible inventory consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-019",
+    "type": "weather",
+    "severity": "low",
+    "description": "Possible weather consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-020",
+    "type": "transport",
+    "severity": "moderate",
+    "description": "Possible transport consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-021",
+    "type": "financial",
+    "severity": "high",
+    "description": "Possible financial consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-022",
+    "type": "reputation",
+    "severity": "low",
+    "description": "Possible reputation consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-023",
+    "type": "time",
+    "severity": "moderate",
+    "description": "Possible time consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-024",
+    "type": "health",
+    "severity": "high",
+    "description": "Possible health consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-025",
+    "type": "property",
+    "severity": "low",
+    "description": "Possible property consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-026",
+    "type": "legal",
+    "severity": "moderate",
+    "description": "Possible legal consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-027",
+    "type": "relationship",
+    "severity": "high",
+    "description": "Possible relationship consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-028",
+    "type": "inventory",
+    "severity": "low",
+    "description": "Possible inventory consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-029",
+    "type": "weather",
+    "severity": "moderate",
+    "description": "Possible weather consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-030",
+    "type": "transport",
+    "severity": "high",
+    "description": "Possible transport consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-031",
+    "type": "financial",
+    "severity": "low",
+    "description": "Possible financial consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-032",
+    "type": "reputation",
+    "severity": "moderate",
+    "description": "Possible reputation consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-033",
+    "type": "time",
+    "severity": "high",
+    "description": "Possible time consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-034",
+    "type": "health",
+    "severity": "low",
+    "description": "Possible health consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-035",
+    "type": "property",
+    "severity": "moderate",
+    "description": "Possible property consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-036",
+    "type": "legal",
+    "severity": "high",
+    "description": "Possible legal consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-037",
+    "type": "relationship",
+    "severity": "low",
+    "description": "Possible relationship consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-038",
+    "type": "inventory",
+    "severity": "moderate",
+    "description": "Possible inventory consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-039",
+    "type": "weather",
+    "severity": "high",
+    "description": "Possible weather consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-040",
+    "type": "transport",
+    "severity": "low",
+    "description": "Possible transport consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-041",
+    "type": "financial",
+    "severity": "moderate",
+    "description": "Possible financial consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-042",
+    "type": "reputation",
+    "severity": "high",
+    "description": "Possible reputation consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-043",
+    "type": "time",
+    "severity": "low",
+    "description": "Possible time consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-044",
+    "type": "health",
+    "severity": "moderate",
+    "description": "Possible health consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-045",
+    "type": "property",
+    "severity": "high",
+    "description": "Possible property consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-046",
+    "type": "legal",
+    "severity": "low",
+    "description": "Possible legal consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-047",
+    "type": "relationship",
+    "severity": "moderate",
+    "description": "Possible relationship consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-048",
+    "type": "inventory",
+    "severity": "high",
+    "description": "Possible inventory consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-049",
+    "type": "weather",
+    "severity": "low",
+    "description": "Possible weather consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-050",
+    "type": "transport",
+    "severity": "moderate",
+    "description": "Possible transport consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-051",
+    "type": "financial",
+    "severity": "high",
+    "description": "Possible financial consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-052",
+    "type": "reputation",
+    "severity": "low",
+    "description": "Possible reputation consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-053",
+    "type": "time",
+    "severity": "moderate",
+    "description": "Possible time consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-054",
+    "type": "health",
+    "severity": "high",
+    "description": "Possible health consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-055",
+    "type": "property",
+    "severity": "low",
+    "description": "Possible property consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-056",
+    "type": "legal",
+    "severity": "moderate",
+    "description": "Possible legal consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-057",
+    "type": "relationship",
+    "severity": "high",
+    "description": "Possible relationship consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-058",
+    "type": "inventory",
+    "severity": "low",
+    "description": "Possible inventory consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-059",
+    "type": "weather",
+    "severity": "moderate",
+    "description": "Possible weather consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-060",
+    "type": "transport",
+    "severity": "high",
+    "description": "Possible transport consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-061",
+    "type": "financial",
+    "severity": "low",
+    "description": "Possible financial consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-062",
+    "type": "reputation",
+    "severity": "moderate",
+    "description": "Possible reputation consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-063",
+    "type": "time",
+    "severity": "high",
+    "description": "Possible time consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-064",
+    "type": "health",
+    "severity": "low",
+    "description": "Possible health consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-065",
+    "type": "property",
+    "severity": "moderate",
+    "description": "Possible property consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-066",
+    "type": "legal",
+    "severity": "high",
+    "description": "Possible legal consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-067",
+    "type": "relationship",
+    "severity": "low",
+    "description": "Possible relationship consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-068",
+    "type": "inventory",
+    "severity": "moderate",
+    "description": "Possible inventory consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-069",
+    "type": "weather",
+    "severity": "high",
+    "description": "Possible weather consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-070",
+    "type": "transport",
+    "severity": "low",
+    "description": "Possible transport consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-071",
+    "type": "financial",
+    "severity": "moderate",
+    "description": "Possible financial consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-072",
+    "type": "reputation",
+    "severity": "high",
+    "description": "Possible reputation consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-073",
+    "type": "time",
+    "severity": "low",
+    "description": "Possible time consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-074",
+    "type": "health",
+    "severity": "moderate",
+    "description": "Possible health consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-075",
+    "type": "property",
+    "severity": "high",
+    "description": "Possible property consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-076",
+    "type": "legal",
+    "severity": "low",
+    "description": "Possible legal consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-077",
+    "type": "relationship",
+    "severity": "moderate",
+    "description": "Possible relationship consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-078",
+    "type": "inventory",
+    "severity": "high",
+    "description": "Possible inventory consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-079",
+    "type": "weather",
+    "severity": "low",
+    "description": "Possible weather consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-080",
+    "type": "transport",
+    "severity": "moderate",
+    "description": "Possible transport consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-081",
+    "type": "financial",
+    "severity": "high",
+    "description": "Possible financial consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-082",
+    "type": "reputation",
+    "severity": "low",
+    "description": "Possible reputation consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-083",
+    "type": "time",
+    "severity": "moderate",
+    "description": "Possible time consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-084",
+    "type": "health",
+    "severity": "high",
+    "description": "Possible health consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-085",
+    "type": "property",
+    "severity": "low",
+    "description": "Possible property consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-086",
+    "type": "legal",
+    "severity": "moderate",
+    "description": "Possible legal consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-087",
+    "type": "relationship",
+    "severity": "high",
+    "description": "Possible relationship consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-088",
+    "type": "inventory",
+    "severity": "low",
+    "description": "Possible inventory consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-089",
+    "type": "weather",
+    "severity": "moderate",
+    "description": "Possible weather consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-090",
+    "type": "transport",
+    "severity": "high",
+    "description": "Possible transport consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-091",
+    "type": "financial",
+    "severity": "low",
+    "description": "Possible financial consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-092",
+    "type": "reputation",
+    "severity": "moderate",
+    "description": "Possible reputation consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-093",
+    "type": "time",
+    "severity": "high",
+    "description": "Possible time consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-094",
+    "type": "health",
+    "severity": "low",
+    "description": "Possible health consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-095",
+    "type": "property",
+    "severity": "moderate",
+    "description": "Possible property consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-096",
+    "type": "legal",
+    "severity": "high",
+    "description": "Possible legal consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-097",
+    "type": "relationship",
+    "severity": "low",
+    "description": "Possible relationship consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-098",
+    "type": "inventory",
+    "severity": "moderate",
+    "description": "Possible inventory consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-099",
+    "type": "weather",
+    "severity": "high",
+    "description": "Possible weather consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-100",
+    "type": "transport",
+    "severity": "low",
+    "description": "Possible transport consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-101",
+    "type": "financial",
+    "severity": "moderate",
+    "description": "Possible financial consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-102",
+    "type": "reputation",
+    "severity": "high",
+    "description": "Possible reputation consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-103",
+    "type": "time",
+    "severity": "low",
+    "description": "Possible time consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-104",
+    "type": "health",
+    "severity": "moderate",
+    "description": "Possible health consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-105",
+    "type": "property",
+    "severity": "high",
+    "description": "Possible property consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-106",
+    "type": "legal",
+    "severity": "low",
+    "description": "Possible legal consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-107",
+    "type": "relationship",
+    "severity": "moderate",
+    "description": "Possible relationship consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-108",
+    "type": "inventory",
+    "severity": "high",
+    "description": "Possible inventory consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-109",
+    "type": "weather",
+    "severity": "low",
+    "description": "Possible weather consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-110",
+    "type": "transport",
+    "severity": "moderate",
+    "description": "Possible transport consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-111",
+    "type": "financial",
+    "severity": "high",
+    "description": "Possible financial consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-112",
+    "type": "reputation",
+    "severity": "low",
+    "description": "Possible reputation consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-113",
+    "type": "time",
+    "severity": "moderate",
+    "description": "Possible time consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-114",
+    "type": "health",
+    "severity": "high",
+    "description": "Possible health consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-115",
+    "type": "property",
+    "severity": "low",
+    "description": "Possible property consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-116",
+    "type": "legal",
+    "severity": "moderate",
+    "description": "Possible legal consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  },
+  {
+    "id": "risk-117",
+    "type": "relationship",
+    "severity": "high",
+    "description": "Possible relationship consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "prepare_required_supplies"
+  },
+  {
+    "id": "risk-118",
+    "type": "inventory",
+    "severity": "low",
+    "description": "Possible inventory consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "check_location_access"
+  },
+  {
+    "id": "risk-119",
+    "type": "weather",
+    "severity": "moderate",
+    "description": "Possible weather consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "confirm_terms"
+  },
+  {
+    "id": "risk-120",
+    "type": "transport",
+    "severity": "high",
+    "description": "Possible transport consequence associated with this event; resolve using activity-specific probability and player preparation.",
+    "mitigations": "use_safety_equipment"
+  }
+]

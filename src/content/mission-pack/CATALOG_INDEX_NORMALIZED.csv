@@ -1,0 +1,5 @@
+catalog,normalized_records,source_records_mapped,description
+items_for_requests.json,501,579,Readable item/request phrases; original IDs mapped
+tasks.json,343,517,Complete actionable task phrases; original IDs mapped
+supplies.json,178,304,Named supply records; original IDs mapped
+complications.json,117,551,Complete scenarios and mitigations; original IDs mapped

@@ -1,0 +1,43 @@
+{
+  "package": "BUY_THE_BLOCK_RANDOM_EVENT_CONTENT_PACK",
+  "version": "0.1.1",
+  "status": "DEVELOPMENT_NOT_RELEASE",
+  "format": "JSON catalogs",
+  "minimum_records_per_document": 100,
+  "mission_sentence_structure": "{requester_name}, the {requester_title}, requests {quantity} {item_list} at {location}.",
+  "mission_template_variants": 120,
+  "distinct_sentence_structures": 1,
+  "catalogs": {
+    "supplies.json": 304,
+    "time_slots.json": 120,
+    "action_durations.json": 5,
+    "names.json": 160,
+    "event_hooks.json": 120,
+    "items_for_requests.json": 579,
+    "requester_titles.json": 106,
+    "mission_templates.json": 120,
+    "locations.json": 120,
+    "reward_catalog.json": 120,
+    "risk_catalog.json": 120,
+    "weather_events.json": 120,
+    "complications.json": 551,
+    "tasks.json": 517
+  },
+  "integration_version": "1.2.3",
+  "source_pack_version": "0.1.1",
+  "game_mission_briefing_formats": 19,
+  "game_duration_minutes": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "normalized_catalogs": {
+    "items_for_requests.json": 501,
+    "tasks.json": 343,
+    "supplies.json": 178,
+    "complications.json": 117
+  },
+  "source_id_mapping": "Original source IDs are retained in each normalized record; fragment boundaries are editorial reconstruction because the source streams did not include phrase boundaries."
+}

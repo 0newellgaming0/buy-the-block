@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BUY THE BLOCK generated mission",
+  "type": "object",
+  "required": [
+    "mission_id",
+    "template_id",
+    "requester",
+    "request",
+    "action",
+    "schedule",
+    "economy",
+    "resolution",
+    "state"
+  ],
+  "properties": {
+    "mission_id": {
+      "type": "string"
+    },
+    "template_id": {
+      "type": "string"
+    },
+    "requester": {
+      "type": "object",
+      "required": [
+        "name_id",
+        "display_name",
+        "title_id",
+        "title"
+      ],
+      "properties": {
+        "name_id": {
+          "type": "string"
+        },
+        "display_name": {
+          "type": "string"
+        },
+        "title_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      }
+    },
+    "request": {
+      "type": "object",
+      "required": [
+        "quantity",
+        "item_ids",
+        "location_id"
+      ],
+      "properties": {
+        "quantity": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "item_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "location_id": {
+          "type": "string"
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "required": [
+        "task_id",
+        "duration_minutes",
+        "required_supply_ids"
+      ],
+      "properties": {
+        "task_id": {
+          "type": "string"
+        },
+        "duration_minutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "required_supply_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "schedule": {
+      "type": "object",
+      "properties": {
+        "available_at": {
+          "type": "string"
+        },
+        "deadline_at": {
+          "type": "string"
+        }
+      }
+    },
+    "economy": {
+      "type": "object",
+      "properties": {
+        "offered_payment": {
+          "type": "number",
+          "minimum": 0
+        },
+        "upfront_cost": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "resolution": {
+      "type": "object",
+      "properties": {
+        "quality": {
+          "enum": [
+            "poor",
+            "standard",
+            "good",
+            "excellent"
+          ]
+        },
+        "risk_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "complication_roll": {
+          "type": "boolean"
+        },
+        "reward_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "state": {
+      "enum": [
+        "available",
+        "accepted",
+        "in_progress",
+        "completed",
+        "failed",
+        "declined",
+        "expired",
+        "cancelled"
+      ]
+    }
+  }
+}

@@ -1,0 +1,5007 @@
+[
+  {
+    "id": "task-001",
+    "name": "find a customer for a service",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-001"
+    ],
+    "source_slot_start": 1,
+    "source_slot_end": 1,
+    "source_names": [
+      "find a customer for a service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-002",
+    "name": "turn a referral into a paid booking",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-002"
+    ],
+    "source_slot_start": 2,
+    "source_slot_end": 2,
+    "source_names": [
+      "turn a referral into a paid booking"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-003",
+    "name": "quote a small job",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-003"
+    ],
+    "source_slot_start": 3,
+    "source_slot_end": 3,
+    "source_names": [
+      "quote a small job"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-004",
+    "name": "negotiate a fair price",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-004"
+    ],
+    "source_slot_start": 4,
+    "source_slot_end": 4,
+    "source_names": [
+      "negotiate a fair price"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-005",
+    "name": "collect a deposit",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-005"
+    ],
+    "source_slot_start": 5,
+    "source_slot_end": 5,
+    "source_names": [
+      "collect a deposit"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-006",
+    "name": "complete a quick service gig",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-006"
+    ],
+    "source_slot_start": 6,
+    "source_slot_end": 6,
+    "source_names": [
+      "complete a quick service gig"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-007",
+    "name": "finish a repeat customer's order",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-007"
+    ],
+    "source_slot_start": 7,
+    "source_slot_end": 7,
+    "source_names": [
+      "finish a repeat customer's order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-008",
+    "name": "build a weekly customer route",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-008"
+    ],
+    "source_slot_start": 8,
+    "source_slot_end": 8,
+    "source_names": [
+      "build a weekly customer route"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-009",
+    "name": "advertise a service on the block",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-009"
+    ],
+    "source_slot_start": 9,
+    "source_slot_end": 9,
+    "source_names": [
+      "advertise a service on the block"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-010",
+    "name": "hand out business flyers",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-010"
+    ],
+    "source_slot_start": 10,
+    "source_slot_end": 10,
+    "source_names": [
+      "hand out business flyers"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-011",
+    "name": "post an offer on the community board",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-011"
+    ],
+    "source_slot_start": 11,
+    "source_slot_end": 11,
+    "source_names": [
+      "post an offer on the community board"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-012",
+    "name": "ask a satisfied customer for a referral",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-012"
+    ],
+    "source_slot_start": 12,
+    "source_slot_end": 12,
+    "source_names": [
+      "ask a satisfied customer for a referral"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-013",
+    "name": "follow up on an unpaid invoice",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-013"
+    ],
+    "source_slot_start": 13,
+    "source_slot_end": 13,
+    "source_names": [
+      "follow up on an unpaid invoice"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-014",
+    "name": "collect payment for completed work",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-014"
+    ],
+    "source_slot_start": 14,
+    "source_slot_end": 14,
+    "source_names": [
+      "collect payment for completed work"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-015",
+    "name": "reinvest earnings in supplies",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-015"
+    ],
+    "source_slot_start": 15,
+    "source_slot_end": 15,
+    "source_names": [
+      "reinvest earnings in supplies"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-016",
+    "name": "compare wholesale prices",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-016"
+    ],
+    "source_slot_start": 16,
+    "source_slot_end": 16,
+    "source_names": [
+      "compare wholesale prices"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-017",
+    "name": "buy inventory for resale",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-017"
+    ],
+    "source_slot_start": 17,
+    "source_slot_end": 17,
+    "source_names": [
+      "buy inventory for resale"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-018",
+    "name": "price secondhand goods",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-018"
+    ],
+    "source_slot_start": 18,
+    "source_slot_end": 18,
+    "source_names": [
+      "price secondhand goods"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-019",
+    "name": "clean and photograph resale stock",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-019"
+    ],
+    "source_slot_start": 19,
+    "source_slot_end": 19,
+    "source_names": [
+      "clean and photograph resale stock"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-020",
+    "name": "list merchandise for sale",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-020"
+    ],
+    "source_slot_start": 20,
+    "source_slot_end": 20,
+    "source_names": [
+      "list merchandise for sale"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-021",
+    "name": "meet a buyer at a public location",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-021"
+    ],
+    "source_slot_start": 21,
+    "source_slot_end": 21,
+    "source_names": [
+      "meet a buyer at a public location"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-022",
+    "name": "deliver a paid order",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-022"
+    ],
+    "source_slot_start": 22,
+    "source_slot_end": 22,
+    "source_names": [
+      "deliver a paid order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-023",
+    "name": "coordinate a bulk order",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-023"
+    ],
+    "source_slot_start": 23,
+    "source_slot_end": 23,
+    "source_names": [
+      "coordinate a bulk order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-024",
+    "name": "split a large job with a helper",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-024"
+    ],
+    "source_slot_start": 24,
+    "source_slot_end": 24,
+    "source_names": [
+      "split a large job with a helper"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-025",
+    "name": "pay a helper their agreed share",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-025"
+    ],
+    "source_slot_start": 25,
+    "source_slot_end": 25,
+    "source_names": [
+      "pay a helper their agreed share"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-026",
+    "name": "build a customer contact list with permission",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-026"
+    ],
+    "source_slot_start": 26,
+    "source_slot_end": 26,
+    "source_names": [
+      "build a customer contact list with permission"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-027",
+    "name": "schedule repeat appointments",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-027"
+    ],
+    "source_slot_start": 27,
+    "source_slot_end": 27,
+    "source_names": [
+      "schedule repeat appointments"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-028",
+    "name": "organize a pop-up sale",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-028"
+    ],
+    "source_slot_start": 28,
+    "source_slot_end": 28,
+    "source_names": [
+      "organize a pop-up sale"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-029",
+    "name": "set up a sidewalk vendor table where permitted",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-029"
+    ],
+    "source_slot_start": 29,
+    "source_slot_end": 29,
+    "source_names": [
+      "set up a sidewalk vendor table where permitted"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-030",
+    "name": "sell food at a community event where permitted",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-030"
+    ],
+    "source_slot_start": 30,
+    "source_slot_end": 30,
+    "source_names": [
+      "sell food at a community event where permitted"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-031",
+    "name": "secure a vendor space",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-031"
+    ],
+    "source_slot_start": 31,
+    "source_slot_end": 31,
+    "source_names": [
+      "secure a vendor space"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-032",
+    "name": "promote a neighborhood event",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-032"
+    ],
+    "source_slot_start": 32,
+    "source_slot_end": 32,
+    "source_names": [
+      "promote a neighborhood event"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-033",
+    "name": "book a DJ or performer",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-033"
+    ],
+    "source_slot_start": 33,
+    "source_slot_end": 33,
+    "source_names": [
+      "book a DJ or performer"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-034",
+    "name": "sell event tickets",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-034"
+    ],
+    "source_slot_start": 34,
+    "source_slot_end": 34,
+    "source_names": [
+      "sell event tickets"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-035",
+    "name": "coordinate event vendors",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-035"
+    ],
+    "source_slot_start": 35,
+    "source_slot_end": 35,
+    "source_names": [
+      "coordinate event vendors"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-036",
+    "name": "collect vendor fees",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-036"
+    ],
+    "source_slot_start": 36,
+    "source_slot_end": 36,
+    "source_names": [
+      "collect vendor fees"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-037",
+    "name": "run a concession stand",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-037"
+    ],
+    "source_slot_start": 37,
+    "source_slot_end": 37,
+    "source_names": [
+      "run a concession stand"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-038",
+    "name": "restock a cooler",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-038"
+    ],
+    "source_slot_start": 38,
+    "source_slot_end": 38,
+    "source_names": [
+      "restock a cooler"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-039",
+    "name": "prepare a batch order",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-039"
+    ],
+    "source_slot_start": 39,
+    "source_slot_end": 39,
+    "source_names": [
+      "prepare a batch order"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-040",
+    "name": "package customer orders",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-040"
+    ],
+    "source_slot_start": 40,
+    "source_slot_end": 40,
+    "source_names": [
+      "package customer orders"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-041",
+    "name": "deliver catering trays",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-041"
+    ],
+    "source_slot_start": 41,
+    "source_slot_end": 41,
+    "source_names": [
+      "deliver catering trays"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-042",
+    "name": "take preorders",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-042"
+    ],
+    "source_slot_start": 42,
+    "source_slot_end": 42,
+    "source_names": [
+      "take preorders"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-043",
+    "name": "confirm customer quantities",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-043"
+    ],
+    "source_slot_start": 43,
+    "source_slot_end": 43,
+    "source_names": [
+      "confirm customer quantities"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-044",
+    "name": "source low-cost supplies",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-044"
+    ],
+    "source_slot_start": 44,
+    "source_slot_end": 44,
+    "source_names": [
+      "source low-cost supplies"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-045",
+    "name": "repair and resell an item",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-045"
+    ],
+    "source_slot_start": 45,
+    "source_slot_end": 45,
+    "source_names": [
+      "repair and resell an item"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-046",
+    "name": "flip used furniture",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-046"
+    ],
+    "source_slot_start": 46,
+    "source_slot_end": 46,
+    "source_names": [
+      "flip used furniture"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-047",
+    "name": "restore a bicycle for resale",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-047"
+    ],
+    "source_slot_start": 47,
+    "source_slot_end": 47,
+    "source_names": [
+      "restore a bicycle for resale"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-048",
+    "name": "clean sneakers for a customer",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-048"
+    ],
+    "source_slot_start": 48,
+    "source_slot_end": 48,
+    "source_names": [
+      "clean sneakers for a customer"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-049",
+    "name": "offer a mobile car wash",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-049"
+    ],
+    "source_slot_start": 49,
+    "source_slot_end": 49,
+    "source_names": [
+      "offer a mobile car wash"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-050",
+    "name": "build a lawn-care route",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-050"
+    ],
+    "source_slot_start": 50,
+    "source_slot_end": 50,
+    "source_names": [
+      "build a lawn-care route"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-051",
+    "name": "bundle several nearby errands",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-051"
+    ],
+    "source_slot_start": 51,
+    "source_slot_end": 51,
+    "source_names": [
+      "bundle several nearby errands"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-052",
+    "name": "offer senior assistance for pay",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-052"
+    ],
+    "source_slot_start": 52,
+    "source_slot_end": 52,
+    "source_names": [
+      "offer senior assistance for pay"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-053",
+    "name": "offer pet care services",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-053"
+    ],
+    "source_slot_start": 53,
+    "source_slot_end": 53,
+    "source_names": [
+      "offer pet care services"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-054",
+    "name": "book a tutoring session",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-054"
+    ],
+    "source_slot_start": 54,
+    "source_slot_end": 54,
+    "source_names": [
+      "book a tutoring session"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-055",
+    "name": "teach a music lesson",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-055"
+    ],
+    "source_slot_start": 55,
+    "source_slot_end": 55,
+    "source_names": [
+      "teach a music lesson"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-056",
+    "name": "record a local artist",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-056"
+    ],
+    "source_slot_start": 56,
+    "source_slot_end": 56,
+    "source_names": [
+      "record a local artist"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-057",
+    "name": "edit a promotional video",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-057"
+    ],
+    "source_slot_start": 57,
+    "source_slot_end": 57,
+    "source_names": [
+      "edit a promotional video"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-058",
+    "name": "design a business flyer",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-058"
+    ],
+    "source_slot_start": 58,
+    "source_slot_end": 58,
+    "source_names": [
+      "design a business flyer"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-059",
+    "name": "photograph products for a shop",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-059"
+    ],
+    "source_slot_start": 59,
+    "source_slot_end": 59,
+    "source_names": [
+      "photograph products for a shop"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-060",
+    "name": "help a shop promote a sale",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-060"
+    ],
+    "source_slot_start": 60,
+    "source_slot_end": 60,
+    "source_names": [
+      "help a shop promote a sale"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-061",
+    "name": "negotiate a small business service contract",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-061"
+    ],
+    "source_slot_start": 61,
+    "source_slot_end": 61,
+    "source_names": [
+      "negotiate a small business service contract"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-062",
+    "name": "earn a commission for a qualified referral",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-062"
+    ],
+    "source_slot_start": 62,
+    "source_slot_end": 62,
+    "source_names": [
+      "earn a commission for a qualified referral"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-063",
+    "name": "connect a customer with a local service provider",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-063"
+    ],
+    "source_slot_start": 63,
+    "source_slot_end": 63,
+    "source_names": [
+      "connect a customer with a local service provider"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-064",
+    "name": "coordinate a neighborhood clean-up contract",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-064"
+    ],
+    "source_slot_start": 64,
+    "source_slot_end": 64,
+    "source_names": [
+      "coordinate a neighborhood clean-up contract"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-065",
+    "name": "bid on a permitted cleanup job",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-065"
+    ],
+    "source_slot_start": 65,
+    "source_slot_end": 65,
+    "source_names": [
+      "bid on a permitted cleanup job"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-066",
+    "name": "secure permission before property work",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-066"
+    ],
+    "source_slot_start": 66,
+    "source_slot_end": 66,
+    "source_names": [
+      "secure permission before property work"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-067",
+    "name": "purchase protective equipment",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-067"
+    ],
+    "source_slot_start": 67,
+    "source_slot_end": 67,
+    "source_names": [
+      "purchase protective equipment"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-068",
+    "name": "replace worn tools",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-068"
+    ],
+    "source_slot_start": 68,
+    "source_slot_end": 68,
+    "source_names": [
+      "replace worn tools"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-069",
+    "name": "maintain business equipment",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-069"
+    ],
+    "source_slot_start": 69,
+    "source_slot_end": 69,
+    "source_names": [
+      "maintain business equipment"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-070",
+    "name": "track job expenses",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-070"
+    ],
+    "source_slot_start": 70,
+    "source_slot_end": 70,
+    "source_names": [
+      "track job expenses"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-071",
+    "name": "record cash sales",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-071"
+    ],
+    "source_slot_start": 71,
+    "source_slot_end": 71,
+    "source_names": [
+      "record cash sales"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-072",
+    "name": "separate business money from personal money",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-072"
+    ],
+    "source_slot_start": 72,
+    "source_slot_end": 72,
+    "source_names": [
+      "separate business money from personal money"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-073",
+    "name": "set aside money for taxes",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-073"
+    ],
+    "source_slot_start": 73,
+    "source_slot_end": 73,
+    "source_names": [
+      "set aside money for taxes"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-074",
+    "name": "save toward better equipment",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-074"
+    ],
+    "source_slot_start": 74,
+    "source_slot_end": 74,
+    "source_names": [
+      "save toward better equipment"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-075",
+    "name": "rent equipment for a large job",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-075"
+    ],
+    "source_slot_start": 75,
+    "source_slot_end": 75,
+    "source_names": [
+      "rent equipment for a large job"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-076",
+    "name": "borrow equipment with permission",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-076"
+    ],
+    "source_slot_start": 76,
+    "source_slot_end": 76,
+    "source_names": [
+      "borrow equipment with permission"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-077",
+    "name": "return borrowed equipment on time",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-077"
+    ],
+    "source_slot_start": 77,
+    "source_slot_end": 77,
+    "source_names": [
+      "return borrowed equipment on time"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-078",
+    "name": "resolve a customer complaint",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-078"
+    ],
+    "source_slot_start": 78,
+    "source_slot_end": 78,
+    "source_names": [
+      "resolve a customer complaint"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-079",
+    "name": "redo unsatisfactory work",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-079"
+    ],
+    "source_slot_start": 79,
+    "source_slot_end": 79,
+    "source_names": [
+      "redo unsatisfactory work"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-080",
+    "name": "offer a partial refund",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-080"
+    ],
+    "source_slot_start": 80,
+    "source_slot_end": 80,
+    "source_names": [
+      "offer a partial refund"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-081",
+    "name": "earn a positive customer review",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-081"
+    ],
+    "source_slot_start": 81,
+    "source_slot_end": 81,
+    "source_names": [
+      "earn a positive customer review"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-082",
+    "name": "build a reputation for reliable work",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-082"
+    ],
+    "source_slot_start": 82,
+    "source_slot_end": 82,
+    "source_names": [
+      "build a reputation for reliable work"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-083",
+    "name": "join a local vendor network",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-083"
+    ],
+    "source_slot_start": 83,
+    "source_slot_end": 83,
+    "source_names": [
+      "join a local vendor network"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-084",
+    "name": "partner with another neighborhood hustler",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-084"
+    ],
+    "source_slot_start": 84,
+    "source_slot_end": 84,
+    "source_names": [
+      "partner with another neighborhood hustler"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-085",
+    "name": "share a paid lead with a partner",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-085"
+    ],
+    "source_slot_start": 85,
+    "source_slot_end": 85,
+    "source_names": [
+      "share a paid lead with a partner"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-086",
+    "name": "negotiate a revenue split",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-086"
+    ],
+    "source_slot_start": 86,
+    "source_slot_end": 86,
+    "source_names": [
+      "negotiate a revenue split"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-087",
+    "name": "hire temporary event help",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-087"
+    ],
+    "source_slot_start": 87,
+    "source_slot_end": 87,
+    "source_names": [
+      "hire temporary event help"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-088",
+    "name": "pay a supplier",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-088"
+    ],
+    "source_slot_start": 88,
+    "source_slot_end": 88,
+    "source_names": [
+      "pay a supplier"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-089",
+    "name": "settle a tab",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-089"
+    ],
+    "source_slot_start": 89,
+    "source_slot_end": 89,
+    "source_names": [
+      "settle a tab"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-090",
+    "name": "collect money owed by a customer",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-090"
+    ],
+    "source_slot_start": 90,
+    "source_slot_end": 90,
+    "source_names": [
+      "collect money owed by a customer"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-091",
+    "name": "recover a returned deposit",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-091"
+    ],
+    "source_slot_start": 91,
+    "source_slot_end": 91,
+    "source_names": [
+      "recover a returned deposit"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-092",
+    "name": "replace damaged inventory",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-092"
+    ],
+    "source_slot_start": 92,
+    "source_slot_end": 92,
+    "source_names": [
+      "replace damaged inventory"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-093",
+    "name": "discount slow-moving stock",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-093"
+    ],
+    "source_slot_start": 93,
+    "source_slot_end": 93,
+    "source_names": [
+      "discount slow-moving stock"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-094",
+    "name": "bundle products to increase sales",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-094"
+    ],
+    "source_slot_start": 94,
+    "source_slot_end": 94,
+    "source_names": [
+      "bundle products to increase sales"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-095",
+    "name": "test a new product at a pop-up",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-095"
+    ],
+    "source_slot_start": 95,
+    "source_slot_end": 95,
+    "source_names": [
+      "test a new product at a pop-up"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-096",
+    "name": "survey customers about demand",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-096"
+    ],
+    "source_slot_start": 96,
+    "source_slot_end": 96,
+    "source_names": [
+      "survey customers about demand"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-097",
+    "name": "spot an unmet neighborhood need",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-097"
+    ],
+    "source_slot_start": 97,
+    "source_slot_end": 97,
+    "source_names": [
+      "spot an unmet neighborhood need"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-098",
+    "name": "turn a one-time request into a recurring service",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-098"
+    ],
+    "source_slot_start": 98,
+    "source_slot_end": 98,
+    "source_names": [
+      "turn a one-time request into a recurring service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-099",
+    "name": "save profits toward a storefront",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-099"
+    ],
+    "source_slot_start": 99,
+    "source_slot_end": 99,
+    "source_names": [
+      "save profits toward a storefront"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-100",
+    "name": "rent a booth for market day",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-100"
+    ],
+    "source_slot_start": 100,
+    "source_slot_end": 100,
+    "source_names": [
+      "rent a booth for market day"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-101",
+    "name": "negotiate a short-term shop display",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-101"
+    ],
+    "source_slot_start": 101,
+    "source_slot_end": 101,
+    "source_names": [
+      "negotiate a short-term shop display"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-102",
+    "name": "sell merchandise at a showcase",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-102"
+    ],
+    "source_slot_start": 102,
+    "source_slot_end": 102,
+    "source_names": [
+      "sell merchandise at a showcase"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-103",
+    "name": "organize a community fundraiser",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-103"
+    ],
+    "source_slot_start": 103,
+    "source_slot_end": 103,
+    "source_names": [
+      "organize a community fundraiser"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-104",
+    "name": "earn money providing event setup",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-104"
+    ],
+    "source_slot_start": 104,
+    "source_slot_end": 104,
+    "source_names": [
+      "earn money providing event setup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-105",
+    "name": "earn money providing event cleanup",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-105"
+    ],
+    "source_slot_start": 105,
+    "source_slot_end": 105,
+    "source_names": [
+      "earn money providing event cleanup"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-106",
+    "name": "offer moving assistance by the hour",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-106"
+    ],
+    "source_slot_start": 106,
+    "source_slot_end": 106,
+    "source_names": [
+      "offer moving assistance by the hour"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-107",
+    "name": "offer furniture assembly by the item",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-107"
+    ],
+    "source_slot_start": 107,
+    "source_slot_end": 107,
+    "source_names": [
+      "offer furniture assembly by the item"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-108",
+    "name": "offer yard work by the job",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-108"
+    ],
+    "source_slot_start": 108,
+    "source_slot_end": 108,
+    "source_names": [
+      "offer yard work by the job"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-109",
+    "name": "offer cleaning by the room",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-109"
+    ],
+    "source_slot_start": 109,
+    "source_slot_end": 109,
+    "source_names": [
+      "offer cleaning by the room"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-110",
+    "name": "offer delivery by the route",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-110"
+    ],
+    "source_slot_start": 110,
+    "source_slot_end": 110,
+    "source_names": [
+      "offer delivery by the route"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-111",
+    "name": "offer laundry pickup by the bag",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-111"
+    ],
+    "source_slot_start": 111,
+    "source_slot_end": 111,
+    "source_names": [
+      "offer laundry pickup by the bag"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-112",
+    "name": "offer meal prep by the tray",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-112"
+    ],
+    "source_slot_start": 112,
+    "source_slot_end": 112,
+    "source_names": [
+      "offer meal prep by the tray"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-113",
+    "name": "offer party setup by the package",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-113"
+    ],
+    "source_slot_start": 113,
+    "source_slot_end": 113,
+    "source_names": [
+      "offer party setup by the package"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-114",
+    "name": "offer photo coverage by the hour",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-114"
+    ],
+    "source_slot_start": 114,
+    "source_slot_end": 114,
+    "source_names": [
+      "offer photo coverage by the hour"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-115",
+    "name": "offer editing by the project",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-115"
+    ],
+    "source_slot_start": 115,
+    "source_slot_end": 115,
+    "source_names": [
+      "offer editing by the project"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-116",
+    "name": "offer lessons by the session",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-116"
+    ],
+    "source_slot_start": 116,
+    "source_slot_end": 116,
+    "source_names": [
+      "offer lessons by the session"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-117",
+    "name": "offer repairs after inspection",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-117"
+    ],
+    "source_slot_start": 117,
+    "source_slot_end": 117,
+    "source_names": [
+      "offer repairs after inspection"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-118",
+    "name": "build a small service brand",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-118"
+    ],
+    "source_slot_start": 118,
+    "source_slot_end": 118,
+    "source_names": [
+      "build a small service brand"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-119",
+    "name": "create a simple price sheet",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-119"
+    ],
+    "source_slot_start": 119,
+    "source_slot_end": 119,
+    "source_names": [
+      "create a simple price sheet"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-120",
+    "name": "print business cards",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-120"
+    ],
+    "source_slot_start": 120,
+    "source_slot_end": 120,
+    "source_names": [
+      "print business cards"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-121",
+    "name": "make a sample product batch",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-121"
+    ],
+    "source_slot_start": 121,
+    "source_slot_end": 121,
+    "source_names": [
+      "make a sample product batch"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-122",
+    "name": "test a new service with one customer",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-122"
+    ],
+    "source_slot_start": 122,
+    "source_slot_end": 122,
+    "source_names": [
+      "test a new service with one customer"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-123",
+    "name": "ask a mentor for business advice",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-123"
+    ],
+    "source_slot_start": 123,
+    "source_slot_end": 123,
+    "source_names": [
+      "ask a mentor for business advice"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-124",
+    "name": "attend a local networking event",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-124"
+    ],
+    "source_slot_start": 124,
+    "source_slot_end": 124,
+    "source_names": [
+      "attend a local networking event"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-125",
+    "name": "pitch a service to a shop owner",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-125"
+    ],
+    "source_slot_start": 125,
+    "source_slot_end": 125,
+    "source_names": [
+      "pitch a service to a shop owner"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-126",
+    "name": "pitch a food order to an event organizer",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-126"
+    ],
+    "source_slot_start": 126,
+    "source_slot_end": 126,
+    "source_names": [
+      "pitch a food order to an event organizer"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-127",
+    "name": "pitch a cleanup contract to a property manager",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-127"
+    ],
+    "source_slot_start": 127,
+    "source_slot_end": 127,
+    "source_names": [
+      "pitch a cleanup contract to a property manager"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-128",
+    "name": "respond to a community request",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-128"
+    ],
+    "source_slot_start": 128,
+    "source_slot_end": 128,
+    "source_names": [
+      "respond to a community request"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-129",
+    "name": "claim an available gig before it expires",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-129"
+    ],
+    "source_slot_start": 129,
+    "source_slot_end": 129,
+    "source_names": [
+      "claim an available gig before it expires"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-130",
+    "name": "complete a gig before its deadline",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-130"
+    ],
+    "source_slot_start": 130,
+    "source_slot_end": 130,
+    "source_names": [
+      "complete a gig before its deadline"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-131",
+    "name": "manage two compatible gigs in one route",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-131"
+    ],
+    "source_slot_start": 131,
+    "source_slot_end": 131,
+    "source_names": [
+      "manage two compatible gigs in one route"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-132",
+    "name": "decline an unprofitable job",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-132"
+    ],
+    "source_slot_start": 132,
+    "source_slot_end": 132,
+    "source_names": [
+      "decline an unprofitable job"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-133",
+    "name": "renegotiate when supplies cost more",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-133"
+    ],
+    "source_slot_start": 133,
+    "source_slot_end": 133,
+    "source_names": [
+      "renegotiate when supplies cost more"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-134",
+    "name": "request a higher rate for urgent work",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-134"
+    ],
+    "source_slot_start": 134,
+    "source_slot_end": 134,
+    "source_names": [
+      "request a higher rate for urgent work"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-135",
+    "name": "accept a lower rate for a repeat contract",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-135"
+    ],
+    "source_slot_start": 135,
+    "source_slot_end": 135,
+    "source_names": [
+      "accept a lower rate for a repeat contract"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-136",
+    "name": "protect earnings by confirming terms",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-136"
+    ],
+    "source_slot_start": 136,
+    "source_slot_end": 136,
+    "source_names": [
+      "protect earnings by confirming terms"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-137",
+    "name": "check customer references for a large job",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-137"
+    ],
+    "source_slot_start": 137,
+    "source_slot_end": 137,
+    "source_names": [
+      "check customer references for a large job"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-138",
+    "name": "verify a buyer before handing over goods",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-138"
+    ],
+    "source_slot_start": 138,
+    "source_slot_end": 138,
+    "source_names": [
+      "verify a buyer before handing over goods"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-139",
+    "name": "use a receipt for a cash transaction",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-139"
+    ],
+    "source_slot_start": 139,
+    "source_slot_end": 139,
+    "source_names": [
+      "use a receipt for a cash transaction"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-140",
+    "name": "resolve a payment disagreement",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-140"
+    ],
+    "source_slot_start": 140,
+    "source_slot_end": 140,
+    "source_names": [
+      "resolve a payment disagreement"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-141",
+    "name": "replace lost sales with a new customer lead",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-141"
+    ],
+    "source_slot_start": 141,
+    "source_slot_end": 141,
+    "source_names": [
+      "replace lost sales with a new customer lead"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-142",
+    "name": "turn a hobby into a paid service",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-142"
+    ],
+    "source_slot_start": 142,
+    "source_slot_end": 142,
+    "source_names": [
+      "turn a hobby into a paid service"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-143",
+    "name": "sell original creative work",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-143"
+    ],
+    "source_slot_start": 143,
+    "source_slot_end": 143,
+    "source_names": [
+      "sell original creative work"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-144",
+    "name": "book a paid performance",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-144"
+    ],
+    "source_slot_start": 144,
+    "source_slot_end": 144,
+    "source_names": [
+      "book a paid performance"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-145",
+    "name": "organize a neighborhood game night",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-145"
+    ],
+    "source_slot_start": 145,
+    "source_slot_end": 145,
+    "source_names": [
+      "organize a neighborhood game night"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-146",
+    "name": "run a paid workshop",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-146"
+    ],
+    "source_slot_start": 146,
+    "source_slot_end": 146,
+    "source_names": [
+      "run a paid workshop"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-147",
+    "name": "sell handmade goods",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-147"
+    ],
+    "source_slot_start": 147,
+    "source_slot_end": 147,
+    "source_names": [
+      "sell handmade goods"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-148",
+    "name": "sell garden produce",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-148"
+    ],
+    "source_slot_start": 148,
+    "source_slot_end": 148,
+    "source_names": [
+      "sell garden produce"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-149",
+    "name": "sell seasonal items",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-149"
+    ],
+    "source_slot_start": 149,
+    "source_slot_end": 149,
+    "source_names": [
+      "sell seasonal items"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-150",
+    "name": "resell refurbished electronics",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-150"
+    ],
+    "source_slot_start": 150,
+    "source_slot_end": 150,
+    "source_names": [
+      "resell refurbished electronics"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-151",
+    "name": "resell vintage clothing",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-151"
+    ],
+    "source_slot_start": 151,
+    "source_slot_end": 151,
+    "source_names": [
+      "resell vintage clothing"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-152",
+    "name": "coordinate a group purchase",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-152"
+    ],
+    "source_slot_start": 152,
+    "source_slot_end": 152,
+    "source_names": [
+      "coordinate a group purchase"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-153",
+    "name": "organize a community market stall",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-153"
+    ],
+    "source_slot_start": 153,
+    "source_slot_end": 153,
+    "source_names": [
+      "organize a community market stall"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-154",
+    "name": "build a small emergency business fund",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-154"
+    ],
+    "source_slot_start": 154,
+    "source_slot_end": 154,
+    "source_names": [
+      "build a small emergency business fund"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-155",
+    "name": "reinvest a portion of each payout",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-155"
+    ],
+    "source_slot_start": 155,
+    "source_slot_end": 155,
+    "source_names": [
+      "reinvest a portion of each payout"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-156",
+    "name": "save toward a business license or permit",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-156"
+    ],
+    "source_slot_start": 156,
+    "source_slot_end": 156,
+    "source_names": [
+      "save toward a business license or permit"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-157",
+    "name": "check local rules before vending",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-157"
+    ],
+    "source_slot_start": 157,
+    "source_slot_end": 157,
+    "source_names": [
+      "check local rules before vending"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-158",
+    "name": "obtain required permission for a location",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-158"
+    ],
+    "source_slot_start": 158,
+    "source_slot_end": 158,
+    "source_names": [
+      "obtain required permission for a location"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-159",
+    "name": "build trust with nearby residents",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-159"
+    ],
+    "source_slot_start": 159,
+    "source_slot_end": 159,
+    "source_names": [
+      "build trust with nearby residents"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-160",
+    "name": "help a neighbor in exchange for a future referral",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-160"
+    ],
+    "source_slot_start": 160,
+    "source_slot_end": 160,
+    "source_names": [
+      "help a neighbor in exchange for a future referral"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-161",
+    "name": "trade services with another resident",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-161"
+    ],
+    "source_slot_start": 161,
+    "source_slot_end": 161,
+    "source_names": [
+      "trade services with another resident"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-162",
+    "name": "accept a non-cash barter agreement",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-162"
+    ],
+    "source_slot_start": 162,
+    "source_slot_end": 162,
+    "source_names": [
+      "accept a non-cash barter agreement"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-163",
+    "name": "turn a barter contact into a paying customer",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-163"
+    ],
+    "source_slot_start": 163,
+    "source_slot_end": 163,
+    "source_names": [
+      "turn a barter contact into a paying customer"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-164",
+    "name": "expand from one block to a nearby district",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-164"
+    ],
+    "source_slot_start": 164,
+    "source_slot_end": 164,
+    "source_names": [
+      "expand from one block to a nearby district"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-165",
+    "name": "hire a reliable assistant for a busy day",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-165"
+    ],
+    "source_slot_start": 165,
+    "source_slot_end": 165,
+    "source_names": [
+      "hire a reliable assistant for a busy day"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-166",
+    "name": "train a helper on service quality",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-166"
+    ],
+    "source_slot_start": 166,
+    "source_slot_end": 166,
+    "source_names": [
+      "train a helper on service quality"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-167",
+    "name": "track repeat customer frequency",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-167"
+    ],
+    "source_slot_start": 167,
+    "source_slot_end": 167,
+    "source_names": [
+      "track repeat customer frequency"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-168",
+    "name": "raise prices after demand increases",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-168"
+    ],
+    "source_slot_start": 168,
+    "source_slot_end": 168,
+    "source_names": [
+      "raise prices after demand increases"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-169",
+    "name": "offer a loyalty discount",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-169"
+    ],
+    "source_slot_start": 169,
+    "source_slot_end": 169,
+    "source_names": [
+      "offer a loyalty discount"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-170",
+    "name": "create a bundle deal",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-170"
+    ],
+    "source_slot_start": 170,
+    "source_slot_end": 170,
+    "source_names": [
+      "create a bundle deal"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-171",
+    "name": "run a limited-time promotion",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-171"
+    ],
+    "source_slot_start": 171,
+    "source_slot_end": 171,
+    "source_names": [
+      "run a limited-time promotion"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-172",
+    "name": "recover from a slow sales day",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-172"
+    ],
+    "source_slot_start": 172,
+    "source_slot_end": 172,
+    "source_names": [
+      "recover from a slow sales day"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-173",
+    "name": "find a second supplier",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-173"
+    ],
+    "source_slot_start": 173,
+    "source_slot_end": 173,
+    "source_names": [
+      "find a second supplier"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-174",
+    "name": "compare product margins",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-174"
+    ],
+    "source_slot_start": 174,
+    "source_slot_end": 174,
+    "source_names": [
+      "compare product margins"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-175",
+    "name": "reduce waste and spoilage",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-175"
+    ],
+    "source_slot_start": 175,
+    "source_slot_end": 175,
+    "source_names": [
+      "reduce waste and spoilage"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-176",
+    "name": "plan stock for a weekend rush",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-176"
+    ],
+    "source_slot_start": 176,
+    "source_slot_end": 176,
+    "source_names": [
+      "plan stock for a weekend rush"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-177",
+    "name": "negotiate a bulk purchase discount",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-177"
+    ],
+    "source_slot_start": 177,
+    "source_slot_end": 177,
+    "source_names": [
+      "negotiate a bulk purchase discount"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-178",
+    "name": "coordinate a shared delivery to reduce costs",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-178"
+    ],
+    "source_slot_start": 178,
+    "source_slot_end": 178,
+    "source_names": [
+      "coordinate a shared delivery to reduce costs"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-179",
+    "name": "rent out owned equipment",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-179"
+    ],
+    "source_slot_start": 179,
+    "source_slot_end": 179,
+    "source_names": [
+      "rent out owned equipment"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-180",
+    "name": "rent out a parking space where permitted",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-180"
+    ],
+    "source_slot_start": 180,
+    "source_slot_end": 180,
+    "source_names": [
+      "rent out a parking space where permitted"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-181",
+    "name": "earn income from a legal room rental",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-181"
+    ],
+    "source_slot_start": 181,
+    "source_slot_end": 181,
+    "source_names": [
+      "earn income from a legal room rental"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-182",
+    "name": "manage a tenant service request",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-182"
+    ],
+    "source_slot_start": 182,
+    "source_slot_end": 182,
+    "source_names": [
+      "manage a tenant service request"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-183",
+    "name": "organize a yard sale for a commission",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-183"
+    ],
+    "source_slot_start": 183,
+    "source_slot_end": 183,
+    "source_names": [
+      "organize a yard sale for a commission"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-184",
+    "name": "help a family member sell unused items",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-184"
+    ],
+    "source_slot_start": 184,
+    "source_slot_end": 184,
+    "source_names": [
+      "help a family member sell unused items"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-185",
+    "name": "find buyers for a local maker",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-185"
+    ],
+    "source_slot_start": 185,
+    "source_slot_end": 185,
+    "source_names": [
+      "find buyers for a local maker"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-186",
+    "name": "promote a local artist's merchandise",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-186"
+    ],
+    "source_slot_start": 186,
+    "source_slot_end": 186,
+    "source_names": [
+      "promote a local artist's merchandise"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-187",
+    "name": "collect a fair commission on a sale",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-187"
+    ],
+    "source_slot_start": 187,
+    "source_slot_end": 187,
+    "source_names": [
+      "collect a fair commission on a sale"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-188",
+    "name": "organize a paid neighborhood tour",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-188"
+    ],
+    "source_slot_start": 188,
+    "source_slot_end": 188,
+    "source_names": [
+      "organize a paid neighborhood tour"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-189",
+    "name": "host a small ticketed showcase",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-189"
+    ],
+    "source_slot_start": 189,
+    "source_slot_end": 189,
+    "source_names": [
+      "host a small ticketed showcase"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-190",
+    "name": "run a local sports concession",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-190"
+    ],
+    "source_slot_start": 190,
+    "source_slot_end": 190,
+    "source_names": [
+      "run a local sports concession"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-191",
+    "name": "offer event photography at a tournament",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-191"
+    ],
+    "source_slot_start": 191,
+    "source_slot_end": 191,
+    "source_names": [
+      "offer event photography at a tournament"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-192",
+    "name": "sell snacks at a permitted public event",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-192"
+    ],
+    "source_slot_start": 192,
+    "source_slot_end": 192,
+    "source_names": [
+      "sell snacks at a permitted public event"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-193",
+    "name": "help a small shop with inventory counts",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-193"
+    ],
+    "source_slot_start": 193,
+    "source_slot_end": 193,
+    "source_names": [
+      "help a small shop with inventory counts"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-194",
+    "name": "take a temporary retail shift",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-194"
+    ],
+    "source_slot_start": 194,
+    "source_slot_end": 194,
+    "source_names": [
+      "take a temporary retail shift"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-195",
+    "name": "compare a job offer with a gig offer",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-195"
+    ],
+    "source_slot_start": 195,
+    "source_slot_end": 195,
+    "source_names": [
+      "compare a job offer with a gig offer"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-196",
+    "name": "choose a hustle over a conventional shift",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-196"
+    ],
+    "source_slot_start": 196,
+    "source_slot_end": 196,
+    "source_names": [
+      "choose a hustle over a conventional shift"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-197",
+    "name": "build income without taking a conventional job",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-197"
+    ],
+    "source_slot_start": 197,
+    "source_slot_end": 197,
+    "source_names": [
+      "build income without taking a conventional job"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-198",
+    "name": "balance hustle income with family obligations",
+    "category": "hustle_first",
+    "source_ids": [
+      "task-198"
+    ],
+    "source_slot_start": 198,
+    "source_slot_end": 198,
+    "source_names": [
+      "balance hustle income with family obligations"
+    ],
+    "source_record_count": 1
+  },
+  {
+    "id": "task-199",
+    "source_ids": [
+      "task-199",
+      "task-200",
+      "task-201"
+    ],
+    "source_slot_start": 1,
+    "source_slot_end": 3,
+    "source_names": [
+      "wash",
+      "a",
+      "car"
+    ],
+    "name": "Wash a customer vehicle",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-202",
+    "source_ids": [
+      "task-202",
+      "task-203",
+      "task-204"
+    ],
+    "source_slot_start": 4,
+    "source_slot_end": 6,
+    "source_names": [
+      "vacuum",
+      "clean",
+      "windows"
+    ],
+    "name": "Vacuum a vehicle interior",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-205",
+    "source_ids": [
+      "task-205",
+      "task-206"
+    ],
+    "source_slot_start": 7,
+    "source_slot_end": 8,
+    "source_names": [
+      "detail",
+      "an"
+    ],
+    "name": "Clean vehicle windows",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-207",
+    "source_ids": [
+      "task-207",
+      "task-208",
+      "task-209"
+    ],
+    "source_slot_start": 9,
+    "source_slot_end": 11,
+    "source_names": [
+      "interior",
+      "cut",
+      "lawn"
+    ],
+    "name": "Detail a vehicle interior",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-210",
+    "source_ids": [
+      "task-210",
+      "task-211"
+    ],
+    "source_slot_start": 12,
+    "source_slot_end": 13,
+    "source_names": [
+      "edge",
+      "yard"
+    ],
+    "name": "Cut a lawn",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-212",
+    "source_ids": [
+      "task-212",
+      "task-213"
+    ],
+    "source_slot_start": 14,
+    "source_slot_end": 15,
+    "source_names": [
+      "rake",
+      "leaves"
+    ],
+    "name": "Edge a yard",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-214",
+    "source_ids": [
+      "task-214"
+    ],
+    "source_slot_start": 16,
+    "source_slot_end": 16,
+    "source_names": [
+      "bag"
+    ],
+    "name": "Rake leaves",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-215",
+    "source_ids": [
+      "task-215",
+      "task-216"
+    ],
+    "source_slot_start": 17,
+    "source_slot_end": 18,
+    "source_names": [
+      "waste",
+      "water"
+    ],
+    "name": "Bag yard waste",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-217",
+    "source_ids": [
+      "task-217"
+    ],
+    "source_slot_start": 19,
+    "source_slot_end": 19,
+    "source_names": [
+      "plants"
+    ],
+    "name": "Water plants",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-218",
+    "source_ids": [
+      "task-218",
+      "task-219"
+    ],
+    "source_slot_start": 20,
+    "source_slot_end": 21,
+    "source_names": [
+      "weed",
+      "garden"
+    ],
+    "name": "Weed garden beds",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-220",
+    "source_ids": [
+      "task-220"
+    ],
+    "source_slot_start": 22,
+    "source_slot_end": 22,
+    "source_names": [
+      "beds"
+    ],
+    "name": "Plant seedlings",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-221",
+    "source_ids": [
+      "task-221"
+    ],
+    "source_slot_start": 23,
+    "source_slot_end": 23,
+    "source_names": [
+      "plant"
+    ],
+    "name": "Spread mulch",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-222",
+    "source_ids": [
+      "task-222",
+      "task-223"
+    ],
+    "source_slot_start": 24,
+    "source_slot_end": 25,
+    "source_names": [
+      "seedlings",
+      "spread"
+    ],
+    "name": "Sweep a porch",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-224",
+    "source_ids": [
+      "task-224",
+      "task-225"
+    ],
+    "source_slot_start": 26,
+    "source_slot_end": 27,
+    "source_names": [
+      "mulch",
+      "porch"
+    ],
+    "name": "Sweep a sidewalk",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-226",
+    "source_ids": [
+      "task-226",
+      "task-227",
+      "task-228"
+    ],
+    "source_slot_start": 28,
+    "source_slot_end": 30,
+    "source_names": [
+      "sweep",
+      "sidewalk",
+      "mop"
+    ],
+    "name": "Mop a kitchen floor",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-229",
+    "source_ids": [
+      "task-229",
+      "task-230"
+    ],
+    "source_slot_start": 31,
+    "source_slot_end": 32,
+    "source_names": [
+      "kitchen",
+      "sanitize"
+    ],
+    "name": "Sanitize a bathroom",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-231",
+    "source_ids": [
+      "task-231"
+    ],
+    "source_slot_start": 33,
+    "source_slot_end": 33,
+    "source_names": [
+      "bathroom"
+    ],
+    "name": "Clean gutters",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-232",
+    "source_ids": [
+      "task-232",
+      "task-233"
+    ],
+    "source_slot_start": 34,
+    "source_slot_end": 35,
+    "source_names": [
+      "gutters",
+      "assemble"
+    ],
+    "name": "Assemble a shelf",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-234",
+    "source_ids": [
+      "task-234",
+      "task-235"
+    ],
+    "source_slot_start": 36,
+    "source_slot_end": 37,
+    "source_names": [
+      "shelf",
+      "mount"
+    ],
+    "name": "Mount a picture",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-236",
+    "source_ids": [
+      "task-236"
+    ],
+    "source_slot_start": 38,
+    "source_slot_end": 38,
+    "source_names": [
+      "picture"
+    ],
+    "name": "Hang curtains",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-237",
+    "source_ids": [
+      "task-237"
+    ],
+    "source_slot_start": 39,
+    "source_slot_end": 39,
+    "source_names": [
+      "hang"
+    ],
+    "name": "Patch drywall",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-238",
+    "source_ids": [
+      "task-238",
+      "task-239"
+    ],
+    "source_slot_start": 40,
+    "source_slot_end": 41,
+    "source_names": [
+      "curtains",
+      "patch"
+    ],
+    "name": "Touch up paint",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-240",
+    "source_ids": [
+      "task-240",
+      "task-241",
+      "task-242"
+    ],
+    "source_slot_start": 42,
+    "source_slot_end": 44,
+    "source_names": [
+      "drywall",
+      "touch",
+      "up"
+    ],
+    "name": "Replace a door handle",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-243",
+    "source_ids": [
+      "task-243",
+      "task-244"
+    ],
+    "source_slot_start": 45,
+    "source_slot_end": 46,
+    "source_names": [
+      "paint",
+      "replace"
+    ],
+    "name": "Tighten cabinet hardware",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-245",
+    "source_ids": [
+      "task-245",
+      "task-246",
+      "task-247"
+    ],
+    "source_slot_start": 47,
+    "source_slot_end": 49,
+    "source_names": [
+      "door",
+      "handle",
+      "tighten"
+    ],
+    "name": "Change an air filter",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-248",
+    "source_ids": [
+      "task-248",
+      "task-249"
+    ],
+    "source_slot_start": 50,
+    "source_slot_end": 51,
+    "source_names": [
+      "cabinet",
+      "hardware"
+    ],
+    "name": "Organize a garage",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-250",
+    "source_ids": [
+      "task-250",
+      "task-251"
+    ],
+    "source_slot_start": 52,
+    "source_slot_end": 53,
+    "source_names": [
+      "change",
+      "air"
+    ],
+    "name": "Move a couch",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-252",
+    "source_ids": [
+      "task-252",
+      "task-253"
+    ],
+    "source_slot_start": 54,
+    "source_slot_end": 55,
+    "source_names": [
+      "filter",
+      "organize"
+    ],
+    "name": "Load a truck",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-254",
+    "source_ids": [
+      "task-254"
+    ],
+    "source_slot_start": 56,
+    "source_slot_end": 56,
+    "source_names": [
+      "garage"
+    ],
+    "name": "Unload boxes",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-255",
+    "source_ids": [
+      "task-255"
+    ],
+    "source_slot_start": 57,
+    "source_slot_end": 57,
+    "source_names": [
+      "move"
+    ],
+    "name": "Carry groceries",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-256",
+    "source_ids": [
+      "task-256",
+      "task-257"
+    ],
+    "source_slot_start": 58,
+    "source_slot_end": 59,
+    "source_names": [
+      "couch",
+      "load"
+    ],
+    "name": "Deliver a meal",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-258",
+    "source_ids": [
+      "task-258",
+      "task-259"
+    ],
+    "source_slot_start": 60,
+    "source_slot_end": 61,
+    "source_names": [
+      "truck",
+      "unload"
+    ],
+    "name": "Pick up supplies",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-260",
+    "source_ids": [
+      "task-260",
+      "task-261"
+    ],
+    "source_slot_start": 62,
+    "source_slot_end": 63,
+    "source_names": [
+      "boxes",
+      "carry"
+    ],
+    "name": "Run an errand",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-262",
+    "source_ids": [
+      "task-262",
+      "task-263"
+    ],
+    "source_slot_start": 64,
+    "source_slot_end": 65,
+    "source_names": [
+      "groceries",
+      "deliver"
+    ],
+    "name": "Walk a dog",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-264",
+    "source_ids": [
+      "task-264",
+      "task-265"
+    ],
+    "source_slot_start": 66,
+    "source_slot_end": 67,
+    "source_names": [
+      "meal",
+      "pick"
+    ],
+    "name": "Feed a pet",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-266",
+    "source_ids": [
+      "task-266",
+      "task-267",
+      "task-268"
+    ],
+    "source_slot_start": 68,
+    "source_slot_end": 70,
+    "source_names": [
+      "supplies",
+      "run",
+      "errand"
+    ],
+    "name": "Clean a litter box",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-269",
+    "source_ids": [
+      "task-269",
+      "task-270",
+      "task-271"
+    ],
+    "source_slot_start": 71,
+    "source_slot_end": 73,
+    "source_names": [
+      "walk",
+      "dog",
+      "feed"
+    ],
+    "name": "Check on an older neighbor",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-272",
+    "source_ids": [
+      "task-272",
+      "task-273",
+      "task-274"
+    ],
+    "source_slot_start": 74,
+    "source_slot_end": 76,
+    "source_names": [
+      "pet",
+      "litter",
+      "box"
+    ],
+    "name": "Babysit for an hour",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-275",
+    "source_ids": [
+      "task-275",
+      "task-276"
+    ],
+    "source_slot_start": 77,
+    "source_slot_end": 78,
+    "source_names": [
+      "check",
+      "on"
+    ],
+    "name": "Tutor a student",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-277",
+    "source_ids": [
+      "task-277",
+      "task-278"
+    ],
+    "source_slot_start": 79,
+    "source_slot_end": 80,
+    "source_names": [
+      "older",
+      "neighbor"
+    ],
+    "name": "Help with homework",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-279",
+    "source_ids": [
+      "task-279",
+      "task-280",
+      "task-281"
+    ],
+    "source_slot_start": 81,
+    "source_slot_end": 83,
+    "source_names": [
+      "babysit",
+      "for",
+      "hour"
+    ],
+    "name": "Teach a music lesson",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-282",
+    "source_ids": [
+      "task-282",
+      "task-283",
+      "task-284"
+    ],
+    "source_slot_start": 84,
+    "source_slot_end": 86,
+    "source_names": [
+      "tutor",
+      "student",
+      "help"
+    ],
+    "name": "Photograph a family event",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-285",
+    "source_ids": [
+      "task-285",
+      "task-286",
+      "task-287"
+    ],
+    "source_slot_start": 87,
+    "source_slot_end": 89,
+    "source_names": [
+      "with",
+      "homework",
+      "teach"
+    ],
+    "name": "Record a short video",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-288",
+    "source_ids": [
+      "task-288",
+      "task-289"
+    ],
+    "source_slot_start": 90,
+    "source_slot_end": 91,
+    "source_names": [
+      "music",
+      "lesson"
+    ],
+    "name": "Edit a video",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-290",
+    "source_ids": [
+      "task-290",
+      "task-291"
+    ],
+    "source_slot_start": 92,
+    "source_slot_end": 93,
+    "source_names": [
+      "photograph",
+      "family"
+    ],
+    "name": "Design a flyer",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-292",
+    "source_ids": [
+      "task-292"
+    ],
+    "source_slot_start": 94,
+    "source_slot_end": 94,
+    "source_names": [
+      "event"
+    ],
+    "name": "Print invitations",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-293",
+    "source_ids": [
+      "task-293",
+      "task-294",
+      "task-295"
+    ],
+    "source_slot_start": 95,
+    "source_slot_end": 97,
+    "source_names": [
+      "record",
+      "short",
+      "video"
+    ],
+    "name": "Set up folding tables",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-296",
+    "source_ids": [
+      "task-296"
+    ],
+    "source_slot_start": 98,
+    "source_slot_end": 98,
+    "source_names": [
+      "edit"
+    ],
+    "name": "Arrange chairs",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-297",
+    "source_ids": [
+      "task-297",
+      "task-298"
+    ],
+    "source_slot_start": 99,
+    "source_slot_end": 100,
+    "source_names": [
+      "design",
+      "flyer"
+    ],
+    "name": "Decorate a party",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-299",
+    "source_ids": [
+      "task-299",
+      "task-300"
+    ],
+    "source_slot_start": 101,
+    "source_slot_end": 102,
+    "source_names": [
+      "print",
+      "invitations"
+    ],
+    "name": "Operate a speaker",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-301",
+    "source_ids": [
+      "task-301"
+    ],
+    "source_slot_start": 103,
+    "source_slot_end": 103,
+    "source_names": [
+      "set"
+    ],
+    "name": "Serve food",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-302",
+    "source_ids": [
+      "task-302",
+      "task-303"
+    ],
+    "source_slot_start": 104,
+    "source_slot_end": 105,
+    "source_names": [
+      "folding",
+      "tables"
+    ],
+    "name": "Prepare snack trays",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-304",
+    "source_ids": [
+      "task-304",
+      "task-305",
+      "task-306"
+    ],
+    "source_slot_start": 106,
+    "source_slot_end": 108,
+    "source_names": [
+      "arrange",
+      "chairs",
+      "decorate"
+    ],
+    "name": "Wash dishes after an event",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-307",
+    "source_ids": [
+      "task-307",
+      "task-308"
+    ],
+    "source_slot_start": 109,
+    "source_slot_end": 110,
+    "source_names": [
+      "party",
+      "operate"
+    ],
+    "name": "Sell baked goods",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-309",
+    "source_ids": [
+      "task-309",
+      "task-310"
+    ],
+    "source_slot_start": 111,
+    "source_slot_end": 112,
+    "source_names": [
+      "speaker",
+      "serve"
+    ],
+    "name": "Sell cold drinks",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-311",
+    "source_ids": [
+      "task-311"
+    ],
+    "source_slot_start": 113,
+    "source_slot_end": 113,
+    "source_names": [
+      "food"
+    ],
+    "name": "Sell flowers",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-312",
+    "source_ids": [
+      "task-312",
+      "task-313"
+    ],
+    "source_slot_start": 114,
+    "source_slot_end": 115,
+    "source_names": [
+      "prepare",
+      "snack"
+    ],
+    "name": "Sell thrift clothing",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-314",
+    "source_ids": [
+      "task-314",
+      "task-315",
+      "task-316"
+    ],
+    "source_slot_start": 116,
+    "source_slot_end": 118,
+    "source_names": [
+      "trays",
+      "dishes",
+      "after"
+    ],
+    "name": "List an item for resale",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-317",
+    "source_ids": [
+      "task-317"
+    ],
+    "source_slot_start": 119,
+    "source_slot_end": 119,
+    "source_names": [
+      "sell"
+    ],
+    "name": "Count inventory",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-318",
+    "source_ids": [
+      "task-318",
+      "task-319",
+      "task-320"
+    ],
+    "source_slot_start": 120,
+    "source_slot_end": 122,
+    "source_names": [
+      "baked",
+      "goods",
+      "cold"
+    ],
+    "name": "Order bicycle repair parts",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-321",
+    "source_ids": [
+      "task-321",
+      "task-322"
+    ],
+    "source_slot_start": 123,
+    "source_slot_end": 124,
+    "source_names": [
+      "drinks",
+      "flowers"
+    ],
+    "name": "Inflate bicycle tires",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-323",
+    "source_ids": [
+      "task-323",
+      "task-324"
+    ],
+    "source_slot_start": 125,
+    "source_slot_end": 126,
+    "source_names": [
+      "thrift",
+      "clothing"
+    ],
+    "name": "Provide jump-start assistance",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-325",
+    "source_ids": [
+      "task-325"
+    ],
+    "source_slot_start": 127,
+    "source_slot_end": 127,
+    "source_names": [
+      "list"
+    ],
+    "name": "Sort donations",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-326",
+    "source_ids": [
+      "task-326",
+      "task-327"
+    ],
+    "source_slot_start": 128,
+    "source_slot_end": 129,
+    "source_names": [
+      "item",
+      "resale"
+    ],
+    "name": "Organize a closet",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-328",
+    "source_ids": [
+      "task-328"
+    ],
+    "source_slot_start": 130,
+    "source_slot_end": 130,
+    "source_names": [
+      "inventory"
+    ],
+    "name": "Stock shelves",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-329",
+    "source_ids": [
+      "task-329"
+    ],
+    "source_slot_start": 131,
+    "source_slot_end": 131,
+    "source_names": [
+      "order"
+    ],
+    "name": "Count products",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-330",
+    "source_ids": [
+      "task-330"
+    ],
+    "source_slot_start": 132,
+    "source_slot_end": 132,
+    "source_names": [
+      "repair"
+    ],
+    "name": "Label products",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-331",
+    "source_ids": [
+      "task-331",
+      "task-332",
+      "task-333"
+    ],
+    "source_slot_start": 133,
+    "source_slot_end": 135,
+    "source_names": [
+      "bicycle",
+      "tire",
+      "inflate"
+    ],
+    "name": "Prepare a delivery package",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-334",
+    "source_ids": [
+      "task-334",
+      "task-335"
+    ],
+    "source_slot_start": 136,
+    "source_slot_end": 137,
+    "source_names": [
+      "tires",
+      "someone"
+    ],
+    "name": "Pack customer orders",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-336",
+    "source_ids": [
+      "task-336",
+      "task-337"
+    ],
+    "source_slot_start": 138,
+    "source_slot_end": 139,
+    "source_names": [
+      "jump-start",
+      "sort"
+    ],
+    "name": "Make gift baskets",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-338",
+    "source_ids": [
+      "task-338"
+    ],
+    "source_slot_start": 140,
+    "source_slot_end": 140,
+    "source_names": [
+      "donations"
+    ],
+    "name": "Wrap gifts",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-339",
+    "source_ids": [
+      "task-339",
+      "task-340",
+      "task-341"
+    ],
+    "source_slot_start": 141,
+    "source_slot_end": 143,
+    "source_names": [
+      "closet",
+      "stock",
+      "shelves"
+    ],
+    "name": "Sew on a button",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-342",
+    "source_ids": [
+      "task-342"
+    ],
+    "source_slot_start": 144,
+    "source_slot_end": 144,
+    "source_names": [
+      "count"
+    ],
+    "name": "Hem pants",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-343",
+    "source_ids": [
+      "task-343"
+    ],
+    "source_slot_start": 145,
+    "source_slot_end": 145,
+    "source_names": [
+      "label"
+    ],
+    "name": "Polish shoes",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-344",
+    "source_ids": [
+      "task-344"
+    ],
+    "source_slot_start": 146,
+    "source_slot_end": 146,
+    "source_names": [
+      "products"
+    ],
+    "name": "Clean sneakers",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-345",
+    "source_ids": [
+      "task-345"
+    ],
+    "source_slot_start": 147,
+    "source_slot_end": 147,
+    "source_names": [
+      "delivery"
+    ],
+    "name": "Braid hair",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-346",
+    "source_ids": [
+      "task-346"
+    ],
+    "source_slot_start": 148,
+    "source_slot_end": 148,
+    "source_names": [
+      "package"
+    ],
+    "name": "Style hair",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-347",
+    "source_ids": [
+      "task-347",
+      "task-348",
+      "task-349"
+    ],
+    "source_slot_start": 149,
+    "source_slot_end": 151,
+    "source_names": [
+      "orders",
+      "make",
+      "gift"
+    ],
+    "name": "Assist at a barber shop",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-350",
+    "source_ids": [
+      "task-350",
+      "task-351",
+      "task-352"
+    ],
+    "source_slot_start": 152,
+    "source_slot_end": 154,
+    "source_names": [
+      "baskets",
+      "wrap",
+      "gifts"
+    ],
+    "name": "Assist at a salon",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-353",
+    "source_ids": [
+      "task-353",
+      "task-354",
+      "task-355"
+    ],
+    "source_slot_start": 155,
+    "source_slot_end": 157,
+    "source_names": [
+      "sew",
+      "button",
+      "hem"
+    ],
+    "name": "Sweep a shop floor",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-356",
+    "source_ids": [
+      "task-356"
+    ],
+    "source_slot_start": 158,
+    "source_slot_end": 158,
+    "source_names": [
+      "pants"
+    ],
+    "name": "Prepare ingredients",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-357",
+    "source_ids": [
+      "task-357",
+      "task-358",
+      "task-359"
+    ],
+    "source_slot_start": 159,
+    "source_slot_end": 161,
+    "source_names": [
+      "polish",
+      "shoes",
+      "sneakers"
+    ],
+    "name": "Cater a small gathering",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-360",
+    "source_ids": [
+      "task-360",
+      "task-361",
+      "task-362"
+    ],
+    "source_slot_start": 162,
+    "source_slot_end": 164,
+    "source_names": [
+      "braid",
+      "hair",
+      "style"
+    ],
+    "name": "DJ a neighborhood event",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-363",
+    "source_ids": [
+      "task-363",
+      "task-364",
+      "task-365"
+    ],
+    "source_slot_start": 165,
+    "source_slot_end": 167,
+    "source_names": [
+      "assist",
+      "at",
+      "barber"
+    ],
+    "name": "Host an open mic",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-366",
+    "source_ids": [
+      "task-366",
+      "task-367",
+      "task-368"
+    ],
+    "source_slot_start": 168,
+    "source_slot_end": 170,
+    "source_names": [
+      "shop",
+      "salon",
+      "floor"
+    ],
+    "name": "Perform at a local event",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-369",
+    "source_ids": [
+      "task-369",
+      "task-370",
+      "task-371"
+    ],
+    "source_slot_start": 171,
+    "source_slot_end": 173,
+    "source_names": [
+      "prep",
+      "ingredients",
+      "cater"
+    ],
+    "name": "Rehearse with a band",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-372",
+    "source_ids": [
+      "task-372",
+      "task-373",
+      "task-374"
+    ],
+    "source_slot_start": 174,
+    "source_slot_end": 176,
+    "source_names": [
+      "small",
+      "gathering",
+      "DJ"
+    ],
+    "name": "Coordinate a dance session",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-375",
+    "source_ids": [
+      "task-375",
+      "task-376",
+      "task-377"
+    ],
+    "source_slot_start": 177,
+    "source_slot_end": 179,
+    "source_names": [
+      "neighborhood",
+      "host",
+      "open"
+    ],
+    "name": "Paint a mural with permission",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-378",
+    "source_ids": [
+      "task-378",
+      "task-379",
+      "task-380"
+    ],
+    "source_slot_start": 180,
+    "source_slot_end": 182,
+    "source_names": [
+      "mic",
+      "perform",
+      "rehearse"
+    ],
+    "name": "Prepare a community garden bed",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-381",
+    "source_ids": [
+      "task-381",
+      "task-382",
+      "task-383",
+      "task-384"
+    ],
+    "source_slot_start": 183,
+    "source_slot_end": 186,
+    "source_names": [
+      "band",
+      "dance",
+      "mural",
+      "permission"
+    ],
+    "name": "Pick up litter in a park",
+    "source_record_count": 4
+  },
+  {
+    "id": "task-385",
+    "source_ids": [
+      "task-385",
+      "task-386"
+    ],
+    "source_slot_start": 187,
+    "source_slot_end": 188,
+    "source_names": [
+      "community",
+      "bed"
+    ],
+    "name": "Repaint a room",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-387",
+    "source_ids": [
+      "task-387"
+    ],
+    "source_slot_start": 189,
+    "source_slot_end": 189,
+    "source_names": [
+      "park"
+    ],
+    "name": "Distribute flyers",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-388",
+    "source_ids": [
+      "task-388"
+    ],
+    "source_slot_start": 190,
+    "source_slot_end": 190,
+    "source_names": [
+      "pickup"
+    ],
+    "name": "Collect RSVPs",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-389",
+    "source_ids": [
+      "task-389",
+      "task-390",
+      "task-391"
+    ],
+    "source_slot_start": 191,
+    "source_slot_end": 193,
+    "source_names": [
+      "repaint",
+      "room",
+      "distribute"
+    ],
+    "name": "Staff a vendor table",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-392",
+    "source_ids": [
+      "task-392",
+      "task-393",
+      "task-394"
+    ],
+    "source_slot_start": 194,
+    "source_slot_end": 196,
+    "source_names": [
+      "flyers",
+      "collect",
+      "RSVPs"
+    ],
+    "name": "Run a market booth",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-395",
+    "source_ids": [
+      "task-395",
+      "task-396"
+    ],
+    "source_slot_start": 197,
+    "source_slot_end": 198,
+    "source_names": [
+      "staff",
+      "vendor"
+    ],
+    "name": "Take customer payments",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-397",
+    "source_ids": [
+      "task-397",
+      "task-398",
+      "task-399",
+      "task-400"
+    ],
+    "source_slot_start": 199,
+    "source_slot_end": 202,
+    "source_names": [
+      "table",
+      "market",
+      "booth",
+      "take"
+    ],
+    "name": "Help a resident complete a form",
+    "source_record_count": 4
+  },
+  {
+    "id": "task-401",
+    "source_ids": [
+      "task-401"
+    ],
+    "source_slot_start": 203,
+    "source_slot_end": 203,
+    "source_names": [
+      "payments"
+    ],
+    "name": "Scan documents",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-402",
+    "source_ids": [
+      "task-402"
+    ],
+    "source_slot_start": 204,
+    "source_slot_end": 204,
+    "source_names": [
+      "resident"
+    ],
+    "name": "Sort receipts",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-403",
+    "source_ids": [
+      "task-403",
+      "task-404"
+    ],
+    "source_slot_start": 205,
+    "source_slot_end": 206,
+    "source_names": [
+      "fill",
+      "out"
+    ],
+    "name": "Update a resume",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-405",
+    "source_ids": [
+      "task-405",
+      "task-406"
+    ],
+    "source_slot_start": 207,
+    "source_slot_end": 208,
+    "source_names": [
+      "form",
+      "scan"
+    ],
+    "name": "Practice interview questions",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-407",
+    "source_ids": [
+      "task-407",
+      "task-408",
+      "task-409"
+    ],
+    "source_slot_start": 209,
+    "source_slot_end": 211,
+    "source_names": [
+      "documents",
+      "receipts",
+      "update"
+    ],
+    "name": "Install approved phone apps",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-410",
+    "source_ids": [
+      "task-410",
+      "task-411"
+    ],
+    "source_slot_start": 212,
+    "source_slot_end": 213,
+    "source_names": [
+      "resume",
+      "practice"
+    ],
+    "name": "Troubleshoot a printer",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-412",
+    "source_ids": [
+      "task-412",
+      "task-413",
+      "task-414"
+    ],
+    "source_slot_start": 214,
+    "source_slot_end": 216,
+    "source_names": [
+      "interview",
+      "questions",
+      "phone"
+    ],
+    "name": "Back up laptop photos",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-415",
+    "source_ids": [
+      "task-415",
+      "task-416"
+    ],
+    "source_slot_start": 217,
+    "source_slot_end": 218,
+    "source_names": [
+      "install",
+      "approved"
+    ],
+    "name": "Assemble a desk",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-417",
+    "source_ids": [
+      "task-417",
+      "task-418"
+    ],
+    "source_slot_start": 219,
+    "source_slot_end": 220,
+    "source_names": [
+      "apps",
+      "troubleshoot"
+    ],
+    "name": "Replace a screen",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-419",
+    "source_ids": [
+      "task-419",
+      "task-420"
+    ],
+    "source_slot_start": 221,
+    "source_slot_end": 222,
+    "source_names": [
+      "printer",
+      "laptop"
+    ],
+    "name": "Unclog a sink",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-421",
+    "source_ids": [
+      "task-421",
+      "task-422"
+    ],
+    "source_slot_start": 223,
+    "source_slot_end": 224,
+    "source_names": [
+      "back",
+      "photos"
+    ],
+    "name": "Replace a showerhead",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-423",
+    "source_ids": [
+      "task-423",
+      "task-424",
+      "task-425"
+    ],
+    "source_slot_start": 225,
+    "source_slot_end": 227,
+    "source_names": [
+      "desk",
+      "screen",
+      "unclog"
+    ],
+    "name": "Clean an apartment between tenants",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-426",
+    "source_ids": [
+      "task-426",
+      "task-427",
+      "task-428"
+    ],
+    "source_slot_start": 228,
+    "source_slot_end": 230,
+    "source_names": [
+      "sink",
+      "showerhead",
+      "apartment"
+    ],
+    "name": "Prepare a vacant unit",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-429",
+    "source_ids": [
+      "task-429",
+      "task-430",
+      "task-431"
+    ],
+    "source_slot_start": 231,
+    "source_slot_end": 233,
+    "source_names": [
+      "between",
+      "tenants",
+      "vacant"
+    ],
+    "name": "Inspect a rental listing",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-432",
+    "source_ids": [
+      "task-432",
+      "task-433",
+      "task-434"
+    ],
+    "source_slot_start": 234,
+    "source_slot_end": 236,
+    "source_names": [
+      "unit",
+      "inspection",
+      "rental"
+    ],
+    "name": "Show a property with authorization",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-435",
+    "source_ids": [
+      "task-435",
+      "task-436",
+      "task-437",
+      "task-438"
+    ],
+    "source_slot_start": 237,
+    "source_slot_end": 240,
+    "source_names": [
+      "listing",
+      "show",
+      "authorization",
+      "tenant"
+    ],
+    "name": "Respond to a tenant maintenance request",
+    "source_record_count": 4
+  },
+  {
+    "id": "task-439",
+    "source_ids": [
+      "task-439",
+      "task-440",
+      "task-441"
+    ],
+    "source_slot_start": 241,
+    "source_slot_end": 243,
+    "source_names": [
+      "maintenance",
+      "request",
+      "donated"
+    ],
+    "name": "Pack donated pantry goods",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-442",
+    "source_ids": [
+      "task-442",
+      "task-443",
+      "task-444"
+    ],
+    "source_slot_start": 244,
+    "source_slot_end": 246,
+    "source_names": [
+      "pantry",
+      "pack",
+      "block"
+    ],
+    "name": "Organize block meeting notes",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-445",
+    "source_ids": [
+      "task-445",
+      "task-446",
+      "task-447"
+    ],
+    "source_slot_start": 247,
+    "source_slot_end": 249,
+    "source_names": [
+      "meeting",
+      "notes",
+      "canvass"
+    ],
+    "name": "Canvass a property exterior",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-448",
+    "source_ids": [
+      "task-448",
+      "task-449",
+      "task-450"
+    ],
+    "source_slot_start": 250,
+    "source_slot_end": 252,
+    "source_names": [
+      "property",
+      "exterior",
+      "report"
+    ],
+    "name": "Report a broken streetlight",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-451",
+    "source_ids": [
+      "task-451",
+      "task-452",
+      "task-453"
+    ],
+    "source_slot_start": 253,
+    "source_slot_end": 255,
+    "source_names": [
+      "broken",
+      "streetlight",
+      "document"
+    ],
+    "name": "Document a local hazard",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-454",
+    "source_ids": [
+      "task-454",
+      "task-455",
+      "task-456"
+    ],
+    "source_slot_start": 256,
+    "source_slot_end": 258,
+    "source_names": [
+      "hazard",
+      "local",
+      "social"
+    ],
+    "name": "Create social media posts",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-457",
+    "source_ids": [
+      "task-457",
+      "task-458",
+      "task-459"
+    ],
+    "source_slot_start": 259,
+    "source_slot_end": 261,
+    "source_names": [
+      "posts",
+      "menu",
+      "price"
+    ],
+    "name": "Update a menu price",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-460",
+    "source_ids": [
+      "task-460",
+      "task-461"
+    ],
+    "source_slot_start": 262,
+    "source_slot_end": 263,
+    "source_names": [
+      "create",
+      "product"
+    ],
+    "name": "Create product labels",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-462",
+    "source_ids": [
+      "task-462",
+      "task-463",
+      "task-464"
+    ],
+    "source_slot_start": 264,
+    "source_slot_end": 266,
+    "source_names": [
+      "labels",
+      "items",
+      "pop-up"
+    ],
+    "name": "Coordinate a pop-up sale",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-465",
+    "source_ids": [
+      "task-465",
+      "task-466",
+      "task-467"
+    ],
+    "source_slot_start": 267,
+    "source_slot_end": 269,
+    "source_names": [
+      "coordinate",
+      "day",
+      "sale"
+    ],
+    "name": "Organize a secondhand swap",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-468",
+    "source_ids": [
+      "task-468",
+      "task-469",
+      "task-470"
+    ],
+    "source_slot_start": 270,
+    "source_slot_end": 272,
+    "source_names": [
+      "secondhand",
+      "swap",
+      "game"
+    ],
+    "name": "Host a game night",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-471",
+    "source_ids": [
+      "task-471",
+      "task-472"
+    ],
+    "source_slot_start": 273,
+    "source_slot_end": 274,
+    "source_names": [
+      "night",
+      "cookout"
+    ],
+    "name": "Organize a cookout",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-473",
+    "source_ids": [
+      "task-473",
+      "task-474",
+      "task-475"
+    ],
+    "source_slot_start": 275,
+    "source_slot_end": 277,
+    "source_names": [
+      "reunion",
+      "holiday",
+      "seasonal"
+    ],
+    "name": "Plan a family reunion",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-476",
+    "source_ids": [
+      "task-476",
+      "task-477"
+    ],
+    "source_slot_start": 278,
+    "source_slot_end": 279,
+    "source_names": [
+      "lights",
+      "remove"
+    ],
+    "name": "Install seasonal lights",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-478",
+    "source_ids": [
+      "task-478"
+    ],
+    "source_slot_start": 280,
+    "source_slot_end": 280,
+    "source_names": [
+      "decorations"
+    ],
+    "name": "Remove decorations",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-479",
+    "source_ids": [
+      "task-479",
+      "task-480"
+    ],
+    "source_slot_start": 281,
+    "source_slot_end": 282,
+    "source_names": [
+      "shovel",
+      "walkway"
+    ],
+    "name": "Shovel a walkway",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-481",
+    "source_ids": [
+      "task-481",
+      "task-482"
+    ],
+    "source_slot_start": 283,
+    "source_slot_end": 284,
+    "source_names": [
+      "clear",
+      "storm"
+    ],
+    "name": "Clear storm debris",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-483",
+    "source_ids": [
+      "task-483",
+      "task-484"
+    ],
+    "source_slot_start": 285,
+    "source_slot_end": 286,
+    "source_names": [
+      "debris",
+      "secure"
+    ],
+    "name": "Secure outdoor furniture",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-485",
+    "source_ids": [
+      "task-485",
+      "task-486",
+      "task-487",
+      "task-488"
+    ],
+    "source_slot_start": 287,
+    "source_slot_end": 290,
+    "source_names": [
+      "outdoor",
+      "furniture",
+      "pets",
+      "during"
+    ],
+    "name": "Arrange pet care during bad weather",
+    "source_record_count": 4
+  },
+  {
+    "id": "task-489",
+    "source_ids": [
+      "task-489"
+    ],
+    "source_slot_start": 291,
+    "source_slot_end": 291,
+    "source_names": [
+      "bad"
+    ],
+    "name": "Coordinate transport",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-490",
+    "source_ids": [
+      "task-490",
+      "task-491",
+      "task-492"
+    ],
+    "source_slot_start": 292,
+    "source_slot_end": 294,
+    "source_names": [
+      "weather",
+      "transport",
+      "schedule"
+    ],
+    "name": "Schedule a service appointment",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-493",
+    "source_ids": [
+      "task-493",
+      "task-494",
+      "task-495",
+      "task-496"
+    ],
+    "source_slot_start": 295,
+    "source_slot_end": 298,
+    "source_names": [
+      "service",
+      "appointment",
+      "accompany",
+      "to"
+    ],
+    "name": "Accompany a customer to an appointment",
+    "source_record_count": 4
+  },
+  {
+    "id": "task-497",
+    "source_ids": [
+      "task-497",
+      "task-498",
+      "task-499"
+    ],
+    "source_slot_start": 299,
+    "source_slot_end": 301,
+    "source_names": [
+      "signed",
+      "receipt",
+      "reconcile"
+    ],
+    "name": "Collect a signed receipt",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-500",
+    "source_ids": [
+      "task-500"
+    ],
+    "source_slot_start": 302,
+    "source_slot_end": 302,
+    "source_names": [
+      "cash"
+    ],
+    "name": "Reconcile cash",
+    "source_record_count": 1
+  },
+  {
+    "id": "task-501",
+    "source_ids": [
+      "task-501",
+      "task-502"
+    ],
+    "source_slot_start": 303,
+    "source_slot_end": 304,
+    "source_names": [
+      "simple",
+      "invoice"
+    ],
+    "name": "Prepare a simple invoice",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-503",
+    "source_ids": [
+      "task-503",
+      "task-504",
+      "task-505"
+    ],
+    "source_slot_start": 305,
+    "source_slot_end": 307,
+    "source_names": [
+      "follow",
+      "customer",
+      "review"
+    ],
+    "name": "Follow up with a customer",
+    "source_record_count": 3
+  },
+  {
+    "id": "task-506",
+    "source_ids": [
+      "task-506",
+      "task-507"
+    ],
+    "source_slot_start": 308,
+    "source_slot_end": 309,
+    "source_names": [
+      "restock",
+      "cooler"
+    ],
+    "name": "Restock a cooler",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-508",
+    "source_ids": [
+      "task-508",
+      "task-509"
+    ],
+    "source_slot_start": 310,
+    "source_slot_end": 311,
+    "source_names": [
+      "rotate",
+      "perishable"
+    ],
+    "name": "Rotate perishable stock",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-510",
+    "source_ids": [
+      "task-510",
+      "task-511"
+    ],
+    "source_slot_start": 312,
+    "source_slot_end": 313,
+    "source_names": [
+      "dates",
+      "storefront"
+    ],
+    "name": "Refresh a storefront display",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-512",
+    "source_ids": [
+      "task-512",
+      "task-513"
+    ],
+    "source_slot_start": 314,
+    "source_slot_end": 315,
+    "source_names": [
+      "display",
+      "window"
+    ],
+    "name": "Update window displays",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-514",
+    "source_ids": [
+      "task-514",
+      "task-515"
+    ],
+    "source_slot_start": 316,
+    "source_slot_end": 317,
+    "source_names": [
+      "displays",
+      "promotional"
+    ],
+    "name": "Prepare promotional packets",
+    "source_record_count": 2
+  },
+  {
+    "id": "task-516",
+    "source_ids": [
+      "task-516",
+      "task-517"
+    ],
+    "source_slot_start": 318,
+    "source_slot_end": 319,
+    "source_names": [
+      "packets",
+      "notices"
+    ],
+    "name": "Post community notices",
+    "source_record_count": 2
+  }
+]

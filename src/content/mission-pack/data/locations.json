@@ -1,0 +1,842 @@
+[
+  {
+    "id": "location-001",
+    "name": "Grandma's House",
+    "type": "residential_block",
+    "district": "The Bottom",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-002",
+    "name": "Juniper Court",
+    "type": "corner_business",
+    "district": "East Junction",
+    "access": "public"
+  },
+  {
+    "id": "location-003",
+    "name": "The Bottom Bus Stop",
+    "type": "community_space",
+    "district": "Cedar Park",
+    "access": "public"
+  },
+  {
+    "id": "location-004",
+    "name": "Carver Street Corner",
+    "type": "commercial_strip",
+    "district": "Old Mill",
+    "access": "public"
+  },
+  {
+    "id": "location-005",
+    "name": "Magnolia Row",
+    "type": "public_space",
+    "district": "South Market",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-006",
+    "name": "Old Mill Plaza",
+    "type": "service_location",
+    "district": "Riverside",
+    "access": "public"
+  },
+  {
+    "id": "location-007",
+    "name": "South Market Strip",
+    "type": "residential_block",
+    "district": "The Bottom",
+    "access": "public"
+  },
+  {
+    "id": "location-008",
+    "name": "Cedar Park Courts",
+    "type": "corner_business",
+    "district": "East Junction",
+    "access": "public"
+  },
+  {
+    "id": "location-009",
+    "name": "Riverside Walk",
+    "type": "community_space",
+    "district": "Cedar Park",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-010",
+    "name": "Booker T. Community Center",
+    "type": "commercial_strip",
+    "district": "Old Mill",
+    "access": "public"
+  },
+  {
+    "id": "location-011",
+    "name": "The Rec Center",
+    "type": "public_space",
+    "district": "South Market",
+    "access": "public"
+  },
+  {
+    "id": "location-012",
+    "name": "Dunbar Playground",
+    "type": "service_location",
+    "district": "Riverside",
+    "access": "public"
+  },
+  {
+    "id": "location-013",
+    "name": "East Junction Laundromat",
+    "type": "residential_block",
+    "district": "The Bottom",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-014",
+    "name": "Miss Pearl's Kitchen",
+    "type": "corner_business",
+    "district": "East Junction",
+    "access": "public"
+  },
+  {
+    "id": "location-015",
+    "name": "Ray's Barbershop",
+    "type": "community_space",
+    "district": "Cedar Park",
+    "access": "public"
+  },
+  {
+    "id": "location-016",
+    "name": "Cornerstone Grocery",
+    "type": "commercial_strip",
+    "district": "Old Mill",
+    "access": "public"
+  },
+  {
+    "id": "location-017",
+    "name": "The Family Dollar Lot",
+    "type": "public_space",
+    "district": "South Market",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-018",
+    "name": "The Number 12 Bus Shelter",
+    "type": "service_location",
+    "district": "Riverside",
+    "access": "public"
+  },
+  {
+    "id": "location-019",
+    "name": "Railroad Underpass",
+    "type": "residential_block",
+    "district": "The Bottom",
+    "access": "public"
+  },
+  {
+    "id": "location-020",
+    "name": "Willow Creek Park",
+    "type": "corner_business",
+    "district": "East Junction",
+    "access": "public"
+  },
+  {
+    "id": "location-021",
+    "name": "Church Street Steps",
+    "type": "community_space",
+    "district": "Cedar Park",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-022",
+    "name": "The Basketball Courts",
+    "type": "commercial_strip",
+    "district": "Old Mill",
+    "access": "public"
+  },
+  {
+    "id": "location-023",
+    "name": "The Community Garden",
+    "type": "public_space",
+    "district": "South Market",
+    "access": "public"
+  },
+  {
+    "id": "location-024",
+    "name": "The Block Club Hall",
+    "type": "service_location",
+    "district": "Riverside",
+    "access": "public"
+  },
+  {
+    "id": "location-025",
+    "name": "The VFW Hall",
+    "type": "residential_block",
+    "district": "The Bottom",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-026",
+    "name": "The Beauty Supply",
+    "type": "corner_business",
+    "district": "East Junction",
+    "access": "public"
+  },
+  {
+    "id": "location-027",
+    "name": "The Tire Shop",
+    "type": "community_space",
+    "district": "Cedar Park",
+    "access": "public"
+  },
+  {
+    "id": "location-028",
+    "name": "The Washateria",
+    "type": "commercial_strip",
+    "district": "Old Mill",
+    "access": "public"
+  },
+  {
+    "id": "location-029",
+    "name": "The Fish Market",
+    "type": "public_space",
+    "district": "South Market",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-030",
+    "name": "The Liquor Store Parking Lot",
+    "type": "service_location",
+    "district": "Riverside",
+    "access": "public"
+  },
+  {
+    "id": "location-031",
+    "name": "The Carryout Window",
+    "type": "residential_block",
+    "district": "The Bottom",
+    "access": "public"
+  },
+  {
+    "id": "location-032",
+    "name": "The Used Furniture Store",
+    "type": "corner_business",
+    "district": "East Junction",
+    "access": "public"
+  },
+  {
+    "id": "location-033",
+    "name": "The Flea Market",
+    "type": "community_space",
+    "district": "Cedar Park",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-034",
+    "name": "The Swap Meet",
+    "type": "commercial_strip",
+    "district": "Old Mill",
+    "access": "public"
+  },
+  {
+    "id": "location-035",
+    "name": "The Farmers Market",
+    "type": "public_space",
+    "district": "South Market",
+    "access": "public"
+  },
+  {
+    "id": "location-036",
+    "name": "The School Gym",
+    "type": "service_location",
+    "district": "Riverside",
+    "access": "public"
+  },
+  {
+    "id": "location-037",
+    "name": "The Library Steps",
+    "type": "residential_block",
+    "district": "The Bottom",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-038",
+    "name": "The Senior Center",
+    "type": "corner_business",
+    "district": "East Junction",
+    "access": "public"
+  },
+  {
+    "id": "location-039",
+    "name": "The Clinic Entrance",
+    "type": "community_space",
+    "district": "Cedar Park",
+    "access": "public"
+  },
+  {
+    "id": "location-040",
+    "name": "The Pharmacy Counter",
+    "type": "commercial_strip",
+    "district": "Old Mill",
+    "access": "public"
+  },
+  {
+    "id": "location-041",
+    "name": "The Gas Station",
+    "type": "public_space",
+    "district": "South Market",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-042",
+    "name": "The Car Wash",
+    "type": "service_location",
+    "district": "Riverside",
+    "access": "public"
+  },
+  {
+    "id": "location-043",
+    "name": "The Auto Repair Bay",
+    "type": "residential_block",
+    "district": "The Bottom",
+    "access": "public"
+  },
+  {
+    "id": "location-044",
+    "name": "The Storage Units",
+    "type": "corner_business",
+    "district": "East Junction",
+    "access": "public"
+  },
+  {
+    "id": "location-045",
+    "name": "The Apartment Office",
+    "type": "community_space",
+    "district": "Cedar Park",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-046",
+    "name": "The Duplex Porch",
+    "type": "commercial_strip",
+    "district": "Old Mill",
+    "access": "public"
+  },
+  {
+    "id": "location-047",
+    "name": "The Vacant Lot",
+    "type": "public_space",
+    "district": "South Market",
+    "access": "public"
+  },
+  {
+    "id": "location-048",
+    "name": "The Renovation Site",
+    "type": "service_location",
+    "district": "Riverside",
+    "access": "public"
+  },
+  {
+    "id": "location-049",
+    "name": "The Corner Store",
+    "type": "residential_block",
+    "district": "The Bottom",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-050",
+    "name": "The Check Cashing Store",
+    "type": "corner_business",
+    "district": "East Junction",
+    "access": "public"
+  },
+  {
+    "id": "location-051",
+    "name": "The Tax Prep Office",
+    "type": "community_space",
+    "district": "Cedar Park",
+    "access": "public"
+  },
+  {
+    "id": "location-052",
+    "name": "The Print Shop",
+    "type": "commercial_strip",
+    "district": "Old Mill",
+    "access": "public"
+  },
+  {
+    "id": "location-053",
+    "name": "The Recording Room",
+    "type": "public_space",
+    "district": "South Market",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-054",
+    "name": "The Rehearsal Space",
+    "type": "service_location",
+    "district": "Riverside",
+    "access": "public"
+  },
+  {
+    "id": "location-055",
+    "name": "The Event Hall",
+    "type": "residential_block",
+    "district": "The Bottom",
+    "access": "public"
+  },
+  {
+    "id": "location-056",
+    "name": "The Church Basement",
+    "type": "corner_business",
+    "district": "East Junction",
+    "access": "public"
+  },
+  {
+    "id": "location-057",
+    "name": "The Church Parking Lot",
+    "type": "community_space",
+    "district": "Cedar Park",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-058",
+    "name": "The Food Pantry",
+    "type": "commercial_strip",
+    "district": "Old Mill",
+    "access": "public"
+  },
+  {
+    "id": "location-059",
+    "name": "The Donation Center",
+    "type": "public_space",
+    "district": "South Market",
+    "access": "public"
+  },
+  {
+    "id": "location-060",
+    "name": "The Clothing Closet",
+    "type": "service_location",
+    "district": "Riverside",
+    "access": "public"
+  },
+  {
+    "id": "location-061",
+    "name": "The Boxing Gym",
+    "type": "residential_block",
+    "district": "The Bottom",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-062",
+    "name": "The Dance Studio",
+    "type": "corner_business",
+    "district": "East Junction",
+    "access": "public"
+  },
+  {
+    "id": "location-063",
+    "name": "The Nail Salon",
+    "type": "community_space",
+    "district": "Cedar Park",
+    "access": "public"
+  },
+  {
+    "id": "location-064",
+    "name": "The Barber College",
+    "type": "commercial_strip",
+    "district": "Old Mill",
+    "access": "public"
+  },
+  {
+    "id": "location-065",
+    "name": "The Community College",
+    "type": "public_space",
+    "district": "South Market",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-066",
+    "name": "The Daycare",
+    "type": "service_location",
+    "district": "Riverside",
+    "access": "public"
+  },
+  {
+    "id": "location-067",
+    "name": "The Dog Park",
+    "type": "residential_block",
+    "district": "The Bottom",
+    "access": "public"
+  },
+  {
+    "id": "location-068",
+    "name": "The Transit Hub",
+    "type": "corner_business",
+    "district": "East Junction",
+    "access": "public"
+  },
+  {
+    "id": "location-069",
+    "name": "The Train Platform",
+    "type": "community_space",
+    "district": "Cedar Park",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-070",
+    "name": "The Taxi Stand",
+    "type": "commercial_strip",
+    "district": "Old Mill",
+    "access": "public"
+  },
+  {
+    "id": "location-071",
+    "name": "The Food Truck Lot",
+    "type": "public_space",
+    "district": "South Market",
+    "access": "public"
+  },
+  {
+    "id": "location-072",
+    "name": "The Pop-Up Market",
+    "type": "service_location",
+    "district": "Riverside",
+    "access": "public"
+  },
+  {
+    "id": "location-073",
+    "name": "The Vendor Row",
+    "type": "residential_block",
+    "district": "The Bottom",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-074",
+    "name": "The Mural Wall",
+    "type": "corner_business",
+    "district": "East Junction",
+    "access": "public"
+  },
+  {
+    "id": "location-075",
+    "name": "The Skate Spot",
+    "type": "community_space",
+    "district": "Cedar Park",
+    "access": "public"
+  },
+  {
+    "id": "location-076",
+    "name": "The Bike Trail",
+    "type": "commercial_strip",
+    "district": "Old Mill",
+    "access": "public"
+  },
+  {
+    "id": "location-077",
+    "name": "The Riverfront",
+    "type": "public_space",
+    "district": "South Market",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-078",
+    "name": "The Public Pool",
+    "type": "service_location",
+    "district": "Riverside",
+    "access": "public"
+  },
+  {
+    "id": "location-079",
+    "name": "The Splash Pad",
+    "type": "residential_block",
+    "district": "The Bottom",
+    "access": "public"
+  },
+  {
+    "id": "location-080",
+    "name": "The Basketball League Office",
+    "type": "corner_business",
+    "district": "East Junction",
+    "access": "public"
+  },
+  {
+    "id": "location-081",
+    "name": "The Little League Field",
+    "type": "community_space",
+    "district": "Cedar Park",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-082",
+    "name": "The Football Field",
+    "type": "commercial_strip",
+    "district": "Old Mill",
+    "access": "public"
+  },
+  {
+    "id": "location-083",
+    "name": "The High School Parking Lot",
+    "type": "public_space",
+    "district": "South Market",
+    "access": "public"
+  },
+  {
+    "id": "location-084",
+    "name": "The Middle School Auditorium",
+    "type": "service_location",
+    "district": "Riverside",
+    "access": "public"
+  },
+  {
+    "id": "location-085",
+    "name": "The Elementary School Pickup Zone",
+    "type": "residential_block",
+    "district": "The Bottom",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-086",
+    "name": "The Apartment Courtyard",
+    "type": "corner_business",
+    "district": "East Junction",
+    "access": "public"
+  },
+  {
+    "id": "location-087",
+    "name": "The Senior Apartments",
+    "type": "community_space",
+    "district": "Cedar Park",
+    "access": "public"
+  },
+  {
+    "id": "location-088",
+    "name": "The Housing Office",
+    "type": "commercial_strip",
+    "district": "Old Mill",
+    "access": "public"
+  },
+  {
+    "id": "location-089",
+    "name": "The Tenant Association Room",
+    "type": "public_space",
+    "district": "South Market",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-090",
+    "name": "The Neighborhood Watch Office",
+    "type": "service_location",
+    "district": "Riverside",
+    "access": "public"
+  },
+  {
+    "id": "location-091",
+    "name": "The Block Party Lot",
+    "type": "residential_block",
+    "district": "The Bottom",
+    "access": "public"
+  },
+  {
+    "id": "location-092",
+    "name": "The Festival Stage",
+    "type": "corner_business",
+    "district": "East Junction",
+    "access": "public"
+  },
+  {
+    "id": "location-093",
+    "name": "The Parade Route",
+    "type": "community_space",
+    "district": "Cedar Park",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-094",
+    "name": "The Memorial Garden",
+    "type": "commercial_strip",
+    "district": "Old Mill",
+    "access": "public"
+  },
+  {
+    "id": "location-095",
+    "name": "The Community Notice Board",
+    "type": "public_space",
+    "district": "South Market",
+    "access": "public"
+  },
+  {
+    "id": "location-096",
+    "name": "The Hardware Store",
+    "type": "service_location",
+    "district": "Riverside",
+    "access": "public"
+  },
+  {
+    "id": "location-097",
+    "name": "The Garden Supply Shop",
+    "type": "residential_block",
+    "district": "The Bottom",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-098",
+    "name": "The Wholesale Club",
+    "type": "corner_business",
+    "district": "East Junction",
+    "access": "public"
+  },
+  {
+    "id": "location-099",
+    "name": "The Restaurant Kitchen",
+    "type": "community_space",
+    "district": "Cedar Park",
+    "access": "public"
+  },
+  {
+    "id": "location-100",
+    "name": "The Diner Counter",
+    "type": "commercial_strip",
+    "district": "Old Mill",
+    "access": "public"
+  },
+  {
+    "id": "location-101",
+    "name": "The Bakery",
+    "type": "public_space",
+    "district": "South Market",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-102",
+    "name": "The Ice Cream Window",
+    "type": "service_location",
+    "district": "Riverside",
+    "access": "public"
+  },
+  {
+    "id": "location-103",
+    "name": "The Coffee Shop",
+    "type": "residential_block",
+    "district": "The Bottom",
+    "access": "public"
+  },
+  {
+    "id": "location-104",
+    "name": "The Corner Deli",
+    "type": "corner_business",
+    "district": "East Junction",
+    "access": "public"
+  },
+  {
+    "id": "location-105",
+    "name": "The Pawn Shop",
+    "type": "community_space",
+    "district": "Cedar Park",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-106",
+    "name": "The Thrift Store",
+    "type": "commercial_strip",
+    "district": "Old Mill",
+    "access": "public"
+  },
+  {
+    "id": "location-107",
+    "name": "The Record Shop",
+    "type": "public_space",
+    "district": "South Market",
+    "access": "public"
+  },
+  {
+    "id": "location-108",
+    "name": "The Phone Repair Kiosk",
+    "type": "service_location",
+    "district": "Riverside",
+    "access": "public"
+  },
+  {
+    "id": "location-109",
+    "name": "The Electronics Counter",
+    "type": "residential_block",
+    "district": "The Bottom",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-110",
+    "name": "The Furniture Warehouse",
+    "type": "corner_business",
+    "district": "East Junction",
+    "access": "public"
+  },
+  {
+    "id": "location-111",
+    "name": "The Loading Dock",
+    "type": "community_space",
+    "district": "Cedar Park",
+    "access": "public"
+  },
+  {
+    "id": "location-112",
+    "name": "The Delivery Entrance",
+    "type": "commercial_strip",
+    "district": "Old Mill",
+    "access": "public"
+  },
+  {
+    "id": "location-113",
+    "name": "The Office Supply Store",
+    "type": "public_space",
+    "district": "South Market",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-114",
+    "name": "The Laundromat Back Room",
+    "type": "service_location",
+    "district": "Riverside",
+    "access": "public"
+  },
+  {
+    "id": "location-115",
+    "name": "The Apartment Laundry Room",
+    "type": "residential_block",
+    "district": "The Bottom",
+    "access": "public"
+  },
+  {
+    "id": "location-116",
+    "name": "The Rooftop Patio",
+    "type": "corner_business",
+    "district": "East Junction",
+    "access": "public"
+  },
+  {
+    "id": "location-117",
+    "name": "The Basement Workshop",
+    "type": "community_space",
+    "district": "Cedar Park",
+    "access": "public_or_permission_required"
+  },
+  {
+    "id": "location-118",
+    "name": "The Garage",
+    "type": "commercial_strip",
+    "district": "Old Mill",
+    "access": "public"
+  },
+  {
+    "id": "location-119",
+    "name": "The Front Steps",
+    "type": "public_space",
+    "district": "South Market",
+    "access": "public"
+  },
+  {
+    "id": "location-120",
+    "name": "Front 4 Drive",
+    "type": "service_location",
+    "district": "Riverside",
+    "access": "public"
+  }
+]

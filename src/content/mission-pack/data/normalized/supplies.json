@@ -1,0 +1,2568 @@
+[
+  {
+    "id": "supply-001",
+    "source_ids": [
+      "supply-001",
+      "supply-002"
+    ],
+    "source_slot_start": 1,
+    "source_slot_end": 2,
+    "source_names": [
+      "cleaning",
+      "kit"
+    ],
+    "name": "cleaning kit",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-003",
+    "source_ids": [
+      "supply-003",
+      "supply-004"
+    ],
+    "source_slot_start": 3,
+    "source_slot_end": 4,
+    "source_names": [
+      "microfiber",
+      "towels"
+    ],
+    "name": "microfiber towels",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-005",
+    "source_ids": [
+      "supply-005",
+      "supply-006"
+    ],
+    "source_slot_start": 5,
+    "source_slot_end": 6,
+    "source_names": [
+      "car",
+      "soap"
+    ],
+    "name": "car soap",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-007",
+    "source_ids": [
+      "supply-007",
+      "supply-008"
+    ],
+    "source_slot_start": 7,
+    "source_slot_end": 8,
+    "source_names": [
+      "window",
+      "cleaner"
+    ],
+    "name": "window cleaner",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-009",
+    "source_ids": [
+      "supply-009",
+      "supply-010"
+    ],
+    "source_slot_start": 9,
+    "source_slot_end": 10,
+    "source_names": [
+      "bucket",
+      "sponge"
+    ],
+    "name": "bucket and sponge",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-011",
+    "source_ids": [
+      "supply-011",
+      "supply-012"
+    ],
+    "source_slot_start": 11,
+    "source_slot_end": 12,
+    "source_names": [
+      "tire",
+      "brush"
+    ],
+    "name": "tire brush",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-013",
+    "source_ids": [
+      "supply-013",
+      "supply-014"
+    ],
+    "source_slot_start": 13,
+    "source_slot_end": 14,
+    "source_names": [
+      "vacuum",
+      "hose"
+    ],
+    "name": "vacuum hose",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-015",
+    "source_ids": [
+      "supply-015",
+      "supply-016"
+    ],
+    "source_slot_start": 15,
+    "source_slot_end": 16,
+    "source_names": [
+      "extension",
+      "cord"
+    ],
+    "name": "extension cord",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-017",
+    "source_ids": [
+      "supply-017",
+      "supply-018"
+    ],
+    "source_slot_start": 17,
+    "source_slot_end": 18,
+    "source_names": [
+      "lawn",
+      "mower"
+    ],
+    "name": "lawn mower",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-019",
+    "source_ids": [
+      "supply-019",
+      "supply-020",
+      "supply-021"
+    ],
+    "source_slot_start": 19,
+    "source_slot_end": 21,
+    "source_names": [
+      "fuel",
+      "trimmer",
+      "string"
+    ],
+    "name": "fuel for a trimmer",
+    "source_record_count": 3
+  },
+  {
+    "id": "supply-022",
+    "source_ids": [
+      "supply-022",
+      "supply-023"
+    ],
+    "source_slot_start": 22,
+    "source_slot_end": 23,
+    "source_names": [
+      "rake",
+      "leaf"
+    ],
+    "name": "trimmer string",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-024",
+    "source_ids": [
+      "supply-024",
+      "supply-025"
+    ],
+    "source_slot_start": 24,
+    "source_slot_end": 25,
+    "source_names": [
+      "bags",
+      "work"
+    ],
+    "name": "leaf rake",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-026",
+    "source_ids": [
+      "supply-026",
+      "supply-027"
+    ],
+    "source_slot_start": 26,
+    "source_slot_end": 27,
+    "source_names": [
+      "gloves",
+      "safety"
+    ],
+    "name": "yard waste bags",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-028",
+    "source_ids": [
+      "supply-028",
+      "supply-029"
+    ],
+    "source_slot_start": 28,
+    "source_slot_end": 29,
+    "source_names": [
+      "glasses",
+      "tool"
+    ],
+    "name": "work gloves",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-030",
+    "source_ids": [
+      "supply-030",
+      "supply-031"
+    ],
+    "source_slot_start": 30,
+    "source_slot_end": 31,
+    "source_names": [
+      "kit",
+      "screwdriver"
+    ],
+    "name": "safety glasses",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-032",
+    "source_ids": [
+      "supply-032",
+      "supply-033"
+    ],
+    "source_slot_start": 32,
+    "source_slot_end": 33,
+    "source_names": [
+      "set",
+      "hammer"
+    ],
+    "name": "tool kit",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-034",
+    "source_ids": [
+      "supply-034",
+      "supply-035"
+    ],
+    "source_slot_start": 34,
+    "source_slot_end": 35,
+    "source_names": [
+      "adjustable",
+      "wrench"
+    ],
+    "name": "screwdriver set",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-036",
+    "source_ids": [
+      "supply-036"
+    ],
+    "source_slot_start": 36,
+    "source_slot_end": 36,
+    "source_names": [
+      "pliers"
+    ],
+    "name": "hammer",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-037",
+    "source_ids": [
+      "supply-037",
+      "supply-038"
+    ],
+    "source_slot_start": 37,
+    "source_slot_end": 38,
+    "source_names": [
+      "socket",
+      "set"
+    ],
+    "name": "adjustable wrench",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-039",
+    "source_ids": [
+      "supply-039"
+    ],
+    "source_slot_start": 39,
+    "source_slot_end": 39,
+    "source_names": [
+      "drill"
+    ],
+    "name": "pliers",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-040",
+    "source_ids": [
+      "supply-040",
+      "supply-041"
+    ],
+    "source_slot_start": 40,
+    "source_slot_end": 41,
+    "source_names": [
+      "drill",
+      "bits"
+    ],
+    "name": "socket set",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-042",
+    "source_ids": [
+      "supply-042",
+      "supply-043"
+    ],
+    "source_slot_start": 42,
+    "source_slot_end": 43,
+    "source_names": [
+      "measuring",
+      "tape"
+    ],
+    "name": "power drill",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-044",
+    "source_ids": [
+      "supply-044",
+      "supply-045"
+    ],
+    "source_slot_start": 44,
+    "source_slot_end": 45,
+    "source_names": [
+      "level",
+      "utility"
+    ],
+    "name": "drill bits",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-046",
+    "source_ids": [
+      "supply-046",
+      "supply-047"
+    ],
+    "source_slot_start": 46,
+    "source_slot_end": 47,
+    "source_names": [
+      "knife",
+      "duct"
+    ],
+    "name": "measuring tape",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-048",
+    "source_ids": [
+      "supply-048",
+      "supply-049"
+    ],
+    "source_slot_start": 48,
+    "source_slot_end": 49,
+    "source_names": [
+      "tape",
+      "electrical"
+    ],
+    "name": "spirit level",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-050",
+    "source_ids": [
+      "supply-050",
+      "supply-051"
+    ],
+    "source_slot_start": 50,
+    "source_slot_end": 51,
+    "source_names": [
+      "tape",
+      "zip"
+    ],
+    "name": "utility knife",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-052",
+    "source_ids": [
+      "supply-052",
+      "supply-053"
+    ],
+    "source_slot_start": 52,
+    "source_slot_end": 53,
+    "source_names": [
+      "ties",
+      "extension"
+    ],
+    "name": "duct tape",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-054",
+    "source_ids": [
+      "supply-054",
+      "supply-055"
+    ],
+    "source_slot_start": 54,
+    "source_slot_end": 55,
+    "source_names": [
+      "ladder",
+      "step"
+    ],
+    "name": "electrical tape",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-056",
+    "source_ids": [
+      "supply-056",
+      "supply-057"
+    ],
+    "source_slot_start": 56,
+    "source_slot_end": 57,
+    "source_names": [
+      "stool",
+      "paint"
+    ],
+    "name": "zip ties",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-058",
+    "source_ids": [
+      "supply-058",
+      "supply-059"
+    ],
+    "source_slot_start": 58,
+    "source_slot_end": 59,
+    "source_names": [
+      "rollers",
+      "paint"
+    ],
+    "name": "extension ladder",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-060",
+    "source_ids": [
+      "supply-060",
+      "supply-061"
+    ],
+    "source_slot_start": 60,
+    "source_slot_end": 61,
+    "source_names": [
+      "brushes",
+      "painter"
+    ],
+    "name": "step stool",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-062",
+    "source_ids": [
+      "supply-062",
+      "supply-063"
+    ],
+    "source_slot_start": 62,
+    "source_slot_end": 63,
+    "source_names": [
+      "tape",
+      "drop"
+    ],
+    "name": "paint rollers",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-064",
+    "source_ids": [
+      "supply-064",
+      "supply-065"
+    ],
+    "source_slot_start": 64,
+    "source_slot_end": 65,
+    "source_names": [
+      "cloths",
+      "spackle"
+    ],
+    "name": "paint brushes",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-066",
+    "source_ids": [
+      "supply-066",
+      "supply-067"
+    ],
+    "source_slot_start": 66,
+    "source_slot_end": 67,
+    "source_names": [
+      "putty",
+      "knife"
+    ],
+    "name": "painter tape",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-068",
+    "source_ids": [
+      "supply-068",
+      "supply-069"
+    ],
+    "source_slot_start": 68,
+    "source_slot_end": 69,
+    "source_names": [
+      "sandpaper",
+      "caulk"
+    ],
+    "name": "drop cloths",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-070",
+    "source_ids": [
+      "supply-070"
+    ],
+    "source_slot_start": 70,
+    "source_slot_end": 70,
+    "source_names": [
+      "caulk"
+    ],
+    "name": "spackle",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-071",
+    "source_ids": [
+      "supply-071",
+      "supply-072"
+    ],
+    "source_slot_start": 71,
+    "source_slot_end": 72,
+    "source_names": [
+      "gun",
+      "plumbing"
+    ],
+    "name": "putty knife",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-073",
+    "source_ids": [
+      "supply-073"
+    ],
+    "source_slot_start": 73,
+    "source_slot_end": 73,
+    "source_names": [
+      "tape"
+    ],
+    "name": "sandpaper",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-074",
+    "source_ids": [
+      "supply-074"
+    ],
+    "source_slot_start": 74,
+    "source_slot_end": 74,
+    "source_names": [
+      "plunger"
+    ],
+    "name": "caulk",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-075",
+    "source_ids": [
+      "supply-075",
+      "supply-076"
+    ],
+    "source_slot_start": 75,
+    "source_slot_end": 76,
+    "source_names": [
+      "drain",
+      "snake"
+    ],
+    "name": "caulk gun",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-077",
+    "source_ids": [
+      "supply-077",
+      "supply-078"
+    ],
+    "source_slot_start": 77,
+    "source_slot_end": 78,
+    "source_names": [
+      "garden",
+      "hose"
+    ],
+    "name": "plumbing tape",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-079",
+    "source_ids": [
+      "supply-079"
+    ],
+    "source_slot_start": 79,
+    "source_slot_end": 79,
+    "source_names": [
+      "watering"
+    ],
+    "name": "plunger",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-080",
+    "source_ids": [
+      "supply-080",
+      "supply-081"
+    ],
+    "source_slot_start": 80,
+    "source_slot_end": 81,
+    "source_names": [
+      "can",
+      "seed"
+    ],
+    "name": "drain snake",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-082",
+    "source_ids": [
+      "supply-082",
+      "supply-083"
+    ],
+    "source_slot_start": 82,
+    "source_slot_end": 83,
+    "source_names": [
+      "packets",
+      "potting"
+    ],
+    "name": "garden hose",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-084",
+    "source_ids": [
+      "supply-084",
+      "supply-085"
+    ],
+    "source_slot_start": 84,
+    "source_slot_end": 85,
+    "source_names": [
+      "soil",
+      "mulch"
+    ],
+    "name": "watering can",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-086",
+    "source_ids": [
+      "supply-086",
+      "supply-087"
+    ],
+    "source_slot_start": 86,
+    "source_slot_end": 87,
+    "source_names": [
+      "compost",
+      "shovel"
+    ],
+    "name": "seed packets",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-088",
+    "source_ids": [
+      "supply-088",
+      "supply-089"
+    ],
+    "source_slot_start": 88,
+    "source_slot_end": 89,
+    "source_names": [
+      "hand",
+      "trowel"
+    ],
+    "name": "potting soil",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-090",
+    "source_ids": [
+      "supply-090"
+    ],
+    "source_slot_start": 90,
+    "source_slot_end": 90,
+    "source_names": [
+      "pruning"
+    ],
+    "name": "mulch",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-091",
+    "source_ids": [
+      "supply-091"
+    ],
+    "source_slot_start": 91,
+    "source_slot_end": 91,
+    "source_names": [
+      "shears"
+    ],
+    "name": "compost",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-092",
+    "source_ids": [
+      "supply-092"
+    ],
+    "source_slot_start": 92,
+    "source_slot_end": 92,
+    "source_names": [
+      "trash"
+    ],
+    "name": "shovel",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-093",
+    "source_ids": [
+      "supply-093",
+      "supply-094"
+    ],
+    "source_slot_start": 93,
+    "source_slot_end": 94,
+    "source_names": [
+      "bags",
+      "recycling"
+    ],
+    "name": "hand trowel",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-095",
+    "source_ids": [
+      "supply-095",
+      "supply-096"
+    ],
+    "source_slot_start": 95,
+    "source_slot_end": 96,
+    "source_names": [
+      "bags",
+      "broom"
+    ],
+    "name": "pruning shears",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-097",
+    "source_ids": [
+      "supply-097",
+      "supply-098"
+    ],
+    "source_slot_start": 97,
+    "source_slot_end": 98,
+    "source_names": [
+      "dustpan",
+      "mop"
+    ],
+    "name": "trash bags",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-099",
+    "source_ids": [
+      "supply-099",
+      "supply-100"
+    ],
+    "source_slot_start": 99,
+    "source_slot_end": 100,
+    "source_names": [
+      "floor",
+      "cleaner"
+    ],
+    "name": "recycling bags",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-101",
+    "source_ids": [
+      "supply-101"
+    ],
+    "source_slot_start": 101,
+    "source_slot_end": 101,
+    "source_names": [
+      "disinfectant"
+    ],
+    "name": "broom",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-102",
+    "source_ids": [
+      "supply-102"
+    ],
+    "source_slot_start": 102,
+    "source_slot_end": 102,
+    "source_names": [
+      "paper"
+    ],
+    "name": "dustpan",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-103",
+    "source_ids": [
+      "supply-103"
+    ],
+    "source_slot_start": 103,
+    "source_slot_end": 103,
+    "source_names": [
+      "towels"
+    ],
+    "name": "mop",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-104",
+    "source_ids": [
+      "supply-104",
+      "supply-105"
+    ],
+    "source_slot_start": 104,
+    "source_slot_end": 105,
+    "source_names": [
+      "hand",
+      "soap"
+    ],
+    "name": "floor cleaner",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-106",
+    "source_ids": [
+      "supply-106"
+    ],
+    "source_slot_start": 106,
+    "source_slot_end": 106,
+    "source_names": [
+      "sanitizer"
+    ],
+    "name": "disinfectant",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-107",
+    "source_ids": [
+      "supply-107",
+      "supply-108"
+    ],
+    "source_slot_start": 107,
+    "source_slot_end": 108,
+    "source_names": [
+      "food-safe",
+      "gloves"
+    ],
+    "name": "paper towels",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-109",
+    "source_ids": [
+      "supply-109",
+      "supply-110"
+    ],
+    "source_slot_start": 109,
+    "source_slot_end": 110,
+    "source_names": [
+      "apron",
+      "hair"
+    ],
+    "name": "hand soap",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-111",
+    "source_ids": [
+      "supply-111",
+      "supply-112"
+    ],
+    "source_slot_start": 111,
+    "source_slot_end": 112,
+    "source_names": [
+      "net",
+      "cooler"
+    ],
+    "name": "hand sanitizer",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-113",
+    "source_ids": [
+      "supply-113",
+      "supply-114"
+    ],
+    "source_slot_start": 113,
+    "source_slot_end": 114,
+    "source_names": [
+      "ice",
+      "packs"
+    ],
+    "name": "food-safe gloves",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-115",
+    "source_ids": [
+      "supply-115",
+      "supply-116"
+    ],
+    "source_slot_start": 115,
+    "source_slot_end": 116,
+    "source_names": [
+      "food",
+      "containers"
+    ],
+    "name": "protective apron",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-117",
+    "source_ids": [
+      "supply-117",
+      "supply-118"
+    ],
+    "source_slot_start": 117,
+    "source_slot_end": 118,
+    "source_names": [
+      "foil",
+      "wrap"
+    ],
+    "name": "hair net",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-119",
+    "source_ids": [
+      "supply-119"
+    ],
+    "source_slot_start": 119,
+    "source_slot_end": 119,
+    "source_names": [
+      "takeout"
+    ],
+    "name": "cooler",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-120",
+    "source_ids": [
+      "supply-120",
+      "supply-121"
+    ],
+    "source_slot_start": 120,
+    "source_slot_end": 121,
+    "source_names": [
+      "bags",
+      "menu"
+    ],
+    "name": "ice packs",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-122",
+    "source_ids": [
+      "supply-122",
+      "supply-123"
+    ],
+    "source_slot_start": 122,
+    "source_slot_end": 123,
+    "source_names": [
+      "flyers",
+      "price"
+    ],
+    "name": "food containers",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-124",
+    "source_ids": [
+      "supply-124",
+      "supply-125"
+    ],
+    "source_slot_start": 124,
+    "source_slot_end": 125,
+    "source_names": [
+      "tags",
+      "cash"
+    ],
+    "name": "foil wrap",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-126",
+    "source_ids": [
+      "supply-126",
+      "supply-127"
+    ],
+    "source_slot_start": 126,
+    "source_slot_end": 127,
+    "source_names": [
+      "box",
+      "card"
+    ],
+    "name": "takeout bags",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-128",
+    "source_ids": [
+      "supply-128",
+      "supply-129"
+    ],
+    "source_slot_start": 128,
+    "source_slot_end": 129,
+    "source_names": [
+      "reader",
+      "receipt"
+    ],
+    "name": "menu flyers",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-130",
+    "source_ids": [
+      "supply-130",
+      "supply-131"
+    ],
+    "source_slot_start": 130,
+    "source_slot_end": 131,
+    "source_names": [
+      "paper",
+      "phone"
+    ],
+    "name": "price tags",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-132",
+    "source_ids": [
+      "supply-132",
+      "supply-133"
+    ],
+    "source_slot_start": 132,
+    "source_slot_end": 133,
+    "source_names": [
+      "charger",
+      "portable"
+    ],
+    "name": "cash box",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-134",
+    "source_ids": [
+      "supply-134",
+      "supply-135"
+    ],
+    "source_slot_start": 134,
+    "source_slot_end": 135,
+    "source_names": [
+      "battery",
+      "notebook"
+    ],
+    "name": "card reader",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-136",
+    "source_ids": [
+      "supply-136",
+      "supply-137"
+    ],
+    "source_slot_start": 136,
+    "source_slot_end": 137,
+    "source_names": [
+      "pens",
+      "clipboard"
+    ],
+    "name": "receipt paper",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-138",
+    "source_ids": [
+      "supply-138",
+      "supply-139"
+    ],
+    "source_slot_start": 138,
+    "source_slot_end": 139,
+    "source_names": [
+      "calculator",
+      "labels"
+    ],
+    "name": "notebook paper",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-140",
+    "source_ids": [
+      "supply-140",
+      "supply-141"
+    ],
+    "source_slot_start": 140,
+    "source_slot_end": 141,
+    "source_names": [
+      "markers",
+      "poster"
+    ],
+    "name": "phone charger",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-142",
+    "source_ids": [
+      "supply-142",
+      "supply-143"
+    ],
+    "source_slot_start": 142,
+    "source_slot_end": 143,
+    "source_names": [
+      "board",
+      "folding"
+    ],
+    "name": "portable battery",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-144",
+    "source_ids": [
+      "supply-144"
+    ],
+    "source_slot_start": 144,
+    "source_slot_end": 144,
+    "source_names": [
+      "table"
+    ],
+    "name": "notebook",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-145",
+    "source_ids": [
+      "supply-145"
+    ],
+    "source_slot_start": 145,
+    "source_slot_end": 145,
+    "source_names": [
+      "folding"
+    ],
+    "name": "pens",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-146",
+    "source_ids": [
+      "supply-146"
+    ],
+    "source_slot_start": 146,
+    "source_slot_end": 146,
+    "source_names": [
+      "chairs"
+    ],
+    "name": "clipboard",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-147",
+    "source_ids": [
+      "supply-147"
+    ],
+    "source_slot_start": 147,
+    "source_slot_end": 147,
+    "source_names": [
+      "canopy"
+    ],
+    "name": "calculator",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-148",
+    "source_ids": [
+      "supply-148",
+      "supply-149"
+    ],
+    "source_slot_start": 148,
+    "source_slot_end": 149,
+    "source_names": [
+      "tent",
+      "tablecloth"
+    ],
+    "name": "product labels",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-150",
+    "source_ids": [
+      "supply-150"
+    ],
+    "source_slot_start": 150,
+    "source_slot_end": 150,
+    "source_names": [
+      "speaker"
+    ],
+    "name": "markers",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-151",
+    "source_ids": [
+      "supply-151",
+      "supply-152"
+    ],
+    "source_slot_start": 151,
+    "source_slot_end": 152,
+    "source_names": [
+      "microphone",
+      "audio"
+    ],
+    "name": "poster board",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-153",
+    "source_ids": [
+      "supply-153",
+      "supply-154"
+    ],
+    "source_slot_start": 153,
+    "source_slot_end": 154,
+    "source_names": [
+      "cable",
+      "instrument"
+    ],
+    "name": "folding table",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-155",
+    "source_ids": [
+      "supply-155",
+      "supply-156"
+    ],
+    "source_slot_start": 155,
+    "source_slot_end": 156,
+    "source_names": [
+      "cables",
+      "DJ"
+    ],
+    "name": "folding chairs",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-157",
+    "source_ids": [
+      "supply-157"
+    ],
+    "source_slot_start": 157,
+    "source_slot_end": 157,
+    "source_names": [
+      "controller"
+    ],
+    "name": "canopy",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-158",
+    "source_ids": [
+      "supply-158",
+      "supply-159"
+    ],
+    "source_slot_start": 158,
+    "source_slot_end": 159,
+    "source_names": [
+      "headphones",
+      "camera"
+    ],
+    "name": "event tent",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-160",
+    "source_ids": [
+      "supply-160"
+    ],
+    "source_slot_start": 160,
+    "source_slot_end": 160,
+    "source_names": [
+      "tripod"
+    ],
+    "name": "tablecloth",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-161",
+    "source_ids": [
+      "supply-161"
+    ],
+    "source_slot_start": 161,
+    "source_slot_end": 161,
+    "source_names": [
+      "ring"
+    ],
+    "name": "speaker",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-162",
+    "source_ids": [
+      "supply-162"
+    ],
+    "source_slot_start": 162,
+    "source_slot_end": 162,
+    "source_names": [
+      "light"
+    ],
+    "name": "microphone",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-163",
+    "source_ids": [
+      "supply-163",
+      "supply-164"
+    ],
+    "source_slot_start": 163,
+    "source_slot_end": 164,
+    "source_names": [
+      "memory",
+      "card"
+    ],
+    "name": "audio cable",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-165",
+    "source_ids": [
+      "supply-165",
+      "supply-166"
+    ],
+    "source_slot_start": 165,
+    "source_slot_end": 166,
+    "source_names": [
+      "laptop",
+      "tablet"
+    ],
+    "name": "instrument cables",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-167",
+    "source_ids": [
+      "supply-167",
+      "supply-168"
+    ],
+    "source_slot_start": 167,
+    "source_slot_end": 168,
+    "source_names": [
+      "printer",
+      "ink"
+    ],
+    "name": "DJ controller",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-169",
+    "source_ids": [
+      "supply-169"
+    ],
+    "source_slot_start": 169,
+    "source_slot_end": 169,
+    "source_names": [
+      "paper"
+    ],
+    "name": "headphones",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-170",
+    "source_ids": [
+      "supply-170"
+    ],
+    "source_slot_start": 170,
+    "source_slot_end": 170,
+    "source_names": [
+      "envelopes"
+    ],
+    "name": "camera",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-171",
+    "source_ids": [
+      "supply-171"
+    ],
+    "source_slot_start": 171,
+    "source_slot_end": 171,
+    "source_names": [
+      "stamps"
+    ],
+    "name": "tripod",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-172",
+    "source_ids": [
+      "supply-172",
+      "supply-173"
+    ],
+    "source_slot_start": 172,
+    "source_slot_end": 173,
+    "source_names": [
+      "tape",
+      "measure"
+    ],
+    "name": "ring light",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-174",
+    "source_ids": [
+      "supply-174",
+      "supply-175"
+    ],
+    "source_slot_start": 174,
+    "source_slot_end": 175,
+    "source_names": [
+      "moving",
+      "blankets"
+    ],
+    "name": "memory card",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-176",
+    "source_ids": [
+      "supply-176"
+    ],
+    "source_slot_start": 176,
+    "source_slot_end": 176,
+    "source_names": [
+      "hand"
+    ],
+    "name": "laptop",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-177",
+    "source_ids": [
+      "supply-177"
+    ],
+    "source_slot_start": 177,
+    "source_slot_end": 177,
+    "source_names": [
+      "truck"
+    ],
+    "name": "tablet",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-178",
+    "source_ids": [
+      "supply-178"
+    ],
+    "source_slot_start": 178,
+    "source_slot_end": 178,
+    "source_names": [
+      "dolly"
+    ],
+    "name": "printer",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-179",
+    "source_ids": [
+      "supply-179",
+      "supply-180"
+    ],
+    "source_slot_start": 179,
+    "source_slot_end": 180,
+    "source_names": [
+      "ratchet",
+      "straps"
+    ],
+    "name": "printer ink",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-181",
+    "source_ids": [
+      "supply-181",
+      "supply-182"
+    ],
+    "source_slot_start": 181,
+    "source_slot_end": 182,
+    "source_names": [
+      "tie-downs",
+      "furniture"
+    ],
+    "name": "printer paper",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-183",
+    "source_ids": [
+      "supply-183"
+    ],
+    "source_slot_start": 183,
+    "source_slot_end": 183,
+    "source_names": [
+      "pads"
+    ],
+    "name": "envelopes",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-184",
+    "source_ids": [
+      "supply-184",
+      "supply-185"
+    ],
+    "source_slot_start": 184,
+    "source_slot_end": 185,
+    "source_names": [
+      "bike",
+      "pump"
+    ],
+    "name": "postage stamps",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-186",
+    "source_ids": [
+      "supply-186",
+      "supply-187"
+    ],
+    "source_slot_start": 186,
+    "source_slot_end": 187,
+    "source_names": [
+      "tire",
+      "patch"
+    ],
+    "name": "tape measure",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-188",
+    "source_ids": [
+      "supply-188",
+      "supply-189"
+    ],
+    "source_slot_start": 188,
+    "source_slot_end": 189,
+    "source_names": [
+      "kit",
+      "basic"
+    ],
+    "name": "moving blankets",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-190",
+    "source_ids": [
+      "supply-190",
+      "supply-191"
+    ],
+    "source_slot_start": 190,
+    "source_slot_end": 191,
+    "source_names": [
+      "first-aid",
+      "kit"
+    ],
+    "name": "hand truck",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-192",
+    "source_ids": [
+      "supply-192",
+      "supply-193"
+    ],
+    "source_slot_start": 192,
+    "source_slot_end": 193,
+    "source_names": [
+      "bottled",
+      "water"
+    ],
+    "name": "furniture dolly",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-194",
+    "source_ids": [
+      "supply-194",
+      "supply-195"
+    ],
+    "source_slot_start": 194,
+    "source_slot_end": 195,
+    "source_names": [
+      "snacks",
+      "bus"
+    ],
+    "name": "ratchet straps",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-196",
+    "source_ids": [
+      "supply-196"
+    ],
+    "source_slot_start": 196,
+    "source_slot_end": 196,
+    "source_names": [
+      "pass"
+    ],
+    "name": "tie-downs",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-197",
+    "source_ids": [
+      "supply-197",
+      "supply-198"
+    ],
+    "source_slot_start": 197,
+    "source_slot_end": 198,
+    "source_names": [
+      "fuel",
+      "voucher"
+    ],
+    "name": "furniture pads",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-199",
+    "source_ids": [
+      "supply-199",
+      "supply-200"
+    ],
+    "source_slot_start": 199,
+    "source_slot_end": 200,
+    "source_names": [
+      "parking",
+      "pass"
+    ],
+    "name": "bike pump",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-201",
+    "source_ids": [
+      "supply-201",
+      "supply-202"
+    ],
+    "source_slot_start": 201,
+    "source_slot_end": 202,
+    "source_names": [
+      "vendor",
+      "permit"
+    ],
+    "name": "tire patch kit",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-203",
+    "source_ids": [
+      "supply-203",
+      "supply-204"
+    ],
+    "source_slot_start": 203,
+    "source_slot_end": 204,
+    "source_names": [
+      "event",
+      "wristbands"
+    ],
+    "name": "basic first-aid kit",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-205",
+    "source_ids": [
+      "supply-205",
+      "supply-206"
+    ],
+    "source_slot_start": 205,
+    "source_slot_end": 206,
+    "source_names": [
+      "cleaning",
+      "wipes"
+    ],
+    "name": "bottled water",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-207",
+    "source_ids": [
+      "supply-207"
+    ],
+    "source_slot_start": 207,
+    "source_slot_end": 207,
+    "source_names": [
+      "laundry"
+    ],
+    "name": "snacks",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-208",
+    "source_ids": [
+      "supply-208",
+      "supply-209"
+    ],
+    "source_slot_start": 208,
+    "source_slot_end": 209,
+    "source_names": [
+      "detergent",
+      "fabric"
+    ],
+    "name": "bus pass",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-210",
+    "source_ids": [
+      "supply-210",
+      "supply-211"
+    ],
+    "source_slot_start": 210,
+    "source_slot_end": 211,
+    "source_names": [
+      "softener",
+      "sewing"
+    ],
+    "name": "fuel voucher",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-212",
+    "source_ids": [
+      "supply-212",
+      "supply-213"
+    ],
+    "source_slot_start": 212,
+    "source_slot_end": 213,
+    "source_names": [
+      "kit",
+      "needle"
+    ],
+    "name": "parking pass",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-214",
+    "source_ids": [
+      "supply-214",
+      "supply-215"
+    ],
+    "source_slot_start": 214,
+    "source_slot_end": 215,
+    "source_names": [
+      "thread",
+      "buttons"
+    ],
+    "name": "vendor permit",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-216",
+    "source_ids": [
+      "supply-216",
+      "supply-217"
+    ],
+    "source_slot_start": 216,
+    "source_slot_end": 217,
+    "source_names": [
+      "fabric",
+      "scissors"
+    ],
+    "name": "event wristbands",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-218",
+    "source_ids": [
+      "supply-218",
+      "supply-219"
+    ],
+    "source_slot_start": 218,
+    "source_slot_end": 219,
+    "source_names": [
+      "lint",
+      "roller"
+    ],
+    "name": "cleaning wipes",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-220",
+    "source_ids": [
+      "supply-220",
+      "supply-221"
+    ],
+    "source_slot_start": 220,
+    "source_slot_end": 221,
+    "source_names": [
+      "shoe",
+      "polish"
+    ],
+    "name": "laundry detergent",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-222",
+    "source_ids": [
+      "supply-222",
+      "supply-223"
+    ],
+    "source_slot_start": 222,
+    "source_slot_end": 223,
+    "source_names": [
+      "shoe",
+      "brush"
+    ],
+    "name": "fabric softener",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-224",
+    "source_ids": [
+      "supply-224",
+      "supply-225"
+    ],
+    "source_slot_start": 224,
+    "source_slot_end": 225,
+    "source_names": [
+      "pet",
+      "leash"
+    ],
+    "name": "sewing kit",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-226",
+    "source_ids": [
+      "supply-226",
+      "supply-227"
+    ],
+    "source_slot_start": 226,
+    "source_slot_end": 227,
+    "source_names": [
+      "pet",
+      "waste"
+    ],
+    "name": "sewing needle",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-228",
+    "source_ids": [
+      "supply-228"
+    ],
+    "source_slot_start": 228,
+    "source_slot_end": 228,
+    "source_names": [
+      "bags"
+    ],
+    "name": "thread",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-229",
+    "source_ids": [
+      "supply-229"
+    ],
+    "source_slot_start": 229,
+    "source_slot_end": 229,
+    "source_names": [
+      "pet"
+    ],
+    "name": "buttons",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-230",
+    "source_ids": [
+      "supply-230"
+    ],
+    "source_slot_start": 230,
+    "source_slot_end": 230,
+    "source_names": [
+      "food"
+    ],
+    "name": "fabric",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-231",
+    "source_ids": [
+      "supply-231"
+    ],
+    "source_slot_start": 231,
+    "source_slot_end": 231,
+    "source_names": [
+      "litter"
+    ],
+    "name": "scissors",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-232",
+    "source_ids": [
+      "supply-232",
+      "supply-233"
+    ],
+    "source_slot_start": 232,
+    "source_slot_end": 233,
+    "source_names": [
+      "scoop",
+      "paint"
+    ],
+    "name": "lint roller",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-234",
+    "source_ids": [
+      "supply-234",
+      "supply-235"
+    ],
+    "source_slot_start": 234,
+    "source_slot_end": 235,
+    "source_names": [
+      "scraper",
+      "grout"
+    ],
+    "name": "shoe polish",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-236",
+    "source_ids": [
+      "supply-236",
+      "supply-237"
+    ],
+    "source_slot_start": 236,
+    "source_slot_end": 237,
+    "source_names": [
+      "brush",
+      "tile"
+    ],
+    "name": "shoe brush",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-238",
+    "source_ids": [
+      "supply-238",
+      "supply-239"
+    ],
+    "source_slot_start": 238,
+    "source_slot_end": 239,
+    "source_names": [
+      "cleaner",
+      "window"
+    ],
+    "name": "pet leash",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-240",
+    "source_ids": [
+      "supply-240",
+      "supply-241"
+    ],
+    "source_slot_start": 240,
+    "source_slot_end": 241,
+    "source_names": [
+      "squeegee",
+      "replacement"
+    ],
+    "name": "pet waste bags",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-242",
+    "source_ids": [
+      "supply-242",
+      "supply-243"
+    ],
+    "source_slot_start": 242,
+    "source_slot_end": 243,
+    "source_names": [
+      "light",
+      "bulbs"
+    ],
+    "name": "pet food",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-244",
+    "source_ids": [
+      "supply-244",
+      "supply-245"
+    ],
+    "source_slot_start": 244,
+    "source_slot_end": 245,
+    "source_names": [
+      "batteries",
+      "air"
+    ],
+    "name": "litter scoop",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-246",
+    "source_ids": [
+      "supply-246",
+      "supply-247"
+    ],
+    "source_slot_start": 246,
+    "source_slot_end": 247,
+    "source_names": [
+      "filter",
+      "furnace"
+    ],
+    "name": "paint scraper",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-248",
+    "source_ids": [
+      "supply-248",
+      "supply-249"
+    ],
+    "source_slot_start": 248,
+    "source_slot_end": 249,
+    "source_names": [
+      "filter",
+      "smoke"
+    ],
+    "name": "grout brush",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-250",
+    "source_ids": [
+      "supply-250",
+      "supply-251"
+    ],
+    "source_slot_start": 250,
+    "source_slot_end": 251,
+    "source_names": [
+      "alarm",
+      "batteries"
+    ],
+    "name": "tile cleaner",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-252",
+    "source_ids": [
+      "supply-252",
+      "supply-253"
+    ],
+    "source_slot_start": 252,
+    "source_slot_end": 253,
+    "source_names": [
+      "door",
+      "hinges"
+    ],
+    "name": "window squeegee",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-254",
+    "source_ids": [
+      "supply-254",
+      "supply-255"
+    ],
+    "source_slot_start": 254,
+    "source_slot_end": 255,
+    "source_names": [
+      "cabinet",
+      "handles"
+    ],
+    "name": "replacement light bulbs",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-256",
+    "source_ids": [
+      "supply-256"
+    ],
+    "source_slot_start": 256,
+    "source_slot_end": 256,
+    "source_names": [
+      "picture"
+    ],
+    "name": "batteries",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-257",
+    "source_ids": [
+      "supply-257",
+      "supply-258"
+    ],
+    "source_slot_start": 257,
+    "source_slot_end": 258,
+    "source_names": [
+      "hooks",
+      "screws"
+    ],
+    "name": "air filter",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-259",
+    "source_ids": [
+      "supply-259",
+      "supply-260"
+    ],
+    "source_slot_start": 259,
+    "source_slot_end": 260,
+    "source_names": [
+      "nails",
+      "wood"
+    ],
+    "name": "furnace filter",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-261",
+    "source_ids": [
+      "supply-261",
+      "supply-262"
+    ],
+    "source_slot_start": 261,
+    "source_slot_end": 262,
+    "source_names": [
+      "glue",
+      "sand"
+    ],
+    "name": "smoke alarm batteries",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-263",
+    "source_ids": [
+      "supply-263",
+      "supply-264"
+    ],
+    "source_slot_start": 263,
+    "source_slot_end": 264,
+    "source_names": [
+      "mix",
+      "concrete"
+    ],
+    "name": "door hinges",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-265",
+    "source_ids": [
+      "supply-265",
+      "supply-266"
+    ],
+    "source_slot_start": 265,
+    "source_slot_end": 266,
+    "source_names": [
+      "patch",
+      "tarp"
+    ],
+    "name": "cabinet handles",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-267",
+    "source_ids": [
+      "supply-267",
+      "supply-268"
+    ],
+    "source_slot_start": 267,
+    "source_slot_end": 268,
+    "source_names": [
+      "rain",
+      "poncho"
+    ],
+    "name": "picture hooks",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-269",
+    "source_ids": [
+      "supply-269"
+    ],
+    "source_slot_start": 269,
+    "source_slot_end": 269,
+    "source_names": [
+      "umbrella"
+    ],
+    "name": "screws",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-270",
+    "source_ids": [
+      "supply-270"
+    ],
+    "source_slot_start": 270,
+    "source_slot_end": 270,
+    "source_names": [
+      "sunscreen"
+    ],
+    "name": "nails",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-271",
+    "source_ids": [
+      "supply-271",
+      "supply-272"
+    ],
+    "source_slot_start": 271,
+    "source_slot_end": 272,
+    "source_names": [
+      "insect",
+      "repellent"
+    ],
+    "name": "wood glue",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-273",
+    "source_ids": [
+      "supply-273",
+      "supply-274"
+    ],
+    "source_slot_start": 273,
+    "source_slot_end": 274,
+    "source_names": [
+      "folding",
+      "wagon"
+    ],
+    "name": "sand mix",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-275",
+    "source_ids": [
+      "supply-275",
+      "supply-276"
+    ],
+    "source_slot_start": 275,
+    "source_slot_end": 276,
+    "source_names": [
+      "cooler",
+      "cart"
+    ],
+    "name": "concrete patch",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-277",
+    "source_ids": [
+      "supply-277",
+      "supply-278"
+    ],
+    "source_slot_start": 277,
+    "source_slot_end": 278,
+    "source_names": [
+      "storage",
+      "bins"
+    ],
+    "name": "weather tarp",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-279",
+    "source_ids": [
+      "supply-279",
+      "supply-280"
+    ],
+    "source_slot_start": 279,
+    "source_slot_end": 280,
+    "source_names": [
+      "inventory",
+      "tags"
+    ],
+    "name": "rain poncho",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-281",
+    "source_ids": [
+      "supply-281"
+    ],
+    "source_slot_start": 281,
+    "source_slot_end": 281,
+    "source_names": [
+      "barcode"
+    ],
+    "name": "umbrella",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-282",
+    "source_ids": [
+      "supply-282"
+    ],
+    "source_slot_start": 282,
+    "source_slot_end": 282,
+    "source_names": [
+      "labels"
+    ],
+    "name": "sunscreen",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-283",
+    "source_ids": [
+      "supply-283",
+      "supply-284"
+    ],
+    "source_slot_start": 283,
+    "source_slot_end": 284,
+    "source_names": [
+      "receipt",
+      "book"
+    ],
+    "name": "insect repellent",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-285",
+    "source_ids": [
+      "supply-285",
+      "supply-286"
+    ],
+    "source_slot_start": 285,
+    "source_slot_end": 286,
+    "source_names": [
+      "invoice",
+      "forms"
+    ],
+    "name": "folding wagon",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-287",
+    "source_ids": [
+      "supply-287",
+      "supply-288"
+    ],
+    "source_slot_start": 287,
+    "source_slot_end": 288,
+    "source_names": [
+      "business",
+      "cards"
+    ],
+    "name": "cooler cart",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-289",
+    "source_ids": [
+      "supply-289",
+      "supply-290"
+    ],
+    "source_slot_start": 289,
+    "source_slot_end": 290,
+    "source_names": [
+      "promotional",
+      "postcards"
+    ],
+    "name": "storage bins",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-291",
+    "source_ids": [
+      "supply-291"
+    ],
+    "source_slot_start": 291,
+    "source_slot_end": 291,
+    "source_names": [
+      "sample"
+    ],
+    "name": "inventory tags",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-292",
+    "source_ids": [
+      "supply-292"
+    ],
+    "source_slot_start": 292,
+    "source_slot_end": 292,
+    "source_names": [
+      "products"
+    ],
+    "name": "barcode labels",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-293",
+    "source_ids": [
+      "supply-293"
+    ],
+    "source_slot_start": 293,
+    "source_slot_end": 293,
+    "source_names": [
+      "gift"
+    ],
+    "name": "receipt book",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-294",
+    "source_ids": [
+      "supply-294"
+    ],
+    "source_slot_start": 294,
+    "source_slot_end": 294,
+    "source_names": [
+      "bags"
+    ],
+    "name": "invoice forms",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-295",
+    "source_ids": [
+      "supply-295"
+    ],
+    "source_slot_start": 295,
+    "source_slot_end": 295,
+    "source_names": [
+      "cash"
+    ],
+    "name": "business cards",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-296",
+    "source_ids": [
+      "supply-296"
+    ],
+    "source_slot_start": 296,
+    "source_slot_end": 296,
+    "source_names": [
+      "float"
+    ],
+    "name": "promotional postcards",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-297",
+    "source_ids": [
+      "supply-297"
+    ],
+    "source_slot_start": 297,
+    "source_slot_end": 297,
+    "source_names": [
+      "petty"
+    ],
+    "name": "sample products",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-298",
+    "source_ids": [
+      "supply-298"
+    ],
+    "source_slot_start": 298,
+    "source_slot_end": 298,
+    "source_names": [
+      "cash"
+    ],
+    "name": "gift bags",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-299",
+    "source_ids": [
+      "supply-299"
+    ],
+    "source_slot_start": 299,
+    "source_slot_end": 299,
+    "source_names": [
+      "envelope"
+    ],
+    "name": "cash float",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-300",
+    "source_ids": [
+      "supply-300",
+      "supply-301"
+    ],
+    "source_slot_start": 300,
+    "source_slot_end": 301,
+    "source_names": [
+      "lockbox",
+      "key"
+    ],
+    "name": "petty cash envelope",
+    "source_record_count": 2
+  },
+  {
+    "id": "supply-302",
+    "source_ids": [
+      "supply-302"
+    ],
+    "source_slot_start": 302,
+    "source_slot_end": 302,
+    "source_names": [
+      "ring"
+    ],
+    "name": "lockbox",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-303",
+    "source_ids": [
+      "supply-303"
+    ],
+    "source_slot_start": 303,
+    "source_slot_end": 303,
+    "source_names": [
+      "spare"
+    ],
+    "name": "key ring",
+    "source_record_count": 1
+  },
+  {
+    "id": "supply-304",
+    "source_ids": [
+      "supply-304"
+    ],
+    "source_slot_start": 304,
+    "source_slot_end": 304,
+    "source_names": [
+      "keys"
+    ],
+    "name": "spare keys",
+    "source_record_count": 1
+  }
+]
