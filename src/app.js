@@ -450,7 +450,7 @@ const PAGE_SECTION_TITLE_BY_PANEL_INDEX={
  'panel-settings':['Game & saving','Interface & accessibility','Simulation','Manual save']
 };
 const PAGE_SECTION_ICON_BY_PANEL_INDEX={
- 'city-neighborhoods':['COMMUNITY️'],'city-gangspots':['ZONE'],'panel-streetmarket':['TRADE']
+ 'city-neighborhoods':['🏘️'],'city-gangspots':['🗺️'],'panel-streetmarket':['🏷️']
 };
 function pageSectionTitle(panel,card,index,heading){
  if(card.id==='player-character-card'||card.classList.contains('character-card'))return 'Your character';
