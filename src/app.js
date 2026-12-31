@@ -1,4 +1,5 @@
 import {GameEngine,restoreTemporaryLevelOverride} from './core/game.js';
+import {NAVIGATION_ICON_MAP,PAGE_SECTION_ICON_MAP,iconMarkup} from './ui/icons.js';
 import {sortLowestFirst,sortOwnedRowsLowestFirst} from './core/catalog-sort.js';
 import {money} from './core/constants.js';
 import {canAfford} from './systems/economy.js';
@@ -328,10 +329,10 @@ function renderExpansion(){
  $('district-list').innerHTML=DISTRICTS.filter(d=>(d.cityId||LOCATIONS[0]?.cityId)===activeCityId).map(d=>{const open=unlockedDistricts(s).some(x=>x.id===d.id);return `<article class="course-card"><div class="card-top"><span class="tag">Risk ${d.risk}/3</span><span class="tag">${open?`${money(d.travel)} fare · 2 Energy`:`Level ${d.unlockLevel} · Rep ${d.unlockRep}`}</span></div><h3>${d.name}</h3><p class="muted">${d.description}</p>${s.player.district===d.name?'<span class="tag">CURRENT DISTRICT</span>':open?`<button class="primary" data-action="travel" data-value="${d.id}">Travel here · 2 Energy</button>`:'<span class="small-note">Not unlocked yet</span>'}</article>`}).join('');
  $('owned-vehicles').innerHTML=sortOwnedRowsLowestFirst(s.vehicles.owned,VEHICLES).map(v=>{const def=VEHICLES.find(x=>x.id===v.id)||v;return `<article class="market-card"><div class="market-card-icon">${catalogIcon(def||{})}</div><div class="market-card-meta"><span class="tag">Condition ${v.condition}%</span><span class="tag">Fuel ${v.fuel}%</span></div><h3>${def.name||v.name||v.id}</h3><p class="muted">${def.description||'Specialty vehicle acquired through the Bus Token exchange.'}</p><p class="market-buff">ATK +${def.attack||0} · DEF +${def.defense||0} · Speed ${def.speed||0} · Capacity ${Math.max(10,Number(def.capacity)||10)}</p><div class="button-row"><button class="text-button" data-vehicle-profile="${v.id}">View vehicle details →</button><button class="secondary" data-action="setActiveVehicle" data-value="${v.id}">${s.vehicles.active===v.id?'Active':'Select'}</button><button class="secondary" data-action="maintainVehicle" data-value="${v.id}">Maintain · $45</button></div></article>`}).join('')||'<p class="muted">No ride yet. A bicycle can open up local travel on a tight budget.</p>';
  renderMarketPage('vehicles',sortLowestFirst(VEHICLES.filter(v=>!s.vehicles.owned.some(x=>x.id===v.id)&&(Number(v.level)||1)<=displayLevel)),'vehicle-shop',v=>`<article class="market-card"><div class="market-card-icon">${catalogIcon(v)}</div><div class="market-card-meta"><span class="tag">Level ${v.level}</span><span class="tag">${money(v.price)}</span></div><h3>${v.name}</h3><p class="muted">${v.description}</p><p class="market-buff">ATK +${v.attack} · DEF +${v.defense} · Speed ${v.speed} · Capacity ${Math.max(10,Number(v.capacity)||10)}</p><button class="text-button" data-vehicle-profile="${v.id}">View vehicle & customization →</button></article>`);
- $('locations-directory').innerHTML=LOCATIONS.map(l=>`<button class="city-directory-card" data-open-city="${l.cityId||l.id}"><span class="city-directory-icon">${l.icon}</span><span><strong>${l.name}</strong><small>${l.description}</small></span><span class="city-directory-arrow">↗</span></button>`).join('');
+ $('locations-directory').innerHTML=LOCATIONS.map(l=>`<button class="city-directory-card" data-open-city="${l.cityId||l.id}"><span class="city-directory-icon">${iconMarkup(NAVIGATION_ICON_MAP[l.cityId||l.id]||'map-pin')}</span><span><strong>${l.name}</strong><small>${l.description}</small></span><span class="city-directory-arrow">↗</span></button>`).join('');
  $('black-market-location-directory').innerHTML=BUSINESS_LISTINGS.filter(b=>b.blackMarket).map(b=>{const owned=(s.businessAssets||[]).find(x=>x.id===b.id),campaign=s.blackMarketCampaigns?.[b.id];return `<article class="market-card"><div class="market-card-icon">${b.icon}</div><div class="market-card-meta"><span class="tag">${b.location}</span><span class="tag">${owned?'PLAYER CONTROL':`OCCUPIED · ${campaign?.occupantStrength??b.occupantStrength} RESISTANCE`}</span></div><h3>${b.name}</h3><p class="muted">${b.description}</p><p class="market-buff">Owner ${owned?.owner||b.owner} · ${money(b.incomePerHour-b.costPerHour)} net / real hour</p><button class="text-button" data-business-profile="${b.id}">Ride to location & open profile →</button></article>`}).join('');
  $('city-title').textContent=LOCATIONS.find(l=>(l.cityId||l.id)===activeCityId)?.name||'City';
- $('city-subsystems').innerHTML=CITY_SUBSYSTEMS.filter(x=>x.cityId===activeCityId).map(x=>`<button class="city-directory-card" type="button" data-city-open="${x.page}"><span class="city-directory-icon">${x.icon}</span><span><strong>${x.name}</strong><small>${x.description}</small></span><span class="city-directory-arrow">↗</span></button>`).join('');
+ $('city-subsystems').innerHTML=CITY_SUBSYSTEMS.filter(x=>x.cityId===activeCityId).map(x=>`<button class="city-directory-card" type="button" data-city-open="${x.page}"><span class="city-directory-icon">${iconMarkup(NAVIGATION_ICON_MAP[x.page]||'map-pin')}</span><span><strong>${x.name}</strong><small>${x.description}</small></span><span class="city-directory-arrow">↗</span></button>`).join('');
  const spotCampaign=ensureGangCampaign(s);const spots=Object.entries(spotCampaign.factions||{}).flatMap(([gangId,f])=>(f.locations||[]).filter(loc=>(loc.cityId||LOCATIONS[0]?.cityId)===activeCityId).map(loc=>({...loc,gang:RIVAL_GANGS.find(r=>r.id===gangId)?.name||gangId})));$('gangspot-directory').innerHTML=spots.map(g=>`<article class="market-card"><div class="market-card-icon" aria-hidden="true">🗺️</div><div class="market-card-meta"><span class="tag">${g.gang}</span><span class="tag">${g.controlled?'TAKEN OVER':'RIVAL CONTROL'}</span></div><h3>${g.name}</h3><p class="muted">${g.district} · ${g.property?.type||'Gang spot'}</p><p class="market-buff">Raids ${g.raids||0}/5 · Lieutenant ${g.lieutenant?.defeated?'defeated':'active'}</p></article>`).join('')||'<p class="muted">Gang spots will appear as the persistent faction campaign is initialized.</p>';
  $('neighborhood-directory').innerHTML=CITY_NEIGHBORHOODS.filter(n=>n.cityId===activeCityId).map(n=>{const d=DISTRICTS.find(x=>x.id===n.districtId);const open=d&&unlockedDistricts(s).some(x=>x.id===d.id);return `<article class="market-card"><div class="market-card-icon">${n.icon}</div><h3>${n.name}</h3><p class="muted">${n.description}</p><p class="market-buff">${d?`Risk ${d.risk}/3 · ${open?'Accessible':`Level ${d.unlockLevel} · Rep ${d.unlockRep}`}`:'District record pending'}</p>${d&&s.player.district===d.name?'<span class=\"tag\">CURRENT NEIGHBORHOOD</span>':d&&open?`<button class=\"primary\" data-action=\"travel\" data-value=\"${d.id}\">Enter neighborhood · 2 Energy</button>`:'<span class=\"small-note\">Locked by progression</span>'}</article>`}).join('');
  $('online-menu').innerHTML=sortLowestFirst(ONLINE_MENU.map(i=>({...i,price:i.price+4}))).map(i=>`<article class="course-card"><div class="market-card-icon">${catalogIcon(i)}</div><div class="card-top"><span class="tag">${money(i.price)} delivered</span><span class="tag">+${i.hunger} hunger</span></div><h3>${i.name}</h3><p class="muted">${i.description}</p><button class="primary" data-action="orderOnline" data-value="${i.id}">Place order · ${money(i.price)}</button></article>`).join('');
@@ -432,16 +433,7 @@ const PAGE_SECTION_DESCRIPTIONS={
  'Interface & accessibility':'Adjust display, motion, tutorial and accessibility preferences.',
  'Simulation':'Control optional neighborhood simulation behavior and related world settings.'
 };
-const PAGE_SECTION_ICONS={
- 'Your character':'👤','Energy & stamina recovery':'❤️','Your character type':'🧬','Needs':'🍽️','Street reputation & heat':'🔥','Community standing':'🏘️','Manual save':'💾',
- "Today's choices":'✨','Current objective':'🎯','Available opportunities':'🧭','Underground progression':'🌃','Neighborhood missions':'📋',
- 'Employment & career':'💼','Banking':'🏦','Recent transactions':'🧾','Build your future options':'🎓','Gym & physical development':'🏋️',
- 'Training facilities':'📈','Starter residential property':'🏡','Neighborhood corner store':'🏪','Outside investor interest':'📊',
- 'Districts & travel':'🗺️','Block activity':'📣','Equipped':'🧤','Your inventory':'🎒','Neighborhood shops':'🛍️',
- 'Your contacts':'🤝','Forestry & Lumber':'🌲','Crews & organizations':'👥','Your vehicles':'🚘','Available vehicles':'🚗',"Today's menus":'🍔',
- 'Order history':'🧾','Your gang':'⚔️','Fighting characters':'🥊','Recruit fighters':'➕','Districts & rival gangs':'🚩',
- 'Active battle':'⚔️','War record':'🏆','Game & saving':'💾','Interface & accessibility':'🖥️','Simulation':'🌐','About settings':'⚙️'
-};
+const PAGE_SECTION_ICONS=PAGE_SECTION_ICON_MAP;
 const PAGE_SECTION_TITLE_BY_ID={
  'player-character-card':'Your character','panel-work-reputation':'Street reputation & heat','panel-city-standing':'Community standing',
  'employment-submenu':'Employment & career','hospital-status-card':'Patient status',
@@ -453,7 +445,7 @@ const PAGE_SECTION_TITLE_BY_PANEL_INDEX={
  'panel-settings':['Game & saving','Interface & accessibility','Simulation','Manual save']
 };
 const PAGE_SECTION_ICON_BY_PANEL_INDEX={
- 'city-neighborhoods':['🏘️'],'city-gangspots':['🗺️'],'panel-streetmarket':['🏷️']
+ 'city-neighborhoods':['neighborhoods'],'city-gangspots':['flag'],'panel-streetmarket':['tag']
 };
 function pageSectionTitle(panel,card,index,heading){
  if(card.id==='player-character-card'||card.classList.contains('character-card'))return 'Your character';
@@ -470,7 +462,7 @@ function pageSectionDescription(card,label){
  const meaningful=[...card.querySelectorAll('p.muted, p.small-note')].find(p=>p.textContent.trim());
  return meaningful?.textContent.trim()||'';
 }
-function pageSectionIcon(label,panelId='',index=-1){return PAGE_SECTION_ICON_BY_PANEL_INDEX[panelId]?.[index]||PAGE_SECTION_ICONS[label]||'📋';}
+function pageSectionIcon(label,panelId='',index=-1){const iconId=PAGE_SECTION_ICON_BY_PANEL_INDEX[panelId]?.[index]||PAGE_SECTION_ICONS[label];if(!iconId)throw new Error('Missing graphical icon for page section: '+panelId+' / '+label);return iconMarkup(iconId,'ui-icon page-section-svg');}
 function renderPageMenus(){
  const containers=[...document.querySelectorAll('.panel, .city-destination, .card')].filter(panel=>panel.querySelector(':scope > .section-head')&&panel.querySelector(':scope > .card'));
  containers.forEach(panel=>{
