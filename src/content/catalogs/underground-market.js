@@ -11,12 +11,12 @@ export const TRADE_GOODS=[
  {id:'citrus-diesel',image:'/assets/catalog/cultivar-citrus-diesel.webp',name:'Citrus Diesel',icon:'forestry',category:'Cultivated strain',type:'trade',basePrice:1040,volatility:.36,unlock:15,description:'A rare fictional cultivar with a premium in-game market value.'}
 ];
 export const DRUG_LABS=[
- {id:'starter-lab',name:'Basement Workroom',icon:'🧪',price:9500,level:4,capacity:120,description:'A modest production room with a small batch queue.'},
- {id:'industrial-lab',name:'Industrial Research Suite',icon:'🏭',price:28500,level:9,capacity:360,description:'An upgraded facility with larger batch capacity.'},
- {id:'private-lab',name:'Private Research Lab',icon:'🔬',price:62000,level:14,capacity:720,facility:'lab',description:'A premium black-market property with specialist production.'},
- {id:'pine-growhouse',image:'/assets/catalog/growhouse-pine-ridge.webp',name:'Pine Ridge Grow House',icon:'🏡',price:18500,level:6,capacity:180,facility:'growhouse',description:'A small indoor cultivation property with one active timed batch slot.'},
- {id:'river-growhouse',image:'/assets/catalog/growhouse-riverfront.webp',name:'Riverfront Grow House',icon:'🏡',price:42000,level:10,capacity:360,facility:'growhouse',description:'An upgraded cultivation property with improved batch capacity.'},
- {id:'industrial-growhouse',image:'/assets/catalog/growhouse-industrial.webp',name:'Industrial Grow House',icon:'🏭',price:78000,level:14,capacity:600,facility:'growhouse',description:'A high-capacity fictional growhouse with premium strain access.'}
+ {id:'starter-lab',name:'Basement Workroom',icon:'materials',price:9500,level:4,capacity:120,description:'A modest production room with a small batch queue.'},
+ {id:'industrial-lab',name:'Industrial Research Suite',icon:'rail-yard',price:28500,level:9,capacity:360,description:'An upgraded facility with larger batch capacity.'},
+ {id:'private-lab',name:'Private Research Lab',icon:'materials',price:62000,level:14,capacity:720,facility:'lab',description:'A premium black-market property with specialist production.'},
+ {id:'pine-growhouse',image:'/assets/catalog/growhouse-pine-ridge.webp',name:'Pine Ridge Grow House',icon:'neighborhood',price:18500,level:6,capacity:180,facility:'growhouse',description:'A small indoor cultivation property with one active timed batch slot.'},
+ {id:'river-growhouse',image:'/assets/catalog/growhouse-riverfront.webp',name:'Riverfront Grow House',icon:'neighborhood',price:42000,level:10,capacity:360,facility:'growhouse',description:'An upgraded cultivation property with improved batch capacity.'},
+ {id:'industrial-growhouse',image:'/assets/catalog/growhouse-industrial.webp',name:'Industrial Grow House',icon:'rail-yard',price:78000,level:14,capacity:600,facility:'growhouse',description:'A high-capacity fictional growhouse with premium strain access.'}
 ];
 export const LAB_RECIPES=[
  {id:'street-supply-batch',name:'Street Supply Batch',output:'street-supply',quantity:40,inputs:{'lab-catalyst':1,'sealed-cases':1},durationMs:300000,level:3},
