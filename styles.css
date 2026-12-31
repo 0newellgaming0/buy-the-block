@@ -40,7 +40,7 @@ body.creation-active{overflow:hidden}
 .city-directory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 18px}
 .city-directory-card{display:grid;grid-template-columns:44px minmax(0,1fr) 14px;align-items:center;gap:10px;text-align:left;background:linear-gradient(145deg,#202d25,#19231d);border:1px solid var(--line);border-radius:16px;padding:14px;color:var(--text);min-width:0}
 .city-directory-card:hover{border-color:var(--green2);background:#26372b}
-.city-directory-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#304532;font-size:22px}
+.city-directory-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#304532;font-size:22px}.community-person-image{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:none}.community-person-image .ui-icon{width:42px;height:42px}
 .city-directory-card strong,.city-directory-card small{display:block}.city-directory-card strong{font-size:14px;margin-bottom:4px}.city-directory-card small{font-size:11px;line-height:1.4;color:var(--muted)}.city-directory-arrow{color:var(--green);font-size:18px}
 .city-destination{display:none;scroll-margin-top:110px}.city-destination.active{display:block}
 .city-destination .section-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
