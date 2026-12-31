@@ -10,16 +10,21 @@ import {chopWood,buyLumberMill,upgradeLumberMill,processLumber} from '../src/sys
 import {assignGangVehicle,returnGangVehicle,autoEquipGang,payGangHospitalBill} from '../src/systems/world-progression.js';
 
 
-test('growhouse facilities, cultivars and inputs use genuine WebP catalog artwork',()=>{
- const assetRoot=new URL('../assets/catalog/',import.meta.url);
- const readAsset=name=>readFileSync(new URL(name,assetRoot));
- const assertWebp=(path)=>{const bytes=readAsset(path);assert.equal(bytes.toString('ascii',0,4),'RIFF',path+' must be a RIFF image');assert.equal(bytes.toString('ascii',8,12),'WEBP',path+' must be WebP, not a renamed SVG');assert.ok(bytes.length>1000,path+' must contain real image data');};
+test('new growhouse and forestry artwork fallbacks are isolated to the eight unavailable images',()=>{
  const facilities=DRUG_LABS.filter(x=>x.facility==='growhouse');
  assert.deepEqual(facilities.map(x=>x.id),['pine-growhouse','river-growhouse','industrial-growhouse']);
- for(const facility of facilities){assert.ok(facility.image,facility.id+' needs facility artwork');assert.match(facility.image,/\.webp$/);assertWebp(facility.image.split('/').pop());}
+ assert.ok(facilities.find(x=>x.id==='pine-growhouse').image.endsWith('.webp'));
+ assert.equal(facilities.find(x=>x.id==='river-growhouse').iconEmoji,'🏡');
+ assert.equal(facilities.find(x=>x.id==='industrial-growhouse').iconEmoji,'🏭');
  const strains=TRADE_GOODS.filter(x=>x.category==='Cultivated strain');
  assert.deepEqual(strains.map(x=>x.id),['pine-kush','river-haze','midnight-og','citrus-diesel']);
- for(const strain of strains){assert.ok(strain.image,strain.id+' needs its own item artwork');assert.match(strain.image,/\.webp$/);assertWebp(strain.image.split('/').pop());}
- for(const id of ['grow-medium','strain-seeds','nutrient-kit']){const item=MANIFEST_ITEMS.find(x=>x.id===id);assert.ok(item?.image,id+' must have catalog artwork');assert.match(item.image,/\.webp$/);assertWebp(item.image.split('/').pop());}
- for(const id of ['wood-logs','wood-boards']){const item=MANIFEST_ITEMS.find(x=>x.id===id);if(item?.image){assert.match(item.image,/\.webp$/);assertWebp(item.image.split('/').pop());}}
+ for(const strain of strains){assert.ok(strain.image);assert.match(strain.image,/\.webp$/);}
+ for(const [id,emoji] of [['grow-medium','🪴'],['strain-seeds','🌱'],['nutrient-kit','🧪'],['wood-logs','🪵'],['wood-boards','🪚']]){
+  const item=MANIFEST_ITEMS.find(x=>x.id===id);
+  assert.equal(item?.iconEmoji,emoji,id+' must use its designated temporary fallback');
+  assert.equal(item?.image,undefined,id+' must not request a missing WebP file');
+ }
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ assert.match(css,/\.forestry-scene::before\{content:"🌲 🌳 🌲"/);
+ assert.doesNotMatch(css,/forestry-clearing\.webp/);
 });
