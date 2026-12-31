@@ -5,6 +5,13 @@ export const FORESTRY_AREAS = Object.freeze([
  {id:'cedar-highlands',name:'Cedar Highlands',description:'A challenging upper woodland with a premium timber yield.',yield:[3,4],staminaCost:1,level:15,rank:4}
 ]);
 export const LUMBER_MILL = Object.freeze({id:'lumber-mill',name:'Commercial Lumber Mill',price:12000,level:8,rank:2,secondsPerLog:600,description:'An automated mill that processes one log every ten minutes.'});
+export const LUMBER_MILL_TIERS = Object.freeze([
+ {tier:1,price:12000,level:8,rank:2,secondsPerLog:600,bonus:0},
+ {tier:2,price:24000,level:15,rank:4,secondsPerLog:540,bonus:1},
+ {tier:3,price:48000,level:22,rank:6,secondsPerLog:480,bonus:2},
+ {tier:4,price:96000,level:30,rank:8,secondsPerLog:420,bonus:3},
+ {tier:5,price:192000,level:40,rank:10,secondsPerLog:360,bonus:4}
+]);
 export const WOOD_PLANER = Object.freeze({id:'wood-planer',name:'Home Wood Planer',tier:1,price:4800,secondsPerLog:1800,description:'A compact home planer that processes one log every thirty minutes.'});
 export const LUMBER_YIELD_BY_RANK = Object.freeze([
  {rank:1,planks:3,boards:2},{rank:2,planks:4,boards:3},{rank:3,planks:5,boards:4},
