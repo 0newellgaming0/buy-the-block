@@ -1,0 +1,38 @@
+# Workflow and Release Testing
+
+## Branch policy
+
+Gameplay automation changes are developed on `automation/gameplay-intelligence-workflows` and reviewed through a pull request. CI runs on feature branches and pull requests. This branch is not configured to publish to GitHub Pages.
+
+## Workflows
+
+| Workflow | Trigger | Purpose |
+|---|---|---|
+| Gameplay CI | Push, pull request, manual | Content validation, Node regression tests, deterministic simulation, Chromium smoke test |
+| Nightly Gameplay Simulation | Daily schedule, manual | Reproducible NPC, mission selection, world event and business economy scenarios |
+| Content and Balance Validation | Content changes, manual | Catalog checks and same-seed report comparison |
+| Approved GitHub Pages Release | Manual on `main` only | Full verification, browser smoke, static payload build, Pages artifact and deployment |
+
+All test workflows use read-only repository permissions. Only the release workflow requests Pages write and OIDC permissions, and it is restricted to the default branch.
+
+## Local commands
+
+```sh
+npm install
+npm run validate:content
+npm test
+npm run simulate -- --seed 20261231 --days 30
+npm run test:browser
+npm run verify
+npm run build:pages
+```
+
+The browser smoke test starts a temporary local HTTP server and checks the real app shell in Chromium. It is not a substitute for manual Safari/iOS acceptance testing.
+
+## Release safeguards
+
+- No deployment from pull requests or feature branches.
+- Deployment is manual and requires the configured `github-pages` environment policy.
+- Test artifacts are retained for review.
+- Simulation does not touch browser saves or player data.
+- Workflow concurrency prevents overlapping deploy jobs.

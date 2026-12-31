@@ -1,0 +1,41 @@
+name: Nightly Gameplay Simulation
+on:
+  schedule:
+    - cron: "17 8 * * *"
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: Deterministic simulation seed
+        required: false
+        default: "20261231"
+      days:
+        description: Simulated game days (1-365)
+        required: false
+        default: "30"
+permissions:
+  contents: read
+concurrency:
+  group: gameplay-simulation-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - name: Validate content before simulation
+        run: npm run validate:content
+      - name: Run deterministic AI, mission, event and economy scenarios
+        env:
+          SIM_SEED: ${{ inputs.seed || '20261231' }}
+          SIM_DAYS: ${{ inputs.days || '30' }}
+        run: npm run simulate -- --seed "$SIM_SEED" --days "$SIM_DAYS"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gameplay-simulation-${{ github.run_id }}
+          path: artifacts/gameplay-simulation-report.json
+          retention-days: 30

@@ -1,0 +1,45 @@
+name: Gameplay CI
+on:
+  push:
+    branches: [main, "automation/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gameplay-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    name: Content, gameplay tests and deterministic simulation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npm run validate:content
+      - run: npm test
+      - run: npm run simulate -- --seed 20261231 --days 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gameplay-ci-simulation-report
+          path: artifacts/gameplay-simulation-report.json
+          if-no-files-found: ignore
+          retention-days: 14
+  browser:
+    name: Browser and offline-shell smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser

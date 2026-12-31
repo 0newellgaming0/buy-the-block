@@ -9,10 +9,13 @@
     "validate:content": "node scripts/validate-content.mjs",
     "simulate": "node scripts/run-simulations.mjs",
     "verify": "npm run validate:content && npm test && npm run simulate -- --seed 20261231 --days 30",
-    "test:browser": "node scripts/browser-smoke.mjs"
+    "test:browser": "node scripts/browser-smoke.mjs",
+    "build:pages": "node scripts/prepare-pages.mjs"
   },
   "devDependencies": {
     "playwright": "^1.57.0"
   },
-  "engines": { "node": ">=22" }
+  "engines": {
+    "node": ">=22"
+  }
 }

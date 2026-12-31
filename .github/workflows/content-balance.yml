@@ -1,0 +1,43 @@
+name: Content and Balance Validation
+on:
+  push:
+    paths:
+      - "src/content/**"
+      - "src/systems/gameplay-intelligence.js"
+      - "scripts/validate-content.mjs"
+      - "scripts/run-simulations.mjs"
+      - ".github/workflows/content-balance.yml"
+  pull_request:
+    paths:
+      - "src/content/**"
+      - "src/systems/gameplay-intelligence.js"
+      - "scripts/validate-content.mjs"
+      - "scripts/run-simulations.mjs"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: content-balance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  catalogs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install --no-audit --no-fund
+      - run: npm run validate:content
+      - name: Compare repeatable balance scenarios
+        run: |
+          npm run simulate -- --seed 1701 --days 30
+          cp artifacts/gameplay-simulation-report.json /tmp/balance-a.json
+          npm run simulate -- --seed 1701 --days 30
+          cmp /tmp/balance-a.json artifacts/gameplay-simulation-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: content-balance-report
+          path: artifacts/gameplay-simulation-report.json
+          retention-days: 30
