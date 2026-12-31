@@ -82,7 +82,7 @@ function showCityDestination(name='home'){
   document.querySelectorAll('#panel-city > .city-destination').forEach(page=>page.classList.toggle('active',page.dataset.cityPage===name));
 }
 document.addEventListener('error',event=>{const image=event.target;if(!(image instanceof HTMLImageElement)||!image.classList.contains('catalog-item-image'))return;image.hidden=true;const fallback=image.nextElementSibling;if(fallback?.classList.contains('catalog-icon-placeholder'))fallback.hidden=false;},true);
-function catalogIcon(item){const label=esc(item?.name||'Item');if(!item?.image)return `<span class="catalog-icon-placeholder" role="img" aria-label="${label} artwork unavailable"></span>`;const path=new URL(String(item.image).replace(/^(?:\.\/|\/)+/,''),document.baseURI).href;return `<span class="catalog-icon-wrap" role="img" aria-label="${label}"><img class="catalog-item-image" src="${path}" alt="" aria-hidden="true" loading="lazy"><span class="catalog-icon-placeholder" hidden aria-hidden="true"></span></span>`;}
+function catalogIcon(item){const label=esc(item?.name||'Item');if(!item?.image)return `<span class="catalog-icon-placeholder" role="img" aria-label="${label} artwork unavailable">${item?.iconEmoji?esc(item.iconEmoji):''}</span>`;const path=new URL(String(item.image).replace(/^(?:\.\/|\/)+/,''),document.baseURI).href;return `<span class="catalog-icon-wrap" role="img" aria-label="${label}"><img class="catalog-item-image" src="${path}" alt="" aria-hidden="true" loading="lazy"><span class="catalog-icon-placeholder" hidden aria-hidden="true"></span></span>`;}
 function syncMarketplaceView(){
  const grid=$('market-category-grid'),profile=$('item-profile-page');
  if(!grid||!profile)return;
