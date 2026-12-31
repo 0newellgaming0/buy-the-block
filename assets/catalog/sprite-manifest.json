@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 1,
+  "generated": true,
+  "source": "User-supplied item sprite manifest taxonomy; original vector artwork authored for this repository because source PNGs were not supplied.",
+  "sheets": [
+    {
+      "id": "items",
+      "path": "assets/catalog/item-crafting-sprite-atlas.svg",
+      "format": "SVG",
+      "cellSize": [
+        128,
+        128
+      ],
+      "columns": 6,
+      "rows": 5,
+      "count": 30
+    },
+    {
+      "id": "vehicles",
+      "path": "assets/catalog/vehicle-sprite-atlas.svg",
+      "format": "SVG",
+      "cellSize": [
+        128,
+        128
+      ],
+      "columns": 5,
+      "rows": 1,
+      "count": 5
+    }
+  ],
+  "sprites": [
+    {
+      "id": "apple",
+      "category": "food",
+      "sheet": "items",
+      "view": "view-apple",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-apple",
+      "cell": {
+        "x": 0,
+        "y": 0,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "breakfast",
+      "category": "food",
+      "sheet": "items",
+      "view": "view-breakfast",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-breakfast",
+      "cell": {
+        "x": 128,
+        "y": 0,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "bbq-plate",
+      "category": "food",
+      "sheet": "items",
+      "view": "view-bbq-plate",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-bbq-plate",
+      "cell": {
+        "x": 256,
+        "y": 0,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "baked-goods",
+      "category": "food",
+      "sheet": "items",
+      "view": "view-baked-goods",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-baked-goods",
+      "cell": {
+        "x": 384,
+        "y": 0,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "fruit-cup",
+      "category": "food",
+      "sheet": "items",
+      "view": "view-fruit-cup",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-fruit-cup",
+      "cell": {
+        "x": 512,
+        "y": 0,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "sandwich",
+      "category": "food",
+      "sheet": "items",
+      "view": "view-sandwich",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-sandwich",
+      "cell": {
+        "x": 640,
+        "y": 0,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "bandage-roll",
+      "category": "medical",
+      "sheet": "items",
+      "view": "view-bandage-roll",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-bandage-roll",
+      "cell": {
+        "x": 0,
+        "y": 128,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "gauze-wrap",
+      "category": "medical",
+      "sheet": "items",
+      "view": "view-gauze-wrap",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-gauze-wrap",
+      "cell": {
+        "x": 128,
+        "y": 128,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "sports-wrap",
+      "category": "medical",
+      "sheet": "items",
+      "view": "view-sports-wrap",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-sports-wrap",
+      "cell": {
+        "x": 256,
+        "y": 128,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "first-aid-pouch",
+      "category": "medical",
+      "sheet": "items",
+      "view": "view-first-aid-pouch",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-first-aid-pouch",
+      "cell": {
+        "x": 384,
+        "y": 128,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "bedroll",
+      "category": "furniture",
+      "sheet": "items",
+      "view": "view-bedroll",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-bedroll",
+      "cell": {
+        "x": 512,
+        "y": 128,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "folding-chair",
+      "category": "furniture",
+      "sheet": "items",
+      "view": "view-folding-chair",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-folding-chair",
+      "cell": {
+        "x": 640,
+        "y": 128,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "side-table",
+      "category": "furniture",
+      "sheet": "items",
+      "view": "view-side-table",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-side-table",
+      "cell": {
+        "x": 0,
+        "y": 256,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "bookshelf",
+      "category": "furniture",
+      "sheet": "items",
+      "view": "view-bookshelf",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-bookshelf",
+      "cell": {
+        "x": 128,
+        "y": 256,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "workbench",
+      "category": "furniture",
+      "sheet": "items",
+      "view": "view-workbench",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-workbench",
+      "cell": {
+        "x": 256,
+        "y": 256,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "storage-crate",
+      "category": "furniture",
+      "sheet": "items",
+      "view": "view-storage-crate",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-storage-crate",
+      "cell": {
+        "x": 384,
+        "y": 256,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "hammer",
+      "category": "tools",
+      "sheet": "items",
+      "view": "view-hammer",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-hammer",
+      "cell": {
+        "x": 512,
+        "y": 256,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "wrench",
+      "category": "tools",
+      "sheet": "items",
+      "view": "view-wrench",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-wrench",
+      "cell": {
+        "x": 640,
+        "y": 256,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "screwdriver",
+      "category": "tools",
+      "sheet": "items",
+      "view": "view-screwdriver",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-screwdriver",
+      "cell": {
+        "x": 0,
+        "y": 384,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "hand-saw",
+      "category": "tools",
+      "sheet": "items",
+      "view": "view-hand-saw",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-hand-saw",
+      "cell": {
+        "x": 128,
+        "y": 384,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "cordless-drill",
+      "category": "tools",
+      "sheet": "items",
+      "view": "view-cordless-drill",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-cordless-drill",
+      "cell": {
+        "x": 256,
+        "y": 384,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "flashlight",
+      "category": "tools",
+      "sheet": "items",
+      "view": "view-flashlight",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-flashlight",
+      "cell": {
+        "x": 384,
+        "y": 384,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "tool-chest",
+      "category": "tools",
+      "sheet": "items",
+      "view": "view-tool-chest",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-tool-chest",
+      "cell": {
+        "x": 512,
+        "y": 384,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "camp-kit",
+      "category": "tools",
+      "sheet": "items",
+      "view": "view-camp-kit",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-camp-kit",
+      "cell": {
+        "x": 640,
+        "y": 384,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "wood-planks",
+      "category": "materials",
+      "sheet": "items",
+      "view": "view-wood-planks",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-wood-planks",
+      "cell": {
+        "x": 0,
+        "y": 512,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "steel-stock",
+      "category": "materials",
+      "sheet": "items",
+      "view": "view-steel-stock",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-steel-stock",
+      "cell": {
+        "x": 128,
+        "y": 512,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "cloth-roll",
+      "category": "materials",
+      "sheet": "items",
+      "view": "view-cloth-roll",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-cloth-roll",
+      "cell": {
+        "x": 256,
+        "y": 512,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "leather",
+      "category": "materials",
+      "sheet": "items",
+      "view": "view-leather",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-leather",
+      "cell": {
+        "x": 384,
+        "y": 512,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "thread",
+      "category": "materials",
+      "sheet": "items",
+      "view": "view-thread",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-thread",
+      "cell": {
+        "x": 512,
+        "y": 512,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "vehicle-parts",
+      "category": "materials",
+      "sheet": "items",
+      "view": "view-vehicle-parts",
+      "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-vehicle-parts",
+      "cell": {
+        "x": 640,
+        "y": 512,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "pickup",
+      "category": "vehicle",
+      "sheet": "vehicles",
+      "view": "view-pickup",
+      "image": "/assets/catalog/vehicle-sprite-atlas.svg#view-pickup",
+      "cell": {
+        "x": 0,
+        "y": 0,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "motorcycle",
+      "category": "vehicle",
+      "sheet": "vehicles",
+      "view": "view-motorcycle",
+      "image": "/assets/catalog/vehicle-sprite-atlas.svg#view-motorcycle",
+      "cell": {
+        "x": 128,
+        "y": 0,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "work-van",
+      "category": "vehicle",
+      "sheet": "vehicles",
+      "view": "view-work-van",
+      "image": "/assets/catalog/vehicle-sprite-atlas.svg#view-work-van",
+      "cell": {
+        "x": 256,
+        "y": 0,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "performance-sedan",
+      "category": "vehicle",
+      "sheet": "vehicles",
+      "view": "view-performance-sedan",
+      "image": "/assets/catalog/vehicle-sprite-atlas.svg#view-performance-sedan",
+      "cell": {
+        "x": 384,
+        "y": 0,
+        "width": 128,
+        "height": 128
+      }
+    },
+    {
+      "id": "box-truck",
+      "category": "vehicle",
+      "sheet": "vehicles",
+      "view": "view-box-truck",
+      "image": "/assets/catalog/vehicle-sprite-atlas.svg#view-box-truck",
+      "cell": {
+        "x": 512,
+        "y": 0,
+        "width": 128,
+        "height": 128
+      }
+    }
+  ]
+}
