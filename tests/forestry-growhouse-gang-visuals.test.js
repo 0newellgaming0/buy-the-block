@@ -82,7 +82,7 @@ test('gang members recover naturally and hospital payment restores full health',
 });
 test('forestry rank and level advance with harvesting and unlock ranked timber stands',()=>{
  const s=createInitialState();s.player.progression.level=20;s.player.stamina=100;
- for(let i=0;i<30;i++)chopWood(s,'pine-ridge',()=>0);
+ for(let i=0;i<30;i++){chopWood(s,'pine-ridge',()=>0);s.inventory.items=s.inventory.items.filter(x=>x.id!=='wood-logs');}
  assert.ok(s.forestry.level>=4);assert.ok(s.forestry.rank>=2);assert.ok(s.forestry.skillPoints>=3);
  assert.doesNotThrow(()=>chopWood(s,'hardwood-grove',()=>0));
 });
