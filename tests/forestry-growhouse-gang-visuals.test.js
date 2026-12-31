@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createInitialState} from '../src/core/state.js';
+import {FORESTRY_AREAS} from '../src/content/catalogs/forestry.js';
 import {chopWood,buyLumberMill,processLumber} from '../src/systems/forestry.js';
 import {DRUG_LABS,LAB_RECIPES} from '../src/content/catalogs/underground-market.js';
 import {buyDrugLab,startLabProduction} from '../src/systems/underground-market.js';
