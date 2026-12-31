@@ -45,6 +45,23 @@ test('GitHub Pages uploads dist and bypasses Jekyll',async()=>{
  assert.ok(workflow.includes("head_branch == 'main'"),'Only main-branch CI may trigger deployment');
  assert.ok(workflow.includes("workflow_run.head_sha || github.sha"),'The release must verify the exact commit tested by CI');
 });
+
+test('release workflow builds and publishes the complete source workspace as a separate artifact',async()=>{
+ const workflow=await read('.github/workflows/release-deploy.yml');
+ const packager=await read('scripts/package-workspace.mjs');
+ const packageJson=JSON.parse(await read('package.json'));
+ assert.equal(packageJson.scripts['build:workspace'],'node scripts/package-workspace.mjs');
+ assert.match(workflow,/npm run build:workspace/);
+ assert.match(workflow,/BTB_BROWSER_ROOT:[\\s\\S]*?standalone/);
+ assert.match(workflow,/actions\\/upload-artifact@v4[\\s\\S]*?buy-the-block-development-workspace[\\s\\S]*?retention-days: 30/);
+ assert.match(packager,/sourceOutput/);
+ assert.match(packager,/standaloneOutput/);
+ assert.match(packager,/pagesOutput/);
+ assert.match(packager,/DELIVERY-MANIFEST\\.json/);
+ assert.match(packager,/sourceHtmlSha256/);
+ assert.match(packager,/github-pages/);
+});
+
 test('committed service worker identity matches package version 1.2.41',async()=>{
  const pkg=JSON.parse(await read('package.json'));const worker=await read('sw.js');const match=worker.match(/const CACHE_NAME='buy-the-block-([^']+)'/);
  assert.equal(pkg.version,'1.2.41');assert.ok(match);assert.equal(match[1].split('-shell-')[0],pkg.version);
