@@ -96,8 +96,24 @@ function profileFor(item){
  return CRAFTING_PROFILES.utility;
 }
 const recipeMaterialsFor = item => profileFor(item).materials(item);
+
+// Crafting is opt-in. Marketplace-only products (phones, water, chargers, medical
+// refills and progression/enhancement consumables) must never become recipes merely
+// because they are present in the catalog.
+export const CRAFTABLE_OUTPUT_IDS = Object.freeze(new Set([
+ 'apple','granola-bar','peanut-butter-sandwich','deli-sandwich',
+ 'chicken-rice-bowl','soul-food-plate','family-meal','meal-pack','recovery-meal',
+ 'sports-wraps','repair-kit','toolkit','work-gloves',
+ 'delivery-bag','daypack','courier-pack','field-duffel',
+ 'padded-jacket','reinforced-vest','impact-padding','knee-pads','elbow-pads',
+ 'training-shoes','utility-belt','first-aid-pouch',
+ 'protective-vest','street-baton','utility-blade','reinforced-club','compact-sidearm',
+ 'service-revolver','street-shotgun','patrol-rifle','ballistic-vest','reinforced-helmet',
+ 'heavy-duty-baton','reinforced-impact-gear','elite-training-sidearm','masterwork-rifle',
+ 'advanced-ballistic-vest','brass-knuckles','38-revolver','45-sidearm','50-hand-cannon','ar15-rifle'
+]));
 export const CRAFT_RECIPES = Object.freeze(CATALOG
- .filter(item=>item.type!=='material')
+ .filter(item=>CRAFTABLE_OUTPUT_IDS.has(item.id)&&item.type!=='material'&&!item.foundOnly)
  .map(item=>{
   const profile=profileFor(item);
   return {
