@@ -4,7 +4,8 @@
 
 - Gameplay catalog artwork, item images, facility cards and scene backgrounds use genuine WebP image files.
 - The `.webp` extension is not sufficient: validation checks the RIFF/WEBP file signature.
-- Do not add flat SVG item illustrations, SVG scene artwork, data-URI substitutes, emoji placeholders or renamed files as replacements for raster artwork.
+- Do not add flat SVG item illustrations, SVG scene artwork, data-URI substitutes or renamed files as replacements for raster artwork.
+- Temporary emoji fallbacks are permitted only for the eight specifically unavailable new assets: Riverfront and Industrial growhouses, grow medium, strain seeds, nutrient kit, forestry clearing, wood logs and wood boards. They must remain isolated and be replaced when the corresponding verified WebP files are integrated.
 - Existing baseline images are immutable source assets. Do not overwrite, crop, re-encode, resize or rename them as part of a feature change.
 
 ## Asset families
@@ -17,7 +18,7 @@
 
 ## Runtime requirements
 
-Catalog cards must render their actual `item.image` asset. A missing image must be surfaced by validation and must not silently fall back to a text label or generic flat icon. Service-worker precache entries are generated from the workspace and must include every referenced local asset.
+Catalog cards must render their actual `item.image` asset whenever one is available. The eight explicitly listed temporary exceptions use a visible, item-specific emoji fallback; no other catalog or interface artwork may silently fall back to text, emoji or a generic flat icon. Service-worker precache entries are generated from the workspace and must include every referenced local asset.
 
 ## Required checks
 
