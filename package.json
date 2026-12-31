@@ -12,7 +12,8 @@
     "test:browser": "node scripts/browser-smoke.mjs",
     "build:pages": "npm run build:pwa && node scripts/prepare-pages.mjs",
     "build:pwa": "node scripts/build-pwa.mjs",
-    "build:workspace": "node scripts/package-workspace.mjs"
+    "build:workspace": "node scripts/package-workspace.mjs",
+    "import:store-assets": "node scripts/import-store-asset-pack.mjs"
   },
   "devDependencies": {
     "playwright": "^1.57.0"
