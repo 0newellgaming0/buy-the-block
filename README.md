@@ -613,3 +613,8 @@ Build your character. Develop your reputation. Manage your heat. Grow your crew.
 ## Development workspace deliverable
 
 Every successful main-branch Pages release also publishes a downloadable `buy-the-block-development-workspace` artifact in the same GitHub Actions run. It contains the complete editable source and development documentation, a standalone HTML entry point with its local runtime assets, and the exact `github-pages/` directory built and deployed by that release. The artifact is retained for 30 days and includes a manifest identifying the source commit and verifying HTML parity.
+
+
+### Configurable forestry scene artwork
+
+Forestry scene backgrounds are configured in `src/systems/forestry-preview.js`. Add your own WebP artwork under `assets/environments/forestry/` using the documented filenames, or edit each scene's `image`, `focalX`, `focalY`, and `zoom` values to use and frame your own local images. The preview uses a high-DPI canvas and never stretches the source image.
