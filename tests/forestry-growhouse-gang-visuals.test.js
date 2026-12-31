@@ -86,3 +86,16 @@ test('forestry rank and level advance with harvesting and unlock ranked timber s
  assert.ok(s.forestry.level>=4);assert.ok(s.forestry.rank>=2);assert.ok(s.forestry.skillPoints>=3);
  assert.doesNotThrow(()=>chopWood(s,'hardwood-grove',()=>0));
 });
+
+test('forestry and navigation use pictogram icons rather than text placeholders',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+ assert.match(html,/data-tab="forestry">🌲 Forestry & Lumber/);
+ assert.match(html,/data-open-tab="forestry"><span class="scope-scene-icon" aria-hidden="true">🌲<\/span>/);
+ assert.doesNotMatch(html,/nav-toggle-label|>WOOD<|>MENU<|>CLOSE</);
+ assert.match(app,/collapsed\?'☰':'✕'/);
+ assert.match(app,/Close game navigation/);
+ assert.match(app,/PAGE_SECTION_ICONS[\s\S]*'Your character':'👤'/);
+ assert.doesNotMatch(app,/\|\|'TASKS'/);
+ assert.match(app,/🌲<\/span> Forestry & Lumber/);
+});
