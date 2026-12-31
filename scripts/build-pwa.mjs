@@ -1,5 +1,6 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import packageInfo from '../package.json' with { type: 'json' };
 const roots = ['assets','src','wiki'];
 const files = ['404.html','index.html','manifest.webmanifest','styles.css'];
 async function walk(directory) {
@@ -20,9 +21,18 @@ if(JSON.stringify(old)!==JSON.stringify(next)) {
   const cacheMatch=source.match(/const CACHE_NAME='([^']+)'/);
   const current=cacheMatch?.[1]||'buy-the-block-shell-v0';
   const version=Number(current.match(/shell-v(\d+)$/)?.[1]||0)+1;
-  const nextCache=current.replace(/shell-v\d+$/,'shell-v'+version);
+  const nextCache='buy-the-block-'+packageInfo.version+'-shell-v'+version;
   const updated=source.replace(/const CACHE_NAME='[^']+';/,"const CACHE_NAME='"+nextCache+"';")
     .replace(/const PRECACHE_URLS=\[[\s\S]*?\];/,'const PRECACHE_URLS='+JSON.stringify(next)+';');
   await writeFile(path,updated);
   console.log('Updated '+path+': '+old.length+' -> '+next.length+' entries; cache '+nextCache+'.');
-} else console.log('Service-worker precache is current ('+next.length+' entries).');
+ } else {
+  const cacheMatch=source.match(/const CACHE_NAME='([^']+)'/);
+  const version=Number((cacheMatch?.[1]||'').match(/shell-v(\d+)$/)?.[1]||0);
+  const expected='buy-the-block-'+packageInfo.version+'-shell-v'+version;
+  if(cacheMatch?.[1]!==expected) {
+    const updated=source.replace(/const CACHE_NAME='[^']+';/,"const CACHE_NAME='"+expected+"';");
+    await writeFile(path,updated);
+    console.log('Updated service-worker cache version to '+expected+'.');
+  } else console.log('Service-worker precache and cache version are current ('+next.length+' entries).');
+}
