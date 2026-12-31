@@ -2,7 +2,7 @@
 
 ## Player navigation
 
-Forestry is a dedicated gameplay subsystem. Players can open it from the primary navigation (**🌲 Forestry & Lumber**) or from **Hit the Block → Forestry & Lumber**. The destination card and the dedicated workspace heading use the tree pictogram; the visible text label remains separate from the icon.
+Forestry is a dedicated gameplay subsystem. Players can open it from the primary navigation (**🌲 Forestry & Lumber**) or from **Hit the Block → Forestry & Lumber**. The primary tab, Hit the Block destination card, shared page-section icon catalog and dedicated workspace heading use the tree pictogram; the visible text label remains separate from the icon. Navigation toggles show a hamburger pictogram when collapsed and an × pictogram when expanded, while their accessible labels remain available to assistive technology.
 
 ## Timber stands
 
@@ -32,7 +32,7 @@ Refined planks and boards are the lumber inputs for supported furniture, camping
 - Catalog: `src/content/catalogs/forestry.js`
 - Gameplay rules: `src/systems/forestry.js`
 - Screen and navigation: `index.html`, `src/app.js`
-- Materials and artwork references: `src/content/catalogs/manifest-expansions.js`, `assets/catalog/`
+- Materials and artwork references: `src/content/catalogs/manifest-expansions.js`, `assets/catalog/wood-logs.svg`, `assets/catalog/wood-boards.svg`, and the item sprite atlas. Logs, planks and boards must remain visually distinguishable; boards have their own dedicated artwork.
 - Regression tests: `tests/forestry-growhouse-gang-visuals.test.js`
 
 Run `npm test`, `npm run validate:content`, and `npm run test:browser` after changing forestry rules, content, navigation or visual assets.
