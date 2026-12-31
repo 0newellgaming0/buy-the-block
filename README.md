@@ -1,61 +1,607 @@
 # BUY THE BLOCK 1.2.40
 
-BUY THE BLOCK is a static browser RPG. The full source tree includes the modular game, content catalogs, local assets, wiki, tests, build scripts and the generated single-file standalone build.
+**Build your life. Develop your skills. Earn your money. Own the block.**
 
-## Run locally
+BUY THE BLOCK is an offline-first, modular browser RPG where your decisions shape your character, finances, businesses, properties, crew, reputation, and future in a living city.
 
-Use a local HTTP server so the app has a browser origin and service-worker-capable context:
+The game brings together career development, education, entrepreneurship, property ownership, vehicle customization, racing, exploration, underground markets, gang management, combat, missions, and criminal progression in one connected experience.
+
+## 🎮 Play BUY THE BLOCK
+
+**[LAUNCH BUY THE BLOCK](https://0newellgaming0.github.io/buy-the-block/)**
+
+Open the game in a modern browser. For the best mobile experience, use Safari on iPhone or iPad, or install the game from your browser using the instructions below.
+
+- [View the GitHub project](https://github.com/0newellgaming0/buy-the-block)
+- [iPhone and iPad installation instructions](#iphone-and-ipad)
+- [Save data and recovery](#save-data-and-offline-play)
+- [Player instructions](#player-instructions)
+
+> **Important:** The launch link requires the GitHub Pages site to be published and configured. If it does not open, the deployment may not yet be active.
+
+---
+
+## Getting Started
+
+<details open>
+<summary><strong>First time playing</strong></summary>
+
+1. Open the game using the Launch BUY THE BLOCK link above.
+2. Allow the application to finish loading its local assets.
+3. Create or configure your character when prompted by the game.
+4. Explore the city and its available locations.
+5. Visit the available activities to discover employment, education, businesses, markets, vehicles, missions, and other progression systems.
+6. Use the in-game menus and system screens to manage your character and activities.
+7. Keep your browser storage intact so your local progress remains available.
+
+The game is designed to run its core gameplay locally in the browser. It does not require a dedicated server-side gameplay service.
+
+</details>
+
+<details>
+<summary><strong>iPhone and iPad</strong></summary>
+
+The recommended iOS launch method is Safari over HTTPS.
+
+1. Open the game launch link in **Safari**.
+2. Allow the game to load completely while connected to the internet.
+3. Tap Safari's **Share** button.
+4. Select **Add to Home Screen**.
+5. Keep the web-app option enabled when it is offered.
+6. Tap **Add**.
+7. Launch BUY THE BLOCK using the new Home Screen icon.
+
+The Home Screen installation provides a convenient app-like launch experience. The service worker can cache supported game modules and local assets after the first online visit.
+
+**Do not open the standalone HTML file directly from the Files app and expect it to behave like the hosted game.** Files may display an HTML preview rather than running the application in Safari's full web-app context.
+
+</details>
+
+<details>
+<summary><strong>Desktop and Android browsers</strong></summary>
+
+Open the hosted game using a current browser with JavaScript and local browser storage enabled.
+
+For an installed app-like experience, use the browser's available install or add-to-home-screen option when the hosted application supports it.
+
+</details>
+
+---
+
+# Player Instructions
+
+The following sections explain the gameplay systems and how they fit together. Expand a section to read about that part of the game.
+
+<details>
+<summary><strong>1. Character Development and Skills</strong></summary>
+
+Your character is the center of the game's progression systems.
+
+Character development connects to employment, education, business ownership, combat, racing, and other activities.
+
+Character progression includes:
+
+- Character creation and player profile information.
+- Attributes and skill development.
+- Employment-related growth.
+- Education and qualification progression.
+- Equipment and inventory interactions.
+- Progression milestones and unlocks.
+- Rewards and earned opportunities.
+
+Your development choices influence the opportunities available to you throughout the city.
+
+</details>
+
+<details>
+<summary><strong>2. Street Reputation and Heat Progression</strong></summary>
+
+Street Reputation and Heat are separate progression systems that represent different aspects of underground activity.
+
+Both systems use a structured rank-and-level progression:
+
+- A minimum of **10 ranks** per system.
+- **5 levels within each rank**.
+- Skill-point rewards for level progression.
+- Additional skill-point rewards for rank progression.
+
+Street Reputation represents your standing and recognition within the underground world. Heat represents the attention and pressure generated by your activities.
+
+Progression in these systems is part of the wider character-development and underground gameplay experience.
+
+</details>
+
+<details>
+<summary><strong>3. City Exploration and Locations</strong></summary>
+
+The city provides access to the game's activities, services, opportunities, and progression systems.
+
+Locations include areas associated with:
+
+- Housing and residential activity.
+- Businesses and commercial activity.
+- Education facilities.
+- Hospitals and treatment.
+- Markets and item trading.
+- Underground and black-market activity.
+- Racing and automotive gameplay.
+- Horse racing.
+- Scavenging and resource gathering.
+- Labs and specialized activities.
+
+Explore the available locations to discover the systems and opportunities they provide.
+
+</details>
+
+<details>
+<summary><strong>4. Employment and Income</strong></summary>
+
+Employment provides a structured way to earn money and develop your character.
+
+Employment gameplay connects:
+
+- Job catalogs and available positions.
+- Job-specific progression.
+- Attribute development through work.
+- Career advancement.
+- Education and qualification requirements.
+- Income and financial progression.
+
+Employment is one route toward financial stability and larger economic goals.
+
+</details>
+
+<details>
+<summary><strong>5. Education and Skills</strong></summary>
+
+The Education system includes categorized courses, prerequisites, study progression, and multi-course curricula.
+
+Educational subject areas include:
+
+- Chemistry and scientific research.
+- Business administration.
+- Automotive engineering.
+- Real estate.
+- Construction.
+- Public safety.
+- Wellness.
+- Logistics.
+- Digital commerce.
+
+Education features include course catalogs, prerequisites, study sessions, degree programs, graduation rewards, and persistent education progress.
+
+See the education documentation for curriculum and degree details.
+
+</details>
+
+<details>
+<summary><strong>6. Businesses and Entrepreneurship</strong></summary>
+
+Business ownership provides a progression path beyond traditional employment.
+
+Business gameplay includes:
+
+- Business opportunities and catalogs.
+- Ownership and development.
+- Business upgrades.
+- Expansion.
+- Commercial activity.
+- Economic progression.
+
+Developing businesses gives you another way to build income and expand your position in the city.
+
+</details>
+
+<details>
+<summary><strong>7. Economy and Financial Progression</strong></summary>
+
+The game's economy connects the player's income, spending, assets, and investments.
+
+Economic activities include:
+
+- Earning and spending money.
+- Purchasing items and equipment.
+- Acquiring vehicles.
+- Investing in businesses.
+- Improving properties.
+- Participating in markets.
+- Receiving mission and activity rewards.
+
+Your financial decisions connect to other gameplay systems and influence your long-term progression.
+
+</details>
+
+<details>
+<summary><strong>8. Property and Housing</strong></summary>
+
+Property and housing provide another way to build assets and progress through the city.
+
+Property-related gameplay connects to financial development, ownership, housing, and the wider economic simulation.
+
+</details>
+
+<details>
+<summary><strong>9. Inventory and Item Market</strong></summary>
+
+Inventory manages the items you collect and acquire.
+
+The item market provides a dedicated destination for purchasing and trading available items.
+
+Inventory gameplay includes:
+
+- Item ownership.
+- Equipment management.
+- Item acquisition.
+- Market purchases.
+- Equipment interactions.
+- Progression-related item availability.
+
+</details>
+
+<details>
+<summary><strong>10. Underground Economy and Black Market</strong></summary>
+
+The underground economy provides activities separate from ordinary commercial gameplay.
+
+Related systems include:
+
+- Black-market activity.
+- Underground markets.
+- Criminal opportunities.
+- Gang-related economic activity.
+- Specialized item access.
+- Connections to missions and district exploration.
+
+</details>
+
+<details>
+<summary><strong>11. Gangs and Crew Management</strong></summary>
+
+Gang progression connects your underground activities with crew development, equipment, vehicles, combat, and district activity.
+
+Gang-related gameplay includes:
+
+- Gang progression.
+- Crew management.
+- Gang equipment.
+- Vehicle assignment.
+- Gang missions.
+- Combat encounters.
+- Hospitalization and treatment.
+- Connections to player progression.
+
+</details>
+
+<details>
+<summary><strong>12. Combat and Gang Warfare</strong></summary>
+
+Combat includes turn-based crew encounters and gang warfare mechanics.
+
+Combat-related gameplay includes:
+
+- Crew-based encounters.
+- Turn-based combat resolution.
+- Equipment and preparation.
+- Gang combat progression.
+- Hospitalization.
+- Treatment and recovery.
+- Equipment handling.
+- Gang vehicle assignment.
+
+Combat outcomes connect to the wider gang and world-progression systems.
+
+</details>
+
+<details>
+<summary><strong>13. Missions and Opportunities</strong></summary>
+
+Missions and opportunities provide structured activities throughout the game.
+
+Activities connect to:
+
+- Employment.
+- Education.
+- Business development.
+- Gang activity.
+- District exploration.
+- Lab-output contracts.
+- Resource gathering.
+- Economic opportunities.
+
+Check available activities and locations to discover opportunities.
+
+</details>
+
+<details>
+<summary><strong>14. Vehicles and Automotive Gameplay</strong></summary>
+
+Vehicles are part of transportation, ownership, racing, customization, and player progression.
+
+Vehicle gameplay includes:
+
+- Vehicle catalogs.
+- Vehicle ownership and purchases.
+- Vehicle progression.
+- Performance attributes.
+- Cargo capacity.
+- Customization.
+- Racing integration.
+
+Catalog vehicles, generated progression vehicles, new purchases, and legacy owned vehicles have a minimum cargo capacity of 10.
+
+</details>
+
+<details>
+<summary><strong>15. Vehicle Customization Studio</strong></summary>
+
+Vehicle Studio provides a customization experience for owned vehicles, with a sample garage for inspection and experimentation.
+
+The current customization experience uses a **2D renderer**.
+
+Supported customization areas include:
+
+- Paint and body appearance.
+- Wheels.
+- Body kits.
+- Spoilers.
+- Decals.
+
+The sample garage allows inspection and experimentation. Saving builds and ownership-related actions depend on vehicle ownership and progression unlocks.
+
+**Future 3D support:** The project also retains a vehicle-model asset structure and manifest for future GLB/glTF integration. These are development components and should not be confused with the currently completed 2D customization renderer.
+
+</details>
+
+<details>
+<summary><strong>16. Racing and Driver Career</strong></summary>
+
+Racing connects vehicle ownership, performance, driver progression, workshop upgrades, and race history.
+
+Racing-related gameplay includes:
+
+- Racing activities.
+- Driver career progression.
+- Vehicle performance improvements.
+- Performance workshop upgrades.
+- Vehicle build management.
+- Race history and performance snapshots.
+
+Workshop parts have individual tiers and performance effects. Aggregate limits help prevent excessive performance stacking, and the workshop previews projected performance changes before purchase.
+
+</details>
+
+<details>
+<summary><strong>17. Horse Racing</strong></summary>
+
+Horse racing is a separate gameplay area with its own activity and city-location context. It is distinct from automotive racing.
+
+</details>
+
+<details>
+<summary><strong>18. Scavenging and Resource Gathering</strong></summary>
+
+Scavenging connects exploration, district searches, item acquisition, and resource progression.
+
+Related gameplay includes:
+
+- District loot searches.
+- Resource-related activities.
+- Inventory and item acquisition.
+- Mission connections.
+- District and world progression.
+
+</details>
+
+<details>
+<summary><strong>19. NPCs, World Progression, and Relationships</strong></summary>
+
+The game architecture includes systems for coordinating NPC-related behavior and wider world progression.
+
+These systems connect to player development, employment, gang interactions, district activity, missions, resources, and relationships.
+
+</details>
+
+<details>
+<summary><strong>20. Difficulty and Game Settings</strong></summary>
+
+The game includes dedicated settings and difficulty systems. These provide configuration boundaries for supported player preferences and game behavior.
+
+Use the in-game settings interface to access available options.
+
+</details>
+
+---
+
+# Save Data and Offline Play
+
+<details open>
+<summary><strong>How saves work</strong></summary>
+
+BUY THE BLOCK is designed around local browser persistence.
+
+Player progression and gameplay state are stored in the browser rather than requiring a remote gameplay account or server.
+
+The persistence system includes:
+
+- Browser localStorage persistence.
+- IndexedDB save mirroring.
+- Previous-save snapshot support.
+- JSON save export.
+- Save migration for older supported schemas.
+
+The current save format is schema 12 and supports migration from schema 11 and older supported saves.
+
+**Your save belongs to the browser and application origin where you played.** Opening the game on another device, browser profile, or different website address does not automatically transfer the existing save.
+
+</details>
+
+<details>
+<summary><strong>Protecting and transferring your save</strong></summary>
+
+Before changing devices, clearing browser data, or moving to another application address:
+
+1. Open the game's Settings.
+2. Use the available save-export function.
+3. Save the exported JSON file somewhere safe.
+4. Open BUY THE BLOCK on the destination device or browser.
+5. Use the available save-import function to restore your progress.
+
+Do not clear browser storage unless you have a backup of your save.
+
+</details>
+
+<details>
+<summary><strong>Playing offline</strong></summary>
+
+The hosted application uses a service worker to cache supported application modules and local assets.
+
+For offline play:
+
+1. Open the hosted game while connected to the internet.
+2. Allow the application and its assets to load.
+3. Allow the service worker to complete its initial caching.
+4. Reopen the game after the initial visit to test offline availability.
+
+Offline availability depends on the assets having been cached successfully. Some browser or hosting behaviors may still require an internet connection.
+
+</details>
+
+---
+
+# Help and Troubleshooting
+
+<details>
+<summary><strong>The game does not load</strong></summary>
+
+- Confirm that you are using the hosted HTTPS launch link.
+- Refresh the page.
+- Check that JavaScript is enabled.
+- Confirm that your browser is not blocking local site storage.
+- On iPhone or iPad, use Safari rather than opening the standalone HTML file in Files.
+- If the hosted page is unavailable, check whether the GitHub Pages deployment has been published.
+
+</details>
+
+<details>
+<summary><strong>My save is missing</strong></summary>
+
+- Check that you are using the same browser and browser profile.
+- Check that you are using the same game URL and origin.
+- Confirm that browser storage has not been cleared.
+- Restore a previously exported JSON save if available.
+
+</details>
+
+<details>
+<summary><strong>The installed Home Screen version is outdated</strong></summary>
+
+Connect to the internet and reopen the hosted application so the browser can check for updated application files. If necessary, close and reopen the installed web app.
+
+</details>
+
+---
+
+# Project and Development Information
+
+The following sections are intended for contributors and developers rather than ordinary players.
+
+<details>
+<summary><strong>Application architecture</strong></summary>
+
+The full project contains the modular game, gameplay systems, structured content catalogs, local assets, wiki, automated tests, build scripts, and generated standalone build.
+
+Major source areas include:
+
+| Directory or file | Purpose |
+|---|---|
+| `assets/` | Local application and vehicle assets |
+| `src/app.js` | Application entry point and interface integration |
+| `src/content/catalogs/` | Structured gameplay content |
+| `src/core/` | Shared state, constants, persistence, and action handling |
+| `src/systems/` | Modular gameplay systems |
+| `wiki/` | Player-facing game documentation |
+| `docs/` | System, development, and deployment documentation |
+| `scripts/` | Build and validation utilities |
+| `github-pages/` | Static GitHub Pages deployment payload |
+
+</details>
+
+<details>
+<summary><strong>Run locally</strong></summary>
+
+Use a local HTTP server from the project root:
 
 ```bash
 python -m http.server 8000
 ```
 
-Open `http://localhost:8000/` in a browser. The hosted app's IndexedDB bootstrap and service worker are enabled on HTTPS and localhost.
+Open:
 
-## iPhone and iPad launch
+```text
+http://localhost:8000/
+```
 
-Do not tap `BUY_THE_BLOCK_STANDALONE.html` in Files and expect the game to run. Files opens HTML attachments in Quick Look, which is a document preview rather than Safari's JavaScript application runtime.
+A local HTTP origin supports the browser features needed by the hosted application, including service-worker-capable behavior on localhost.
 
-For iOS, deploy this project root as a static site over HTTPS. Open that HTTPS URL in Safari, choose Share → Add to Home Screen, keep the web-app option enabled, and launch the new Home Screen icon. The service worker caches the local application modules and assets after the first online visit. Save data is stored on the same app origin using localStorage with an IndexedDB mirror and previous-save snapshot. Export a JSON save from Settings before moving to another device or origin.
+</details>
 
-Full steps and acceptance boundaries: `docs/IOS_SAFARI_LAUNCH_AND_VALIDATION.md`.
+<details>
+<summary><strong>Run verification</strong></summary>
 
-## Verification
+Run the available automated checks:
 
 ```bash
 npm test
 npm run verify
 ```
 
-The verification pipeline tests gameplay systems, rebuilds the 55-module standalone HTML, checks standalone source parity and interaction smoke behavior, validates the wiki and generates the PWA service worker. Automated tests do not replace physical iOS Safari acceptance.
+The verification pipeline covers gameplay systems, standalone build generation, source parity, interaction smoke behavior, wiki validation, and service-worker generation.
 
+Automated tests do not replace physical testing in iOS Safari and other target browsers.
 
-## GitHub Pages drag/drop deployment
+</details>
 
-The full source includes a separate `github-pages/` directory. It is a complete static deployment payload with the game, modules, local assets, wiki, manifest and service worker. Upload the contents of that directory to the repository root or `docs/`, then configure Settings → Pages → Deploy from a branch to publish that location. GitHub's branch-based Pages source selector does not support choosing an arbitrary `github-pages/` directory directly. See `github-pages/README.md` for the exact steps.
+<details>
+<summary><strong>Deploy to GitHub Pages</strong></summary>
 
+The project includes a separate `github-pages/` directory containing the static deployment payload.
 
-## GitHub Pages deployment
+To publish:
 
-See [GitHub Pages Deployment Guide](docs/GITHUB_PAGES_DEPLOYMENT_README.md) for drag-and-drop publishing, repository-root and `/docs` deployment, terminal Git commands, updates, and validation.
+1. Open the GitHub repository.
+2. Upload the **contents** of `github-pages/` to the repository root or the repository's `docs/` directory.
+3. Open **Settings → Pages**.
+4. Choose **Deploy from a branch**.
+5. Select the branch containing the uploaded files.
+6. Select `/ (root)` or `/docs`, depending on where the files were uploaded.
+7. Save the configuration.
+8. Wait for GitHub Pages to publish the site.
+9. Open the published HTTPS address and test the game.
 
-## Add your own 3D vehicle models
+GitHub Pages does not allow selecting an arbitrary `github-pages/` folder directly as the branch source. Upload its contents to the repository root or `/docs`.
 
-Vehicle Studio now includes an optional local GLB/glTF model adapter. Add models under `assets/vehicles/models/<vehicle-id>/`, register them in `assets/vehicles/manifest.json`, and use stable material/node names for paint, wheels, glass, body kits, spoilers and decals. The studio includes an actual interactive WebGL2 3D sample sport coupe and generates 3D preview geometry for every catalog vehicle. The optional local Three.js runtime loads the included authored GLB and future user-supplied models; the 2D compatibility view is reserved for browsers without WebGL2. See [`docs/library/vehicles/ADDING_3D_VEHICLE_MODELS.md`](docs/library/vehicles/ADDING_3D_VEHICLE_MODELS.md) for file formats, size and polygon recommendations, folder layout, manifest examples, naming conventions and testing steps.
+</details>
 
-Vehicle Studio is linked directly from the Car Racing Career overview. New players can open a non-owning sample garage to inspect and try customization; save/build ownership actions unlock when a vehicle is owned. The model import guide documents GLB naming, component slots and the included sample model.
+<details>
+<summary><strong>Documentation references</strong></summary>
 
-## Performance workshop balance
+Additional technical documentation is included in the source tree:
 
-Racing parts now have individual icons and tiers. Engine and lightweight parts apply percentage modifiers to each vehicle's own power baseline; tires, suspension and brakes apply percentage modifiers to its handling baseline. Aggregate caps prevent runaway stacking, the safety cage reduces incident probability, and the workshop previews the projected gain for the selected vehicle before purchase. Race history records the effective performance snapshot alongside the vehicle's cosmetic build.
+- `docs/IOS_SAFARI_LAUNCH_AND_VALIDATION.md`
+- `docs/EDUCATION_DEGREES_AND_CURRICULUM_1.2.40.md`
+- `docs/WORLD_PROGRESSION_GANG_COMBAT_CITY_LOOT_1.2.40.md`
+- `docs/GITHUB_PAGES_DEPLOYMENT_README.md`
+- `docs/library/vehicles/ADDING_3D_VEHICLE_MODELS.md`
+- `scripts/blender/README.md`
 
-All catalog vehicles, generated progression vehicles, new purchases and legacy owned vehicles are guaranteed a minimum cargo capacity of 10. The current save format is schema 12 and reads schema 11 and older saves through the migration path.
+</details>
 
-Vehicle assets include the newly supplied sport-coupe GLB and a Blender optimization utility at `scripts/blender/optimize_vehicle_glb.py`. See `scripts/blender/README.md` for the command, texture and triangle budgets, and export workflow. The sample GLB maps only its actual body, wheel and glass material groups; the existing procedural preview remains available for the full component-customization experience.
+---
 
+## About BUY THE BLOCK
 
-## Education & degree programs
-The Education & Skills system includes categorized courses and multi-course curricula for chemistry, scientific research, business administration, automotive engineering, real estate, construction, public safety, wellness, logistics and digital commerce. Course prerequisites, study-session progression and one-time degree graduation rewards are persisted. See `docs/EDUCATION_DEGREES_AND_CURRICULUM_1.2.40.md`.
+BUY THE BLOCK is an interconnected browser RPG built around character development, economic progression, exploration, ownership, and underground activity.
 
-### World progression and gang systems
-See [World Progression, Gang Combat, Lab Contracts and City Loot](docs/WORLD_PROGRESSION_GANG_COMBAT_CITY_LOOT_1.2.40.md) for job-specific attribute growth, turn-based crew combat, gang hospitalization and treatment, auto-equipment, gang vehicle assignment, lab-output missions and district loot searches.
+Build your character. Develop your reputation. Manage your heat. Grow your crew. Expand your businesses. Customize your vehicles. Compete across the city.
+
+**Your choices determine how you build your block.**
