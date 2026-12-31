@@ -15,11 +15,11 @@ test('growhouse facilities and cultivar outputs use matching catalog artwork',()
  const readAsset=name=>readFileSync(new URL(name,assetRoot),'utf8');
  const facilities=DRUG_LABS.filter(x=>x.facility==='growhouse');
  assert.deepEqual(facilities.map(x=>x.id),['pine-growhouse','river-growhouse','industrial-growhouse']);
- for(const facility of facilities){assert.ok(facility.image,facility.id+' needs facility artwork');const svg=readAsset(facility.image.split('/').pop());assert.match(svg,/<svg[^>]+viewBox="0 0 128 128"/);assert.match(svg,/#314238/);assert.doesNotMatch(svg,/<text/i);}
+ for(const facility of facilities){assert.ok(facility.image,facility.id+' needs facility artwork');const svg=readAsset(facility.image.split('/').pop());assert.match(svg,/<svg[^>]+viewBox="0 0 256 256"/);assert.match(svg,/#18251b/);assert.match(svg,/rx="24"/);assert.doesNotMatch(svg,/<text/i);}
  const strains=TRADE_GOODS.filter(x=>x.category==='Cultivated strain');
  assert.deepEqual(strains.map(x=>x.id),['pine-kush','river-haze','midnight-og','citrus-diesel']);
- for(const strain of strains){assert.ok(strain.image,strain.id+' needs its own item artwork');const svg=readAsset(strain.image.split('/').pop());assert.match(svg,/<svg[^>]+viewBox="0 0 128 128"/);assert.match(svg,/#314238/);assert.doesNotMatch(svg,/<text/i);}
- for(const id of ['grow-medium','strain-seeds','nutrient-kit']){const item=MANIFEST_ITEMS.find(x=>x.id===id);assert.ok(item?.image,id+' must have catalog artwork');const svg=readAsset(item.image.split('/').pop());assert.match(svg,/#314238/);assert.doesNotMatch(svg,/<text/i);}
+ for(const strain of strains){assert.ok(strain.image,strain.id+' needs its own item artwork');const svg=readAsset(strain.image.split('/').pop());assert.match(svg,/<svg[^>]+viewBox="0 0 256 256"/);assert.match(svg,/#18251b/);assert.match(svg,/rx="24"/);assert.doesNotMatch(svg,/<text/i);}
+ for(const id of ['grow-medium','strain-seeds','nutrient-kit']){const item=MANIFEST_ITEMS.find(x=>x.id===id);assert.ok(item?.image,id+' must have catalog artwork');const svg=readAsset(item.image.split('/').pop());assert.match(svg,/#18251b/);assert.match(svg,/rx="24"/);assert.doesNotMatch(svg,/<text/i);}
 });
 
 test('growhouse batches remain separate from lab recipes and enforce facility compatibility',()=>{
