@@ -39,6 +39,10 @@ test('GitHub Pages uploads dist and bypasses Jekyll',async()=>{
  const workflow=await read('.github/workflows/release-deploy.yml');const prepare=await read('scripts/prepare-pages.mjs');
  assert.match(workflow,/actions\/configure-pages@v5/);assert.match(workflow,/actions\/upload-pages-artifact@v3[\s\S]*?path: \.\/dist/);assert.match(workflow,/actions\/deploy-pages@v4/);
  assert.doesNotMatch(workflow,/jekyll-build-pages/);assert.match(prepare,/\.nojekyll/);
+ assert.match(workflow,/workflow_run:[\\s\\S]*?workflows: \\["Gameplay CI"\\]/,'Successful Gameplay CI must trigger the Pages release workflow');
+ assert.match(workflow,/workflow\\.workflow_run\\.conclusion == 'success'/,'Failed CI must never deploy Pages');
+ assert.match(workflow,/workflow\\.workflow_run\\.head_branch == 'main'/,'Only successful main-branch CI may trigger deployment');
+ assert.match(workflow,/workflow_run\\.head_sha \\|\\| github\\.sha/,'The release must verify the exact commit tested by CI');
 });
 test('committed service worker identity matches package version 1.2.41',async()=>{
  const pkg=JSON.parse(await read('package.json'));const worker=await read('sw.js');const match=worker.match(/const CACHE_NAME='buy-the-block-([^']+)'/);
