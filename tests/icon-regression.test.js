@@ -26,7 +26,7 @@ test('page section icon registry has valid graphical assignments',async()=>{
  const missing=[...new Set(headings)].filter(label=>!PAGE_SECTION_ICON_MAP[label]);assert.deepEqual(missing,[]);
 });
 
-test('every page section uses original high-resolution artwork or one of exactly eight documented emoji fallbacks',async()=>{
+test('every page section uses original high-resolution artwork or one of exactly eight compact glyph fallbacks',async()=>{
  const sectionIcons=[...new Set(Object.values(PAGE_SECTION_ICON_MAP))];
  const missing=sectionIcons.filter(id=>!Object.hasOwn(SECTION_ARTWORK,id));
  assert.deepEqual(missing,[],'Every section icon must resolve to artwork or an explicit fallback');
