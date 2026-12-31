@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {readFile,readdir,access} from 'node:fs/promises';
 import {NAVIGATION_ICON_MAP,PAGE_SECTION_ICON_MAP,SYSTEM_ICON_MAP,ICON_IDS,ICON_GLYPHS} from '../src/ui/icons.js';
@@ -52,6 +53,22 @@ test('every page section uses original high-resolution artwork or one of exactly
  assert.match(html,/marketplace-items-spritesheet/);
  assert.match(styles,/\.section-artwork-marketplace[^{]*\{[^}]*background-size:400% 400%/);
  assert.match(styles,/\.section-artwork-marketplace[^{]*\{[^}]*background-position:var\(--artwork-x\) var\(--artwork-y\)/);
+});
+
+
+test('original source sprite sheets remain byte-for-byte unchanged',async()=>{
+ const originals={
+  'assets/source/marketplace-items-spritesheet.png':'ae872f61299c7d7d222015716903bbfc78debbba',
+  'assets/catalog/item-crafting-sprite-atlas.svg':'62f859e78e02b3338bc560d53940485375c1fa7e',
+  'assets/catalog/vehicle-sprite-atlas.svg':'16c13d8906b0b5c83d2126c22f2aaabff03ae073',
+  'assets/system/system-icons.webp':'8f15bfea291d753dbe8e7366d7f47bcdde962ae4'
+ };
+ for(const [path,expected] of Object.entries(originals)){
+  const bytes=await readFile(new URL(path,root));
+  const header=Buffer.from('blob '+bytes.length+'\\0');
+  const actual=createHash('sha1').update(Buffer.concat([header,bytes])).digest('hex');
+  assert.equal(actual,expected,'Original artwork must remain byte-for-byte intact: '+path);
+ }
 });
 
 test('original navigation artwork remains intact while system icons serve supplemental UI',async()=>{
