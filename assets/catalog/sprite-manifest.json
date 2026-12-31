@@ -8,24 +8,28 @@
       "path": "assets/catalog/item-crafting-sprite-atlas.svg",
       "format": "SVG",
       "cellSize": [
-        128,
-        128
+        256,
+        256
       ],
       "columns": 6,
       "rows": 5,
-      "count": 30
+      "count": 30,
+      "width": 1536,
+      "height": 1280
     },
     {
       "id": "vehicles",
       "path": "assets/catalog/vehicle-sprite-atlas.svg",
       "format": "SVG",
       "cellSize": [
-        128,
-        128
+        256,
+        256
       ],
       "columns": 5,
       "rows": 1,
-      "count": 5
+      "count": 5,
+      "width": 1280,
+      "height": 256
     }
   ],
   "sprites": [
@@ -38,8 +42,8 @@
       "cell": {
         "x": 0,
         "y": 0,
-        "width": 128,
-        "height": 128
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -49,10 +53,10 @@
       "view": "view-breakfast",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-breakfast",
       "cell": {
-        "x": 128,
+        "x": 256,
         "y": 0,
-        "width": 128,
-        "height": 128
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -62,10 +66,10 @@
       "view": "view-bbq-plate",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-bbq-plate",
       "cell": {
-        "x": 256,
+        "x": 512,
         "y": 0,
-        "width": 128,
-        "height": 128
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -75,10 +79,10 @@
       "view": "view-baked-goods",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-baked-goods",
       "cell": {
-        "x": 384,
+        "x": 768,
         "y": 0,
-        "width": 128,
-        "height": 128
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -88,10 +92,10 @@
       "view": "view-fruit-cup",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-fruit-cup",
       "cell": {
-        "x": 512,
+        "x": 1024,
         "y": 0,
-        "width": 128,
-        "height": 128
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -101,10 +105,10 @@
       "view": "view-sandwich",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-sandwich",
       "cell": {
-        "x": 640,
+        "x": 1280,
         "y": 0,
-        "width": 128,
-        "height": 128
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -115,9 +119,9 @@
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-bandage-roll",
       "cell": {
         "x": 0,
-        "y": 128,
-        "width": 128,
-        "height": 128
+        "y": 256,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -127,10 +131,10 @@
       "view": "view-gauze-wrap",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-gauze-wrap",
       "cell": {
-        "x": 128,
-        "y": 128,
-        "width": 128,
-        "height": 128
+        "x": 256,
+        "y": 256,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -140,10 +144,10 @@
       "view": "view-sports-wrap",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-sports-wrap",
       "cell": {
-        "x": 256,
-        "y": 128,
-        "width": 128,
-        "height": 128
+        "x": 512,
+        "y": 256,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -153,10 +157,10 @@
       "view": "view-first-aid-pouch",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-first-aid-pouch",
       "cell": {
-        "x": 384,
-        "y": 128,
-        "width": 128,
-        "height": 128
+        "x": 768,
+        "y": 256,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -166,10 +170,10 @@
       "view": "view-bedroll",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-bedroll",
       "cell": {
-        "x": 512,
-        "y": 128,
-        "width": 128,
-        "height": 128
+        "x": 1024,
+        "y": 256,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -179,10 +183,10 @@
       "view": "view-folding-chair",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-folding-chair",
       "cell": {
-        "x": 640,
-        "y": 128,
-        "width": 128,
-        "height": 128
+        "x": 1280,
+        "y": 256,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -193,9 +197,9 @@
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-side-table",
       "cell": {
         "x": 0,
-        "y": 256,
-        "width": 128,
-        "height": 128
+        "y": 512,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -205,10 +209,10 @@
       "view": "view-bookshelf",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-bookshelf",
       "cell": {
-        "x": 128,
-        "y": 256,
-        "width": 128,
-        "height": 128
+        "x": 256,
+        "y": 512,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -218,10 +222,10 @@
       "view": "view-workbench",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-workbench",
       "cell": {
-        "x": 256,
-        "y": 256,
-        "width": 128,
-        "height": 128
+        "x": 512,
+        "y": 512,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -231,10 +235,10 @@
       "view": "view-storage-crate",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-storage-crate",
       "cell": {
-        "x": 384,
-        "y": 256,
-        "width": 128,
-        "height": 128
+        "x": 768,
+        "y": 512,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -244,10 +248,10 @@
       "view": "view-hammer",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-hammer",
       "cell": {
-        "x": 512,
-        "y": 256,
-        "width": 128,
-        "height": 128
+        "x": 1024,
+        "y": 512,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -257,10 +261,10 @@
       "view": "view-wrench",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-wrench",
       "cell": {
-        "x": 640,
-        "y": 256,
-        "width": 128,
-        "height": 128
+        "x": 1280,
+        "y": 512,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -271,9 +275,9 @@
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-screwdriver",
       "cell": {
         "x": 0,
-        "y": 384,
-        "width": 128,
-        "height": 128
+        "y": 768,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -283,10 +287,10 @@
       "view": "view-hand-saw",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-hand-saw",
       "cell": {
-        "x": 128,
-        "y": 384,
-        "width": 128,
-        "height": 128
+        "x": 256,
+        "y": 768,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -296,10 +300,10 @@
       "view": "view-cordless-drill",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-cordless-drill",
       "cell": {
-        "x": 256,
-        "y": 384,
-        "width": 128,
-        "height": 128
+        "x": 512,
+        "y": 768,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -309,10 +313,10 @@
       "view": "view-flashlight",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-flashlight",
       "cell": {
-        "x": 384,
-        "y": 384,
-        "width": 128,
-        "height": 128
+        "x": 768,
+        "y": 768,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -322,10 +326,10 @@
       "view": "view-tool-chest",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-tool-chest",
       "cell": {
-        "x": 512,
-        "y": 384,
-        "width": 128,
-        "height": 128
+        "x": 1024,
+        "y": 768,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -335,10 +339,10 @@
       "view": "view-camp-kit",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-camp-kit",
       "cell": {
-        "x": 640,
-        "y": 384,
-        "width": 128,
-        "height": 128
+        "x": 1280,
+        "y": 768,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -349,9 +353,9 @@
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-wood-planks",
       "cell": {
         "x": 0,
-        "y": 512,
-        "width": 128,
-        "height": 128
+        "y": 1024,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -361,10 +365,10 @@
       "view": "view-steel-stock",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-steel-stock",
       "cell": {
-        "x": 128,
-        "y": 512,
-        "width": 128,
-        "height": 128
+        "x": 256,
+        "y": 1024,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -374,10 +378,10 @@
       "view": "view-cloth-roll",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-cloth-roll",
       "cell": {
-        "x": 256,
-        "y": 512,
-        "width": 128,
-        "height": 128
+        "x": 512,
+        "y": 1024,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -387,10 +391,10 @@
       "view": "view-leather",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-leather",
       "cell": {
-        "x": 384,
-        "y": 512,
-        "width": 128,
-        "height": 128
+        "x": 768,
+        "y": 1024,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -400,10 +404,10 @@
       "view": "view-thread",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-thread",
       "cell": {
-        "x": 512,
-        "y": 512,
-        "width": 128,
-        "height": 128
+        "x": 1024,
+        "y": 1024,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -413,10 +417,10 @@
       "view": "view-vehicle-parts",
       "image": "/assets/catalog/item-crafting-sprite-atlas.svg#view-vehicle-parts",
       "cell": {
-        "x": 640,
-        "y": 512,
-        "width": 128,
-        "height": 128
+        "x": 1280,
+        "y": 1024,
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -428,8 +432,8 @@
       "cell": {
         "x": 0,
         "y": 0,
-        "width": 128,
-        "height": 128
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -439,10 +443,10 @@
       "view": "view-motorcycle",
       "image": "/assets/catalog/vehicle-sprite-atlas.svg#view-motorcycle",
       "cell": {
-        "x": 128,
+        "x": 256,
         "y": 0,
-        "width": 128,
-        "height": 128
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -452,10 +456,10 @@
       "view": "view-work-van",
       "image": "/assets/catalog/vehicle-sprite-atlas.svg#view-work-van",
       "cell": {
-        "x": 256,
+        "x": 512,
         "y": 0,
-        "width": 128,
-        "height": 128
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -465,10 +469,10 @@
       "view": "view-performance-sedan",
       "image": "/assets/catalog/vehicle-sprite-atlas.svg#view-performance-sedan",
       "cell": {
-        "x": 384,
+        "x": 768,
         "y": 0,
-        "width": 128,
-        "height": 128
+        "width": 256,
+        "height": 256
       }
     },
     {
@@ -478,10 +482,10 @@
       "view": "view-box-truck",
       "image": "/assets/catalog/vehicle-sprite-atlas.svg#view-box-truck",
       "cell": {
-        "x": 512,
+        "x": 1024,
         "y": 0,
-        "width": 128,
-        "height": 128
+        "width": 256,
+        "height": 256
       }
     }
   ]
