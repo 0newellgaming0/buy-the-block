@@ -33,8 +33,8 @@ test('home wood planer processes one log more slowly at the current home',async(
  const s=createInitialState();s.player.cash=10000;s.inventory.items=[{id:'wood-logs',qty:1}];
  const {upgradeHome}=await import('../src/systems/property.js');
  upgradeHome(s,'wood-planer');
- const first=processLumber(s,Date.now()+1799999);assert.equal(first.processed,0);
- const next=processLumber(s,Date.now()+1800000);assert.equal(next.processed,1);
+ const start=Date.now();const first=processLumber(s,start+1799999);assert.equal(first.processed,0);
+ const next=processLumber(s,start+1800000);assert.equal(next.processed,1);
  assert.equal(s.inventory.items.find(x=>x.id==='wood-planks').qty,3);
 });
 test('growhouse facilities only expose and accept fictional strain recipes',()=>{
