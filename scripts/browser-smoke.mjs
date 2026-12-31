@@ -31,6 +31,10 @@ try {
   const title = await page.title();
   const bodyText = await page.locator('body').innerText();
   if (!title || !bodyText.trim()) throw new Error('Application shell did not render meaningful content.');
+  if (await page.locator('#panel-settings #reset-game').count() !== 1) throw new Error('Save reset must exist inside Settings.');
+  if (await page.locator('footer #reset-game').count() !== 0) throw new Error('Save reset must not appear in the global footer.');
+  if (await page.locator('#specialty-store-listings').count() !== 1) throw new Error('Bus Token specialty store is missing from the marketplace.');
+  if (await page.locator('#gang-vehicle-management').count() !== 0) throw new Error('Gang vehicle assignment must not appear on the fighting characters page.');
   if (errors.length) throw new Error('Browser console errors: ' + errors.join(' | '));
   console.log(JSON.stringify({ ok: true, status: response.status(), title, bodyCharacters: bodyText.length, consoleErrors: errors.length }, null, 2));
 } finally {
