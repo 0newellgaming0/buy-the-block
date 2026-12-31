@@ -10,3 +10,4 @@ export const BUSINESS_LISTINGS = [
  {id:'night-distribution',name:'Night Distribution Hub',owner:'Leon “Stacks” Porter',icon:'rail-yard',category:'Black-market business',price:480000,level:12,description:'A high-value underground exchange operating from a secured warehouse.',incomePerHour:14500,costPerHour:360,efficiency:0,raidRisk:0.18,blackMarket:true,location:'Rail Yards',occupantStrength:125},
  {id:'private-lab',name:'Private Research Lab',owner:'Dr. Ellis Ward',icon:'materials',category:'Black-market business',price:620000,level:14,description:'A concealed fictional production site with specialist equipment and a contested perimeter.',incomePerHour:18500,costPerHour:480,efficiency:0,raidRisk:0.2,blackMarket:true,location:'The Cut',occupantStrength:155,lab:true}
 ];
+BUSINESS_LISTINGS.push(...STORE_ASSET_BUSINESSES);
