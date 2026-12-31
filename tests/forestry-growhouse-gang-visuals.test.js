@@ -17,7 +17,11 @@ test('repeated wood chopping consumes stamina and adds persistent log inventory'
  assert.equal(s.forestry.logsChopped,2);assert.equal(s.forestry.totalLogs,3);
  assert.equal(s.player.stamina,26);
 });
-test('logs are required by multiple carpentry, outdoor and tool recipes',()=>{\n const outputs=['side-table','folding-chair','bedroll','hammer','hand-saw'];\n for(const id of outputs){const recipe=CRAFT_RECIPES.find(x=>x.output===id);assert.ok(recipe,`Missing recipe for ${id}`);assert.ok(recipe.materials['wood-logs']>0,`${id} must consume harvested logs`);}\n});\ntest('lumber milling converts logs into finished planks with capacity-aware inventory',()=>{
+test('logs are required by multiple carpentry, outdoor and tool recipes',()=>{
+ const outputs=['side-table','folding-chair','bedroll','hammer','hand-saw'];
+ for(const id of outputs){const recipe=CRAFT_RECIPES.find(x=>x.output===id);assert.ok(recipe,`Missing recipe for ${id}`);assert.ok(recipe.materials['wood-logs']>0,`${id} must consume harvested logs`);}
+});
+test('lumber milling converts logs into finished planks with capacity-aware inventory',()=>{
  const s=createInitialState();s.inventory.items=[{id:'wood-logs',qty:4}];
  const message=millLumber(s,'mill-softwood');
  assert.match(message,/finished plank/);assert.equal(s.inventory.items.find(x=>x.id==='wood-logs').qty,2);
