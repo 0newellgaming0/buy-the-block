@@ -370,7 +370,7 @@ input,select,textarea{font-size:16px}
 /* Section artwork is intentionally distinct from compact navigation glyphs.
    The atlas view fragments expose their native 256x256 vector cells. */
 .page-section-icon{width:88px;height:88px;min-width:88px;display:grid;place-items:center;overflow:hidden;border-radius:14px;background:#26372b}
-.section-artwork-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center;image-rendering:auto}
+.section-artwork-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center;image-rendering:auto}.section-artwork-marketplace{background-image:url('./assets/source/marketplace-items-spritesheet.png');background-repeat:no-repeat;background-size:400% 400%;background-position:var(--artwork-x) var(--artwork-y);background-color:#111820;border-radius:10px}
 .section-artwork-fallback{display:grid;place-items:center;width:100%;height:100%}
 .section-artwork-fallback .ui-icon{width:1.35rem;height:1.35rem}
 .page-section-card{grid-template-columns:88px minmax(0,1fr) 14px;min-height:108px;gap:13px;padding:10px}
