@@ -23,13 +23,15 @@ test('page section icon registry has valid graphical assignments',async()=>{
  const html=await read('index.html');const headings=[...html.matchAll(/<h3[^>]*>(.*?)<\/h3>/g)].map(m=>m[1].replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').trim()).filter(Boolean);
  const missing=[...new Set(headings)].filter(label=>!PAGE_SECTION_ICON_MAP[label]);assert.deepEqual(missing,[]);
 });
-test('navigation restores the pre-forestry graphical presentation',async()=>{
+test('original navigation artwork remains intact while system icons serve supplemental UI',async()=>{
  const html=await read('index.html');const app=await read('src/app.js');
- assert.match(html,/data-tab="assets">🏡 Home/);assert.match(html,/data-tab="inventory">🎒 Inventory/);
- assert.match(html,/data-open-tab="locations"><span class="scope-scene-icon">🗺️/);
- assert.match(html,/data-tab="forestry">🌲 Forestry & Lumber/);assert.equal(html.includes('ui-icons.svg#'),false);
- assert.match(app,/return iconMarkup\(iconId/);
-});
+ const navStart=html.indexOf('<nav class="tabs');const navEnd=html.indexOf('</nav>',navStart);
+ const nav=navStart>=0&&navEnd>=0?html.slice(navStart,navEnd+6):'';
+ assert.ok(nav.includes('data-tab="assets">🏡 Home'));
+ assert.ok(nav.includes('data-tab="inventory">🎒 Inventory'));
+ assert.ok(nav.includes('data-tab="forestry">🌲 Forestry & Lumber'));
+ assert.ok(app.includes('return iconMarkup(iconId'));
+});;
 test('original catalog and interface image assets remain present and contain no text artwork',async()=>{
  const paths=['index.html','src/app.js','src/content/catalogs/rpg.js','src/content/catalogs/businesses.js','src/content/catalogs/progression-assets.js','src/content/catalogs/forestry.js'];const missing=new Set();
  for(const path of paths){const source=await read(path);for(const match of source.matchAll(/(?:\.\/|\/)?assets\/[A-Za-z0-9_./-]+\.(?:png|svg|webp|jpe?g|glb)/gi)){const asset=match[0].replace(/^\.\//,'').replace(/^\//,'');try{await access(new URL(asset,root));}catch{missing.add(asset);}}}
@@ -54,7 +56,7 @@ test('release workflow publishes the complete source workspace separately',async
  assert.ok(workflow.includes('retention-days: 30'));assert.match(packager,/sourceOutput/);assert.match(packager,/standaloneOutput/);
  assert.match(packager,/pagesOutput/);assert.ok(packager.includes('DELIVERY-MANIFEST.json'));assert.match(packager,/sourceHtmlSha256/);assert.match(packager,/github-pages/);
 });
-test('committed service worker identity matches package version 1.2.41',async()=>{
+test('committed service worker identity matches package version 1.2.42',async()=>{
  const pkg=JSON.parse(await read('package.json'));const worker=await read('sw.js');const match=worker.match(/const CACHE_NAME='buy-the-block-([^']+)'/);
- assert.equal(pkg.version,'1.2.41');assert.ok(match);assert.equal(match[1].split('-shell-')[0],pkg.version);
+ assert.equal(pkg.version,'1.2.42');assert.ok(match);assert.equal(match[1].split('-shell-')[0],pkg.version);
 });
