@@ -8,19 +8,23 @@ import {LAB_RECIPES} from '../src/content/catalogs/underground-market.js';
 import {CRAFT_RECIPES,CRAFTING_PROFILES,craftItem} from '../src/systems/inventory.js';
 
 const catalog=[...ITEMS,...WEAPONS];
-const craftable=catalog.filter(item=>item.type!=='material');
+const craftableIds=new Set(CRAFT_RECIPES.map(recipe=>recipe.output));
 
-test('every non-material item has one modular recipe and lab outputs stay in lab production',()=>{
+test('only explicitly approved manufactured goods are craftable; purchase-only products stay in the marketplace',()=>{
  const recipesByOutput=new Map();
  for(const recipe of CRAFT_RECIPES)recipesByOutput.set(recipe.output,(recipesByOutput.get(recipe.output)||0)+1);
- assert.equal(CRAFT_RECIPES.length,craftable.length);
- for(const item of craftable)assert.equal(recipesByOutput.get(item.id),1,`missing or duplicate recipe for ${item.id}`);
+ assert.equal(recipesByOutput.size,CRAFT_RECIPES.length,'no duplicate recipe outputs');
+ for(const output of craftableIds)assert.equal(recipesByOutput.get(output),1,`missing or duplicate recipe for ${output}`);
  const labOutputs=new Set(LAB_RECIPES.map(recipe=>recipe.output));
  assert.ok(CRAFT_RECIPES.every(recipe=>!labOutputs.has(recipe.output)));
  assert.ok(Object.keys(CRAFTING_PROFILES).length>=8,'recipe profiles remain modular and expandable');
- assert.equal(CRAFT_RECIPES.find(x=>x.output==='clean-water-case').station,'Beverage bench');
- assert.equal(CRAFT_RECIPES.find(x=>x.output==='first-aid-refill').station,'Medical bench');
- assert.equal(CRAFT_RECIPES.find(x=>x.output==='phone-charger').station,'Electronics bench');
+ for(const id of ['phone-basic','premium-phone','clean-water-case','phone-charger','first-aid-refill','energy-drink','electrolyte-powder','conditioning-kit']) {
+  assert.equal(craftableIds.has(id),false,`${id} must remain purchase-only`);
+  assert.ok(catalog.some(item=>item.id===id),`${id} remains in the item catalog`);
+ }
+ for(const id of ['apple','meal-pack','family-meal','recovery-meal','sports-wraps','repair-kit','toolkit']) {
+  assert.equal(craftableIds.has(id),true,`${id} should have a crafting recipe`);
+ }
  assert.equal(CRAFT_RECIPES.find(x=>x.output==='sports-wraps').station,'Training-equipment bench');
  assert.equal(CRAFT_RECIPES.find(x=>x.output==='repair-kit').station,'Repair workshop');
 });
