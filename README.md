@@ -607,3 +607,7 @@ BUY THE BLOCK is an interconnected browser RPG built around character developmen
 Build your character. Develop your reputation. Manage your heat. Grow your crew. Expand your businesses. Customize your vehicles. Compete across the city.
 
 **Your choices determine how you build your block.**
+
+## Development workspace deliverable
+
+Every successful main-branch Pages release also publishes a downloadable `buy-the-block-development-workspace` artifact in the same GitHub Actions run. It contains the complete editable source and development documentation, a standalone HTML entry point with its local runtime assets, and the exact `github-pages/` directory built and deployed by that release. The artifact is retained for 30 days and includes a manifest identifying the source commit and verifying HTML parity.
