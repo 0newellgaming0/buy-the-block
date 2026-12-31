@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "description": "Local GLB vehicle registry. Vehicles without an authored model use the built-in WebGL2 3D sample geometry and remain fully customizable.",
+  "vehicles": {
+    "sport-coupe": {
+      "model": "assets/vehicles/models/sport-coupe/sample-sport-coupe.glb",
+      "targetHeight": 1.45,
+      "scale": 1.15,
+      "slots": {
+        "bodyMaterials": [
+          "lambert10",
+          "lambert11",
+          "lambert13",
+          "phong1"
+        ],
+        "wheelMaterials": [
+          "lambert4",
+          "lambert6",
+          "lambert12",
+          "phong2"
+        ],
+        "glassMaterials": [
+          "lambert3"
+        ],
+        "components": {},
+        "decals": {},
+        "interiorMaterials": [],
+        "wheelNodes": []
+      }
+    }
+  }
+}

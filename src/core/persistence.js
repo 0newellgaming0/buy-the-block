@@ -1,3 +1,4 @@
+import {OfflineMultiplayerPersistence} from './multiplayer-persistence.js';
 import {SAVE_KEY,SAVE_VERSION} from './constants.js';
 import {normalizeState} from './state.js';
 export class FallbackStorage {
@@ -17,16 +18,19 @@ export function safeStorage() {
   return new FallbackStorage(primary);
 }
 export function loadGame(storage=safeStorage()) {
-  try { const raw=storage?.getItem(SAVE_KEY)??storage?.getItem('buy-the-block.save.v10')??storage?.getItem('buy-the-block.save.v9')??storage?.getItem('buy-the-block.save.v8')??storage?.getItem('buy-the-block.save.v7')??storage?.getItem('buy-the-block.save.v6')??storage?.getItem('buy-the-block.save.v5')??storage?.getItem('buy-the-block.save.v4')??storage?.getItem('buy-the-block.save.v3')??storage?.getItem('buy-the-block.save.v2')??storage?.getItem('buy-the-block.save.v1'); if(!raw)return null;
+  try { const raw=storage?.getItem(SAVE_KEY)??storage?.getItem('buy-the-block.save.v11')??storage?.getItem('buy-the-block.save.v10')??storage?.getItem('buy-the-block.save.v9')??storage?.getItem('buy-the-block.save.v8')??storage?.getItem('buy-the-block.save.v7')??storage?.getItem('buy-the-block.save.v6')??storage?.getItem('buy-the-block.save.v5')??storage?.getItem('buy-the-block.save.v4')??storage?.getItem('buy-the-block.save.v3')??storage?.getItem('buy-the-block.save.v2')??storage?.getItem('buy-the-block.save.v1'); if(!raw)return null;
     const parsed=JSON.parse(raw); if((parsed.schemaVersion||1)>SAVE_VERSION)throw new Error('This save was created by a newer game version.');
     return normalizeState(parsed);
   } catch(e) { return {error:e.message}; }
 }
 export function saveGame(state,storage=safeStorage()) {
   if(!storage) throw new Error('Save storage is unavailable. Your current session can continue, but progress may not persist after closing the browser.');
-  const serialized=JSON.stringify(state);storage.setItem(SAVE_KEY,serialized);mirrorSaveToIndexedDb(serialized); return true;
+  const serialized=JSON.stringify(state);storage.setItem(SAVE_KEY,serialized);mirrorSaveToIndexedDb(serialized);
+  // Offline queue only: no network, account linking, remote sync, or server calls.
+  try { new OfflineMultiplayerPersistence({storage}).queueSnapshot(state); } catch {}
+  return true;
 }
-export function deleteSave(storage=safeStorage()) { storage?.removeItem(SAVE_KEY); storage?.removeItem('buy-the-block.save.v10'); storage?.removeItem('buy-the-block.save.v1'); storage?.removeItem('buy-the-block.save.v8'); storage?.removeItem('buy-the-block.save.v7'); storage?.removeItem('buy-the-block.save.v6'); storage?.removeItem('buy-the-block.save.v5'); storage?.removeItem('buy-the-block.save.v4'); storage?.removeItem('buy-the-block.save.v3'); storage?.removeItem('buy-the-block.save.v2'); }
+export function deleteSave(storage=safeStorage()) { storage?.removeItem(SAVE_KEY); storage?.removeItem('buy-the-block.save.v12'); storage?.removeItem('buy-the-block.save.v11'); storage?.removeItem('buy-the-block.save.v10'); storage?.removeItem('buy-the-block.save.v1'); storage?.removeItem('buy-the-block.save.v8'); storage?.removeItem('buy-the-block.save.v7'); storage?.removeItem('buy-the-block.save.v6'); storage?.removeItem('buy-the-block.save.v5'); storage?.removeItem('buy-the-block.save.v4'); storage?.removeItem('buy-the-block.save.v3'); storage?.removeItem('buy-the-block.save.v2'); }
 
 export function encodeSave(state) {
   return JSON.stringify({ app: 'BUY_THE_BLOCK', formatVersion: 1, exportedAt: new Date().toISOString(), save: state }, null, 2);

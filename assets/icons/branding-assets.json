@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 2,
+  "product": "BUY THE BLOCK",
+  "developer": "Newell Gaming",
+  "brandArtwork": "Existing Newell Gaming gorilla mark, retained from the shared developer brand.",
+  "offlineOnly": true,
+  "assets": {
+    "favicon": "assets/icons/buy-the-block-32.png",
+    "browserIcon": "assets/icons/buy-the-block.ico",
+    "appleTouchIcon": "assets/icons/buy-the-block-180.png",
+    "pwa192": "assets/icons/buy-the-block-192.png",
+    "pwa512": "assets/icons/buy-the-block-512.png"
+  },
+  "platforms": {
+    "browser": {
+      "format": "png+ico",
+      "status": "integrated"
+    },
+    "pwa": {
+      "format": "png",
+      "sizes": [
+        192,
+        512
+      ],
+      "status": "integrated"
+    },
+    "linux": {
+      "format": "png-hicolor",
+      "path": "platforms/linux/hicolor/",
+      "sizes": [
+        16,
+        24,
+        32,
+        48,
+        64,
+        128,
+        256,
+        512
+      ],
+      "status": "assets-prepared"
+    },
+    "macos": {
+      "format": "icns",
+      "path": "platforms/macos/buy-the-block.icns",
+      "status": "asset-prepared-bundle-integration-pending"
+    },
+    "windows": {
+      "format": "ico",
+      "path": "buy-the-block.ico",
+      "status": "asset-prepared-installer-integration-pending"
+    },
+    "android": {
+      "format": "adaptive-icon",
+      "status": "pending-native-platform-project"
+    },
+    "ios": {
+      "format": "AppIcon.appiconset",
+      "status": "pending-native-platform-project"
+    }
+  },
+  "sourceArtwork": "assets/icons/newell-gaming-developer-mark-source.png"
+}
