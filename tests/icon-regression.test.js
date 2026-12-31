@@ -23,12 +23,16 @@ test('page section icon registry has valid graphical assignments',async()=>{
  const html=await read('index.html');const headings=[...html.matchAll(/<h3[^>]*>(.*?)<\/h3>/g)].map(m=>m[1].replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').trim()).filter(Boolean);
  const missing=[...new Set(headings)].filter(label=>!PAGE_SECTION_ICON_MAP[label]);assert.deepEqual(missing,[]);
 });
-test('navigation restores the pre-forestry graphical presentation',async()=>{
+test('navigation uses system WebP images instead of emoji glyphs',async()=>{
  const html=await read('index.html');const app=await read('src/app.js');
- assert.match(html,/data-tab="assets">🏡 Home/);assert.match(html,/data-tab="inventory">🎒 Inventory/);
- assert.match(html,/data-open-tab="locations"><span class="scope-scene-icon">🗺️/);
- assert.match(html,/data-tab="forestry">🌲 Forestry & Lumber/);assert.equal(html.includes('ui-icons.svg#'),false);
- assert.match(app,/return iconMarkup\(iconId/);
+ const navStart=html.indexOf('<nav class="tabs');const navEnd=html.indexOf('</nav>',navStart);
+ const nav=navStart>=0&&navEnd>=0?html.slice(navStart,navEnd+6):'';
+ assert.ok(nav.includes('data-tab="assets"><span class="ui-icon system-image-icon system-image-icon--neighborhood"'));
+ assert.ok(nav.includes('data-tab="inventory"><span class="ui-icon system-image-icon system-image-icon--materials"'));
+ assert.ok(html.includes('data-open-tab="locations"><span class="scope-scene-icon"><span class="ui-icon system-image-icon system-image-icon--city-map"'));
+ assert.ok(nav.includes('data-tab="forestry"><span class="ui-icon system-image-icon system-image-icon--forestry"'));
+ assert.ok(!nav.includes('🏡')&&!nav.includes('🎒'));
+ assert.ok(app.includes('return iconMarkup(iconId'));
 });
 test('original catalog and interface image assets remain present and contain no text artwork',async()=>{
  const paths=['index.html','src/app.js','src/content/catalogs/rpg.js','src/content/catalogs/businesses.js','src/content/catalogs/progression-assets.js','src/content/catalogs/forestry.js'];const missing=new Set();
