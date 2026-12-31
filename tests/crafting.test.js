@@ -33,6 +33,15 @@ test('only explicitly approved manufactured goods are craftable; purchase-only p
  assert.equal(existsSync(resolve(process.cwd(),'assets/catalog/phone-basic.webp')),true);
  assert.equal(existsSync(resolve(process.cwd(),'assets/catalog/premium-phone.webp')),true);
  assert.ok(CRAFT_RECIPES.every(recipe=>recipe.icon===null),'recipe cards must use artwork, not emoji');
+ for(const id of ['bandage-roll','gauze-wrap','sports-wrap','folding-chair','side-table','bookshelf','workbench','storage-crate','hammer','wrench','screwdriver','hand-saw','cordless-drill','breakfast-sandwich','barbecue-plate','baked-goods-box','fruit-cup']) {
+  assert.ok(craftableIds.has(id),`manifest extension ${id} must have a recipe`);
+ }
+ for(const item of catalog.filter(item=>item.image?.includes('sprite-atlas.svg'))) {
+  const atlas=item.image.split('#')[0].replace(/^\//,'');
+  assert.equal(existsSync(resolve(process.cwd(),atlas)),true,`missing sprite atlas for ${item.id}`);
+  assert.match(item.image,/#view-[a-z0-9-]+$/,`missing stable sprite view for ${item.id}`);
+ }
+
  assert.ok(catalog.every(item=>!Object.hasOwn(item,'icon')),'marketplace item and weapon catalogs must not supply emoji artwork');
 });
 
@@ -47,7 +56,7 @@ test('recipes use valid marketplace materials, positive quantities and available
   }
   const output=catalog.find(item=>item.id===recipe.output);
   assert.ok(output?.image, `${recipe.output} has no item image`);
-  assert.equal(existsSync(resolve(process.cwd(),output.image.startsWith('/')?output.image.slice(1):output.image)),true,`missing artwork for ${recipe.output}`);
+  assert.equal(existsSync(resolve(process.cwd(),output.image.startsWith('/')?output.image.slice(1).split('#')[0]:output.image.split('#')[0])),true,`missing artwork for ${recipe.output}`);
  }
 });
 
