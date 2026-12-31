@@ -96,7 +96,7 @@ test('forestry and navigation use pictogram icons rather than text placeholders'
  assert.match(app,/collapsed\?'☰':'✕'/);
  assert.match(app,/Close game navigation/);
  assert.match(app,/PAGE_SECTION_ICONS[\s\S]*'Your character':'👤'/);
- assert.doesNotMatch(app,/\|\|'TASKS'/);
+ assert.doesNotMatch(app,/\|\|'TASKS'/);\n assert.match(app,/'Forestry & Lumber':'🌲'/);\n assert.doesNotMatch(app,/(?:PAGE_SECTION_ICONS|PAGE_SECTION_ICON_BY_PANEL_INDEX)[\\s\\S]{0,1500}(?:'TASKS'|'ZONE'|'TRADE'|'TOOLS️'|'COMMUNITY️')/);
  assert.match(app,/🌲<\/span> Forestry & Lumber/);
 });
 
