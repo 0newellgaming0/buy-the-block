@@ -435,7 +435,7 @@ const PAGE_SECTION_ICONS={
  'Employment & career':'💼','Banking':'🏦','Recent transactions':'🧾','Build your future options':'🎓','Gym & physical development':'🏋️',
  'Training facilities':'📈','Starter residential property':'🏡','Neighborhood corner store':'🏪','Outside investor interest':'📊',
  'Districts & travel':'🗺️','Block activity':'📣','Equipped':'🧤','Your inventory':'🎒','Neighborhood shops':'🛍️',
- 'Your contacts':'🤝','Crews & organizations':'👥','Your vehicles':'🚘','Available vehicles':'🚗',"Today's menus":'🍔',
+ 'Your contacts':'🤝','Forestry & Lumber':'🌲','Crews & organizations':'👥','Your vehicles':'🚘','Available vehicles':'🚗',"Today's menus":'🍔',
  'Order history':'🧾','Your gang':'⚔️','Fighting characters':'🥊','Recruit fighters':'➕','Districts & rival gangs':'🚩',
  'Active battle':'⚔️','War record':'🏆','Game & saving':'💾','Interface & accessibility':'🖥️','Simulation':'🌐','About settings':'⚙️'
 };
