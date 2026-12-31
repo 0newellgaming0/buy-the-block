@@ -1,0 +1,20 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const root=new URL('../',import.meta.url);
+const read=path=>readFile(new URL(path,root),'utf8');
+test('large section artwork uses native 256px vector sprite cells and keeps navigation glyphs separate',async()=>{
+ const module=await read('src/ui/section-artwork.js');
+ const css=await read('styles.css');
+ const app=await read('src/app.js');
+ const manifest=JSON.parse(await read('assets/catalog/sprite-manifest.json'));
+ const sheet=manifest.sheets.find(x=>x.id==='items');
+ assert.equal(sheet.cellSize[0],256);assert.equal(sheet.cellSize[1],256);
+ assert.match(module,/item-crafting-sprite-atlas\.svg#view-/);
+ assert.match(module,/section-artwork-fallback/);
+ assert.match(app,/sectionArtworkMarkup\(iconId,iconMarkup/);
+ assert.match(css,/\.page-section-icon\{width:88px;height:88px/);
+ assert.match(css,/\.section-artwork-image\{display:block;width:100%;height:100%;object-fit:contain/);
+ assert.match(css,/@media\(max-width:600px\).*?width:72px/s);
+ assert.match(css,/\.nav-icon\{width:1\.05em;height:1\.05em/);
+});
