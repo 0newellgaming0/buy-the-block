@@ -79,7 +79,7 @@ export class GameEngine {
     saveGame(this.state,this.storage); // Persist the setting itself even when auto-save has just been disabled.
     return this.state.settings[key];
   }
-  syncResources(now=Date.now()){const before=`${this.state.player.energy}:${this.state.player.stamina}:${this.state.player.hunger}:${this.state.player.training?.type||''}`;regenerateResources(this.state,now);const after=`${this.state.player.energy}:${this.state.player.stamina}:${this.state.player.hunger}:${this.state.player.training?.type||''}`;if(after!==before&&this.state.settings.autoSave)saveGame(this.state,this.storage);return after!==before}
+  syncResources(now=Date.now()){const before=`${this.state.player.energy}:${this.state.player.stamina}:${this.state.player.hunger}:${this.state.player.training?.type||''}`;const crewBefore=(this.state.gangs?.roster||[]).map(m=>`${m.id}:${m.currentHealth??m.health??100}:${m.status||''}`).join('|');regenerateResources(this.state,now);const after=`${this.state.player.energy}:${this.state.player.stamina}:${this.state.player.hunger}:${this.state.player.training?.type||''}`;const crewAfter=(this.state.gangs?.roster||[]).map(m=>`${m.id}:${m.currentHealth??m.health??100}:${m.status||''}`).join('|');const changed=after!==before||crewAfter!==crewBefore;if(changed&&this.state.settings.autoSave)saveGame(this.state,this.storage);return changed}
   save(){return saveGame(this.state,this.storage)}
   importSave(text){const next=decodeSave(text);saveGame(next,this.storage);this.state=next;this.lastError=null;return true;}
   reset(){deleteSave(this.storage);this.state=createInitialState();if(this.state.settings.autoSave)this.save();return this.state}
