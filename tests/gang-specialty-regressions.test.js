@@ -126,7 +126,7 @@ test('monthly promotion generator creates one formatted random-word code per mon
     writeFileSync(catalog,'export const MONTHLY_PROMOTIONS = [];');
     const run=()=>spawnSync(process.execPath,['scripts/generate-monthly-promo.mjs'],{cwd:process.cwd(),env:{...process.env,PROMO_CATALOG_PATH:catalog},encoding:'utf8'});
     const first=run();assert.equal(first.status,0,first.stderr||first.stdout);
-    const read=()=>{const source=readFileSync(catalog,'utf8'),match=source.match(/export const MONTHLY_PROMOTIONS = (\\[[\\s\\S]*\\]);/);assert.ok(match);return JSON.parse(match[1]);};
+    const read=()=>{const source=readFileSync(catalog,'utf8'),match=source.match(/export const MONTHLY_PROMOTIONS = (\[[\s\S]*\]);/);assert.ok(match);return JSON.parse(match[1]);}
     const generated=read();assert.equal(generated.length,1);
     assert.match(generated[0].code,/^[A-Z][a-z]{2}\\.\\d{4}\\.[A-Za-z]+$/);
     assert.equal(generated[0].rewardTokens,8);
