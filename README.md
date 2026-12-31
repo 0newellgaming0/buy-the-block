@@ -472,6 +472,8 @@ Offline availability depends on the assets having been cached successfully. Some
 
 # Help and Troubleshooting
 
+If item or interface artwork appears blank after an update, close the installed web app, reopen the hosted game while online, and allow the service worker to refresh its cached assets. Do not clear browser storage unless you have exported a save backup. Original catalog and branding images are retained; newly added gameplay artwork uses the repository's WebP image standard.
+
 <details>
 <summary><strong>The game does not load</strong></summary>
 
