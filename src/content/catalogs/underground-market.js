@@ -1,14 +1,14 @@
 export const TRADE_GOODS=[
- {id:'street-supply',name:'Street Supply',icon:'📦',category:'Everyday goods',type:'trade',basePrice:85,volatility:.16,unlock:1,description:'A fast-moving street-market commodity.'},
- {id:'blue-tabs',name:'Blue Tabs',icon:'🔹',category:'Fictional contraband',type:'trade',basePrice:240,volatility:.28,unlock:2,description:'A high-demand trade good with volatile prices.'},
- {id:'night-dust',name:'Night Dust',icon:'✨',category:'Fictional contraband',type:'trade',basePrice:390,volatility:.34,unlock:4,description:'A rare commodity with sharp district price swings.'},
- {id:'red-crystal',name:'Red Crystal',icon:'💎',category:'Fictional contraband',type:'trade',basePrice:620,volatility:.4,unlock:7,description:'A premium trade good; scarce supply drives its value.'},
- {id:'lab-catalyst',name:'Lab Catalyst',icon:'⚗️',category:'Lab materials',type:'trade',basePrice:175,volatility:.12,unlock:3,description:'An abstract production component used by labs.'},
- {id:'sealed-cases',name:'Sealed Cases',icon:'🧰',category:'Lab materials',type:'trade',basePrice:110,volatility:.1,unlock:2,description:'Generic sealed containers used for production and storage.'},
- {id:'pine-kush',image:'/assets/catalog/cultivar-pine-kush.webp',name:'Pine Kush',icon:'🌿',category:'Cultivated strain',type:'trade',basePrice:520,volatility:.22,unlock:7,description:'A fictional cannabis cultivar produced through an abstract timed growhouse batch.'},
- {id:'river-haze',image:'/assets/catalog/cultivar-river-haze.webp',name:'River Haze',icon:'🌿',category:'Cultivated strain',type:'trade',basePrice:680,volatility:.28,unlock:9,description:'A fictional cannabis cultivar with a higher-value game-market profile.'},
- {id:'midnight-og',image:'/assets/catalog/cultivar-midnight-og.webp',name:'Midnight OG',icon:'🌿',category:'Cultivated strain',type:'trade',basePrice:880,volatility:.32,unlock:12,description:'A premium fictional cultivar tracked as a timed growhouse output.'},
- {id:'citrus-diesel',image:'/assets/catalog/cultivar-citrus-diesel.webp',name:'Citrus Diesel',icon:'🌿',category:'Cultivated strain',type:'trade',basePrice:1040,volatility:.36,unlock:15,description:'A rare fictional cultivar with a premium in-game market value.'}
+ {id:'street-supply',name:'Street Supply',icon:'materials',category:'Everyday goods',type:'trade',basePrice:85,volatility:.16,unlock:1,description:'A fast-moving street-market commodity.'},
+ {id:'blue-tabs',name:'Blue Tabs',icon:'materials',category:'Fictional contraband',type:'trade',basePrice:240,volatility:.28,unlock:2,description:'A high-demand trade good with volatile prices.'},
+ {id:'night-dust',name:'Night Dust',icon:'materials',category:'Fictional contraband',type:'trade',basePrice:390,volatility:.34,unlock:4,description:'A rare commodity with sharp district price swings.'},
+ {id:'red-crystal',name:'Red Crystal',icon:'materials',category:'Fictional contraband',type:'trade',basePrice:620,volatility:.4,unlock:7,description:'A premium trade good; scarce supply drives its value.'},
+ {id:'lab-catalyst',name:'Lab Catalyst',icon:'materials',category:'Lab materials',type:'trade',basePrice:175,volatility:.12,unlock:3,description:'An abstract production component used by labs.'},
+ {id:'sealed-cases',name:'Sealed Cases',icon:'materials',category:'Lab materials',type:'trade',basePrice:110,volatility:.1,unlock:2,description:'Generic sealed containers used for production and storage.'},
+ {id:'pine-kush',image:'/assets/catalog/cultivar-pine-kush.webp',name:'Pine Kush',icon:'forestry',category:'Cultivated strain',type:'trade',basePrice:520,volatility:.22,unlock:7,description:'A fictional cannabis cultivar produced through an abstract timed growhouse batch.'},
+ {id:'river-haze',image:'/assets/catalog/cultivar-river-haze.webp',name:'River Haze',icon:'forestry',category:'Cultivated strain',type:'trade',basePrice:680,volatility:.28,unlock:9,description:'A fictional cannabis cultivar with a higher-value game-market profile.'},
+ {id:'midnight-og',image:'/assets/catalog/cultivar-midnight-og.webp',name:'Midnight OG',icon:'forestry',category:'Cultivated strain',type:'trade',basePrice:880,volatility:.32,unlock:12,description:'A premium fictional cultivar tracked as a timed growhouse output.'},
+ {id:'citrus-diesel',image:'/assets/catalog/cultivar-citrus-diesel.webp',name:'Citrus Diesel',icon:'forestry',category:'Cultivated strain',type:'trade',basePrice:1040,volatility:.36,unlock:15,description:'A rare fictional cultivar with a premium in-game market value.'}
 ];
 export const DRUG_LABS=[
  {id:'starter-lab',name:'Basement Workroom',icon:'🧪',price:9500,level:4,capacity:120,description:'A modest production room with a small batch queue.'},
