@@ -157,7 +157,7 @@ export function craftItem(s,recipeId){
  }
  const projected=inventory.map(row=>({...row}));
  for(const [id,required] of requirements){const row=projected.find(x=>x.id===id);row.qty-=required;}
- const remaining=projected.filter(row=>row.qty>0);const output=remaining.find(row=>row.id===recipe.output);if(output)output.qty++;else remaining.push({id:recipe.output,qty:1});
+ const remaining=projected.filter(row=>row.qty>0);const projectedOutput=remaining.find(row=>row.id===recipe.output);if(projectedOutput)projectedOutput.qty++;else remaining.push({id:recipe.output,qty:1});
  if(inventoryLoad({inventory:{items:remaining}})>inventoryCapacity(s))throw new Error('Your carrying capacity is full. Free an inventory slot before crafting.');
  for(const [id,required] of requirements)inventory.find(x=>x.id===id).qty-=required;
  s.inventory.items=inventory.filter(x=>Number(x.qty)>0);
