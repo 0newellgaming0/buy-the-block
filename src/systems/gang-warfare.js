@@ -16,12 +16,12 @@ import {awardXp,addReputation,addHeat} from './progression.js';
 import {activeHomeBuffs} from './property.js';
 
 export const FIGHTER_ROLES = [
- {id:'gangster',name:'Gangster',icon:'🕶️',cost:180,attack:13,defense:10,speed:8,morale:12,description:'A balanced street fighter who can hold a line.'},
- {id:'thief',name:'Thief',icon:'🧤',cost:150,attack:9,defense:6,speed:16,morale:9,description:'Fast, evasive and useful for flanking rival crews.'},
- {id:'thug',name:'Thug',icon:'🥊',cost:220,attack:15,defense:15,speed:5,morale:14,description:'A durable bruiser who absorbs pressure.'},
- {id:'enforcer',name:'Enforcer',icon:'🛡️',cost:340,attack:17,defense:19,speed:4,morale:16,description:'A disciplined heavy who anchors a district push.'},
- {id:'lookout',name:'Lookout',icon:'👁️',cost:130,attack:6,defense:8,speed:13,morale:10,description:'Spots openings and improves the crew’s tactical edge.'},
- {id:'brawler',name:'Brawler',icon:'💥',cost:260,attack:19,defense:9,speed:7,morale:11,description:'An aggressive close-range specialist.'}
+ {id:'gangster',name:'Gangster',icon:'SHADE',cost:180,attack:13,defense:10,speed:8,morale:12,description:'A balanced street fighter who can hold a line.'},
+ {id:'thief',name:'Thief',icon:'SCOUT',cost:150,attack:9,defense:6,speed:16,morale:9,description:'Fast, evasive and useful for flanking rival crews.'},
+ {id:'thug',name:'Thug',icon:'BRAWLER',cost:220,attack:15,defense:15,speed:5,morale:14,description:'A durable bruiser who absorbs pressure.'},
+ {id:'enforcer',name:'Enforcer',icon:'GUARD',cost:340,attack:17,defense:19,speed:4,morale:16,description:'A disciplined heavy who anchors a district push.'},
+ {id:'lookout',name:'Lookout',icon:'LOOKOUT',cost:130,attack:6,defense:8,speed:13,morale:10,description:'Spots openings and improves the crew’s tactical edge.'},
+ {id:'brawler',name:'Brawler',icon:'STRIKE',cost:260,attack:19,defense:9,speed:7,morale:11,description:'An aggressive close-range specialist.'}
 ];
 export const RIVAL_GANGS = [
  {id:'vale-crew',name:'Vale Crew',leader:'Rico Vale',style:'organized operators',districts:['Market Row'],strength:30,rep:10},
