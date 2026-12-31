@@ -23,7 +23,7 @@ test('growhouse facilities and cultivar outputs use matching catalog artwork',()
  const legacyCultivar=readAsset('cultivar-strain.svg'),legacyGrowhouse=readAsset('growhouse.svg');
  assert.match(legacyCultivar,/#18251b/);assert.match(legacyGrowhouse,/#17251c/);
  assert.doesNotMatch(legacyCultivar,/<text/i);assert.doesNotMatch(legacyGrowhouse,/<text/i);
- const worker=readFileSync(new URL('../sw.js',import.meta.url),'utf8');assert.doesNotMatch(worker,/assets\/icons\/ui-icons\.svg/);
+ const worker=readFileSync(new URL('../sw.js',import.meta.url),'utf8');assert.doesNotMatch(worker,/assets\/icons\/ui-icons\.svg/);for(const name of ['cultivar-strain.svg','growhouse.svg','cultivar-pine-kush.svg','cultivar-river-haze.svg','cultivar-midnight-og.svg','cultivar-citrus-diesel.svg','growhouse-pine-ridge.svg','growhouse-riverfront.svg','growhouse-industrial.svg','grow-medium.svg','strain-seeds.svg','nutrient-kit.svg'])assert.ok(worker.includes('assets/catalog/'+name),'Offline precache missing '+name);
 });
 
 test('growhouse batches remain separate from lab recipes and enforce facility compatibility',()=>{
