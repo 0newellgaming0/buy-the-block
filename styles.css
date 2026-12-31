@@ -358,3 +358,9 @@ input,select,textarea{font-size:16px}
 .forestry-scene{position:relative}.forestry-scene::before{content:"🌲 🌳 🌲";position:absolute;inset:18px auto auto 18px;font-size:clamp(34px,7vw,64px);letter-spacing:.15em;opacity:.9;pointer-events:none}
 
 .catalog-icon-emoji{width:auto;height:auto;min-width:1.35em;min-height:1.35em;border:0;border-radius:0;opacity:1;background:none;font-size:1.55em;line-height:1}
+
+
+/* Navigation alignment refinement: keep the hamburger before the Menu label. */
+.nav-collapse-toggle{display:inline-flex;align-items:center;justify-content:flex-start;gap:9px;text-align:left}
+.nav-toggle-icon{order:-1;display:inline-flex;align-items:center;justify-content:center;flex:0 0 1.2em;width:1.2em;height:1.2em;margin:0;font-size:18px;line-height:1}
+.nav-toggle-label{display:inline-block;line-height:1.2;white-space:nowrap}
