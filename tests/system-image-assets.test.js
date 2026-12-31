@@ -34,3 +34,15 @@ test('profile image assignment rejects unknown image assets',()=>{
  const state=createInitialState();
  assert.throws(()=>setProfileImage(state,'person','contact-42','missing-image'),/Unknown system WebP image/);
 });
+
+import {STORE_ASSET_INDEX,STORE_ASSET_ITEMS,STORE_ASSET_VEHICLES,STORE_ASSET_HOMES,STORE_ASSET_BUSINESSES} from '../src/content/catalogs/store-assets.generated.js';
+test('imported store image catalog records are complete and every gameplay family is wired',()=>{
+ assert.ok(Array.isArray(STORE_ASSET_INDEX));
+ for(const row of STORE_ASSET_INDEX){assert.ok(row.id&&row.name&&row.sourceFilename&&row.image&&row.sha256);assert.match(row.image,/^\\/assets\\/source\\/store-catalog\\//);}
+ for(const row of [...STORE_ASSET_ITEMS,...STORE_ASSET_VEHICLES,...STORE_ASSET_HOMES,...STORE_ASSET_BUSINESSES])assert.ok(row.id&&row.name&&row.image&&row.description);
+ const rpg=readFileSync(new URL('../src/content/catalogs/rpg.js',import.meta.url),'utf8');
+ const property=readFileSync(new URL('../src/systems/property.js',import.meta.url),'utf8');
+ const business=readFileSync(new URL('../src/content/catalogs/businesses.js',import.meta.url),'utf8');
+ assert.match(rpg,/STORE_ASSET_ITEMS/);assert.match(rpg,/STORE_ASSET_VEHICLES/);
+ assert.match(property,/STORE_ASSET_HOMES/);assert.match(business,/STORE_ASSET_BUSINESSES/);
+});
