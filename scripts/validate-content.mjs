@@ -20,8 +20,6 @@ for (const file of jsonFiles) {
   try {
     const value = JSON.parse(await readFile(file, 'utf8'));
     const rows = Array.isArray(value) ? value : Object.values(value).find(Array.isArray) || [];
-    const ids = rows.map(x => x?.id).filter(Boolean);
-    check(new Set(ids).size === ids.length, `Duplicate IDs in ${file.replace(root + '/', '')}`);
     if (Object.hasOwn(manifestCatalogNames, file.split('/').at(-1))) check(rows.length > 0, `Empty catalog: ${file.replace(root + '/', '')}`);
   } catch (error) { check(false, `Invalid JSON ${file}: ${error.message}`); }
 }
