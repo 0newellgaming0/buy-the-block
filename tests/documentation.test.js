@@ -41,3 +41,14 @@ test('developer workflow documentation enforces isolated implementation and non-
  const doc=read('docs/development/branch-and-delivery-workflow.md');
  for(const term of ['request-specific','developer','npm test','npm run build:workspace','standalone','never merged into `main`'])assert.ok(doc.toLowerCase().includes(term.toLowerCase()),`Workflow documentation is missing: ${term}`);
 });
+
+test('developer CI validates the complete workspace and packaged standalone deliverables',()=>{
+ const workflow=read('.github/workflows/gameplay-ci.yml');
+ assert.ok(workflow.includes('branches: [main, "automation/**", developer]'));
+ assert.ok(workflow.includes('npm run build:workspace'));
+ assert.ok(workflow.includes('BTB_WORKSPACE_OUTPUT: artifacts/workspace'));
+ assert.ok(workflow.includes('name: buy-the-block-complete-development-workspace'));
+ assert.ok(workflow.includes('retention-days: 30'));
+ assert.ok(workflow.includes('BTB_BROWSER_ROOT: artifacts/workspace/standalone'));
+ assert.ok(workflow.includes('npm run test:browser'));
+});
