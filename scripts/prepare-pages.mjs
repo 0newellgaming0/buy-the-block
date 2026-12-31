@@ -5,7 +5,7 @@ await rm(output,{recursive:true,force:true});
 await mkdir(output,{recursive:true});
 for (const path of runtime) await cp(path,`${output}/${path}`,{recursive:true});
 const serviceWorker = await readFile(`${output}/sw.js`,'utf8');
-const match = serviceWorker.match(/const PRECACHE_URLS=(\\[[\\s\\S]*?\\]);/);
+const match = serviceWorker.match(/const PRECACHE_URLS=(\[[\s\S]*?\]);/);
 if (!match) throw new Error('Service worker precache manifest is missing or malformed.');
 const entries = JSON.parse(match[1]);
 if (!entries.length || new Set(entries).size !== entries.length) throw new Error('Service worker precache entries must be non-empty and unique.');
