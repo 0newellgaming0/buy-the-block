@@ -4,8 +4,6 @@ import {readFileSync} from 'node:fs';
 import {createInitialState} from '../src/core/state.js';
 import {FORESTRY_AREAS} from '../src/content/catalogs/forestry.js';
 import {chopWood,buyLumberMill,upgradeLumberMill,processLumber} from '../src/systems/forestry.js';
-import {DRUG_LABS,LAB_RECIPES} from '../src/content/catalogs/underground-market.js';
-import {buyDrugLab,startLabProduction} from '../src/systems/underground-market.js';
 import {assignGangVehicle,returnGangVehicle,autoEquipGang,payGangHospitalBill} from '../src/systems/world-progression.js';
 import {fightGangRound,updateGangMemberRecovery} from '../src/systems/gang-warfare.js';
 import {VEHICLES} from '../src/content/catalogs/rpg.js';
@@ -44,17 +42,6 @@ test('home wood planer processes one log more slowly at the current home',async(
  const next=processLumber(s,start+1800000);assert.equal(next.processed,1);
  assert.equal(s.inventory.items.find(x=>x.id==='wood-planks').qty,3);
 });
-test('growhouse facilities only expose and accept fictional strain recipes',()=>{
- const growhouse=DRUG_LABS.find(x=>x.facility==='growhouse');assert.ok(growhouse);
- const strainRecipes=LAB_RECIPES.filter(x=>x.facility==='growhouse');
- assert.deepEqual(strainRecipes.map(x=>x.output),['pine-kush','river-haze','midnight-og','citrus-diesel']);
- const s=createInitialState();s.player.cash=100000;s.player.progression.level=15;
- buyDrugLab(s,growhouse.id);const lab=s.undergroundMarket.labs.find(x=>x.id===growhouse.id);
- assert.equal(lab.facility,'growhouse');
- s.inventory.items=[{id:'strain-seeds',qty:2},{id:'grow-medium',qty:4},{id:'nutrient-kit',qty:3}];
- assert.match(startLabProduction(s,growhouse.id,'citrus-diesel-grow'),/entered production/);
- assert.equal(s.undergroundMarket.production[0].recipeId,'citrus-diesel-grow');
-});
 test('gang vehicle assignment and return preserve the actual owned vehicle record',()=>{
  const s=createInitialState(),vehicle=VEHICLES.find(x=>x.id==='sport-coupe')||VEHICLES[0];
  s.gangs.roster=[{id:'crew-1',name:'Crew Member',equipment:{}}];s.vehicles.owned=[{id:vehicle.id,condition:83,fuel:72}];s.vehicles.active=vehicle.id;
@@ -72,12 +59,11 @@ test('auto-equip assignments are retained on gang members and rendered with cata
  assert.match(app,/gang-roster-visuals/);assert.match(app,/gang-assigned-vehicle-art/);
  assert.match(app,/catalogIcon\(item\|\|\{name:id\}\)/);
 });
-test('forestry and growhouse destinations are present in the gameplay interface',()=>{
+test('forestry destination is present in the gameplay interface',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
  assert.match(html,/id="panel-forestry"/);assert.match(html,/data-tab="forestry"/);
  assert.match(html,/id="forestry-workspace"/);assert.match(app,/data-action="chopWood"/);assert.match(app,/data-action="buyLumberMill"/);assert.doesNotMatch(app,/millLumber|LUMBER_RECIPES/);
- assert.match(app,/r\.facility\|\|'lab'\)===\(l\.facility\|\|'lab'\)/);
 });
 
 test('ready gang members all contribute even when earlier roster members are recovering',()=>{
@@ -103,26 +89,15 @@ test('forestry rank and level advance with harvesting and unlock ranked timber s
  assert.doesNotThrow(()=>chopWood(s,'hardwood-grove',()=>0));
 });
 
-test('forestry and navigation use graphical SVG icons rather than text placeholders',()=>{
+test('forestry and navigation retain the restored graphical icon style',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
- assert.ok(html.includes('data-tab="forestry"><svg class="ui-icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons/ui-icons.svg#tree-pine">'));
- assert.ok(html.includes('data-open-tab="forestry"><span class="scope-scene-icon" aria-hidden="true"><svg class="ui-icon scope-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons/ui-icons.svg#tree-pine">'));
- assert.ok(html.includes('<span class="nav-toggle-label">Menu</span><span class="nav-toggle-icon" aria-hidden="true"><svg class="ui-icon nav-icon" viewBox="0 0 24 24"><use href="assets/icons/ui-icons.svg#menu">'));
- assert.doesNotMatch(html,/>WOOD<|>CLOSE</);
- assert.match(app,/collapsed\?iconMarkup\('menu'/);
- assert.match(app,/iconMarkup\('tree-pine'/);
- assert.match(app,/iconMarkup\('store'\).*Commercial Lumber Mill/);
- assert.match(app,/iconMarkup\('wrench'\).*Home Wood Planer/);
- assert.match(app,/iconMarkup\('package'\).*Lumber processing/);
-});
-
-test('primary navigation and forestry subsystem use the shared SVG icon registry',()=>{
- const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
- const tabs=['assets','scope-scene','life','player-profile','gangs','inventory','crafting','forestry','people','orders','settings','library','wiki'];
- for(const tab of tabs){const start=html.indexOf('data-tab="'+tab+'"');assert.notEqual(start,-1,'Missing primary navigation tab '+tab);const end=html.indexOf('</button>',start);assert.match(html.slice(start,end),/ui-icons\.svg#/,'Missing graphical icon for '+tab);}
- for(const icon of ['tree-pine','store','wrench','package'])assert.ok(app.includes("iconMarkup('"+icon+"'"),'Missing graphical forestry icon '+icon);
+ assert.ok(html.includes('data-tab="forestry">🌲 Forestry & Lumber'));
+ assert.ok(html.includes('data-open-tab="forestry"><span class="scope-scene-icon" aria-hidden="true">🌲'));
+ assert.ok(html.includes('<span class="nav-toggle-icon" aria-hidden="true">☰</span>'));
+ assert.equal(html.includes('ui-icons.svg#'),false);
+ assert.ok(app.includes("collapsed?iconMarkup('menu'"));
+ for(const icon of ['tree-pine','store','wrench','package'])assert.ok(app.includes("iconMarkup('"+icon+"'"),'Missing forestry glyph '+icon);
  assert.match(app,/PAGE_SECTION_ICONS=PAGE_SECTION_ICON_MAP/);
 });
 test('finished boards use their own distinct artwork asset',()=>{
