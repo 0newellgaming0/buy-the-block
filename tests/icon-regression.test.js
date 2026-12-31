@@ -30,7 +30,8 @@ test('every page section uses original high-resolution artwork or one of exactly
  const sectionIcons=[...new Set(Object.values(PAGE_SECTION_ICON_MAP))];
  const missing=sectionIcons.filter(id=>!Object.hasOwn(SECTION_ARTWORK,id));
  assert.deepEqual(missing,[],'Every section icon must resolve to artwork or an explicit fallback');
- assert.equal(Object.keys(SECTION_ARTWORK_FALLBACKS).length,8,'Only the eight unavailable section images may use emoji');
+ assert.equal(Object.keys(SECTION_ARTWORK_FALLBACKS).length,8,'Exactly eight section images lack a suitable large source');
+ assert.ok(Object.values(SECTION_ARTWORK_FALLBACKS).every(value=>value==='compact'),'Unavailable section art must retain a compact glyph, never an enlarged sprite or emoji');
  assert.deepEqual(Object.keys(SECTION_ARTWORK_FALLBACKS).filter(id=>SECTION_ARTWORK[id]!==null),[]);
  for(const [id,entry] of Object.entries(SECTION_ARTWORK)){
   if(entry===null){assert.ok(SECTION_ARTWORK_FALLBACKS[id],'Missing approved fallback: '+id);continue;}
