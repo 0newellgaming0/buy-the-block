@@ -1,0 +1,19 @@
+/** Configurable forestry environment artwork and high-DPI scene renderer. */
+export const FORESTRY_SCENES=Object.freeze({
+ 'pine-ridge':Object.freeze({image:'./assets/environments/forestry/pine-ridge.webp',focalX:.5,focalY:.5,zoom:1,overlay:.2,label:'Pine Ridge'}),
+ 'hardwood-grove':Object.freeze({image:'./assets/environments/forestry/hardwood-grove.webp',focalX:.5,focalY:.5,zoom:1,overlay:.2,label:'Hardwood Grove'}),
+ 'old-growth-basin':Object.freeze({image:'./assets/environments/forestry/old-growth-basin.webp',focalX:.5,focalY:.5,zoom:1,overlay:.22,label:'Old Growth Basin'}),
+ 'cedar-highlands':Object.freeze({image:'./assets/environments/forestry/cedar-highlands.webp',focalX:.5,focalY:.5,zoom:1,overlay:.2,label:'Cedar Highlands'})
+});
+const images=new Map();
+function imageFor(scene,onReady){const key=scene.image;if(!key||typeof key!=='string'||!key.startsWith('./assets/'))return null;let img=images.get(key);if(img)return img;img=new Image();images.set(key,img);img.onload=()=>onReady?.();img.onerror=()=>onReady?.();img.src=key;return img;}
+function paintFallback(ctx,w,h){const gradient=ctx.createLinearGradient(0,0,w,h);gradient.addColorStop(0,'#294832');gradient.addColorStop(.55,'#1b3022');gradient.addColorStop(1,'#101a15');ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);}
+export function drawForestryPreview(canvas,sceneId='pine-ridge'){
+ if(!canvas)return false;const scene=FORESTRY_SCENES[sceneId]||FORESTRY_SCENES['pine-ridge'];
+ const rect=canvas.getBoundingClientRect(),w=Math.max(320,Math.floor(rect.width||760)),h=Math.max(240,Math.floor(rect.height||420)),dpr=Math.min(2,window.devicePixelRatio||1);
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
+ const ctx=canvas.getContext('2d');if(!ctx)return false;ctx.setTransform(dpr,0,0,dpr,0,0);paintFallback(ctx,w,h);
+ const img=imageFor(scene,()=>{if(canvas.isConnected)drawForestryPreview(canvas,sceneId);});
+ if(img?.complete&&img.naturalWidth>0){const zoom=Math.max(.5,Math.min(3,Number(scene.zoom)||1)),scale=Math.max(w/img.naturalWidth,h/img.naturalHeight)*zoom,sw=w/scale,sh=h/scale,fx=Math.max(0,Math.min(1,Number(scene.focalX)??.5)),fy=Math.max(0,Math.min(1,Number(scene.focalY)??.5)),sx=Math.max(0,Math.min(img.naturalWidth-sw,(img.naturalWidth-sw)*fx)),sy=Math.max(0,Math.min(img.naturalHeight-sh,(img.naturalHeight-sh)*fy));ctx.drawImage(img,sx,sy,sw,sh,0,0,w,h);const overlay=Math.max(0,Math.min(.65,Number(scene.overlay)||0));if(overlay){ctx.fillStyle=`rgba(4,10,7,${overlay})`;ctx.fillRect(0,0,w,h);}return true;}
+ return false;
+}
