@@ -80,7 +80,7 @@ export function regenerateResources(s, now=Date.now()) {
 export function selectCharacterClass(s,id){
   if(!Object.hasOwn(CHARACTER_CLASSES,id))throw new Error('Choose a valid character type.');
   if(s.player.characterClassChosen)throw new Error('Your character type is already set. Start a new game to choose a different path.');
-  s.player.characterClass=id;s.player.characterClassChosen=true;s.player.difficulty=s.player.difficulty||'medium';s.player.characterCreation={...(s.player.characterCreation||{}),complete:true,step:3};
+  s.player.characterClass=id;s.player.characterClassChosen=true;const starter=CHARACTER_CLASSES[id].starterStats||{attack:10,defense:10,speed:10};s.player.strength=starter.attack;s.player.defense=starter.defense;s.player.speed=starter.speed;s.player.difficulty=s.player.difficulty||'medium';s.player.characterCreation={...(s.player.characterCreation||{}),complete:true,step:3};
   return `${CHARACTER_CLASSES[id].name} selected. Your energy and stamina now regenerate according to this character type.`;
 }
 export const TRAINING_PROGRAMS = Object.freeze([
