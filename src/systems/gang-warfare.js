@@ -33,7 +33,7 @@ export const RIVAL_GANGS = [
  {id:'iron-circle',name:'Iron Circle',leader:'Viktor Shaw',style:'industrial property holders',districts:['Rail Yards'],strength:62,rep:38},
  {id:'night-circuit',name:'Night Circuit',leader:'Sable Monroe',style:'nightlife and waterfront operators',districts:['Uptown','Riverfront'],strength:70,rep:45}
 ];
-const ensureGang = s => {s.gangs ||= {name:'',formed:false,roster:[],districts:[],battle:null,history:[],respect:0};s.gangs.roster ||= [];ensureCrewRosterNames(s.gangs);return s.gangs};
+const ensureGang = s => {s.gangs ||= {name:'',formed:false,roster:[],districts:[],battle:null,history:[],respect:0};s.gangs.roster ||= [];for(const member of s.gangs.roster)normalizeCrewHealth(member);ensureCrewRosterNames(s.gangs);return s.gangs};
 const role = id => FIGHTER_ROLES.find(x=>x.id===id);
 export function rollFightLoot(random=Math.random){return Math.round(1000+Math.max(0,Math.min(1,Number(random())||0))*24000);}
 const chargeFightAction=s=>{if((Number(s.player.energy)||0)<1)throw new Error('You need 1 Energy for this fight action.');s.player.energy-=1;};
@@ -59,7 +59,7 @@ export function recruitFighter(s,id){
 export function startGangBattle(s,districtId){
  if(s.player.hospitalized||s.player.health<10)throw new Error('You are in the hospital. Recover to at least 10 health before starting another encounter.');
  const g=ensureGang(s);if(!g.formed)throw new Error('Form your gang before challenging a district.');if(g.battle)throw new Error('Finish or retreat from your current district battle first.');
- if(g.roster.length<2)throw new Error('Recruit at least two fighters before starting a district battle.');
+ if(squad(g).length<2)throw new Error('You need at least two healthy, available fighters before starting a district battle. Recover injured members or recruit replacements.');
  const d=district(districtId);if(!d)throw new Error('District not found.');if(s.player.progression.level<d.unlockLevel||s.player.progression.streetRep<d.unlockRep)throw new Error(`This district requires Level ${d.unlockLevel} and ${d.unlockRep} street reputation.`);
  if(g.districts.includes(d.name))throw new Error('Your gang already controls this district.');chargeFightAction(s);
  const rival=rivalFor(d.name);const difficulty=Math.max(1,d.risk||1);const rivalStrength=(rival.strength+difficulty*5+Math.max(0,s.player.progression.level-1)*2)*adaptiveChallengeMultiplier(s);
