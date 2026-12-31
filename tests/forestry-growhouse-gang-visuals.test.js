@@ -106,8 +106,8 @@ test('forestry rank and level advance with harvesting and unlock ranked timber s
 test('forestry and navigation use graphical SVG icons rather than text placeholders',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
- assert.match(html,/data-tab="forestry"><svg[\\s\\S]*?ui-icons\\.svg#tree-pine/);
- assert.match(html,/data-open-tab="forestry"><span class="scope-scene-icon"[^>]*><svg[\\s\\S]*?ui-icons\\.svg#tree-pine/);
+ assert.ok(html.includes('data-tab="forestry"><svg class="ui-icon nav-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons/ui-icons.svg#tree-pine">'));
+ assert.ok(html.includes('data-open-tab="forestry"><span class="scope-scene-icon" aria-hidden="true"><svg class="ui-icon scope-icon-svg" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons/ui-icons.svg#tree-pine">'));
  assert.match(html,/<span class="nav-toggle-label">Menu<\/span><span class="nav-toggle-icon"[^>]*><svg[^>]+ui-icons\.svg#menu/);
  assert.doesNotMatch(html,/>WOOD<|>CLOSE</);
  assert.match(app,/collapsed\?iconMarkup\('menu'/);
