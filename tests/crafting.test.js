@@ -27,6 +27,12 @@ test('only explicitly approved manufactured goods are craftable; purchase-only p
  }
  assert.equal(CRAFT_RECIPES.find(x=>x.output==='sports-wraps').station,'Training-equipment bench');
  assert.equal(CRAFT_RECIPES.find(x=>x.output==='repair-kit').station,'Repair workshop');
+ const basicPhone=ITEMS.find(item=>item.id==='phone-basic'),premiumPhone=ITEMS.find(item=>item.id==='premium-phone');
+ assert.equal(basicPhone.image,'/assets/catalog/phone-basic.webp');
+ assert.equal(premiumPhone.image,'/assets/catalog/premium-phone.webp');
+ assert.equal(existsSync(resolve(process.cwd(),'assets/catalog/phone-basic.webp')),true);
+ assert.equal(existsSync(resolve(process.cwd(),'assets/catalog/premium-phone.webp')),true);
+ assert.ok(CRAFT_RECIPES.every(recipe=>recipe.icon===null),'recipe cards must use artwork, not emoji');
 });
 
 test('recipes use valid marketplace materials, positive quantities and available item artwork',()=>{
