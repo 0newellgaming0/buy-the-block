@@ -74,15 +74,14 @@ export const SECTION_ARTWORK=Object.freeze({
  'horse':null
 });
 export const SECTION_ARTWORK_FALLBACKS=Object.freeze({
- dna:'🧬',target:'🎯','moon-star':'🌙','chart-line':'📈',
- 'chart-bar':'📊',flame:'🔥',neighborhoods:'🏘️',horse:'🐎'
+ dna:'compact',target:'compact','moon-star':'compact','chart-line':'compact',
+ 'chart-bar':'compact',flame:'compact',neighborhoods:'compact',horse:'compact'
 });
 const MARKET_POSITIONS=[0,33.333333,66.666667,100];
 export function sectionArtworkMarkup(iconId,compactMarkup=''){
  const entry=SECTION_ARTWORK[iconId];
  if(!entry||entry===null){
-  const emoji=SECTION_ARTWORK_FALLBACKS[iconId];
-  return '<span class="section-artwork-fallback" aria-hidden="true">'+(emoji||compactMarkup)+'</span>';
+  return '<span class="section-artwork-fallback" aria-hidden="true">'+compactMarkup+'</span>';
  }
  if(entry.source==='marketplace'){
   const x=MARKET_POSITIONS[entry.column],y=MARKET_POSITIONS[entry.row];
