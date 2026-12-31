@@ -1,5 +1,6 @@
 import { resolveProgressionAsset } from './progression-assets.js';
-export const ITEMS = [
+import {MANIFEST_ITEMS,MANIFEST_VEHICLES} from './manifest-expansions.js';
+const BASE_ITEMS = [
  {id:'phone-basic',image:'/assets/catalog/phone-basic.webp',name:'Basic smartphone',type:'equipment',slot:'device',price:850,level:1,description:'A dependable phone for messages, contacts and local listings.',bonus:{social:2}},
  {id:'work-gloves',name:'Work gloves',type:'equipment',slot:'hands',price:350,level:1,description:'Protective gloves for service work and repairs.',bonus:{technical:1},image:'/assets/catalog/work-gloves.webp'},
  {id:'toolkit',image:'/assets/catalog/toolkit.webp',name:'Starter tool kit',type:'equipment',slot:'tool',price:180,level:2,description:'A compact kit that helps with repair and service jobs.',bonus:{technical:2}},
@@ -60,33 +61,7 @@ export const ITEMS = [
  {id:'specialist-toolkit',image:'/assets/catalog/specialist-toolkit.webp',name:'Specialist tool kit',type:'equipment',slot:'tool',price:3400,level:10,description:'A professional kit that improves technical work.',bonus:{technical:7,mission:3}} 
 ];
 
- {id:'breakfast-sandwich',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-breakfast',name:"Breakfast sandwich",type:'consumable',category:"Food",price:9,level:1,description:"A hot breakfast sandwich prepared at the neighborhood kitchen.",effect:{"hunger":18}},
- {id:'barbecue-plate',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-bbq-plate',name:"Barbecue plate",type:'consumable',category:"Food",price:26,level:3,description:"A smoked barbecue plate with filling sides.",effect:{"hunger":42,"health":20}},
- {id:'baked-goods-box',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-baked-goods',name:"Baked goods box",type:'consumable',category:"Food",price:18,level:2,description:"A shareable box of fresh neighborhood baked goods.",effect:{"hunger":28}},
- {id:'fruit-cup',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-fruit-cup',name:"Fresh fruit cup",type:'consumable',category:"Food",price:7,level:1,description:"A prepared cup of seasonal fruit.",effect:{"hunger":14}},
- {id:'bandage-roll',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-bandage-roll',name:"Sterile bandage roll",type:'supply',category:"Medical",price:22,level:1,description:"A rolled sterile dressing assembled at the medical bench."},
- {id:'gauze-wrap',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-gauze-wrap',name:"Gauze dressing pack",type:'supply',category:"Medical",price:28,level:2,description:"A folded gauze dressing pack for basic wound care."},
- {id:'sports-wrap',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-sports-wrap',name:"Athletic support wrap",type:'supply',category:"Training",price:35,level:2,description:"A reusable support wrap for training and recovery."},
- {id:'bedroll',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-bedroll',name:"Compact bedroll",type:'equipment',slot:'camping',category:"Furniture & camp gear",price:140,level:2,description:"A compact roll-up sleeping mat for temporary rest."},
- {id:'folding-chair',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-folding-chair',name:"Folding chair",type:'equipment',slot:'furniture',category:"Furniture",price:95,level:1,description:"A sturdy folding chair for a home, workshop or event."},
- {id:'side-table',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-side-table',name:"Wooden side table",type:'equipment',slot:'furniture',category:"Furniture",price:180,level:2,description:"A compact wooden side table built at the carpentry bench."},
- {id:'bookshelf',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-bookshelf',name:"Workshop bookshelf",type:'equipment',slot:'furniture',category:"Furniture",price:360,level:4,description:"A practical shelving unit for books, supplies and storage."},
- {id:'workbench',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-workbench',name:"Workshop workbench",type:'equipment',slot:'furniture',category:"Furniture",price:520,level:5,description:"A durable work surface for repairs and fabrication."},
- {id:'storage-crate',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-storage-crate',name:"Reinforced storage crate",type:'supply',category:"Storage",price:115,level:2,description:"A reusable crate for organizing materials and supplies."},
- {id:'hammer',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-hammer',name:"Claw hammer",type:'equipment',slot:'tool',category:"Tools",price:48,level:1,description:"A general-purpose hammer for carpentry and repairs.",bonus:{"technical":1}},
- {id:'wrench',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-wrench',name:"Adjustable wrench",type:'equipment',slot:'tool',category:"Tools",price:65,level:1,description:"An adjustable wrench for common maintenance tasks.",bonus:{"technical":1}},
- {id:'screwdriver',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-screwdriver',name:"Screwdriver set",type:'equipment',slot:'tool',category:"Tools",price:58,level:1,description:"A compact set of drivers for assembly and repair.",bonus:{"technical":1}},
- {id:'hand-saw',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-hand-saw',name:"Hand saw",type:'equipment',slot:'tool',category:"Tools",price:82,level:2,description:"A hand saw for cutting boards and small lumber.",bonus:{"technical":2}},
- {id:'cordless-drill',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-cordless-drill',name:"Cordless drill",type:'equipment',slot:'tool',category:"Tools",price:210,level:3,description:"A cordless drill for workshop assembly and repair.",bonus:{"technical":3}},
- {id:'flashlight',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-flashlight',name:"Rechargeable flashlight",type:'supply',category:"Equipment",price:42,level:1,description:"A compact rechargeable work light."},
- {id:'tool-chest',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-tool-chest',name:"Portable tool chest",type:'equipment',slot:'backpack',category:"Tools & storage",price:280,level:3,description:"A lockable tool chest that adds 20 carrying capacity.",capacity:20,bonus:{"technical":2}},
- {id:'camp-kit',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-camp-kit',name:"Basic camping kit",type:'supply',category:"Outdoor supplies",price:190,level:3,description:"A basic shelter and camp setup for outdoor activities."},
- {id:'wood-planks',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-wood-planks',name:"Finished wood planks",type:'material',category:"Materials",price:16,level:1,description:"Cut and planed lumber for furniture and carpentry recipes."},
- {id:'steel-stock',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-steel-stock',name:"Steel stock bundle",type:'material',category:"Materials",price:24,level:2,description:"Workshop-grade steel stock for durable tools and fixtures."},
- {id:'cloth-roll',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-cloth-roll',name:"Upholstery cloth roll",type:'material',category:"Materials",price:19,level:1,description:"Heavy cloth for furniture, bedding and soft goods."},
- {id:'leather-hide',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-leather',name:"Tanned leather hide",type:'material',category:"Materials",price:25,level:2,description:"Tanned leather for durable grips, straps and equipment."},
- {id:'thread-spool',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-thread',name:"Heavy-duty thread spool",type:'material',category:"Materials",price:8,level:1,description:"Heavy thread for stitching fabric and support wraps."},
- {id:'vehicle-parts',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-vehicle-parts',name:"Vehicle repair components",type:'material',category:"Materials",price:45,level:3,description:"General service components for vehicle maintenance."},
+export const ITEMS = [...BASE_ITEMS,...MANIFEST_ITEMS];
 export const DISTRICTS = [
  {id:'the-bottom',name:'The Bottom',unlockLevel:1,unlockRep:0,travel:0,risk:1,description:'Your starting neighborhood: familiar faces, small gigs, corner stores and family connections.',tags:['home','services','community']},
  {id:'market-row',name:'Market Row',unlockLevel:1,unlockRep:5,travel:15,risk:1,description:'Busy storefronts, resale opportunities, food spots and customer traffic.',tags:['commerce','resale','food']},
@@ -114,7 +89,7 @@ export const UNDERGROUND_TIERS = [
  {id:'established',name:'Established',minLevel:6,minRep:38,heatCap:100,description:'High-value fictional jobs with stronger rewards and consequences.'},
  {id:'power-player',name:'Power Player',minLevel:10,minRep:65,heatCap:100,description:'Influence, organizations and district-level rivalries.'}
 ];
-export const VEHICLES = [
+const BASE_VEHICLES = [
  {id:'used-bicycle',image:resolveProgressionAsset('vehicle-initial-1.webp'),name:'Used bicycle',price:120,level:1,speed:1,attack:1,defense:1,capacity:10,description:'Cheap, reliable transport for nearby work.'},
  {id:'scooter',image:resolveProgressionAsset('vehicle-initial-2.webp'),name:'Used scooter',price:650,level:2,speed:2,attack:2,defense:2,capacity:20,description:'Quick city travel with modest upkeep.'},
  {id:'sedan',image:resolveProgressionAsset('vehicle-initial-3.webp'),name:'Used sedan',price:2400,level:3,speed:3,attack:4,defense:5,capacity:50,description:'A practical car for longer trips and business errands.'},
@@ -127,6 +102,7 @@ export const VEHICLES = [
  {id:'performance-sedan',image:'/assets/catalog/vehicle-sprite-atlas.svg#view-performance-sedan',name:'Performance sedan',price:18500,level:11,speed:7,attack:8,defense:7,capacity:35,description:'A refined sedan with strong acceleration and balanced handling.'},
  {id:'box-truck',image:'/assets/catalog/vehicle-sprite-atlas.svg#view-box-truck',name:'Box truck',price:24500,level:14,speed:2,attack:7,defense:12,capacity:220,description:'A high-capacity truck for commercial freight and large jobs.'},
 ];
+export const VEHICLES = [...BASE_VEHICLES,...MANIFEST_VEHICLES];
 export const BUSINESS_UPGRADES = [
  {id:'pop-up',name:'Weekend pop-up setup',price:4500,level:1,description:'A low-cost way to test products and reach new customers.',effect:{revenue:80}},
  {id:'delivery',name:'Local delivery service',price:9000,level:2,description:'Adds delivery income; a vehicle improves its results.',effect:{revenue:140}},
