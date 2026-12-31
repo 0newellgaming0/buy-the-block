@@ -557,7 +557,7 @@ function collapseActionHistories(){
  for(const id of ids){const content=$(id),card=content?.closest('.card');if(!content||!card||typeof card.querySelector!=='function'||typeof document.createElement!=='function'||typeof content.before!=='function'||card.querySelector(':scope > details.action-history'))continue;const heading=card.querySelector(':scope > h3');if(!heading)continue;const details=document.createElement('details');details.className='action-history';const summary=document.createElement('summary');summary.textContent=heading.textContent;details.append(summary);heading.remove();content.before(details);details.append(content);}
 }
 function render(){
- const s=engine.state;
+ const s=engine.state;updateGangMemberRecovery(s);
  document.body.classList.toggle('pref-color-safe',!!s.settings.colorSafeMode);
  document.body.classList.toggle('pref-large-text',!!s.settings.largeText);
  document.body.classList.toggle('pref-large-touch',!!s.settings.largeTouchTargets);
