@@ -56,6 +56,23 @@ export function regenerateResources(s, now=Date.now()) {
   if(Number(p.health)<10)p.hospitalized=true;
   if(p.hospitalized){const total=Math.max(0,Number(healthClock.remainderMs)||0)+healthElapsed;const gained=Math.floor(total/30000);healthClock.remainderMs=total%30000;p.health=Math.min(Number(p.maxHealth)||100,Math.max(0,Number(p.health)||0)+gained);if(p.health>=Number(p.maxHealth||100))healthClock.remainderMs=0;if(p.health>=10)p.hospitalized=false;}else healthClock.remainderMs=0;
   healthClock.updatedAt=now;
+  // Recruited gang members use the same persistent, elapsed-time recovery model.
+  // Legacy saves migrate from `health` to `currentHealth` without losing damage.
+  for(const gangMember of s.gangs?.roster||[]){
+    const maxHealth=Math.max(1,Number(gangMember.maxHealth)||Number(gangMember.health)||100);
+    const currentHealth=Math.max(0,Math.min(maxHealth,Number(gangMember.currentHealth??gangMember.health??maxHealth)));
+    const memberLast=Number(gangMember.healthUpdatedAt)||now;
+    const memberElapsed=Math.max(0,Math.min(30*24*60*60*1000,now-memberLast));
+    const total=Math.max(0,Number(gangMember.healthRemainderMs)||0)+memberElapsed;
+    const gained=currentHealth<maxHealth?Math.floor(total/30000):0;
+    const recovered=Math.min(maxHealth,currentHealth+gained);
+    gangMember.maxHealth=maxHealth;gangMember.currentHealth=recovered;gangMember.health=recovered;
+    gangMember.condition=Math.round(recovered/maxHealth*100);
+    gangMember.healthRemainderMs=recovered>=maxHealth?0:total%30000;
+    gangMember.healthUpdatedAt=now;
+    if(recovered<10){gangMember.hospitalized=true;gangMember.status='hospitalized';}
+    else if(gangMember.hospitalized||gangMember.status==='hospitalized'){gangMember.hospitalized=false;gangMember.status='available';gangMember.recoveredAt=now;}
+  }
   clock.updatedAt=now;
   if(p.training&&Number(p.training.expiresAt)<=now)p.training=null;
   return {energy:p.energy,stamina:p.stamina};
