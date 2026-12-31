@@ -82,8 +82,16 @@ function profileFor(item){
  if(item.type==='equipment'&&item.slot==='training')return CRAFTING_PROFILES.training;
  if(item.type==='equipment'&&['armor','head','arms','legs','hands','feet','medical'].includes(item.slot))return CRAFTING_PROFILES.protection;
  if(item.type==='equipment'&&item.slot==='tool')return CRAFTING_PROFILES.tools;
- if(item.type==='supply'&&/water|food|drink|snack/i.test(item.name||''))return CRAFTING_PROFILES.food;
- if(item.type==='supply')return CRAFTING_PROFILES.utility;
+ if(item.type==='supply'){
+  const name=String(item.name||'');
+  if(/water|drink|beverage/i.test(name))return CRAFTING_PROFILES.drink;
+  if(/food|snack|meal/i.test(name))return CRAFTING_PROFILES.food;
+  if(/first.?aid|medical|bandage|health/i.test(name))return CRAFTING_PROFILES.medical;
+  if(/charger|phone|electronic/i.test(name))return CRAFTING_PROFILES.electronics;
+  if(/training|wrap|conditioning/i.test(name))return CRAFTING_PROFILES.training;
+  if(/repair|tool|maintenance/i.test(name))return CRAFTING_PROFILES.tools;
+  return CRAFTING_PROFILES.utility;
+ }
  if(item.type==='collectible')return CRAFTING_PROFILES.collectibles;
  return CRAFTING_PROFILES.utility;
 }

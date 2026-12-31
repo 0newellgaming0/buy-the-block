@@ -18,6 +18,11 @@ test('every non-material item has one modular recipe and lab outputs stay in lab
  const labOutputs=new Set(LAB_RECIPES.map(recipe=>recipe.output));
  assert.ok(CRAFT_RECIPES.every(recipe=>!labOutputs.has(recipe.output)));
  assert.ok(Object.keys(CRAFTING_PROFILES).length>=8,'recipe profiles remain modular and expandable');
+ assert.equal(CRAFT_RECIPES.find(x=>x.output==='clean-water-case').station,'Beverage bench');
+ assert.equal(CRAFT_RECIPES.find(x=>x.output==='first-aid-refill').station,'Medical bench');
+ assert.equal(CRAFT_RECIPES.find(x=>x.output==='phone-charger').station,'Electronics bench');
+ assert.equal(CRAFT_RECIPES.find(x=>x.output==='sports-wraps').station,'Training-equipment bench');
+ assert.equal(CRAFT_RECIPES.find(x=>x.output==='repair-kit').station,'Repair workshop');
 });
 
 test('recipes use valid marketplace materials, positive quantities and available item artwork',()=>{
