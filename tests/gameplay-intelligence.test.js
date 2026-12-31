@@ -42,6 +42,7 @@ test('business economy simulations are deterministic and do not mutate catalog d
 import { recommendMissionOffer } from '../src/systems/missions.js';
 import { recommendCommunityWorldEvent } from '../src/systems/community.js';
 import { previewBusinessEconomy } from '../src/systems/businesses.js';
+import { recordNpcInteraction } from '../src/systems/relationships.js';
 test('existing mission system can recommend an eligible generated offer', () => {
   const state={player:{progression:{level:3,streetRep:8}},missions:{offers:[{id:'existing-offer',minLevel:2,minReputation:5,difficulty:4}],completed:[],active:null}};
   assert.equal(recommendMissionOffer(state).offer.id,'existing-offer');
@@ -56,4 +57,12 @@ test('business system exposes a read-only economy projection', () => {
   const projection=previewBusinessEconomy({days:2,seed:99,startingCash:600});
   assert.equal(projection.businesses.length,9);
   assert.equal(projection.days,2);
+});
+
+test('NPC memory integrates with existing relationship records and remains bounded', () => {
+  const state={relationships:{businessOwners:{},people:{'npc-1':{points:18,history:[]}}}};
+  for(let i=0;i<20;i++) recordNpcInteraction(state,'npc-1',{type:'conversation',outcome:'observed',at:i});
+  assert.equal(state.relationships.people['npc-1'].points,18);
+  assert.equal(state.relationships.people['npc-1'].aiMemory.tactics.length,12);
+  assert.equal(state.relationships.people['npc-1'].aiMemory.tactics[0].at,8);
 });

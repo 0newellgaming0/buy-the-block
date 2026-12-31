@@ -1,4 +1,5 @@
 import { GANG_RELATIONSHIP_RULES, BUSINESS_OWNER_RELATIONSHIP_RULES } from '../content/catalogs/gang-progression.js';
+import { rememberNpcInteraction } from './gameplay-intelligence.js';
 
 export function ensureRelationships(s) {
   s.relationships ||= { businessOwners: {}, people: {} };
@@ -70,3 +71,12 @@ export function attachGangMemberToCrew(s, gangId, memberId) {
 }
 
 export function syncGangJobEligibility(s) { for (const faction of Object.values(s.gangs?.campaign?.factions || {})) { faction.relationship ||= {points:0,gangMissions:0,rivalFights:0,history:[]}; faction.relationship.hasJob=!!s.job?.employed; faction.relationship.rank=gangRankFor(faction).id; faction.leaderRelationship={...(faction.leaderRelationship||{}),points:faction.relationship.points||0,rank:faction.relationship.rank}; } }
+
+/** Persist a small, bounded NPC interaction summary on the existing relationship record. */
+export function recordNpcInteraction(s, personId, interaction) {
+  if (!personId) return null;
+  const root = ensureRelationships(s);
+  const person = root.people[personId] ||= { points: 0, history: [] };
+  person.aiMemory = rememberNpcInteraction(person.aiMemory, interaction, 12);
+  return person.aiMemory;
+}
