@@ -14,7 +14,7 @@ The section registry is `src/ui/section-artwork.js`. It uses:
 - `assets/catalog/item-crafting-sprite-atlas.svg` — 256×256 vector item artwork, addressed through its named SVG view fragments.
 - `assets/catalog/vehicle-sprite-atlas.svg` — 256×256 vector vehicle artwork, addressed through its named SVG view fragments.
 
-Every icon used by `PAGE_SECTION_ICON_MAP` must resolve to one of these large-artwork sources or an explicit approved fallback. Exactly eight section images currently have no suitable source asset and use emoji fallbacks: DNA (🧬), target (🎯), night/underground (🌙), line chart (📈), bar chart (📊), fire (🔥), neighborhood (🏘️), and horse (🐎). These are declared in `SECTION_ARTWORK_FALLBACKS` and regression-tested; the fallback set must not grow silently.
+Every icon used by `PAGE_SECTION_ICON_MAP` must resolve to one of these large-artwork sources or an explicit approved fallback. Exactly eight section icons currently have no suitable large source asset: `dna`, `target`, `moon-star`, `chart-line`, `chart-bar`, `flame`, `neighborhoods`, and `horse`. These retain their compact glyphs in the artwork tile; they are not enlarged from the 16px system sheet and do not introduce extra emoji artwork. The fallback set is regression-tested and must not grow silently.
 
 The 63px `assets/system/system-icons.webp` remains reserved for compact interface glyphs. It is not stretched into large section artwork. The original marketplace sheet and item images remain separate from this presentation layer.
 
