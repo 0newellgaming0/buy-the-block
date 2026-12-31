@@ -38,10 +38,10 @@ One log is processed into both planks and boards. Output scales with Forestry ra
 
 The previous three manual milling choices have been removed. Players can use either of these persistent production paths:
 
-- **Commercial Lumber Mill:** purchase for $12,000 after reaching player level 8 and Forestry rank 2. It processes one stored log every 10 minutes.
+- **Commercial Lumber Mill:** purchase for $12,000 after reaching player level 8 and Forestry rank 2. It starts at Tier 1 and processes one stored log every 10 minutes. Four paid upgrades improve speed and add one extra plank and board per tier.
 - **Home Wood Planer:** install the $4,800 Home wood planer improvement at a residence you own. It processes one stored log every 30 minutes while that residence is the player's current home.
 
-The commercial mill takes priority if both facilities are available. Processing consumes stored logs automatically and adds the rank-scaled planks and boards to inventory. Progress is retained between visits and accounts for elapsed time, capped to a 24-hour catch-up window per processing update. If inventory has no room for a new output type, the mill pauses with its progress retained until capacity is available. Processing awards 3 player XP per log.
+The commercial mill takes priority if both facilities are available. It has five tiers. Tier 1 costs $12,000 and processes one log every 10 minutes; tiers 2–5 cost $24,000, $48,000, $96,000 and $192,000, respectively, and process one log every 9, 8, 7 and 6 minutes. Tier upgrades require player levels 15, 22, 30 and 40 and Forestry ranks 4, 6, 8 and 10. Each tier above Tier 1 adds one additional plank and one additional board per log. Processing consumes stored logs automatically and adds the rank-scaled planks and boards to inventory. Progress is retained between visits and accounts for elapsed time, capped to a 24-hour catch-up window per processing update. If inventory has no room for a new output type, the mill pauses with its progress retained until capacity is available. Processing awards 3 player XP per log.
 
 The mill only processes logs that are in inventory. It does not create logs or purchase them automatically.
 
