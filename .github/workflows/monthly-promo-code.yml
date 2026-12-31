@@ -1,0 +1,41 @@
+name: Monthly promotional code
+on:
+  schedule:
+    - cron: '0 9 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: monthly-promo-code
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: \${{ secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate one code for the current UTC month
+        run: node scripts/generate-monthly-promo.mjs
+      - name: Open or update monthly promotion pull request
+        env:
+          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+        run: |
+          MONTH="$(date -u +%Y-%m)"
+          BRANCH="automation/monthly-promo-$MONTH"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add src/content/catalogs/monthly-promotions.js
+          if git diff --cached --quiet; then
+            echo "No new monthly promotion was generated."
+            exit 0
+          fi
+          git commit -m "Add $MONTH monthly promotional code"
+          git push --force-with-lease origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" --title "Monthly promotional code · $MONTH" --body "Automated monthly Bus Token promotional code. Review the code and reward before merging so the promotion becomes available to offline players." || gh pr edit "$BRANCH" --body "Automated monthly Bus Token promotional code. Review the code and reward before merging so the promotion becomes available to offline players."
