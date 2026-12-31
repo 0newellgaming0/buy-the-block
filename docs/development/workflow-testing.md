@@ -32,7 +32,9 @@ The browser smoke test starts a temporary local HTTP server and checks the real 
 ## Release safeguards
 
 - No deployment from pull requests or feature branches.
-- A successful Gameplay CI run on `main` automatically starts the release workflow; failed or non-main runs cannot deploy.\n- The release checks out the exact SHA tested by Gameplay CI and re-runs content, gameplay, deterministic simulation, Chromium and Pages-build checks.\n- The complete workspace artifact includes editable source and development documents, a standalone HTML entry point with local dependencies, and the exact `github-pages/` payload. It is retained for 30 days.
+- A successful Gameplay CI run on `main` automatically starts the release workflow; failed or non-main runs cannot deploy.
+- The release checks out the exact SHA tested by Gameplay CI and re-runs content, gameplay, deterministic simulation, Chromium and Pages-build checks.
+- The complete workspace artifact includes editable source and development documents, a standalone HTML entry point with local dependencies, and the exact `github-pages/` payload. It is retained for 30 days.
 - Simulation reports and complete workspace artifacts are retained for review.
 - Simulation does not touch browser saves or player data.
 - Workflow concurrency prevents overlapping deploy jobs.
