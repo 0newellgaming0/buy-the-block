@@ -35,6 +35,24 @@ try {
   if (await page.locator('footer #reset-game').count() !== 0) throw new Error('Save reset must not appear in the global footer.');
   if (await page.locator('#specialty-store-listings').count() !== 1) throw new Error('Bus Token specialty store is missing from the marketplace.');
   if (await page.locator('#gang-vehicle-management').count() !== 0) throw new Error('Gang vehicle assignment must not appear on the fighting characters page.');
+  const artwork = await page.evaluate(async () => {
+    const paths = [
+      '/assets/catalog/phone-basic.webp',
+      '/assets/catalog/premium-phone.webp',
+      '/assets/catalog/item-crafting-sprite-atlas.svg#view-bandage-roll',
+      '/assets/catalog/item-crafting-sprite-atlas.svg#view-folding-chair',
+      '/assets/catalog/item-crafting-sprite-atlas.svg#view-hammer',
+      '/assets/catalog/item-crafting-sprite-atlas.svg#view-barbecue-plate',
+      '/assets/catalog/vehicle-sprite-atlas.svg#view-pickup'
+    ];
+    return Promise.all(paths.map(src => new Promise(resolve => {
+      const image = new Image();
+      image.onload = () => resolve({src, ok: image.naturalWidth > 0 && image.naturalHeight > 0});
+      image.onerror = () => resolve({src, ok: false});
+      image.src = src;
+    })));
+  });
+  if (artwork.some(item => !item.ok)) throw new Error('One or more cellphone or manifest sprite images failed to load: ' + JSON.stringify(artwork));
   if (errors.length) throw new Error('Browser console errors: ' + errors.join(' | '));
   console.log(JSON.stringify({ ok: true, status: response.status(), title, bodyCharacters: bodyText.length, consoleErrors: errors.length }, null, 2));
 } finally {
