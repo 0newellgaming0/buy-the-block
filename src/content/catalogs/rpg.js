@@ -180,7 +180,7 @@ const progressiveEquipment=(kind)=>PROGRESSION_UNLOCK_LEVELS.map((level,index)=>
  const def=protection?Math.round(4+scale*3.1):weapon?Math.max(1,Math.round(scale*.18)):Math.round(2+scale*1.45);
  const id=`${kind}-progression-${level}`;
  const art=PROGRESSION_ART[kind][index%PROGRESSION_ART[kind].length];
- return {id,name:progressionName(kind,level,index),image:resolveProgressionAsset(`${kind}-${level}.webp`),icon:art.icon,type:'equipment',slot:weapon?'weapon':protection?art.slot:'vehicle',category:art.category,price:Math.round((kind==='vehicle'?180:kind==='protection'?95:120)*Math.pow(level,1.42)),level,description:`${art.description} Progression level ${level}; item bonuses scale with its unlock tier.`,buff:`ATK +${atk} · DEF +${def}`,attack:atk,defense:def,bonus:{attack:atk,defense:def,combat:weapon?Math.round(atk*.35):0},speed:kind==='vehicle'?Math.round(2+scale*.8):0,capacity:kind==='vehicle'?Math.max(10,Math.round(2+scale*.45)):0};
+ return {id,name:progressionName(kind,level,index),image:resolveProgressionAsset(`${kind}-${level}.webp`),type:'equipment',slot:weapon?'weapon':protection?art.slot:'vehicle',category:art.category,price:Math.round((kind==='vehicle'?180:kind==='protection'?95:120)*Math.pow(level,1.42)),level,description:`${art.description} Progression level ${level}; item bonuses scale with its unlock tier.`,buff:`ATK +${atk} · DEF +${def}`,attack:atk,defense:def,bonus:{attack:atk,defense:def,combat:weapon?Math.round(atk*.35):0},speed:kind==='vehicle'?Math.round(2+scale*.8):0,capacity:kind==='vehicle'?Math.max(10,Math.round(2+scale*.45)):0};
 });
 WEAPONS.push(...progressiveEquipment('weapon'),...progressiveEquipment('protection'));
 VEHICLES.push(...progressiveEquipment('vehicle'));
