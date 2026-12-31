@@ -113,32 +113,6 @@ export const ORGANIZATIONS = [
  {id:'merchant-circle',name:'Independent Merchant Circle',kind:'Business organization',unlockLevel:3,unlockRep:20,fee:100,description:'Local owners share supplier leads, promotions and district opportunities.',perk:'business'}
 ];
 
-export const VEHICLES = [
- {id:'used-bicycle',image:resolveProgressionAsset('vehicle-initial-1.webp'),name:'Used bicycle',price:120,level:1,speed:1,attack:1,defense:1,capacity:10,description:'Cheap, reliable transport for nearby work.'},
- {id:'scooter',image:resolveProgressionAsset('vehicle-initial-2.webp'),name:'Used scooter',price:650,level:2,speed:2,attack:2,defense:2,capacity:20,description:'Quick city travel with modest upkeep.'},
- {id:'sedan',image:resolveProgressionAsset('vehicle-initial-3.webp'),name:'Used sedan',price:2400,level:3,speed:3,attack:4,defense:5,capacity:50,description:'A practical car for longer trips and business errands.'},
- {id:'cargo-van',image:resolveProgressionAsset('vehicle-initial-4.webp'),name:'Cargo van',price:6200,level:5,speed:2,attack:5,defense:9,capacity:100,description:'Built for deliveries, supply runs and business expansion.'},
- {id:'sport-coupe',image:resolveProgressionAsset('vehicle-initial-5.webp'),name:'Sport coupe',price:9800,level:7,speed:4,attack:7,defense:6,capacity:20,description:'Fast travel and a status boost, with higher running costs.'}
-];
-export const BUSINESS_UPGRADES = [
- {id:'pop-up',name:'Weekend pop-up setup',price:4500,level:1,description:'A low-cost way to test products and reach new customers.',effect:{revenue:80}},
- {id:'delivery',name:'Local delivery service',price:9000,level:2,description:'Adds delivery income; a vehicle improves its results.',effect:{revenue:140}},
- {id:'second-location',name:'Second location',price:32000,level:5,description:'A larger operation with more customers and more upkeep.',effect:{revenue:280}},
- {id:'staff-team',name:'Small staff team',price:18000,level:4,description:'Lets the business serve more customers while you pursue other work.',effect:{revenue:180}}
-];
-export const STORY_CHAPTERS = [
- {id:'first-favor',title:'A Favor Comes Back Around',minLevel:1,minRep:0,description:'A familiar face offers a small job that could become a real connection.',rival:'None yet',reward:80,xp:25},
- {id:'market-pressure',title:'Market Row Moves',minLevel:2,minRep:10,description:'A new operator is undercutting local sellers. Decide whether to compete, cooperate or walk away.',rival:'Rico Vale',reward:180,xp:55},
- {id:'the-cut',title:'Lines in The Cut',minLevel:4,minRep:25,description:'Two neighborhood groups are competing for the same opportunities. Your contacts pull you into the middle.',rival:'The Vale Circle',reward:350,xp:90},
- {id:'riverfront-deal',title:'A Seat at the Table',minLevel:7,minRep:45,description:'A waterfront business coalition is looking for a local partner. Old rivals want the same deal.',rival:'The Vale Circle',reward:750,xp:160}
-];
-
-export const ORGANIZATIONS = [
- {id:'block-association',name:'Bottom Block Association',kind:'Resident organization',unlockLevel:1,unlockRep:8,fee:20,description:'Residents coordinating events, safety, cleanups and local business support.',perk:'community'},
- {id:'mutual-aid',name:'Good Neighbor Mutual Aid',kind:'Mutual-aid network',unlockLevel:1,unlockRep:5,fee:10,description:'A practical support network that connects people with resources and referrals.',perk:'referrals'},
- {id:'merchant-circle',name:'Independent Merchant Circle',kind:'Business organization',unlockLevel:3,unlockRep:20,fee:100,description:'Local owners share supplier leads, promotions and district opportunities.',perk:'business'}
-];
-
 export const WEAPONS = [
  {id:'protective-vest',image:'/assets/catalog/protective-vest.webp',name:'Protective helmet',type:'equipment',slot:'head',category:'Head protection',price:420,level:3,description:'A protective helmet for the head equipment slot.',buff:'Defense +5',bonus:{defense:5,attack:1}},
  {id:'street-baton',image:'/assets/catalog/street-baton.webp',name:'Compact pistol',type:'equipment',slot:'weapon',price:650,level:3,description:'A compact semi-automatic pistol.',category:'Firearm',buff:'Combat rating +9',bonus:{combat:9,attack:6,defense:2}},

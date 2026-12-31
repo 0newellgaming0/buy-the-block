@@ -31,7 +31,7 @@ test('recipes use valid marketplace materials, positive quantities and available
   }
   const output=catalog.find(item=>item.id===recipe.output);
   assert.ok(output?.image, `${recipe.output} has no item image`);
-  assert.equal(existsSync(resolve(process.cwd(),output.image.replace(/^\\//,''))),true,`missing artwork for ${recipe.output}`);
+  assert.equal(existsSync(resolve(process.cwd(),output.image.startsWith('/')?output.image.slice(1):output.image)),true,`missing artwork for ${recipe.output}`);
  }
 });
 
