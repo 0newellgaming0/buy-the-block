@@ -33,6 +33,7 @@ test('only explicitly approved manufactured goods are craftable; purchase-only p
  assert.equal(existsSync(resolve(process.cwd(),'assets/catalog/phone-basic.webp')),true);
  assert.equal(existsSync(resolve(process.cwd(),'assets/catalog/premium-phone.webp')),true);
  assert.ok(CRAFT_RECIPES.every(recipe=>recipe.icon===null),'recipe cards must use artwork, not emoji');
+ assert.ok(catalog.every(item=>!Object.hasOwn(item,'icon')),'marketplace item and weapon catalogs must not supply emoji artwork');
 });
 
 test('recipes use valid marketplace materials, positive quantities and available item artwork',()=>{
