@@ -10,7 +10,15 @@ export function xpThresholdForLevel(level){
  const last=PROGRESSION.levelXp.at(-1),step=last-PROGRESSION.levelXp.at(-2),beyond=n-(PROGRESSION.levelXp.length-1);
  return last+beyond*step+75*beyond*(beyond+1)/2;
 }
-export function levelForXp(totalXp){const parsed=Number(totalXp);const xp=Number.isFinite(parsed)?Math.max(0,parsed):0;let level=1;while(xp>=xpThresholdForLevel(level))level++;return level}
+export function levelForXp(totalXp){
+ const parsed=Number(totalXp),xp=Number.isFinite(parsed)?Math.max(0,parsed):0;
+ // Thresholds are strictly increasing; exponential bracketing plus binary search
+ // keeps imports and very high-XP saves bounded instead of walking every level.
+ let low=0,high=1;
+ while(xp>=xpThresholdForLevel(high)){low=high;high*=2;}
+ while(low+1<high){const mid=Math.floor((low+high)/2);if(xp>=xpThresholdForLevel(mid))low=mid;else high=mid;}
+ return low+1;
+}
 
 // Repairs a level that was rolled back by the former UI action wrapper. It derives
 // level from already-earned XP and deliberately does not grant historical points

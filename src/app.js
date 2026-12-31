@@ -533,7 +533,12 @@ function collapseActionHistories(){
  for(const id of ids){const content=$(id),card=content?.closest('.card');if(!content||!card||typeof card.querySelector!=='function'||typeof document.createElement!=='function'||typeof content.before!=='function'||card.querySelector(':scope > details.action-history'))continue;const heading=card.querySelector(':scope > h3');if(!heading)continue;const details=document.createElement('details');details.className='action-history';const summary=document.createElement('summary');summary.textContent=heading.textContent;details.append(summary);heading.remove();content.before(details);details.append(content);}
 }
 function render(){
- const s=engine.state;const displayLevel=s.settings.cheatMode&&s.settings.cheats?.unlockAll?999999:s.player.progression.level;
+ const s=engine.state;
+ document.body.classList.toggle('pref-color-safe',!!s.settings.colorSafeMode);
+ document.body.classList.toggle('pref-large-text',!!s.settings.largeText);
+ document.body.classList.toggle('pref-large-touch',!!s.settings.largeTouchTargets);
+ document.body.classList.toggle('pref-performance',!!s.settings.lowPerformanceMode);
+ document.body.classList.toggle('pref-reduced-motion',!!s.settings.reducedMotion);const displayLevel=s.settings.cheatMode&&s.settings.cheats?.unlockAll?999999:s.player.progression.level;
  const businessAccrual=accrueBusinessIncome(s);const residentialAccrual=accrueResidentialRent(s);const marketShift=shiftMarket(s);if(businessAccrual>0||residentialAccrual>0||marketShift.startsWith('The street market shifted'))engine.persist();
  renderCharacterCreation();
  $('home-price') && ($('home-price').textContent=money(PROPERTY_BALANCE.home.price));$('store-price').textContent=money(PROPERTY_BALANCE.store.price);$('community-investment-cost').textContent=money(COMMUNITY_BALANCE.investmentCost);$('level').textContent=s.player.progression.level;const heat=Math.round(Number(s.player.progression.heat)||0),heatVisible=heat>70;$('heat').textContent=heatVisible?String(heat):'—';$('heat').closest('div')?.classList.toggle('hidden',!heatVisible);$('cash').textContent=money(s.player.cash);

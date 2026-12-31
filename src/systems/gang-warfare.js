@@ -4,6 +4,8 @@ import {LOCATIONS as WORLD_LOCATIONS} from '../content/catalogs/locations.js';
 import {earn,spend} from './economy.js';
 import {equipmentBonuses,addInventoryCopy,removeInventoryCopy} from './inventory.js';
 import {ITEMS as CATALOG_ITEMS, WEAPONS as CATALOG_WEAPONS} from '../content/catalogs/rpg.js';
+import {chooseNpcResponse,recordPlayerTactic} from './npc-director.js';
+import {adaptiveChallengeMultiplier} from './difficulty.js';
 const CATALOG_GEAR=[...CATALOG_ITEMS,...CATALOG_WEAPONS];
 import {characterMultiplier,characterReduction} from './character-bonuses.js';
 import {GANG_RELATIONSHIP_RULES} from '../content/catalogs/gang-progression.js';
@@ -58,8 +60,8 @@ export function startGangBattle(s,districtId){
  if(g.roster.length<2)throw new Error('Recruit at least two fighters before starting a district battle.');
  const d=district(districtId);if(!d)throw new Error('District not found.');if(s.player.progression.level<d.unlockLevel||s.player.progression.streetRep<d.unlockRep)throw new Error(`This district requires Level ${d.unlockLevel} and ${d.unlockRep} street reputation.`);
  if(g.districts.includes(d.name))throw new Error('Your gang already controls this district.');chargeFightAction(s);
- const rival=rivalFor(d.name);const difficulty=Math.max(1,d.risk||1);const rivalStrength=rival.strength+difficulty*5+Math.max(0,s.player.progression.level-1)*2;
- g.battle={district:d.name,rivalId:rival.id,rivalName:rival.name,leader:rival.leader,round:0,score:0,enemyMorale:100,enemyStrength:rivalStrength,playerHealth:100,startedAt:Date.now(),log:[`Your crew challenged ${rival.name} for control of ${d.name}.`]};
+ const rival=rivalFor(d.name);const difficulty=Math.max(1,d.risk||1);const rivalStrength=(rival.strength+difficulty*5+Math.max(0,s.player.progression.level-1)*2)*adaptiveChallengeMultiplier(s);
+ g.battle={district:d.name,rivalId:rival.id,rivalName:rival.name,leader:rival.leader,round:0,score:0,enemyMorale:100,enemyStrength:rivalStrength,playerHealth:100,startedAt:Date.now(),playerTactics:[],npcResponses:[],log:[`Your crew challenged ${rival.name} for control of ${d.name}.`]};
  return `The fight for ${d.name} has started. Choose a tactic for each round.`;
 }
 export function fightGangRound(s,tactic='balanced'){
@@ -71,11 +73,11 @@ export function fightGangRound(s,tactic='balanced'){
  const lookout=units.some(u=>u.id==='lookout');const tacticBonus={attack:1.22,defend:1.03,flank:lookout?1.3:1.16,rally:1.08}[tactic];
  const classTactic=s.player.characterClass==='runner'&&tactic==='flank'?1.12:s.player.characterClass==='fighter'&&tactic==='attack'?1.1:s.player.characterClass==='hustler'&&tactic==='rally'?1.15:1;
  const roll=.88+Math.random()*.28;const power=base*tacticBonus*classTactic*roll*characterMultiplier(s,'gangAttack');
- const enemy=b.enemyStrength*(.84+Math.random()*.32);const margin=power-enemy;
+ const ai=chooseNpcResponse(b.playerTactics,tactic);b.playerTactics=recordPlayerTactic(b.playerTactics,tactic);b.npcResponses=[...(b.npcResponses||[]),ai.counter].slice(-6);const enemy=b.enemyStrength*(.84+Math.random()*.32)*(1+ai.adaptation);const margin=power-enemy;
  const dealt=Math.max(8,Math.round((margin+18)*.72));const incoming=Math.max(3,Math.round((enemy-power*.42)*(tactic==='defend'?.38:tactic==='rally'?.72:.9)-cls.defense*.7-gear.defense-memberGear.defense-(tactic==='flank'?cls.speed*.35:0)));const reducedIncoming=Math.max(1,Math.round(incoming*(1-characterReduction(s,'gangDefense'))));
  b.round++;b.score=Math.min(100,b.score+Math.max(10,Math.round(power/(b.enemyStrength+1)*34)));b.enemyMorale=Math.max(0,b.enemyMorale-dealt);b.playerHealth=Math.max(0,b.playerHealth-reducedIncoming);
  const tacticLabel={attack:'pushed hard',defend:'held formation',flank:'sent the fast crew around the side',rally:'rallied the crew'}[tactic];
- b.log.unshift(`Round ${b.round}: Your crew ${tacticLabel}. Rival morale −${dealt}; crew condition −${reducedIncoming}.`);
+ b.log.unshift(`Round ${b.round}: Your crew ${tacticLabel}. ${b.rivalName} read your pattern and ${ai.counter==='defend'?'tightened its defense':ai.counter==='flank'?'shifted to cover the sides':ai.counter==='attack'?'pressed the opening':'held position'}. Rival morale −${dealt}; crew condition −${reducedIncoming}.`);
  const won=b.score>=100||b.enemyMorale<=0;const lost=b.playerHealth<=0||b.round>=5&&!won;recordFighterCombat(s,units,{type:'district battle',opponent:b.rivalName,tactic,round:b.round,damageDealt:dealt,damageTaken:reducedIncoming,result:won?'win':lost?'loss':'engaged'});
  if(won){g.districts.push(b.district);g.respect+=20+(district(b.district)?.risk||1)*5;const loot= rollFightLoot(Math.random),cash=earn(s,loot,`District battle loot: ${b.district}`);recordMilestoneProgress(s,'fightsWon',1);addReputation(s,5);awardXp(s,45);awardCrewXp(s,45);g.history.unshift({district:b.district,result:'won',at:Date.now(),rival:b.rivalName});b.log.unshift(`VICTORY: ${g.name} took control of ${b.district}. District income and reputation opportunities are now unlocked. You earned ${cash}.`);g.battle=null;return `Victory! ${g.name} now controls ${b.district}. You recovered ${cash.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0})} in loot.`}
  if(lost){b.log.unshift(`DEFEAT: ${b.rivalName} held ${b.district}. Your crew must regroup before another push.`);g.history.unshift({district:b.district,result:'lost',at:Date.now(),rival:b.rivalName});g.battle=null;return `Defeat. ${b.rivalName} held ${b.district}. Recruit and train before trying again.`}
