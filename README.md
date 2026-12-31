@@ -1,4 +1,4 @@
-# BUY THE BLOCK 1.2.40
+# BUY THE BLOCK 1.2.41
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
@@ -227,9 +227,11 @@ Inventory manages the items you collect and acquire.
 
 The item market provides a dedicated destination for purchasing and trading available items.
 
+Inventory capacity counts unique item types, not individual units. Quantities stack within each item type, so a capacity of 12 holds 12 distinct item types regardless of stack sizes.
+
 Inventory gameplay includes:
 
-- Item ownership.
+- Item ownership and stackable quantities.
 - Equipment management.
 - Item acquisition.
 - Market purchases.
@@ -588,8 +590,8 @@ GitHub Pages does not allow selecting an arbitrary `github-pages/` folder direct
 Additional technical documentation is included in the source tree:
 
 - `docs/IOS_SAFARI_LAUNCH_AND_VALIDATION.md`
-- `docs/EDUCATION_DEGREES_AND_CURRICULUM_1.2.40.md`
-- `docs/WORLD_PROGRESSION_GANG_COMBAT_CITY_LOOT_1.2.40.md`
+- `docs/EDUCATION_DEGREES_AND_CURRICULUM_1.2.41.md`
+- `docs/WORLD_PROGRESSION_GANG_COMBAT_CITY_LOOT_1.2.41.md`
 - `docs/GITHUB_PAGES_DEPLOYMENT_README.md`
 - `docs/library/vehicles/ADDING_3D_VEHICLE_MODELS.md`
 - `scripts/blender/README.md`
