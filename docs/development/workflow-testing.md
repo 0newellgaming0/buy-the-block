@@ -36,3 +36,7 @@ The browser smoke test starts a temporary local HTTP server and checks the real 
 - Test artifacts are retained for review.
 - Simulation does not touch browser saves or player data.
 - Workflow concurrency prevents overlapping deploy jobs.
+
+## Interface icon integrity
+
+Navigation and subsystem cards use pictograms in icon-only slots; visible labels remain separate text content. Do not place words such as `MENU`, `CLOSE`, `TASKS`, `WOOD`, `STORE`, or `HOME` in icon containers. Icon-only controls must keep an accessible `aria-label` that describes the action. The forestry destination uses the tree pictogram in the primary navigation, city directory card, and dedicated forestry workspace. Regression coverage lives in `tests/forestry-growhouse-gang-visuals.test.js`.
