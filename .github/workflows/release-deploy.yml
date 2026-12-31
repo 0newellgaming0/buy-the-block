@@ -35,14 +35,16 @@ jobs:
       - run: npm run test:browser
       - run: npm run build:pages
       - run: npm run build:workspace
+        env:
+          BTB_WORKSPACE_OUTPUT: artifacts/workspace
       - name: Verify packaged standalone entry point in Chromium
         run: npm run test:browser
         env:
-          BTB_BROWSER_ROOT: artifacts/BUY_THE_BLOCK_1.2.41_DEVELOPMENT_WORKSPACE/standalone
+          BTB_BROWSER_ROOT: artifacts/workspace/standalone
       - name: Archive complete development workspace
         run: |
           VERSION=$(node -p "JSON.parse(require('node:fs').readFileSync('package.json','utf8')).version")
-          zip -qr "artifacts/BUY_THE_BLOCK_${VERSION}_DEVELOPMENT_WORKSPACE.zip" "artifacts/BUY_THE_BLOCK_${VERSION}_DEVELOPMENT_WORKSPACE"
+          zip -qr "artifacts/BUY_THE_BLOCK_${VERSION}_DEVELOPMENT_WORKSPACE.zip" "artifacts/workspace"
       - uses: actions/upload-artifact@v4
         with:
           name: buy-the-block-development-workspace
