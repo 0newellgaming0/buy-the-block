@@ -23,6 +23,9 @@ const RANKS = [
   {name:'New Arrival',points:0},{name:'Starter',points:1},{name:'Hustler',points:3},
   {name:'Operator',points:7},{name:'Mogul',points:12},{name:'Block Legend',points:20}
 ];
+const CATEGORIES={cashEarned:'Wealth',missionsCompleted:'Missions',gangstersHired:'Crew',fightsWon:'Combat',homesOwned:'Property',businessesOwned:'Business',rentCollected:'Property'};
+function milestoneDefinitions(metrics={}){const all=DEFINITIONS.map(d=>({...d,category:CATEGORIES[d.metric]||'Career'}));for(const metric of Object.keys(CATEGORIES)){const rows=DEFINITIONS.filter(d=>d.metric===metric).sort((a,b)=>a.target-b.target);if(!rows.length)continue;let target=rows.at(-1).target,tier=1,value=Math.max(0,Number(metrics[metric])||0);while(target<=value){target=Math.max(target+1,Math.ceil(target*1.5));all.push({id:`career-${metric}-${tier}`,metric,target,label:`${CATEGORIES[metric]} Milestone ${tier}`,detail:`Reach ${target.toLocaleString('en-US')} ${metric.replace(/([A-Z])/g,' $1').toLowerCase()}.`,points:Math.min(8,Math.max(1,Math.floor(tier/2)+1)),rank:'Career',category:CATEGORIES[metric]});tier++;}const nextTarget=Math.max(target+1,Math.ceil(target*1.5));all.push({id:`career-${metric}-${tier}`,metric,target:nextTarget,label:`${CATEGORIES[metric]} Milestone ${tier}`,detail:`Reach ${nextTarget.toLocaleString('en-US')} ${metric.replace(/([A-Z])/g,' $1').toLowerCase()}.`,points:Math.min(8,Math.max(1,Math.floor(tier/2)+1)),rank:'Career',category:CATEGORIES[metric]});}return all.sort((a,b)=>a.category.localeCompare(b.category)||a.target-b.target);}
+function careerRank(points){const base=[...RANKS].reverse().find(x=>points>=x.points)||RANKS[0];if(points<20)return {...base,next:RANKS.find(x=>x.points>points)||null};const tier=Math.floor((points-20)/10),roman=['','II','III','IV','V','VI','VII','VIII','IX','X'];const label=t=>t===0?'Block Legend':`Block Legend ${roman[t]||`+${t}`}`;return {name:label(tier),points:20+tier*10,next:{name:label(tier+1),points:30+tier*10}};}
 export function ensureMilestones(s){
   const p=s.player.progression ||= {};
   const ownedHomes=(s.housing?.properties||[]).filter(x=>x.owner==='player').length;
@@ -38,16 +41,15 @@ export function recordMilestoneProgress(s,metric,amount=1){
   const state=ensureMilestones(s);const value=Number(amount)||0;if(value<=0)return [];
   state.metrics[metric]=Math.max(0,Number(state.metrics[metric])||0)+value;
   const earned=[];
-  for(const d of DEFINITIONS){if(d.metric!==metric||state.metrics[metric]<d.target||state.claimed.includes(d.id))continue;
-    state.claimed.push(d.id);state.history.unshift({id:d.id,label:d.label,at:Date.now(),points:d.points});
-    s.player.progression.skillPoints=(Number(s.player.progression.skillPoints)||0)+d.points;
+  for(const d of milestoneDefinitions(state.metrics)){if(d.metric!==metric||state.metrics[metric]<d.target||state.claimed.includes(d.id))continue;
+    state.claimed.push(d.id);state.history.unshift({id:d.id,label:d.label,at:Date.now(),points:d.points,category:d.category||CATEGORIES[d.metric]||'Career'});
+    s.player.progression.skillPoints=(Number(s.player.progression.skillPoints)||0)+d.points;s.player.busTokens=(Number(s.player.busTokens)||0)+1;
     const entry={...d,at:Date.now()};earned.push(entry);
     s.events ||= [];s.events.unshift({at:Date.now(),text:`MILESTONE UNLOCKED: ${d.label}. +${d.points} skill point${d.points===1?'':'s'}.`});
   }
   return earned;
 }
 export function milestoneOverview(s){
-  const m=ensureMilestones(s),points=m.history.reduce((n,x)=>n+(Number(x.points)||0),0);
-  const rank=[...RANKS].reverse().find(x=>points>=x.points)||RANKS[0];
-  return {metrics:m.metrics,claimed:m.claimed,history:m.history,points,rank:rank.name,next:RANKS.find(x=>x.points>points)||null,definitions:DEFINITIONS.map(d=>({...d,progress:Math.min(d.target,Number(m.metrics[d.metric])||0),unlocked:m.claimed.includes(d.id)}))};
+  const m=ensureMilestones(s),points=m.history.reduce((n,x)=>n+(Number(x.points)||0),0),rank=careerRank(points),definitions=milestoneDefinitions(m.metrics);
+  return {metrics:m.metrics,claimed:m.claimed,history:m.history,points,rank:rank.name,next:rank.next,definitions:definitions.map(d=>({...d,progress:Math.min(d.target,Number(m.metrics[d.metric])||0),unlocked:m.claimed.includes(d.id)}))};
 }
