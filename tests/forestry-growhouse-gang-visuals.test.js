@@ -29,7 +29,7 @@ test('new growhouse and forestry artwork fallbacks are isolated to the eight una
  const appSource=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
  assert.match(css,/forestry-preview-canvas/);
  assert.doesNotMatch(css,/forestry-scene::before/);
- assert.match(preview,/image:\s*'\.\/assets\/environments\/forestry\/pine-ridge\.webp'/);
+ assert.match(preview,/image:\s*''/);
  assert.match(preview,/focalX/);
  assert.match(preview,/focalY/);
  assert.match(preview,/zoom/);
