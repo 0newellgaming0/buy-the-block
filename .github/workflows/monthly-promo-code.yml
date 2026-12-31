@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          token: \${{ secrets.GITHUB_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -26,12 +26,13 @@ jobs:
         run: npm install --no-audit --no-fund && npm run validate:content && npm test
       - name: Open or update monthly promotion pull request
         env:
-          GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           MONTH="$(date -u +%Y-%m)"
           BRANCH="automation/monthly-promo-$MONTH"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "$BRANCH:refs/remotes/origin/$BRANCH" || true
           git checkout -B "$BRANCH"
           git add src/content/catalogs/monthly-promotions.js
           if git diff --cached --quiet; then
