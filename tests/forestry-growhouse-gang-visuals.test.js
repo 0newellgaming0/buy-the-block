@@ -122,6 +122,17 @@ test('forestry and navigation use pictogram icons rather than text placeholders'
  assert.match(app,/🪵<\/span> Lumber processing/);
 });
 
+test('primary navigation and every new forestry system retain text pictogram icons',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+ const primaryTabs=['assets','scope-scene','life','player-profile','gangs','inventory','crafting','forestry','people','orders','settings','library','wiki'];
+ for(const tab of primaryTabs){const button=html.match(new RegExp('<button class="tab[^"]*" data-tab="'+tab+'">([^<]+)</button>'));assert.ok(button, 'Missing primary navigation tab '+tab);assert.match(button[1],/^\\p{Extended_Pictographic}/u,'Missing visible text pictogram for '+tab);}
+ assert.match(html,/<span class="nav-toggle-label">Menu<\\/span>/);
+ assert.match(html,/<span class="nav-toggle-icon" aria-hidden="true">☰<\\/span>/);
+ for(const icon of ['🌲','🪵','🏭','🪚'])assert.ok(app.includes(icon),'Missing forestry/lumber system icon '+icon);
+ assert.match(app,/<h3><span aria-hidden="true">🏭<\\/span> Commercial Lumber Mill<\\/h3>/);
+ assert.match(app,/<h3><span aria-hidden="true">🪚<\\/span> Home Wood Planer<\\/h3>/);
+});
 test('finished boards use their own distinct artwork asset',()=>{
  const manifest=readFileSync(new URL('../src/content/catalogs/manifest-expansions.js',import.meta.url),'utf8');
  assert.match(manifest,/id:"wood-boards",image:'\/assets\/catalog\/wood-boards\.svg'/);
