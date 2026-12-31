@@ -3,8 +3,38 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createInitialState} from '../src/core/state.js';
 import {FORESTRY_AREAS} from '../src/content/catalogs/forestry.js';
+import {MANIFEST_ITEMS} from '../src/content/catalogs/manifest-expansions.js';
+import {DRUG_LABS,LAB_RECIPES,TRADE_GOODS} from '../src/content/catalogs/underground-market.js';
+import {buyDrugLab,startLabProduction} from '../src/systems/underground-market.js';
 import {chopWood,buyLumberMill,upgradeLumberMill,processLumber} from '../src/systems/forestry.js';
 import {assignGangVehicle,returnGangVehicle,autoEquipGang,payGangHospitalBill} from '../src/systems/world-progression.js';
+
+
+test('growhouse facilities and cultivar outputs use matching catalog artwork',()=>{
+ const assetRoot=new URL('../assets/catalog/',import.meta.url);
+ const readAsset=name=>readFileSync(new URL(name,assetRoot),'utf8');
+ const facilities=DRUG_LABS.filter(x=>x.facility==='growhouse');
+ assert.deepEqual(facilities.map(x=>x.id),['pine-growhouse','river-growhouse','industrial-growhouse']);
+ for(const facility of facilities){assert.ok(facility.image,facility.id+' needs facility artwork');const svg=readAsset(facility.image.split('/').pop());assert.match(svg,/<svg[^>]+viewBox="0 0 128 128"/);assert.match(svg,/#26352b/);assert.doesNotMatch(svg,/<text(?:\\s|>)/i);}
+ const strains=TRADE_GOODS.filter(x=>x.category==='Cultivated strain');
+ assert.deepEqual(strains.map(x=>x.id),['pine-kush','river-haze','midnight-og','citrus-diesel']);
+ for(const strain of strains){assert.ok(strain.image,strain.id+' needs its own item artwork');const svg=readAsset(strain.image.split('/').pop());assert.match(svg,/<svg[^>]+viewBox="0 0 128 128"/);assert.match(svg,/#26352b/);assert.doesNotMatch(svg,/<text(?:\\s|>)/i);}
+ for(const id of ['grow-medium','strain-seeds','nutrient-kit']){const item=MANIFEST_ITEMS.find(x=>x.id===id);assert.ok(item?.image,id+' must have catalog artwork');const svg=readAsset(item.image.split('/').pop());assert.match(svg,/#26352b/);assert.doesNotMatch(svg,/<text(?:\\s|>)/i);}
+});
+
+test('growhouse batches remain separate from lab recipes and enforce facility compatibility',()=>{
+ const growhouse=DRUG_LABS.find(x=>x.id==='pine-growhouse'),lab=DRUG_LABS.find(x=>x.id==='starter-lab');
+ assert.ok(growhouse&&lab);assert.deepEqual(LAB_RECIPES.filter(x=>x.facility==='growhouse').map(x=>x.output),['pine-kush','river-haze','midnight-og','citrus-diesel']);
+ const s=createInitialState();s.player.cash=100000;s.player.progression.level=20;
+ buyDrugLab(s,growhouse.id);buyDrugLab(s,lab.id);
+ assert.equal(s.undergroundMarket.labs.find(x=>x.id===growhouse.id).facility,'growhouse');
+ s.inventory.items=[{id:'strain-seeds',qty:4},{id:'grow-medium',qty:12},{id:'nutrient-kit',qty:8},{id:'lab-catalyst',qty:10},{id:'sealed-cases',qty:10}];
+ assert.throws(()=>startLabProduction(s,growhouse.id,'red-crystal-batch'),/requires a lab facility/);
+ assert.throws(()=>startLabProduction(s,lab.id,'pine-kush-grow'),/requires a growhouse facility/);
+ assert.match(startLabProduction(s,growhouse.id,'pine-kush-grow'),/entered production/);
+ assert.match(startLabProduction(s,lab.id,'red-crystal-batch'),/entered production/);
+});
+
 import {fightGangRound,updateGangMemberRecovery} from '../src/systems/gang-warfare.js';
 import {VEHICLES} from '../src/content/catalogs/rpg.js';
 import {CRAFT_RECIPES} from '../src/systems/inventory.js';
