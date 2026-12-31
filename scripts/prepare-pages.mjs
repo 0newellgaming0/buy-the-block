@@ -1,7 +1,7 @@
 import { access, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import packageInfo from '../package.json' with { type: 'json' };
 const output = 'dist';
-const runtime = ['index.html','404.html','manifest.webmanifest','styles.css','sw.js','assets','src','wiki'];
+const runtime = ['index.html','404.html','manifest.webmanifest','styles.css','sw.js','assets','src','wiki','docs/releases'];
 await rm(output,{recursive:true,force:true});
 await mkdir(output,{recursive:true});
 for (const path of runtime) await cp(path,`${output}/${path}`,{recursive:true});

@@ -10,7 +10,7 @@ const sourceOutput = join(output, 'source');
 const standaloneOutput = join(output, 'standalone');
 const pagesOutput = join(output, 'github-pages');
 const excluded = new Set(['.git', 'node_modules', 'dist', 'artifacts', 'coverage']);
-const runtime = ['index.html', '404.html', 'manifest.webmanifest', 'styles.css', 'sw.js', 'assets', 'src', 'wiki'];
+const runtime = ['index.html', '404.html', 'manifest.webmanifest', 'styles.css', 'sw.js', 'assets', 'src', 'wiki', 'docs/releases'];
 
 async function copySourceTree() {
   await mkdir(sourceOutput, { recursive: true });
@@ -90,7 +90,7 @@ This package is generated from the verified Git commit recorded in \`DELIVERY-MA
 ## Contents
 
 - \`source/\` — complete editable repository source, development documents, player wiki, tests, scripts, workflows, catalogs and original assets.
-- \`standalone/BUY_THE_BLOCK_${version}_STANDALONE.html\` — standalone HTML entry point, accompanied by its local \`assets/\`, \`src/\`, \`wiki/\`, stylesheet, manifest and service worker.
+- \`standalone/BUY_THE_BLOCK_${version}_STANDALONE.html\` — standalone HTML entry point, accompanied by its local \`assets/\`, \`src/\`, \`wiki/\`, \`docs/releases/\`, stylesheet, manifest and service worker.
 - \`github-pages/\` — complete static GitHub Pages payload copied from the exact \`dist/\` build that passed release verification.
 - \`DELIVERY-MANIFEST.json\` — version, source commit, file counts and HTML SHA-256 parity checks.
 
