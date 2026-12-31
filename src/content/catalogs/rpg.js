@@ -143,20 +143,20 @@ export const WEAPONS = [
 const PROGRESSION_UNLOCK_LEVELS = [1, 3, 5, 7, 8, 9, 10, 11, 14, 17, 19, 21, 25, 29, 32, 35, 40, 43, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 220, 240, 260, 280, 300, 350, 400, 450, 500];
 const PROGRESSION_ART={
  weapon:[
-  {name:'Brass knuckles',icon:'TRAIN',category:'Melee weapon',description:'A brass knuckle item represented by its matching catalog artwork.'},
-  {name:'Service revolver',icon:'GEAR',category:'Firearm',description:'A revolver-style sidearm represented by its matching catalog artwork.'},
-  {name:'Compact pistol',icon:'GEAR',category:'Firearm',description:'A compact pistol represented by its matching catalog artwork.'},
-  {name:'Service pistol',icon:'GEAR',category:'Firearm',description:'A full-size service pistol represented by its matching catalog artwork.'},
-  {name:'Carbine rifle',icon:'AIM',category:'Firearm',description:'A rifle-style item represented by its matching catalog artwork.'},
-  {name:'Steel baton',icon:'BATON',category:'Melee weapon',description:'A straight steel baton represented by its matching catalog artwork.'}
+  {name:'Brass knuckles',category:'Melee weapon',description:'A brass knuckle item represented by its matching catalog artwork.'},
+  {name:'Service revolver',category:'Firearm',description:'A revolver-style sidearm represented by its matching catalog artwork.'},
+  {name:'Compact pistol',category:'Firearm',description:'A compact pistol represented by its matching catalog artwork.'},
+  {name:'Service pistol',category:'Firearm',description:'A full-size service pistol represented by its matching catalog artwork.'},
+  {name:'Carbine rifle',category:'Firearm',description:'A rifle-style item represented by its matching catalog artwork.'},
+  {name:'Steel baton',category:'Melee weapon',description:'A straight steel baton represented by its matching catalog artwork.'}
  ],
  protection:[
-  {name:'Ballistic vest',icon:'VEST',category:'Body armor',slot:'armor',description:'A protective ballistic vest.'},
-  {name:'Protective helmet',icon:'HELMET',category:'Head protection',slot:'head',description:'A protective helmet for the head equipment slot.'},
-  {name:'Field backpack',icon:'BAG',category:'Carrying gear',slot:'backpack',description:'A field backpack for carrying supplies.'},
-  {name:'Equipment duffel',icon:'DUFFEL',category:'Carrying gear',slot:'backpack',description:'A reinforced equipment duffel for carrying supplies.'},
-  {name:'Utility belt',icon:'TOOLS',category:'Utility gear',slot:'belt',description:'A utility belt for organizing equipment.'},
-  {name:'Medical response bag',icon:'TOOLS',category:'Medical gear',slot:'medical',description:'A medical response bag for carrying first-aid supplies.'}
+  {name:'Ballistic vest',category:'Body armor',slot:'armor',description:'A protective ballistic vest.'},
+  {name:'Protective helmet',category:'Head protection',slot:'head',description:'A protective helmet for the head equipment slot.'},
+  {name:'Field backpack',category:'Carrying gear',slot:'backpack',description:'A field backpack for carrying supplies.'},
+  {name:'Equipment duffel',category:'Carrying gear',slot:'backpack',description:'A reinforced equipment duffel for carrying supplies.'},
+  {name:'Utility belt',category:'Utility gear',slot:'belt',description:'A utility belt for organizing equipment.'},
+  {name:'Medical response bag',category:'Medical gear',slot:'medical',description:'A medical response bag for carrying first-aid supplies.'}
  ],
  vehicle:[
   {name:'Road bicycle',category:'Bicycle',description:'A road bicycle for low-cost local travel.'},
