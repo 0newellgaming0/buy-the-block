@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createInitialState} from '../src/core/state.js';
-import {chopWood,millLumber} from '../src/systems/forestry.js';
+import {chopWood,buyLumberMill,processLumber} from '../src/systems/forestry.js';
 import {DRUG_LABS,LAB_RECIPES} from '../src/content/catalogs/underground-market.js';
 import {buyDrugLab,startLabProduction} from '../src/systems/underground-market.js';
 import {assignGangVehicle,returnGangVehicle,autoEquipGang,payGangHospitalBill} from '../src/systems/world-progression.js';
@@ -16,17 +16,26 @@ test('repeated wood chopping consumes stamina and adds persistent log inventory'
  assert.match(first,/logs/);assert.match(second,/logs/);
  assert.equal(s.inventory.items.find(x=>x.id==='wood-logs').qty,3);
  assert.equal(s.forestry.logsChopped,2);assert.equal(s.forestry.totalLogs,3);
- assert.equal(s.player.stamina,26);
+ assert.equal(s.player.stamina,28);
 });
 test('logs are required by multiple carpentry, outdoor and tool recipes',()=>{
  const outputs=['side-table','folding-chair','bedroll','hammer','hand-saw'];
  for(const id of outputs){const recipe=CRAFT_RECIPES.find(x=>x.output===id);assert.ok(recipe,`Missing recipe for ${id}`);assert.ok(recipe.materials['wood-planks']>0||recipe.materials['wood-boards']>0,`${id} must consume milled lumber`);}
 });
-test('lumber milling converts logs into finished planks with capacity-aware inventory',()=>{
- const s=createInitialState();s.inventory.items=[{id:'wood-logs',qty:1}];
- const message=millLumber(s,'mill-softwood',()=>0.99);
- assert.match(message,/planks and .* boards/);assert.equal(s.inventory.items.find(x=>x.id==='wood-logs'),undefined);
- assert.equal(s.inventory.items.find(x=>x.id==='wood-planks').qty,5);assert.equal(s.inventory.items.find(x=>x.id==='wood-boards').qty,5);
+test('commercial lumber mill automatically processes logs and scales output with Forestry rank',()=>{
+ const s=createInitialState();s.player.cash=50000;s.player.progression.level=10;s.forestry.rank=3;s.inventory.items=[{id:'wood-logs',qty:1}];
+ buyLumberMill(s);const result=processLumber(s,s.forestry.lumberMill.lastProcessedAt+600000);
+ assert.equal(result.processed,1);assert.equal(s.inventory.items.find(x=>x.id==='wood-logs'),undefined);
+ assert.equal(s.inventory.items.find(x=>x.id==='wood-planks').qty,5);assert.equal(s.inventory.items.find(x=>x.id==='wood-boards').qty,4);
+ assert.equal(s.forestry.logsMilled,1);
+});
+test('home wood planer processes one log more slowly at the current home',async()=>{
+ const s=createInitialState();s.player.cash=10000;s.inventory.items=[{id:'wood-logs',qty:1}];
+ const {upgradeHome}=await import('../src/systems/property.js');
+ upgradeHome(s,'wood-planer');
+ const first=processLumber(s,Date.now()+1799999);assert.equal(first.processed,0);
+ const next=processLumber(s,Date.now()+1800000);assert.equal(next.processed,1);
+ assert.equal(s.inventory.items.find(x=>x.id==='wood-planks').qty,3);
 });
 test('growhouse facilities only expose and accept fictional strain recipes',()=>{
  const growhouse=DRUG_LABS.find(x=>x.facility==='growhouse');assert.ok(growhouse);
@@ -60,7 +69,7 @@ test('forestry and growhouse destinations are present in the gameplay interface'
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
  assert.match(html,/id="panel-forestry"/);assert.match(html,/data-tab="forestry"/);
- assert.match(html,/id="forestry-workspace"/);assert.match(app,/data-action="chopWood"/);
+ assert.match(html,/id="forestry-workspace"/);assert.match(app,/data-action="chopWood"/);assert.match(app,/data-action="buyLumberMill"/);assert.doesNotMatch(app,/millLumber|LUMBER_RECIPES/);
  assert.match(app,/r\.facility\|\|'lab'\)===\(l\.facility\|\|'lab'\)/);
 });
 
