@@ -4,7 +4,7 @@ const CATALOG=[...ITEMS,...WEAPONS];
 import {spend,earn} from './economy.js';
 import {clamp,money} from '../core/constants.js';
 import {activeHomeBuffs} from './property.js';
-export function buyItem(s,id){const item=CATALOG.find(x=>x.id===id);if(!item)throw new Error('Item not found.');if(s.player.progression.level<item.level)throw new Error(`Reach level ${item.level} to buy this item.`);if(inventoryLoad(s)>=inventoryCapacity(s))throw new Error('Your carrying capacity is full. Equip a backpack or sell items before buying more.');spend(s,item.price,`Purchase: ${item.name}`);const row=s.inventory.items.find(x=>x.id===id);if(row)row.qty++;else s.inventory.items.push({id,qty:1});return `${item.name} added to your inventory.`}
+export function buyItem(s,id){const item=CATALOG.find(x=>x.id===id);if(!item)throw new Error('Item not found.');if(s.player.progression.level<item.level)throw new Error(`Reach level ${item.level} to buy this item.`);if(!s.inventory.items.some(x=>x.id===id&&Number(x.qty)>0)&&inventoryLoad(s)>=inventoryCapacity(s))throw new Error('Your carrying capacity is full. Equip a backpack or sell an item type before buying more.');spend(s,item.price,`Purchase: ${item.name}`);const row=s.inventory.items.find(x=>x.id===id);if(row)row.qty++;else s.inventory.items.push({id,qty:1});return `${item.name} added to your inventory.`}
 export function addInventoryCopy(s,id){
  const row=(s.inventory.items||[]).find(x=>x.id===id);
  if(row)row.qty=Math.max(0,Number(row.qty)||0)+1;
@@ -141,7 +141,7 @@ export const CRAFT_RECIPES = Object.freeze(CATALOG
   };
  }));
 export function inventoryCapacity(s){const packId=s.inventory?.equipped?.backpack;const pack=CATALOG.find(x=>x.id===packId);const beltId=s.inventory?.equipped?.belt;const belt=CATALOG.find(x=>x.id===beltId);return 12+(pack?.capacity||0)+(belt?.capacity||0)+(activeHomeBuffs(s).storage||0)}
-export function inventoryLoad(s){return (s.inventory?.items||[]).reduce((n,row)=>n+Math.max(0,Number(row.qty)||0),0)}
+export function inventoryLoad(s){return new Set((s.inventory?.items||[]).filter(row=>Number(row.qty)>0).map(row=>row.id)).size}
 export function craftItem(s,recipeId){
  const recipe=CRAFT_RECIPES.find(x=>x.id===recipeId);
  if(!recipe)throw new Error('Crafting recipe not found.');
@@ -155,9 +155,10 @@ export function craftItem(s,recipeId){
   const owned=inventory.find(x=>x.id===id)?.qty||0;
   if(owned<required)throw new Error(`You need ${required} × ${material.name}.`);
  }
- const consumed=requirements.reduce((total,[,required])=>total+required,0);
- const loadAfter=inventoryLoad(s)+1-consumed;
- if(loadAfter>inventoryCapacity(s))throw new Error('Your carrying capacity is full. Free an inventory slot before crafting.');
+ const projected=inventory.map(row=>({...row}));
+ for(const [id,required] of requirements){const row=projected.find(x=>x.id===id);row.qty-=required;}
+ const remaining=projected.filter(row=>row.qty>0);const output=remaining.find(row=>row.id===recipe.output);if(output)output.qty++;else remaining.push({id:recipe.output,qty:1});
+ if(inventoryLoad({inventory:{items:remaining}})>inventoryCapacity(s))throw new Error('Your carrying capacity is full. Free an inventory slot before crafting.');
  for(const [id,required] of requirements)inventory.find(x=>x.id===id).qty-=required;
  s.inventory.items=inventory.filter(x=>Number(x.qty)>0);
  const output=s.inventory.items.find(x=>x.id===recipe.output);
