@@ -113,6 +113,10 @@ test('committed service worker identity matches package version 1.2.42',async()=
 
 test('release version is synchronized across package, app shell, README and service worker',async()=>{
  const pkg=JSON.parse(await read('package.json'));const html=await read('index.html');const readme=await read('README.md');const worker=await read('sw.js');
+ const footer=html.match(/<footer>([\\s\\S]*?)<\\/footer>/)?.[1]||'';
+ assert.ok(footer.includes(pkg.version),'Visible footer must show the canonical package version');
+ assert.ok(footer.includes('docs/releases/v'+pkg.version+'.md'),'Footer must link to the matching release notes');
+ await access(new URL('docs/releases/v'+pkg.version+'.md',root));
  assert.match(html,new RegExp('BUY THE BLOCK '+pkg.version));
  assert.match(readme,new RegExp('^# BUY THE BLOCK '+pkg.version+'\\s*$','m'));
  assert.match(worker,new RegExp("const CACHE_NAME='buy-the-block-"+pkg.version.replaceAll('.','\\.')+"-shell-"));
