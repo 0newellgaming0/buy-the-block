@@ -10,7 +10,7 @@ import {chopWood,buyLumberMill,upgradeLumberMill,processLumber} from '../src/sys
 import {assignGangVehicle,returnGangVehicle,autoEquipGang,payGangHospitalBill} from '../src/systems/world-progression.js';
 
 
-test('new growhouse and forestry artwork fallbacks are isolated to the eight unavailable images',()=>{
+test('growhouse and forestry catalogs use their existing original artwork',()=>{
  const facilities=DRUG_LABS.filter(x=>x.facility==='growhouse');
  assert.deepEqual(facilities.map(x=>x.id),['pine-growhouse','river-growhouse','industrial-growhouse']);
  assert.ok(facilities.find(x=>x.id==='pine-growhouse').image.endsWith('.webp'));
