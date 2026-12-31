@@ -1,4 +1,5 @@
 import {PROPERTY_BALANCE} from '../content/catalogs/balance.js';
+import {STORE_ASSET_HOMES} from '../content/catalogs/store-assets.generated.js';
 import {spend,earn} from './economy.js';
 import {recordMilestoneProgress,ensureMilestones} from './milestones.js';import {clamp} from '../core/constants.js';
 export const HOUSING_CATALOG = [
@@ -19,6 +20,7 @@ export const HOUSING_CATALOG = [
  {id:'lakeview-townhouse',amenityTier:4,name:'Lakeview Townhouse',kind:'Townhouse',price:73500,level:18,description:'A spacious townhouse with premium comfort and security potential.'},
  {id:'executive-home',amenityTier:5,name:'Oak Crest Executive Home',kind:'Family home',price:128000,level:25,description:'A large residence with expanded capacity for high-end household improvements.'}
 ];
+HOUSING_CATALOG.push(...STORE_ASSET_HOMES);
 export const HOUSING_UPGRADES = [
  {id:'structural',tier:1,name:'Structural restoration',price:450,description:'Repair the roof, plumbing and electrical systems.',buff:{health:3,defense:1}},
  {id:'bedroom',tier:1,name:'Comfortable bedroom',price:650,description:'Improve sleep quality and recovery.',buff:{health:5,energy:5}},
