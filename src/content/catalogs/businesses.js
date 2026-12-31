@@ -1,3 +1,4 @@
+import {STORE_ASSET_BUSINESSES} from './store-assets.generated.js';
 export const BUSINESS_LISTINGS = [
  {id:'corner-store',name:'Neighborhood Corner Store',owner:'Darius Cole',icon:'corner-store',category:'Neighborhood retail',price:12000,level:1,description:'A neighborhood storefront with steady everyday demand and a simple stock-based side business.',incomePerHour:1450,costPerHour:45,efficiency:0,raidRisk:0.025,energy:0},
  {id:'auto-detailing',name:'Neighborhood Auto Detail',owner:'Marcus Bell',icon:'sports-car',category:'Legitimate business',price:82000,level:3,description:'A compact detailing bay with a steady neighborhood customer base.',incomePerHour:1850,costPerHour:35,efficiency:0,raidRisk:0.03,energy:0},
