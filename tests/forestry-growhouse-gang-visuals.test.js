@@ -20,6 +20,10 @@ test('growhouse facilities and cultivar outputs use matching catalog artwork',()
  assert.deepEqual(strains.map(x=>x.id),['pine-kush','river-haze','midnight-og','citrus-diesel']);
  for(const strain of strains){assert.ok(strain.image,strain.id+' needs its own item artwork');const svg=readAsset(strain.image.split('/').pop());assert.match(svg,/<svg[^>]+viewBox="0 0 256 256"/);assert.match(svg,/#18251b/);assert.match(svg,/rx="24"/);assert.doesNotMatch(svg,/<text/i);}
  for(const id of ['grow-medium','strain-seeds','nutrient-kit']){const item=MANIFEST_ITEMS.find(x=>x.id===id);assert.ok(item?.image,id+' must have catalog artwork');const svg=readAsset(item.image.split('/').pop());assert.match(svg,/#18251b/);assert.match(svg,/rx="24"/);assert.doesNotMatch(svg,/<text/i);}
+ const legacyCultivar=readAsset('cultivar-strain.svg'),legacyGrowhouse=readAsset('growhouse.svg');
+ assert.match(legacyCultivar,/#18251b/);assert.match(legacyGrowhouse,/#17251c/);
+ assert.doesNotMatch(legacyCultivar,/<text/i);assert.doesNotMatch(legacyGrowhouse,/<text/i);
+ const worker=readFileSync(new URL('../sw.js',import.meta.url),'utf8');assert.doesNotMatch(worker,/assets\/icons\/ui-icons\.svg/);
 });
 
 test('growhouse batches remain separate from lab recipes and enforce facility compatibility',()=>{
