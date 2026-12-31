@@ -19,7 +19,7 @@ test('NPC decision selection is stable under equal inputs', () => {
 test('legacy combat response remains compatible while exposing richer offline evaluation', () => {
   const result=evaluateNpcTurn({history:['attack','attack'],tactic:'attack',context:{safety:40,resources:50}});
   assert.equal(result.counter,'defend'); assert.equal(result.repeated,2);
-  assert.ok(result.recommendedAction); assert.equal(result.memory.tactics.length,1);
+  assert.ok(result.recommendedAction); assert.equal(result.memory.tactics.length,3);
 });
 test('mission director filters completed and locked offers, then ranks eligible offers', () => {
   const offers=[{id:'locked',minLevel:8,minReputation:20,difficulty:7},{id:'easy',minLevel:1,minReputation:0,difficulty:2},{id:'fit',minLevel:3,minReputation:5,difficulty:4}];
