@@ -22,6 +22,8 @@ jobs:
           node-version: 22
       - name: Generate one code for the current UTC month
         run: node scripts/generate-monthly-promo.mjs
+      - name: Validate generated promotion and gameplay
+        run: npm install --no-audit --no-fund && npm run validate:content && npm test
       - name: Open or update monthly promotion pull request
         env:
           GH_TOKEN: \${{ secrets.GITHUB_TOKEN }}
