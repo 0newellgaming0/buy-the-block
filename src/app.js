@@ -72,7 +72,8 @@ function showCityDestination(name='home'){
   const home=$('city-home');if(home)home.classList.toggle('hidden',name!=='home');
   document.querySelectorAll('#panel-city > .city-destination').forEach(page=>page.classList.toggle('active',page.dataset.cityPage===name));
 }
-function catalogIcon(item,fallback='📦'){const icon=item?.icon||fallback;if(!item?.image)return icon;const path='./'+String(item.image).replace(/^(?:\.\/|\/)+/,'');return `<span class="catalog-icon-wrap"><img class="catalog-item-image" src="${path}" alt="${esc(item.name||'Item')}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="catalog-icon-fallback" hidden>${icon}</span></span>`;}
+document.addEventListener('error',event=>{const image=event.target;if(!(image instanceof HTMLImageElement)||!image.classList.contains('catalog-item-image'))return;image.hidden=true;const fallback=image.nextElementSibling;if(fallback)fallback.hidden=false;},true);
+function catalogIcon(item,fallback='📦'){const icon=item?.icon||fallback;if(!item?.image)return icon;const path=new URL(String(item.image).replace(/^(?:\.\/|\/)+/,''),document.baseURI).href;return `<span class="catalog-icon-wrap" role="img" aria-label="${esc(item.name||'Item')}"><img class="catalog-item-image" src="${path}" alt="" aria-hidden="true" loading="lazy"><span class="catalog-icon-fallback" hidden>${icon}</span></span>`;}
 function syncMarketplaceView(){
  const grid=$('market-category-grid'),profile=$('item-profile-page');
  if(!grid||!profile)return;
