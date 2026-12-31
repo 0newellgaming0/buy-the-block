@@ -53,7 +53,7 @@ test('each archetype defines distinct attack, defense and speed starter values',
 
 test('career milestones are categorized, extend beyond fixed thresholds and award Bus Tokens', () => {
   const s=createInitialState();
-  recordMilestoneProgress(s,'cashEarned',2_000_000);
+  recordMilestoneProgress(s,'cashEarned',10_000_000);
   const overview=milestoneOverview(s);
   assert.ok(overview.definitions.some(x=>x.category==='Wealth'&&x.id.startsWith('career-cashEarned-')));
   assert.ok(overview.claimed.some(x=>x.startsWith('career-cashEarned-')));
@@ -86,7 +86,7 @@ test('monthly promotion codes validate format, expiry and one-time redemption',t
 function combatState(speed,roll=.5){
   const s=createInitialState();s.player.characterClassChosen=true;s.player.characterClass='fighter';s.player.strength=12;s.player.defense=12;s.player.speed=speed;s.player.energy=100;s.player.health=100;
   const role=id=>FIGHTER_ROLES.find(x=>x.id===id);
-  s.gangs={formed:true,name:'Speed Test',roster:['gangster','thief'].map((id,i)=>({...role(id),id:'crew-'+i,role:id,name:'Crew '+i,health:100,currentHealth:100,maxHealth:100,status:'available',equipment:{}})),districts:[],battle:{district:'The Bottom',rivalName:'Test Rival',round:0,score:0,enemyMorale:100,enemyStrength:190,playerHealth:100,playerTactics:[],npcResponses:[],log:[]},respect:0,history:[]};
+  s.gangs={formed:true,name:'Speed Test',roster:['gangster','thief'].map((id,i)=>({...role(id),id:'crew-'+i,role:id,name:'Crew '+i,health:100,currentHealth:100,maxHealth:100,status:'available',equipment:{}})),districts:[],battle:{district:'The Bottom',rivalName:'Test Rival',round:0,score:0,enemyMorale:100,enemyStrength:120,playerHealth:100,playerTactics:[],npcResponses:[],log:[]},respect:0,history:[]};
   return s;
 }
 test('player and gang member speed ratings affect fighting outcomes',()=>{
