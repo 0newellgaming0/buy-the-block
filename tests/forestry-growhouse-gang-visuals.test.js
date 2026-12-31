@@ -5,7 +5,8 @@ import {createInitialState} from '../src/core/state.js';
 import {chopWood,millLumber} from '../src/systems/forestry.js';
 import {DRUG_LABS,LAB_RECIPES} from '../src/content/catalogs/underground-market.js';
 import {buyDrugLab,startLabProduction} from '../src/systems/underground-market.js';
-import {assignGangVehicle,returnGangVehicle,autoEquipGang} from '../src/systems/world-progression.js';
+import {assignGangVehicle,returnGangVehicle,autoEquipGang,payGangHospitalBill} from '../src/systems/world-progression.js';
+import {fightGangRound,updateGangMemberRecovery} from '../src/systems/gang-warfare.js';
 import {VEHICLES} from '../src/content/catalogs/rpg.js';
 import {CRAFT_RECIPES} from '../src/systems/inventory.js';
 
@@ -19,13 +20,13 @@ test('repeated wood chopping consumes stamina and adds persistent log inventory'
 });
 test('logs are required by multiple carpentry, outdoor and tool recipes',()=>{
  const outputs=['side-table','folding-chair','bedroll','hammer','hand-saw'];
- for(const id of outputs){const recipe=CRAFT_RECIPES.find(x=>x.output===id);assert.ok(recipe,`Missing recipe for ${id}`);assert.ok(recipe.materials['wood-logs']>0,`${id} must consume harvested logs`);}
+ for(const id of outputs){const recipe=CRAFT_RECIPES.find(x=>x.output===id);assert.ok(recipe,`Missing recipe for ${id}`);assert.ok(recipe.materials['wood-planks']>0||recipe.materials['wood-boards']>0,`${id} must consume milled lumber`);}
 });
 test('lumber milling converts logs into finished planks with capacity-aware inventory',()=>{
- const s=createInitialState();s.inventory.items=[{id:'wood-logs',qty:4}];
- const message=millLumber(s,'mill-softwood');
- assert.match(message,/finished plank/);assert.equal(s.inventory.items.find(x=>x.id==='wood-logs').qty,2);
- assert.equal(s.inventory.items.find(x=>x.id==='wood-planks').qty,1);
+ const s=createInitialState();s.inventory.items=[{id:'wood-logs',qty:1}];
+ const message=millLumber(s,'mill-softwood',()=>0.99);
+ assert.match(message,/planks and boards/);assert.equal(s.inventory.items.find(x=>x.id==='wood-logs'),undefined);
+ assert.equal(s.inventory.items.find(x=>x.id==='wood-planks').qty,5);assert.equal(s.inventory.items.find(x=>x.id==='wood-boards').qty,5);
 });
 test('growhouse facilities only expose and accept fictional strain recipes',()=>{
  const growhouse=DRUG_LABS.find(x=>x.facility==='growhouse');assert.ok(growhouse);
@@ -61,4 +62,27 @@ test('forestry and growhouse destinations are present in the gameplay interface'
  assert.match(html,/id="panel-forestry"/);assert.match(html,/data-tab="forestry"/);
  assert.match(html,/id="forestry-workspace"/);assert.match(app,/data-action="chopWood"/);
  assert.match(app,/r\.facility\|\|'lab'\)===\(l\.facility\|\|'lab'\)/);
+});
+
+test('ready gang members all contribute even when earlier roster members are recovering',()=>{
+ const s=createInitialState();s.player.energy=20;s.gangs.formed=true;
+ s.gangs.roster=Array.from({length:6},(_,i)=>({id:'crew-'+i,name:'Fighter '+i,role:'gangster',level:1,rank:1,attack:13,defense:10,speed:8,morale:12,maxHealth:100,currentHealth:i<2?0:100,health:i<2?0:100,status:i<2?'hospitalized':'available',hospitalized:i<2,equipment:{}}));
+ s.gangs.battle={district:'Market Row',rivalName:'Vale Crew',enemyStrength:1,round:0,score:0,enemyMorale:100,playerHealth:100,playerTactics:[],npcResponses:[],log:[]};
+ fightGangRound(s,'attack',()=>0.5);
+ for(let i=2;i<6;i++)assert.equal(s.gangs.roster[i].combatStats.rounds,1,'each ready member should receive fight participation credit');
+ assert.equal(s.gangs.roster[0].combatStats,undefined);assert.equal(s.gangs.roster[1].combatStats,undefined);
+});
+test('gang members recover naturally and hospital payment restores full health',()=>{
+ const s=createInitialState();s.player.cash=10000;
+ s.gangs.roster=[{id:'crew-hospital',name:'Injured Member',role:'gangster',maxHealth:100,currentHealth:0,health:0,status:'hospitalized',hospitalized:true,healthUpdatedAt:Date.now()-5*60*1000,healthRemainderMs:0}];
+ updateGangMemberRecovery(s);
+ assert.equal(s.gangs.roster[0].currentHealth,10);assert.equal(s.gangs.roster[0].status,'recovering');
+ const paid=payGangHospitalBill(s,'crew-hospital');
+ assert.match(paid,/fully healed/);assert.equal(s.gangs.roster[0].currentHealth,100);assert.equal(s.gangs.roster[0].status,'available');
+});
+test('forestry rank and level advance with harvesting and unlock ranked timber stands',()=>{
+ const s=createInitialState();s.player.progression.level=20;s.player.stamina=100;
+ for(let i=0;i<30;i++)chopWood(s,'pine-ridge',()=>0);
+ assert.ok(s.forestry.level>=4);assert.ok(s.forestry.rank>=2);assert.ok(s.forestry.skillPoints>=3);
+ assert.doesNotThrow(()=>chopWood(s,'hardwood-grove',()=>0));
 });
