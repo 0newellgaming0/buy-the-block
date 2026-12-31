@@ -1,38 +1,64 @@
-# Forestry and Lumber
+# Forestry and Lumber · Version 1.2.41
 
 ## Player navigation
 
-Forestry is a dedicated gameplay subsystem. Players can open it from the primary navigation (**🌲 Forestry & Lumber**) or from **Hit the Block → Forestry & Lumber**. The primary tab, Hit the Block destination card, shared page-section icon catalog and dedicated workspace heading use the tree pictogram; the visible text label remains separate from the icon. Navigation toggles show a hamburger pictogram when collapsed and an × pictogram when expanded, while their accessible labels remain available to assistive technology.
+Forestry is available from the primary navigation (**🌲 Forestry & Lumber**) and **Hit the Block → Forestry & Lumber**. The forestry workspace shows timber stands, progression, stored logs and refined lumber.
 
-## Timber stands
+## Timber stands and harvesting
 
-| Stand | Player level | Forestry rank | Logs per chop | Stamina |
+| Stand | Player level | Forestry rank | Logs per chop | Stamina per chop |
 |---|---:|---:|---:|---:|
-| Pine Ridge | 1 | 1 | 1–2 | 2 |
-| Hardwood Grove | 5 | 2 | 2–3 | 3 |
-| Old Growth Basin | 10 | 3 | 2–4 | 4 |
-| Cedar Highlands | 15 | 4 | 3–4 | 5 |
+| Pine Ridge | 1 | 1 | 1–2 | 1 |
+| Hardwood Grove | 5 | 2 | 2–3 | 1 |
+| Old Growth Basin | 10 | 3 | 2–4 | 1 |
+| Cedar Highlands | 15 | 4 | 3–4 | 1 |
 
-A chop is rejected if the player does not meet the level or forestry-rank requirement, lacks stamina, or has insufficient carrying capacity. Successful chops add logs to inventory and award 10 forestry XP per log plus 2 player XP per chop. Every fifth chopping session increases the manual-labor attribute by one.
+Every successful chop costs exactly **1 stamina**, regardless of stand. The player must still meet the stand's player-level and Forestry-rank requirements. Each log grants 10 Forestry XP; a successful chop also grants 2 player XP. Every fifth chopping session increases manual labor by one.
 
-## Forestry progression
+## Forestry progression and lumber yield
 
-Forestry XP advances at a threshold of `current level × 50`. Each forestry level grants one forestry skill point. Rank is derived from level, with a maximum of ten ranks; each three-level band advances the rank. The current rank and rank name are shown in the forestry workspace.
+Forestry XP advances at a threshold of current level × 50. Each Forestry level grants one Forestry skill point. Ranks advance with each three-level band, up to rank 10.
 
-## Lumber milling
+One log is processed into both planks and boards. Output scales with Forestry rank:
 
-The lumber mill consumes one `wood-logs` item per recipe and creates both `wood-planks` and `wood-boards`. Softwood and hardwood recipes each produce 5–10 combined pieces; the premium recipe produces 6–10 combined pieces. Milling checks player level, forestry rank, log quantity and carrying capacity before changing inventory. Successful milling awards 3 player XP per log.
+| Forestry rank | Planks per log | Boards per log | Total pieces |
+|---:|---:|---:|---:|
+| 1 | 3 | 2 | 5 |
+| 2 | 4 | 3 | 7 |
+| 3 | 5 | 4 | 9 |
+| 4 | 6 | 5 | 11 |
+| 5 | 7 | 6 | 13 |
+| 6 | 8 | 7 | 15 |
+| 7 | 9 | 8 | 17 |
+| 8 | 10 | 9 | 19 |
+| 9 | 11 | 10 | 21 |
+| 10 | 12 | 11 | 23 |
+
+## Automated processing facilities
+
+The previous three manual milling choices have been removed. Players can use either of these persistent production paths:
+
+- **Commercial Lumber Mill:** purchase for $12,000 after reaching player level 8 and Forestry rank 2. It starts at Tier 1 and processes one stored log every 10 minutes. Four paid upgrades improve speed and add one extra plank and board per tier.
+- **Home Wood Planer:** install the $4,800 Home wood planer improvement at a residence you own. It processes one stored log every 30 minutes while that residence is the player's current home.
+
+The commercial mill takes priority if both facilities are available. It has five tiers. Tier 1 costs $12,000 and processes one log every 10 minutes; tiers 2–5 cost $24,000, $48,000, $96,000 and $192,000, respectively, and process one log every 9, 8, 7 and 6 minutes. Tier upgrades require player levels 15, 22, 30 and 40 and Forestry ranks 4, 6, 8 and 10. Each tier above Tier 1 adds one additional plank and one additional board per log. Processing consumes stored logs automatically and adds the rank-scaled planks and boards to inventory. Progress is retained between visits and accounts for elapsed time, capped to a 24-hour catch-up window per processing update. If inventory has no room for a new output type, the mill pauses with its progress retained until capacity is available. Processing awards 3 player XP per log.
+
+The mill only processes logs that are in inventory. It does not create logs or purchase them automatically.
+
+## Stackable inventory
+
+Inventory capacity is measured in unique item types, not units. A stack of 100 logs occupies one slot; one each of 12 different item types occupies 12 slots. Buying more of an item already owned, harvesting additional logs, and receiving additional units of an existing material stack do not consume another slot. Backpack, belt and home storage bonuses continue to increase the number of distinct item types that can be carried.
 
 ## Crafting integration
 
-Refined planks and boards are the lumber inputs for supported furniture, camping and tool recipes. Raw logs are the milling input; they are not treated as a substitute for finished lumber in those recipes.
+Finished planks and boards remain the inputs for supported furniture, camping and tool recipes. Raw logs are not substituted for refined lumber in those recipes.
 
 ## Source of truth and validation
 
-- Catalog: `src/content/catalogs/forestry.js`
-- Gameplay rules: `src/systems/forestry.js`
-- Screen and navigation: `index.html`, `src/app.js`
-- Materials and artwork references: `src/content/catalogs/manifest-expansions.js`, `assets/catalog/wood-logs.svg`, `assets/catalog/wood-boards.svg`, and the item sprite atlas. Logs, planks and boards must remain visually distinguishable; boards have their own dedicated artwork.
-- Regression tests: `tests/forestry-growhouse-gang-visuals.test.js`
+- Inventory capacity and stacking: `src/systems/inventory.js`
+- Timber stands, facilities and production: `src/content/catalogs/forestry.js`, `src/systems/forestry.js`
+- Home wood planer: `src/systems/property.js`
+- Action wiring and player interface: `src/core/action-registry.js`, `src/app.js`, `index.html`
+- Regression coverage: `tests/forestry-growhouse-gang-visuals.test.js`, `tests/crafting.test.js`
 
-Run `npm test`, `npm run validate:content`, and `npm run test:browser` after changing forestry rules, content, navigation or visual assets.
+Run `npm test`, `npm run validate:content`, `npm run simulate -- --seed 20261231 --days 30`, and `npm run build:pages` after changes to inventory or forestry.

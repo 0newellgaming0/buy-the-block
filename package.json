@@ -1,6 +1,6 @@
 {
   "name": "buy-the-block",
-  "version": "1.2.40",
+  "version": "1.2.41",
   "private": true,
   "type": "module",
   "description": "Offline-first urban life and crime simulator",

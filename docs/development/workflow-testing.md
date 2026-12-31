@@ -40,3 +40,14 @@ The browser smoke test starts a temporary local HTTP server and checks the real 
 ## Interface icon integrity
 
 Navigation and subsystem cards use pictograms in icon-only slots; visible labels remain separate text content. Do not place words such as `MENU`, `CLOSE`, `TASKS`, `WOOD`, `STORE`, or `HOME` in icon containers. Icon-only controls must keep an accessible `aria-label` that describes the action. The forestry destination uses the tree pictogram in the primary navigation, city directory card, and dedicated forestry workspace. Regression coverage lives in `tests/forestry-growhouse-gang-visuals.test.js`.
+
+
+## Inventory stacking and lumber processing regression checks
+
+- Inventory capacity is the number of distinct item IDs with a positive quantity; stack quantity does not consume additional slots.
+- Buying another unit of an already-owned item remains valid when all unique-item slots are occupied; acquiring a new item type does not.
+- Chopping any unlocked timber stand costs exactly 1 stamina.
+- The commercial lumber mill processes one stored log every 10 minutes; the current-home wood planer processes one log every 30 minutes.
+- Lumber output scales from 3 planks + 2 boards at Forestry rank 1 to 12 planks + 11 boards at rank 10.
+- Automated processing pauses safely if the resulting new material types would exceed inventory capacity.
+- Verify existing save normalization and equipment loadouts continue to preserve stacked item quantities.
