@@ -52,12 +52,14 @@ test('release workflow builds and publishes the complete source workspace as a s
  const packageJson=JSON.parse(await read('package.json'));
  assert.equal(packageJson.scripts['build:workspace'],'node scripts/package-workspace.mjs');
  assert.match(workflow,/npm run build:workspace/);
- assert.match(workflow,/BTB_BROWSER_ROOT:[\\s\\S]*?standalone/);
- assert.match(workflow,/actions\\/upload-artifact@v4[\\s\\S]*?buy-the-block-development-workspace[\\s\\S]*?retention-days: 30/);
+ assert.ok(workflow.includes('BTB_BROWSER_ROOT: artifacts/BUY_THE_BLOCK_1.2.41_DEVELOPMENT_WORKSPACE/standalone'));
+ assert.ok(workflow.includes('uses: actions/upload-artifact@v4'));
+ assert.ok(workflow.includes('name: buy-the-block-development-workspace'));
+ assert.ok(workflow.includes('retention-days: 30'));
  assert.match(packager,/sourceOutput/);
  assert.match(packager,/standaloneOutput/);
  assert.match(packager,/pagesOutput/);
- assert.match(packager,/DELIVERY-MANIFEST\\.json/);
+ assert.ok(packager.includes('DELIVERY-MANIFEST.json'));
  assert.match(packager,/sourceHtmlSha256/);
  assert.match(packager,/github-pages/);
 });
