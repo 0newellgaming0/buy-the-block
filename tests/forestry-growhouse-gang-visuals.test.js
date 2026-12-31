@@ -99,3 +99,8 @@ test('forestry and navigation use pictogram icons rather than text placeholders'
  assert.doesNotMatch(app,/\|\|'TASKS'/);
  assert.match(app,/🌲<\/span> Forestry & Lumber/);
 });
+
+test('finished boards use their own distinct artwork asset',()=>{
+ const manifest=readFileSync(new URL('../src/content/catalogs/manifest-expansions.js',import.meta.url),'utf8');
+ assert.match(manifest,/id:"wood-boards",image:'\/assets\/catalog\/wood-boards\.svg'/);
+});
