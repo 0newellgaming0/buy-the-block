@@ -725,6 +725,7 @@ document.addEventListener('change',event=>{
  try{engine.setSetting(input.dataset.setting,input.checked);render();toast(`${SETTING_DEFINITIONS.find(x=>x.key===input.dataset.setting)?.label||'Setting'} updated.`)}
  catch(e){toast(e.message,true)}
 });
+window.addEventListener('resize',()=>{const f=engine.state.forestry;if(!f)return;const area=f.selectedArea||FORESTRY_AREAS[0].id;drawForestryPreview($('forestry-preview-canvas'),area,f.sceneSettings?.[area]||{});},{passive:true});
 render();
 initializeDocumentLibrary({onToast:message=>toast(message,true)});
 if(typeof setInterval==='function'){setInterval(()=>{const clock=$('profile-universal-game-time');if(clock)clock.textContent=formatUniversalGameTime();if(!engine.state.player.characterClassChosen)return;const resourcesChanged=engine.syncResources();const active=engine.state.missions.active;if(resourcesChanged||active?.stages?.[active.stageIndex]?.status==='in_progress')render();},1000);setInterval(()=>{const earned=accrueBusinessIncome(engine.state);const rent=accrueResidentialRent(engine.state);const shifted=shiftMarket(engine.state);if(earned>0||rent>0||shifted.startsWith('The street market shifted')){engine.persist();render();}},60000);}
