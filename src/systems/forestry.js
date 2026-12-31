@@ -1,4 +1,4 @@
-import {FORESTRY_AREAS,LUMBER_MILL,LUMBER_YIELD_BY_RANK} from '../content/catalogs/forestry.js';
+import {FORESTRY_AREAS,LUMBER_MILL,LUMBER_MILL_TIERS,LUMBER_YIELD_BY_RANK} from '../content/catalogs/forestry.js';
 import {awardXp} from './progression.js';
 import {inventoryCapacity,inventoryLoad} from './inventory.js';
 import {spend} from './economy.js';
@@ -26,12 +26,22 @@ export function buyLumberMill(s){
  if((Number(s.player.progression.level)||1)<LUMBER_MILL.level)throw new Error(`Reach player level ${LUMBER_MILL.level} to purchase a commercial lumber mill.`);
  if(f.rank<LUMBER_MILL.rank)throw new Error(`Reach Forestry Rank ${LUMBER_MILL.rank} to purchase a commercial lumber mill.`);
  spend(s,LUMBER_MILL.price,'Commercial lumber mill purchase');
- f.lumberMill={owned:true,progressSeconds:0,lastProcessedAt:Date.now(),purchasedAt:Date.now()};
- return 'Commercial lumber mill purchased. It will automatically process stored logs over time.';
+ f.lumberMill={owned:true,tier:1,progressSeconds:0,lastProcessedAt:Date.now(),purchasedAt:Date.now()};
+ return 'Commercial lumber mill purchased at Tier 1. It will automatically process stored logs over time.';
+}
+export function upgradeLumberMill(s){
+ const f=ensure(s),mill=f.lumberMill;
+ if(!mill?.owned)throw new Error('Purchase a commercial lumber mill before upgrading it.');
+ const currentTier=Math.max(1,Math.min(5,Number(mill.tier)||1)),next=LUMBER_MILL_TIERS.find(x=>x.tier===currentTier+1);
+ if(!next)throw new Error('Your commercial lumber mill is already at maximum tier.');
+ if((Number(s.player.progression.level)||1)<next.level)throw new Error(`Reach player level ${next.level} to upgrade this lumber mill.`);
+ if(f.rank<next.rank)throw new Error(`Reach Forestry Rank ${next.rank} to upgrade this lumber mill.`);
+ spend(s,next.price,`Commercial lumber mill Tier ${next.tier} upgrade`);
+ mill.tier=next.tier;return `Commercial lumber mill upgraded to Tier ${next.tier}. Processing is faster and each log yields ${next.bonus} additional planks and boards.`;
 }
 export function processLumber(s,now=Date.now()){
  const f=ensure(s),homePlaner=Number(activeHomeBuffs(s).woodPlaner)||0;
- const ownedMill=!!f.lumberMill?.owned,secondsPerLog=ownedMill?LUMBER_MILL.secondsPerLog:(homePlaner?1800:0);
+ const ownedMill=!!f.lumberMill?.owned,millTier=ownedMill?(LUMBER_MILL_TIERS.find(x=>x.tier===Math.max(1,Math.min(5,Number(f.lumberMill.tier)||1)))||LUMBER_MILL_TIERS[0]):null,secondsPerLog=ownedMill?millTier.secondsPerLog:(homePlaner?1800:0),millBonus=millTier?.bonus||0;
  if(!secondsPerLog)return {processed:0,progressSeconds:0,secondsPerLog:0};
  const last=Number(f.lumberMill?.lastProcessedAt)||now,elapsed=Math.max(0,Math.min(86400000,now-last));
  f.lumberMill??={owned:false,progressSeconds:0,lastProcessedAt:now};
@@ -41,12 +51,12 @@ export function processLumber(s,now=Date.now()){
  f.lumberMill.progressSeconds=Math.max(0,Number(f.lumberMill.progressSeconds)||0)+elapsed/1000;
  let processed=0;const rate=secondsPerLog;
  while(row.qty>0&&f.lumberMill.progressSeconds>=rate){
-  const output=yieldForRank(f.rank),newTypes=['wood-planks','wood-boards'].filter(id=>!s.inventory.items.some(x=>x.id===id&&x.qty>0));
+  const baseOutput=yieldForRank(f.rank),output={planks:baseOutput.planks+millBonus,boards:baseOutput.boards+millBonus},newTypes=['wood-planks','wood-boards'].filter(id=>!s.inventory.items.some(x=>x.id===id&&x.qty>0));
   if(inventoryLoad(s)+newTypes.length>inventoryCapacity(s)){f.lumberMill.progressSeconds=rate;break;}
   row.qty--;add(s,'wood-planks',output.planks);add(s,'wood-boards',output.boards);
   f.lumberMill.progressSeconds-=rate;processed++;
  }
  s.inventory.items=s.inventory.items.filter(x=>Number(x.qty)>0);
- if(processed){awardXp(s,processed*3);f.logsMilled=(Number(f.logsMilled)||0)+processed;const out=yieldForRank(f.rank);f.planksProduced=(Number(f.planksProduced)||0)+processed*out.planks;f.boardsProduced=(Number(f.boardsProduced)||0)+processed*out.boards;}
+ if(processed){awardXp(s,processed*3);f.logsMilled=(Number(f.logsMilled)||0)+processed;const baseOutput=yieldForRank(f.rank);f.planksProduced=(Number(f.planksProduced)||0)+processed*(baseOutput.planks+millBonus);f.boardsProduced=(Number(f.boardsProduced)||0)+processed*(baseOutput.boards+millBonus);}
  return {processed,progressSeconds:f.lumberMill.progressSeconds,secondsPerLog};
 }
