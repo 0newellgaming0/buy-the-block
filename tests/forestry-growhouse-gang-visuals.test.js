@@ -108,12 +108,16 @@ test('forestry and navigation use pictogram icons rather than text placeholders'
  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
  assert.match(html,/data-tab="forestry">🌲 Forestry & Lumber/);
  assert.match(html,/data-open-tab="forestry"><span class="scope-scene-icon" aria-hidden="true">🌲<\/span>/);
- assert.doesNotMatch(html,/nav-toggle-label|>WOOD<|>MENU<|>CLOSE</);
+ assert.match(html,/<span class="nav-toggle-label">Menu<\/span><span class="nav-toggle-icon" aria-hidden="true">☰<\/span>/);
+ assert.doesNotMatch(html,/>WOOD<|>CLOSE</);
  assert.match(app,/collapsed\?'☰':'✕'/);
  assert.match(app,/Close game navigation/);
  assert.match(app,/PAGE_SECTION_ICONS[\s\S]*'Your character':'👤'/);
  assert.doesNotMatch(app,/\|\|'TASKS'/);\n assert.match(app,/'Forestry & Lumber':'🌲'/);\n assert.doesNotMatch(app,/(?:PAGE_SECTION_ICONS|PAGE_SECTION_ICON_BY_PANEL_INDEX)[\\s\\S]{0,1500}(?:'TASKS'|'ZONE'|'TRADE'|'TOOLS️'|'COMMUNITY️')/);
  assert.match(app,/🌲<\/span> Forestry & Lumber/);
+ assert.match(app,/🏭<\/span> Commercial Lumber Mill/);
+ assert.match(app,/🪚<\/span> Home Wood Planer/);
+ assert.match(app,/🪵<\/span> Lumber processing/);
 });
 
 test('finished boards use their own distinct artwork asset',()=>{
