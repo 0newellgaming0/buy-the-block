@@ -82,7 +82,7 @@ const manifest = {
   pagesHtmlSha256: sha256(pagesHtml),
   standaloneHtmlSha256: sha256(await readFile(standaloneHtmlPath))
 };
-await writeFile(join(output, 'DELIVERY-MANIFEST.json'), JSON.stringify(manifest, null, 2) + '\\n');
+await writeFile(join(output, 'DELIVERY-MANIFEST.json'), JSON.stringify(manifest, null, 2) + String.fromCharCode(10));
 await writeFile(join(output, 'README.md'), `# BUY THE BLOCK ${version} — Development Workspace
 
 This package is generated from the verified Git commit recorded in \`DELIVERY-MANIFEST.json\`.
