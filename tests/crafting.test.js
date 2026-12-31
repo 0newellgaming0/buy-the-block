@@ -44,7 +44,7 @@ test('only explicitly approved manufactured goods are craftable; purchase-only p
  }
  for(const path of ['src/app.js','src/content/catalogs/rpg.js','src/content/catalogs/manifest-expansions.js','src/systems/gang-warfare.js','src/systems/inventory.js','src/systems/specialty-store.js']){
   const source=readFileSync(resolve(process.cwd(),path),'utf8');
-  assert.doesNotMatch(source,/\\p{Emoji_Presentation}/u,`${path} must not use emoji artwork or UI glyphs`);
+  assert.doesNotMatch(source,/\p{Emoji_Presentation}/u,`${path} must not use emoji artwork or UI glyphs`);
  }
  const spriteManifest=JSON.parse(readFileSync(resolve(process.cwd(),'assets/catalog/sprite-manifest.json'),'utf8'));
  assert.equal(spriteManifest.sprites.length,35);
