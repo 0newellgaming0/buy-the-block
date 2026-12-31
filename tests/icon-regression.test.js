@@ -119,6 +119,7 @@ test('release version is synchronized across package, app shell, README and serv
  assert.ok(pagesBuild.includes("'docs/releases'"),'Pages build must include release notes');
  assert.ok(workspaceBuild.includes("'docs/releases'"),'Standalone package must include release notes');
  assert.ok(worker.includes('docs/releases/v'+pkg.version+'.md'),'Service worker must precache the matching release notes');
+ for(const path of ['docs/releases/v1.2.41.md','src/systems/forestry-preview.js','src/ui/section-artwork.js'])assert.ok(worker.includes(path),'Service worker must precache '+path);
  assert.ok(footer.includes(pkg.version),'Visible footer must show the canonical package version');
  assert.ok(footer.includes('docs/releases/v'+pkg.version+'.md'),'Footer must link to the matching release notes');
  await access(new URL('docs/releases/v'+pkg.version+'.md',root));
