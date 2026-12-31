@@ -5,7 +5,7 @@ export const FORESTRY_AREAS = Object.freeze([
  {id:'cedar-highlands',name:'Cedar Highlands',description:'A challenging upper woodland with a premium timber yield.',yield:[3,4],staminaCost:5,level:15,rank:4}
 ]);
 export const LUMBER_RECIPES = Object.freeze([
- {id:'mill-softwood',name:'Mill softwood logs',input:'wood-logs',inputQty:1,outputs:[{id:'wood-planks',min:5,max:10},{id:'wood-boards',min:5,max:10}],level:1,rank:1},
- {id:'mill-hardwood',name:'Mill hardwood boards',input:'wood-logs',inputQty:1,outputs:[{id:'wood-planks',min:5,max:10},{id:'wood-boards',min:5,max:10}],level:6,rank:2},
- {id:'mill-premium',name:'Precision mill premium timber',input:'wood-logs',inputQty:1,outputs:[{id:'wood-planks',min:7,max:10},{id:'wood-boards',min:7,max:10}],level:12,rank:3}
+ {id:'mill-softwood',name:'Mill softwood logs',input:'wood-logs',inputQty:1,outputs:[{id:'wood-planks',min:3,max:5},{id:'wood-boards',min:2,max:5}],level:1,rank:1},
+ {id:'mill-hardwood',name:'Mill hardwood boards',input:'wood-logs',inputQty:1,outputs:[{id:'wood-planks',min:3,max:5},{id:'wood-boards',min:2,max:5}],level:6,rank:2},
+ {id:'mill-premium',name:'Precision mill premium timber',input:'wood-logs',inputQty:1,outputs:[{id:'wood-planks',min:4,max:6},{id:'wood-boards',min:2,max:4}],level:12,rank:3}
 ]);
