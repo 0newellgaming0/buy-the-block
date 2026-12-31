@@ -29,7 +29,7 @@ test('original navigation artwork remains intact while system icons serve supple
  const nav=navStart>=0&&navEnd>=0?html.slice(navStart,navEnd+6):'';
  assert.ok(nav.includes('data-tab="assets">🏡 Home'));
  assert.ok(nav.includes('data-tab="inventory">🎒 Inventory'));
- assert.ok(nav.includes('data-tab="forestry">🌲 Forestry &amp; Lumber'));
+ assert.ok(nav.includes('data-tab="forestry">🌲 Forestry & Lumber'));
  assert.ok(app.includes('return iconMarkup(iconId'));
 });;
 test('original catalog and interface image assets remain present and contain no text artwork',async()=>{
