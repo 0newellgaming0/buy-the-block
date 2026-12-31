@@ -113,6 +113,16 @@ test('committed service worker identity matches package version 1.2.42',async()=
 
 test('release version is synchronized across package, app shell, README and service worker',async()=>{
  const pkg=JSON.parse(await read('package.json'));const html=await read('index.html');const readme=await read('README.md');const worker=await read('sw.js');
+ const footer=html.match(/<footer>([\s\S]*?)<\/footer>/)?.[1]||'';
+ const pwaBuild=await read('scripts/build-pwa.mjs');const pagesBuild=await read('scripts/prepare-pages.mjs');const workspaceBuild=await read('scripts/package-workspace.mjs');
+ assert.ok(pwaBuild.includes("'docs/releases'"),'PWA precache must include release notes');
+ assert.ok(pagesBuild.includes("'docs/releases'"),'Pages build must include release notes');
+ assert.ok(workspaceBuild.includes("'docs/releases'"),'Standalone package must include release notes');
+ assert.ok(worker.includes('docs/releases/v'+pkg.version+'.md'),'Service worker must precache the matching release notes');
+ for(const path of ['docs/releases/v1.2.41.md','src/systems/forestry-preview.js','src/ui/section-artwork.js'])assert.ok(worker.includes(path),'Service worker must precache '+path);
+ assert.ok(footer.includes(pkg.version),'Visible footer must show the canonical package version');
+ assert.ok(footer.includes('docs/releases/v'+pkg.version+'.md'),'Footer must link to the matching release notes');
+ await access(new URL('docs/releases/v'+pkg.version+'.md',root));
  assert.match(html,new RegExp('BUY THE BLOCK '+pkg.version));
  assert.match(readme,new RegExp('^# BUY THE BLOCK '+pkg.version+'\\s*$','m'));
  assert.match(worker,new RegExp("const CACHE_NAME='buy-the-block-"+pkg.version.replaceAll('.','\\.')+"-shell-"));

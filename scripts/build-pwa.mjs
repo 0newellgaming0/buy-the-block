@@ -1,7 +1,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import packageInfo from '../package.json' with { type: 'json' };
-const roots = ['assets','src','wiki'];
+const roots = ['assets','src','wiki','docs/releases'];
 const files = ['404.html','index.html','manifest.webmanifest','styles.css'];
 async function walk(directory) {
   for (const entry of await readdir(directory,{withFileTypes:true})) {
