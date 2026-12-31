@@ -2,7 +2,7 @@
 
 ## Branch policy
 
-Gameplay automation changes are developed on `automation/gameplay-intelligence-workflows` and reviewed through a pull request. CI runs on feature branches and pull requests. This branch is not configured to publish to GitHub Pages.
+`main` is the authoritative integrated game and release source. Do not split the runtime into parallel app implementations or continue stale branches as competing sources of truth. Feature branches and pull requests are used only when a change genuinely needs isolated review; only verified commits on `main` can publish.
 
 ## Workflows
 
@@ -11,7 +11,7 @@ Gameplay automation changes are developed on `automation/gameplay-intelligence-w
 | Gameplay CI | Push, pull request, manual | Content validation, Node regression tests, deterministic simulation, Chromium smoke test |
 | Nightly Gameplay Simulation | Daily schedule, manual | Reproducible NPC, mission selection, world event and business economy scenarios |
 | Content and Balance Validation | Content changes, manual | Catalog checks and same-seed report comparison |
-| Approved GitHub Pages Release | Manual on `main` only | Full verification, browser smoke, static payload build, Pages artifact and deployment |
+| Approved GitHub Pages Release | Automatically after successful Gameplay CI on `main`; manual dispatch on `main` remains available | Re-verify the exact tested commit, build and publish `dist/`, and upload the complete development workspace artifact |
 
 All test workflows use read-only repository permissions. Only the release workflow requests Pages write and OIDC permissions, and it is restricted to the default branch.
 
@@ -32,8 +32,8 @@ The browser smoke test starts a temporary local HTTP server and checks the real 
 ## Release safeguards
 
 - No deployment from pull requests or feature branches.
-- Deployment is manual and requires the configured `github-pages` environment policy.
-- Test artifacts are retained for review.
+- A successful Gameplay CI run on `main` automatically starts the release workflow; failed or non-main runs cannot deploy.\n- The release checks out the exact SHA tested by Gameplay CI and re-runs content, gameplay, deterministic simulation, Chromium and Pages-build checks.\n- The complete workspace artifact includes editable source and development documents, a standalone HTML entry point with local dependencies, and the exact `github-pages/` payload. It is retained for 30 days.
+- Simulation reports and complete workspace artifacts are retained for review.
 - Simulation does not touch browser saves or player data.
 - Workflow concurrency prevents overlapping deploy jobs.
 
