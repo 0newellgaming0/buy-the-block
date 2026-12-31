@@ -118,7 +118,8 @@ export const CRAFTABLE_OUTPUT_IDS = Object.freeze(new Set([
  'advanced-ballistic-vest','brass-knuckles','38-revolver','45-sidearm','50-hand-cannon','ar15-rifle',
  'breakfast-sandwich','barbecue-plate','baked-goods-box','fruit-cup',
  'bandage-roll','gauze-wrap','sports-wrap','bedroll','folding-chair','side-table','bookshelf','workbench','storage-crate',
- 'hammer','wrench','screwdriver','hand-saw','cordless-drill','flashlight','tool-chest'
+ 'hammer','wrench','screwdriver','hand-saw','cordless-drill','flashlight','tool-chest',
+ 'cleaning-kit','first-aid','camp-kit','training-gloves','practice-baton','focus-mitts','training-shield','practice-staff','advanced-training-gloves','reinforced-carry-rig','advanced-footwear'
 ]));
 export const CRAFT_RECIPES = Object.freeze(CATALOG
  .filter(item=>CRAFTABLE_OUTPUT_IDS.has(item.id)&&item.type!=='material'&&!item.foundOnly)
