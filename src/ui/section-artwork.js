@@ -12,8 +12,8 @@ export const SECTION_ARTWORK=Object.freeze({
  'user-round':market(0,2),
  'heart':vector('first-aid-pouch'),
  'utensils':vector('sandwich'),
- 'flame':vector('bbq-plate'),
- 'neighborhoods':vector('bookshelf'),
+ 'flame':null,
+ 'neighborhoods':null,
  'save':vector('storage-crate'),
  'clipboard-list':vector('bookshelf'),
  'briefcase':vector('tool-chest'),
@@ -54,17 +54,28 @@ export const SECTION_ARTWORK=Object.freeze({
  'check-circle':market(3,2),
  'steering-wheel':vehicle('performance-sedan'),
  'dna':null,
- 'sparkles':null,
+ 'sparkles':vector('apple'),
  'target':null,
- 'compass':null,
+ 'compass':vector('camp-kit'),
  'moon-star':null,
  'chart-line':null,
  'chart-bar':null,
- 'activity':null
+ 'activity':vector('sports-wrap'),
+ 'monitor':market(0,3),
+ 'globe':vehicle('work-van'),
+ 'building':vector('workbench'),
+ 'flask':vector('fruit-cup'),
+ 'file-check':vector('bookshelf'),
+ 'shield':market(2,1),
+ 'star':market(2,2),
+ 'layers':vector('wood-planks'),
+ 'chef-hat':vector('sandwich'),
+ 'race-flag':vehicle('performance-sedan'),
+ 'horse':null
 });
 export const SECTION_ARTWORK_FALLBACKS=Object.freeze({
- dna:'🧬',sparkles:'✨',target:'🎯',compass:'🧭',
- 'moon-star':'🌙','chart-line':'📈','chart-bar':'📊',activity:'📍'
+ dna:'🧬',target:'🎯','moon-star':'🌙','chart-line':'📈',
+ 'chart-bar':'📊',flame:'🔥',neighborhoods:'🏘️',horse:'🐎'
 });
 const MARKET_POSITIONS=[0,33.333333,66.666667,100];
 export function sectionArtworkMarkup(iconId,compactMarkup=''){
