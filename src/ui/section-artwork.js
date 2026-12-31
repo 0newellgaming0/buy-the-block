@@ -1,21 +1,92 @@
-/** Large section artwork sourced from the existing 256px vector item sprite atlas.
- * This registry is deliberately separate from navigation/system glyphs. Unmatched
- * sections keep their compact UI glyph rather than enlarging a small sprite.
+/** Large section artwork registry. It deliberately uses the original 256px vector
+ * item/vehicle atlases and the original 4x4 marketplace artwork sheet. Compact
+ * navigation/system glyphs remain a separate UI layer and are never enlarged here.
  */
-const SECTION_ARTWORK=Object.freeze({
- 'workshop':'workbench','hammer':'hammer','wrench':'wrench','tree-pine':'hand-saw',
- 'forestry':'wood-planks','layers':'wood-planks','package':'tool-chest','backpack':'camp-kit',
- 'store':'storage-crate','shopping-bag':'storage-crate','house':'bookshelf',
- 'chef-hat':'sandwich','utensils':'sandwich','heart':'first-aid-pouch',
- 'medical-cross':'first-aid-pouch','shield':'leather','gloves':'leather',
- 'tag':'steel-stock','coins':'steel-stock','battery':'flashlight',
- 'search':'flashlight','dumbbell':'tool-chest','paintbrush':'workbench',
- 'building':'workbench','briefcase':'tool-chest','save':'storage-crate'
+const VECTOR='./assets/catalog/item-crafting-sprite-atlas.svg#view-';
+const VEHICLES='./assets/catalog/vehicle-sprite-atlas.svg#view-';
+const MARKET='./assets/source/marketplace-items-spritesheet.png';
+const vector=sprite=>({source:'vector',sprite});
+const vehicle=sprite=>({source:'vehicle',sprite});
+const market=(column,row)=>({source:'marketplace',column,row});
+export const SECTION_ARTWORK=Object.freeze({
+ 'user-round':market(0,2),
+ 'heart':vector('first-aid-pouch'),
+ 'utensils':vector('sandwich'),
+ 'flame':null,
+ 'neighborhoods':null,
+ 'save':vector('storage-crate'),
+ 'clipboard-list':vector('bookshelf'),
+ 'briefcase':vector('tool-chest'),
+ 'bank':market(3,3),
+ 'receipt':market(3,3),
+ 'graduation-cap':vector('bookshelf'),
+ 'dumbbell':vector('tool-chest'),
+ 'house':vector('bookshelf'),
+ 'store':vector('storage-crate'),
+ 'map':market(0,2),
+ 'megaphone':market(1,1),
+ 'gloves':vector('leather'),
+ 'backpack':market(0,2),
+ 'shopping-bag':market(1,2),
+ 'handshake':market(2,2),
+ 'tree-pine':vector('hand-saw'),
+ 'users':market(1,2),
+ 'car':vehicle('performance-sedan'),
+ 'car-front':vehicle('pickup'),
+ 'burger':vector('sandwich'),
+ 'swords':market(0,1),
+ 'fist':market(0,0),
+ 'plus-circle':vector('first-aid-pouch'),
+ 'flag':market(2,1),
+ 'trophy':market(2,2),
+ 'settings':market(2,3),
+ 'medical-cross':market(3,2),
+ 'tag':vector('steel-stock'),
+ 'city':vehicle('work-van'),
+ 'coins-stack':market(3,3),
+ 'zap':vector('flashlight'),
+ 'wrench':vector('wrench'),
+ 'package':vector('storage-crate'),
+ 'search':vector('flashlight'),
+ 'route':vehicle('pickup'),
+ 'book-open':vector('bookshelf'),
+ 'medal':market(2,2),
+ 'check-circle':market(3,2),
+ 'steering-wheel':vehicle('performance-sedan'),
+ 'dna':null,
+ 'sparkles':vector('apple'),
+ 'target':null,
+ 'compass':vector('camp-kit'),
+ 'moon-star':null,
+ 'chart-line':null,
+ 'chart-bar':null,
+ 'activity':vector('sports-wrap'),
+ 'monitor':market(0,3),
+ 'globe':vehicle('work-van'),
+ 'building':vector('workbench'),
+ 'flask':vector('fruit-cup'),
+ 'file-check':vector('bookshelf'),
+ 'shield':market(2,1),
+ 'star':market(2,2),
+ 'layers':vector('wood-planks'),
+ 'chef-hat':vector('sandwich'),
+ 'race-flag':vehicle('performance-sedan'),
+ 'horse':null
 });
+export const SECTION_ARTWORK_FALLBACKS=Object.freeze({
+ dna:'compact',target:'compact','moon-star':'compact','chart-line':'compact',
+ 'chart-bar':'compact',flame:'compact',neighborhoods:'compact',horse:'compact'
+});
+const MARKET_POSITIONS=[0,33.333333,66.666667,100];
 export function sectionArtworkMarkup(iconId,compactMarkup=''){
- const sprite=SECTION_ARTWORK[iconId];
- if(!sprite)return '<span class="section-artwork-fallback" aria-hidden="true">'+compactMarkup+'</span>';
- const title=sprite.replace(/-/g,' ');
- return '<img class="section-artwork-image" src="./assets/catalog/item-crafting-sprite-atlas.svg#view-'+sprite+'" alt="" aria-hidden="true" loading="lazy" decoding="async" data-artwork-source="item-sprite-256" data-artwork-name="'+title+'">';
+ const entry=SECTION_ARTWORK[iconId];
+ if(!entry||entry===null){
+  return '<span class="section-artwork-fallback" aria-hidden="true">'+compactMarkup+'</span>';
+ }
+ if(entry.source==='marketplace'){
+  const x=MARKET_POSITIONS[entry.column],y=MARKET_POSITIONS[entry.row];
+  return '<span class="section-artwork-image section-artwork-marketplace" role="img" aria-hidden="true" data-artwork-source="marketplace-items-spritesheet" data-artwork-cell="'+entry.column+','+entry.row+'" style="--artwork-x:'+x+'%;--artwork-y:'+y+'%"></span>';
+ }
+ const base=entry.source==='vehicle'?VEHICLES:VECTOR;
+ return '<img class="section-artwork-image" src="'+base+entry.sprite+'" alt="" aria-hidden="true" loading="lazy" decoding="async" data-artwork-source="'+(entry.source==='vehicle'?'vehicle-sprite-256':'item-sprite-256')+'" data-artwork-name="'+entry.sprite.replace(/-/g,' ')+'">';
 }
-export {SECTION_ARTWORK};
