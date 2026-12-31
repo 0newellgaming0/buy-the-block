@@ -58,19 +58,18 @@ export function unequipItem(s,slot){
 
 const recipeMaterialsFor = item => {
  const price=Math.max(1,Number(item.price)||1);
- const level=Math.max(1,Number(item.level)||1);
  if(item.type==='consumable'&&['Food','Drink'].includes(item.category)){
   const food=Math.max(1,Math.min(8,Math.ceil(price/8)));
   return food>=3?{'food-stock':food,packaging:1}:{'food-stock':food};
  }
  if(item.type==='consumable')return {'medical-supplies':Math.max(1,Math.min(3,Math.ceil(price/90))),packaging:1};
  if(item.slot==='device'||/phone|charger|electronic/i.test(item.name||'')){
-  return {'electronic-components':Math.max(1,Math.min(4,Math.ceil(price/450)),'repair-parts':1,packaging:1};
+  return {'electronic-components':Math.max(1,Math.min(4,Math.ceil(price/450))),'repair-parts':1,packaging:1};
  }
- if(item.slot==='weapon')return {'scrap-metal':Math.max(1,Math.min(4,Math.ceil(price/900)),'repair-parts':1,'fastener-kit':1};
+ if(item.slot==='weapon')return {'scrap-metal':Math.max(1,Math.min(4,Math.ceil(price/900))),'repair-parts':1,'fastener-kit':1};
  if(item.type==='equipment'){
   const protective=['armor','head','arms','legs','hands','feet','training','medical'].includes(item.slot);
-  const materials={'heavy-fabric':Math.max(1,Math.min(4,Math.ceil(price/650)),'fastener-kit':1};
+  const materials={'heavy-fabric':Math.max(1,Math.min(4,Math.ceil(price/650))),'fastener-kit':1};
   if(protective)materials['foam-padding']=1;
   if(item.slot==='backpack'||item.slot==='belt'||item.slot==='outfit')materials.packaging=1;
   return materials;
