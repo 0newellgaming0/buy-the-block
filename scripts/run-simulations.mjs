@@ -27,7 +27,7 @@ const worldEvents = [
 ];
 context.advance(days * 86400000);
 const report = {
-  schemaVersion: 1, generatedAt: new Date().toISOString(), seed: context.seed, simulatedDays: days,
+  schemaVersion: 1, generatedAt: new Date(context.now()).toISOString(), seed: context.seed, simulatedDays: days,
   reproducibility: { seeded: true, simulationClockAdvancedMs: context.now(), noLiveSaveAccess: true },
   economy, npcScenarios, missionScenarios, worldEvents,
   guardrails: { liveSavesMutated: false, externalNetworkCalls: false, generatedContentAutoPublished: false }
