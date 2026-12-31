@@ -119,7 +119,7 @@ export const CRAFT_RECIPES = Object.freeze(CATALOG
   return {
    id:`crafted-${item.id}`,
    name:`Craft ${item.name}`,
-   icon:item.icon||({consumable:'🥣',equipment:'🧵',supply:'🧰',collectible:'🏷️'}[item.type]||'🛠️'),
+   icon:null,
    image:item.image||null,
    category:profile.category,
    station:profile.station,
