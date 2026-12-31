@@ -42,7 +42,7 @@ test('GitHub Pages uploads dist and bypasses Jekyll',async()=>{
  assert.match(workflow,/workflow_run:/,'Gameplay CI completion must trigger the Pages release workflow');
  assert.ok(workflow.includes('workflows: ["Gameplay CI"]'),'The Pages release must listen to Gameplay CI');
  assert.ok(workflow.includes("conclusion == 'success'"),'Failed CI must never deploy Pages');
- assert.ok(workflow.includes("head_branch == 'main'"),'Only main-branch CI may trigger deployment');
+  assert.ok(workflow.includes('branches: [main]'),'Only main-branch Gameplay CI may trigger deployment');
  assert.ok(workflow.includes("workflow_run.head_sha || github.sha"),'The release must verify the exact commit tested by CI');
 });
 
