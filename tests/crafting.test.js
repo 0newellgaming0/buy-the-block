@@ -55,7 +55,7 @@ test('only explicitly approved manufactured goods are craftable; purchase-only p
   assert.match(item.image,/#view-[a-z0-9-]+$/,`missing stable sprite view for ${item.id}`);
  }
 
- assert.ok(catalog.every(item=>!Object.hasOwn(item,'icon')),'marketplace item and weapon catalogs must not supply emoji artwork');
+ assert.deepEqual(catalog.filter(item=>Object.hasOwn(item,'icon')).map(item=>item.id),[],'marketplace item and weapon catalogs must not supply emoji artwork');
  const vehicleAtlas=resolve(process.cwd(),'assets/catalog/vehicle-sprite-atlas.svg');
  assert.equal(existsSync(vehicleAtlas),true);
  for(const id of ['pickup-truck','motorcycle','work-van','performance-sedan','box-truck']) {
