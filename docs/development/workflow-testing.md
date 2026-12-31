@@ -25,6 +25,7 @@ npm run simulate -- --seed 20261231 --days 30
 npm run test:browser
 npm run verify
 npm run build:pages
+npm run build:workspace
 ```
 
 The browser smoke test starts a temporary local HTTP server and checks the real app shell in Chromium. It is not a substitute for manual Safari/iOS acceptance testing.
