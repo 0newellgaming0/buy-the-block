@@ -27,7 +27,7 @@ Generated event and mission suggestions require review before they are promoted 
 
 ## NPC behavior
 
-NPC state transitions are explicit and invalid transitions fail closed. Memory is capped, normalized, and limited to interaction type, outcome and timestamp. The implementation does not retain full conversation transcripts or personal data.
+NPC state transitions are explicit and invalid transitions fail closed. Memory is capped, normalized, and limited to interaction type, outcome and timestamp. The existing relationship records can persist this summary under `relationships.people[id].aiMemory`; relationship points and existing history remain intact. The implementation does not retain full conversation transcripts or personal data.
 
 ## Economy guardrails
 
