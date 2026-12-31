@@ -153,7 +153,7 @@ function mountRidePreview(){
  const canvas=$('ride-preview-canvas');if(!canvas)return;const vehicle=engine.state.vehicles.owned.find(v=>v.id===engine.state.vehicles.active)||engine.state.vehicles.owned[0]||demoRide;if(!vehicle)return;
  const custom=ensureVehicleBuild(vehicle),previewBuild=rideCompare?{...custom,paint:{...custom.paint,primary:'#a7adb3'},decals:[]}:custom;
  drawRidePreview(canvas,previewBuild,{scene:rideScene,camera:rideCamera,angle:rideAngle,zoom:rideZoom,vehicleId:vehicle.id});
- const status=$('ride-preview-status');if(status)status.textContent='2D customization renderer · changes preview instantly · 3D model rendering remains planned for a future update.';
+ const status=$('ride-preview-status');if(status)status.textContent='Vehicle preview renderer · cosmetic changes preview instantly; tire and aero choices also affect race setup.';
 }
 const RIDE_CUSTOMIZATION_COSTS=Object.freeze({paint:85,finish:110,wheels:240,wheelSize:135,tire:160,bodyKit:480,spoiler:210,bumper:180,hood:190,skirts:170,mirrors:120,'lighting.underglow':125,'lighting.headlights':115,'lighting.accent':90,'windows.tint':100,'interior.seats':220,'interior.dashboard':175,'interior.steering':160,'interior.trim':130,decals:95});
 function updateRideField(path,value){
