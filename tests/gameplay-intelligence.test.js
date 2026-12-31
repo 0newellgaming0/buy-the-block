@@ -9,7 +9,7 @@ test('NPC state machine accepts valid transitions and rejects invalid ones', () 
 });
 test('NPC memory is bounded, normalized and preserves newest interactions', () => {
   let memory=createNpcMemory({},3);
-  for(let i=0;i<5;i++) memory=rememberNpcInteraction(memory,{type:'action-'+i,outcome:'observed',at:i});
+  for(let i=0;i<5;i++) memory=rememberNpcInteraction(memory,{type:'action-'+i,outcome:'observed',at:i},3);
   assert.equal(memory.tactics.length,3); assert.equal(memory.tactics[0].type,'action-2'); assert.equal(memory.tactics[2].type,'action-4');
 });
 test('NPC decision selection is stable under equal inputs', () => {
