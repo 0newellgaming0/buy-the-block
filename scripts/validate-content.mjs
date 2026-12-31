@@ -13,20 +13,18 @@ async function walk(dir) {
     else if (item.name.endsWith('.json')) jsonFiles.push(path);
   }
 }
+const manifest = JSON.parse(await readFile(resolve(root, 'src/content/mission-pack/manifest.json'), 'utf8'));
+for (const name of Object.keys(manifest.catalogs || {})) manifestCatalogNames[name] = true;
 await walk(resolve(root, 'src/content/mission-pack/data'));
-let parsed = new Map();
 for (const file of jsonFiles) {
   try {
     const value = JSON.parse(await readFile(file, 'utf8'));
-    parsed.set(file, value);
     const rows = Array.isArray(value) ? value : Object.values(value).find(Array.isArray) || [];
     const ids = rows.map(x => x?.id).filter(Boolean);
     check(new Set(ids).size === ids.length, `Duplicate IDs in ${file.replace(root + '/', '')}`);
     if (Object.hasOwn(manifestCatalogNames, file.split('/').at(-1))) check(rows.length > 0, `Empty catalog: ${file.replace(root + '/', '')}`);
   } catch (error) { check(false, `Invalid JSON ${file}: ${error.message}`); }
 }
-const manifest = JSON.parse(await readFile(resolve(root, 'src/content/mission-pack/manifest.json'), 'utf8'));
-for (const name of Object.keys(manifest.catalogs || {})) manifestCatalogNames[name] = true;
 for (const name of Object.keys(manifest.catalogs || {})) {
   const file = resolve(root, 'src/content/mission-pack/data', name);
   try { await readFile(file, 'utf8'); check(true, `Manifest catalog present: ${name}`); }
