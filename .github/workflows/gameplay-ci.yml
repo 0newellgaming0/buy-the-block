@@ -52,6 +52,7 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: node --check src/app.js && node --check src/systems/gang-warfare.js && node --check src/systems/specialty-store.js && node --check src/systems/resources.js && node --check src/systems/player-creation.js && node --check src/systems/milestones.js && node --check src/systems/world-progression.js && node --check src/systems/vehicles.js && node --check scripts/generate-monthly-promo.mjs
       - run: npx playwright install --with-deps chromium
+      - run: npm run build:pages
       - run: npm run build:workspace
         env:
           BTB_WORKSPACE_OUTPUT: artifacts/workspace
