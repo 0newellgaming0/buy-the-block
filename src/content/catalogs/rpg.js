@@ -96,11 +96,6 @@ const BASE_VEHICLES = [
  {id:'cargo-van',image:resolveProgressionAsset('vehicle-initial-4.webp'),name:'Cargo van',price:6200,level:5,speed:2,attack:5,defense:9,capacity:100,description:'Built for deliveries, supply runs and business expansion.'},
  {id:'sport-coupe',image:resolveProgressionAsset('vehicle-initial-5.webp'),name:'Sport coupe',price:9800,level:7,speed:4,attack:7,defense:6,capacity:20,description:'Fast travel and a status boost, with higher running costs.'}
 
- {id:'pickup-truck',image:'/assets/catalog/vehicle-sprite-atlas.svg#view-pickup',name:'Utility pickup truck',price:11800,level:8,speed:4,attack:8,defense:8,capacity:75,description:'A versatile pickup for supply hauling and neighborhood work.'},
- {id:'motorcycle',image:'/assets/catalog/vehicle-sprite-atlas.svg#view-motorcycle',name:'Street motorcycle',price:7600,level:6,speed:7,attack:3,defense:3,capacity:12,description:'A nimble motorcycle with low cargo capacity.'},
- {id:'work-van',image:'/assets/catalog/vehicle-sprite-atlas.svg#view-work-van',name:'Work van',price:9200,level:7,speed:3,attack:5,defense:8,capacity:125,description:'A practical van for tools, furniture and delivery contracts.'},
- {id:'performance-sedan',image:'/assets/catalog/vehicle-sprite-atlas.svg#view-performance-sedan',name:'Performance sedan',price:18500,level:11,speed:7,attack:8,defense:7,capacity:35,description:'A refined sedan with strong acceleration and balanced handling.'},
- {id:'box-truck',image:'/assets/catalog/vehicle-sprite-atlas.svg#view-box-truck',name:'Box truck',price:24500,level:14,speed:2,attack:7,defense:12,capacity:220,description:'A high-capacity truck for commercial freight and large jobs.'},
 ];
 export const VEHICLES = [...BASE_VEHICLES,...MANIFEST_VEHICLES];
 export const BUSINESS_UPGRADES = [
