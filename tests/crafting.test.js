@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createInitialState} from '../src/core/state.js';
-import {ITEMS,WEAPONS} from '../src/content/catalogs/rpg.js';
+import {ITEMS,WEAPONS,VEHICLES} from '../src/content/catalogs/rpg.js';
 import {LAB_RECIPES} from '../src/content/catalogs/underground-market.js';
 import {CRAFT_RECIPES,CRAFTING_PROFILES,craftItem} from '../src/systems/inventory.js';
 
@@ -36,6 +36,9 @@ test('only explicitly approved manufactured goods are craftable; purchase-only p
  for(const id of ['bandage-roll','gauze-wrap','sports-wrap','folding-chair','side-table','bookshelf','workbench','storage-crate','hammer','wrench','screwdriver','hand-saw','cordless-drill','breakfast-sandwich','barbecue-plate','baked-goods-box','fruit-cup']) {
   assert.ok(craftableIds.has(id),`manifest extension ${id} must have a recipe`);
  }
+ const spriteManifest=JSON.parse(readFileSync(resolve(process.cwd(),'assets/catalog/sprite-manifest.json'),'utf8'));
+ assert.equal(spriteManifest.sprites.length,35);
+ assert.ok(spriteManifest.sprites.every(sprite=>sprite.image&&sprite.view&&sprite.cell.width===128&&sprite.cell.height===128));
  for(const item of catalog.filter(item=>item.image?.includes('sprite-atlas.svg'))) {
   const atlas=item.image.split('#')[0].replace(/^\//,'');
   assert.equal(existsSync(resolve(process.cwd(),atlas)),true,`missing sprite atlas for ${item.id}`);
@@ -43,6 +46,12 @@ test('only explicitly approved manufactured goods are craftable; purchase-only p
  }
 
  assert.ok(catalog.every(item=>!Object.hasOwn(item,'icon')),'marketplace item and weapon catalogs must not supply emoji artwork');
+ const vehicleAtlas=resolve(process.cwd(),'assets/catalog/vehicle-sprite-atlas.svg');
+ assert.equal(existsSync(vehicleAtlas),true);
+ for(const id of ['pickup-truck','motorcycle','work-van','performance-sedan','box-truck']) {
+  const vehicle=VEHICLES.find(row=>row.id===id);
+  assert.ok(vehicle?.image?.includes('#view-'),`missing sprite image for ${id}`);
+ }
 });
 
 test('recipes use valid marketplace materials, positive quantities and available item artwork',()=>{
