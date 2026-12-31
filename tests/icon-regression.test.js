@@ -6,7 +6,7 @@ const root=new URL('../',import.meta.url);
 const read=path=>readFile(new URL(path,root),'utf8');
 test('navigation targets all have registered SVG icons',async()=>{
  const html=await read('index.html');const app=await read('src/app.js');
- const targets=[...html.matchAll(/data-(?:tab|open-tab|city-open)="([^"]+)"/g),...app.matchAll(/data-city-open="([^"]+)"/g)].map(m=>m[1]);
+ const targets=[...html.matchAll(/data-(?:tab|open-tab|city-open)="([^"]+)"/g),...app.matchAll(/data-city-open="([^"]+)"/g)].map(m=>m[1]).filter(key=>!key.startsWith('${'));
  const missing=[...new Set(targets)].filter(key=>!NAVIGATION_ICON_MAP[key]);assert.deepEqual(missing,[]);
  for(const key of new Set(targets))assert.ok(ICON_IDS.includes(NAVIGATION_ICON_MAP[key]),'Missing SVG symbol: '+key);
 });
