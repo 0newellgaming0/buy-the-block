@@ -13,6 +13,7 @@ import {RIVAL_GANGS,ensureGangCampaign} from './gang-warfare.js';
 import {recordGangMission,adjustGangRelationship} from './relationships.js';
 import {GANG_EVENT_DEFINITIONS} from '../content/catalogs/gang-progression.js';
 import {recordGangEvent} from './gang-warfare.js';
+import {selectMissionOffer} from './gameplay-intelligence.js';
 const pick=(a,r)=>a[Math.floor(r()*a.length)];
 const TYPE_SENTENCES={
  delivery:(m,q)=>`${m.requester}, the ${m.requesterTitle}, placed a delivery request for ${q} to be taken to ${m.location}.`,
@@ -246,3 +247,14 @@ export function completeMission(s){
  return `Mission complete. You earned $${reward}, ${xp} XP and ${m.rep} reputation. ${m.context.replaceAll('_',' ')} mastery: level ${m.masteryLevel}/5.${reachedMasteryFive?` Mastery reward unlocked: ${perk.label}.`:''}${chainMessage}${secondaryMessage?` ${secondaryMessage}.`:''}`;
 }
 export function abandonMission(s){if(!s.missions.active)throw new Error('You do not have an active mission.');const m=s.missions.active;m.status='abandoned';if(m.gangImpact?.kind==='gang-contract'&&m.gangImpact.status==='pending'){recordGangMission(s,m.gangImpact.gangId,{success:false,delta:-2,reason:`abandoned faction contract: ${m.id}`});m.gangImpact.status='failed';m.gangImpact.resolvedAt=Date.now();}s.missions.history.unshift(m);s.missions.active=null;addReputation(s,-1);return 'Mission abandoned. Street reputation -1.'}
+
+/** Rank currently generated mission offers without changing their briefing or state. */
+export function recommendMissionOffer(s, comfortDifficulty = 4) {
+ const completed = (s?.missions?.completed || []).map(x => typeof x === 'string' ? x : x?.id).filter(Boolean);
+ if (s?.missions?.active?.id) completed.push(s.missions.active.id);
+ return selectMissionOffer(s?.missions?.offers || [], {
+   level: s?.player?.progression?.level || 1,
+   reputation: s?.player?.progression?.streetRep || 0,
+   comfortDifficulty
+ }, completed);
+}

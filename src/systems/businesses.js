@@ -2,6 +2,7 @@ import {BUSINESS_LISTINGS} from '../content/catalogs/businesses.js';
 import {spend,earn} from './economy.js';
 import {activeHomeBuffs} from './property.js';
 import {recordMilestoneProgress,ensureMilestones} from './milestones.js';
+import {simulateBusinessEconomy} from './gameplay-intelligence.js';
 const ensure=(s)=>{s.businessAssets||=[];return s.businessAssets};
 const record=(s,id)=>ensure(s).find(x=>x.id===id);
 const defFor=id=>BUSINESS_LISTINGS.find(x=>x.id===id);
@@ -33,3 +34,8 @@ export function repairBusinessAsset(s,id){const a=record(s,id),def=defFor(id);if
 export function visitBusinessLocation(s,id){const def=defFor(id),a=record(s,id);if(!def||!a)throw new Error('Acquire or discover this business location first.');if(def.blackMarket&&!a.controlled)throw new Error('Weaken the occupants before entering this black-market location.');s.player.district=def.location||s.player.district;log(s,`You visited ${def.name} in ${s.player.district}.`);return `You arrived at ${def.name} in ${s.player.district}.`;}
 // Compatibility action retained for older saves and integrations; the primary portfolio economy is hourly accrual.
 export function operateBusinessAsset(s,id){const def=defFor(id),a=record(s,id);if(!def||!a)throw new Error('You do not own this business.');const gross=Math.max(0,Math.round((def.incomePerHour-def.costPerHour)*.25*(1+(a.efficiency||0)/100)));const paid=earn(s,gross,`${def.name} promotional session`);a.sessions=(a.sessions||0)+1;a.lifetimeRevenue=(a.lifetimeRevenue||0)+paid;return `${def.name} promotional session generated ${paid}. Hourly income continues independently.`;}
+
+/** Read-only projection for the current city business catalog; never changes owned assets or funds. */
+export function previewBusinessEconomy({ days = 30, seed = 1, startingCash = 0 } = {}) {
+ return simulateBusinessEconomy(BUSINESS_LISTINGS, { days, seed, startingCash });
+}
