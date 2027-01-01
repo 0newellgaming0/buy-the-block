@@ -30,4 +30,5 @@ jobs:
           name: BUY_THE_BLOCK_1.2.58_DEVELOPMENT_WORKSPACE
           path: artifacts/BUY_THE_BLOCK_1.2.58_DEVELOPMENT_WORKSPACE/
           if-no-files-found: error
+          include-hidden-files: true
           retention-days: 14
