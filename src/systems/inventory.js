@@ -4,6 +4,7 @@ const CATALOG=[...ITEMS,...WEAPONS];
 import {spend,earn} from './economy.js';
 import {clamp,money} from '../core/constants.js';
 import {activeHomeBuffs} from './property.js';
+import {FORESTRY_ASSETS} from '../content/catalogs/uploaded-assets.js';
 export function buyItem(s,id){const item=CATALOG.find(x=>x.id===id);if(!item)throw new Error('Item not found.');if(s.player.progression.level<item.level)throw new Error(`Reach level ${item.level} to buy this item.`);if(!s.inventory.items.some(x=>x.id===id&&Number(x.qty)>0)&&inventoryLoad(s)>=inventoryCapacity(s))throw new Error('Your carrying capacity is full. Equip a backpack or sell an item type before buying more.');spend(s,item.price,`Purchase: ${item.name}`);const row=s.inventory.items.find(x=>x.id===id);if(row)row.qty++;else s.inventory.items.push({id,qty:1});return `${item.name} added to your inventory.`}
 export function addInventoryCopy(s,id){
  const row=(s.inventory.items||[]).find(x=>x.id===id);
@@ -143,7 +144,17 @@ export const CRAFT_RECIPES = Object.freeze(CATALOG
    materials:recipeMaterialsFor(item)
   };
  }));
-export function inventoryCapacity(s){const packId=s.inventory?.equipped?.backpack;const pack=CATALOG.find(x=>x.id===packId);const beltId=s.inventory?.equipped?.belt;const belt=CATALOG.find(x=>x.id===beltId);return 12+(pack?.capacity||0)+(belt?.capacity||0)+(activeHomeBuffs(s).storage||0)}
+export function inventoryCapacity(s){
+ const packId=s.inventory?.equipped?.backpack,pack=CATALOG.find(x=>x.id===packId);
+ const beltId=s.inventory?.equipped?.belt,belt=CATALOG.find(x=>x.id===beltId);
+ const areaId=s.forestry?.selectedArea||'pine-ridge';
+ const installed=s.forestry?.siteAssets?.[areaId]||[];
+ const siteStorage=installed.reduce((total,row)=>{
+  const asset=FORESTRY_ASSETS.find(item=>item.id===row.assetId);
+  return total+(asset&&/woodBarrel|woodBox|woodenCrate|smallWoodDeposit|sawmillContainer|firewoodShed/i.test(asset.file)?20:0);
+ },0);
+ return 12+(pack?.capacity||0)+(belt?.capacity||0)+(activeHomeBuffs(s).storage||0)+siteStorage;
+}
 export function inventoryLoad(s){return new Set((s.inventory?.items||[]).filter(row=>Number(row.qty)>0).map(row=>row.id)).size}
 export function craftItem(s,recipeId){
  const recipe=CRAFT_RECIPES.find(x=>x.id===recipeId);
