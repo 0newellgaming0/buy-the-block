@@ -1,37 +1,6 @@
-# BUY THE BLOCK 1.2.60
-
-## 1.2.60 crafting recipe pages, forestry directory and lumber-mill business
-
-- Replaced the flat crafting recipe grid with vertically stacked category cards, dedicated category pages, and an individual detail page for every available recipe. Recipe pages show the output, crafting station, level requirement and consumed materials.
-- Split Forestry into separate stacked Machinery and Assets directory cards. Each opens its own page, and individual forestry items retain their dedicated detail and purchase or installation actions.
-- Moved the commercial Lumber Mill purchase into the Businesses catalog as Newell Lumber Mill. Buying the business activates the commercial lumber-processing line and retains passive business income; sawmills are no longer sold as forestry work equipment.
-- Kept the Home Wood Planer in Home Upgrades under Woodworking & carpentry, with its existing home-based processing behavior.
-- Added regression coverage for catalog navigation, lumber-mill business ownership and home-amenity classification. Existing supplied artwork and asset files remain unchanged.
-
-## 1.2.59 location and building artwork consistency
-
-- Reused the supplied bank and pharmacy storefront assets in their full destination pages, not only in Scope the Scene and business listings.
-- Replaced generic system glyphs across Hit the Block destination cards with matching supplied business, industrial, forestry, environment and vehicle artwork.
-- Updated remaining location-directory cards to use the appropriate supplied city, vehicle, education, housing and home-improvement images.
-- Added regression coverage for image presence and cross-directory artwork consistency; original asset files remain unchanged.
+# BUY THE BLOCK 1.2.61
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
-
-## 1.2.58 salvaged-metal materials, page guides and icon integrity
-
-- Replaced the single multi-image salvaged-metal bundle with three separately named, independently inventoried pallet materials, each using its own supplied image.
-- Updated scavenging drops and crafting recipes to consume the correct distinct salvage material.
-- Migrated existing saved generic scrap-metal quantities into the three new materials without losing item count.
-- Moved authored Opportunities and Mission guides into the shared collapsible Help & instructions disclosure used by page workspaces.
-- Added strict icon registration, complete navigation/page/system icon coverage tests and checks that randomized building artwork remains present.
-
-## 1.2.57 commercial investment properties, buyer leads and street-network progression
-
-Commercial investment properties now operate as passive rental-income assets, separately from installable arcade, ATM and food-pantry fixtures. Bank and hospital directory cards use their supplied storefront artwork. Underground buyer offers survive save normalization, and street-network activities plus progression missions consume tiered lab products from inventory.
-
-## 1.2.56 home amenities, workshop stations and production inventory
-
-Home amenities are now grouped into categorized building, furniture, gathering and workstation cards. Garage, utility-hut and storage-building cards use clean names and responsive action layouts. Inventory supplies, watering cans, crates, barrels, buckets and pallet goods are separated from installable property additions. Watering cans are reusable required equipment for greenhouse batches; mission contracts require appropriate crates, barrels, buckets or caged containers. Locked-container artwork is used for random loot events. Automotive workshops can produce palletized racing parts; food preparation remains its own crafting category, and carpentry recipes require a crafted and installed carpentry station.
 
 BUY THE BLOCK is an offline-first, modular browser RPG where your decisions shape your character, finances, businesses, properties, crew, reputation, and future in a living city.
 
@@ -51,34 +20,6 @@ Open the game in a modern browser. For the best mobile experience, use Safari on
 > **Important:** The launch link requires the GitHub Pages site to be published and configured. If it does not open, the deployment may not yet be active.
 
 ---
-
-## 1.2.54 forestry products, profile artwork and navigation
-
-The sawmill now produces a firewood stack alongside finished planks and boards, using the supplied `store_firewoodStack01.png` for firewood and retaining `store_sawmill.png` for harvested logs. Board-stack and firewood-stack product artwork is explicitly non-installable. Player Profile sections now show supplied business, pharmacy, bank and business/residence imagery. Locations, City and Hit the Block use consistent page-level back navigation with a separately aligned arrow and label.
-
-## 1.2.53 uploaded asset registry, Library and Wiki documentation
-
-Version 1.2.53 completes registration of all 483 supplied PNG assets across the seven uploaded folders, including all 60 tools, furniture and auto-parts images. The supplied `store_toolBox.png` is registered as a workshop supply. The Newell Timber & Sawmill business uses the supplied `store_sawmillUS.png` building image, while `store_sawmill.png` is correctly used for harvested log artwork. The in-game Library now includes seeded asset-registry and Wiki publishing documentation, and the repository contains version-controlled Wiki pages with an automated publishing workflow.
-
-## 1.2.52 gameplay persistence, property and forestry corrections
-
-Version 1.2.52 adds an immediate save when player XP changes and saves again when the app is hidden or exits, reducing progress loss after accidental browser or phone navigation. Building and property navigation artwork uses the supplied building PNG assets, Home Operations displays the active residence artwork, and residential properties receive generated street addresses using the game's street-name content. The sawmill is treated as a business rather than a forestry site machine; broken-tree assets are removed from placeable forestry props for conversion into loot and crafting materials. Crafting card artwork is sized to its available image frame.
-
-## 1.2.51 marketplace and inventory artwork consistency
-
-Version 1.2.51 unifies the item, inventory, weapon, vehicle and specialty-market card structure. Specialty & Limited Inventory is now a separate Marketplace category instead of appearing under every category. Item artwork frames use square aspect ratios. Emoji-backed item artwork temporarily displays the supplied `store_woodenCrate04.png`; Packaging Supplies is mapped directly to that crate. Vehicle profile links now resolve standard and specialty vehicle definitions correctly.
-
-The complete list of current catalog entries without a `store_` image mapping is in [the 1.2.51 store-image request list](docs/development/STORE_IMAGE_REQUEST_LIST_1.2.51.md). Existing non-store raster images are identified separately from entries that currently have no dedicated image. Send the replacement artwork using its item ID so the mapping can be updated without changing item identity or gameplay data.
-
-## 1.2.50 image and location artwork correction
-
-Version 1.2.50 corrects the low-resolution profile artwork regression from the 1.2.42 implementation. City and neighborhood cards now use the supplied full-size scene/building images, gang-spot cards use the supplied underground environment scene, and player/contact cards no longer enlarge tiny atlas cells as portraits. The source history, exact atlas downgrade, image mappings and regression checks are documented in [the 1.2.50 release notes](docs/releases/v1.2.50.md).
-
-## Uploaded asset gameplay integration · 1.2.43
-
-The current development branch connects the 437 manually uploaded gameplay assets to the game's existing catalogs and systems. Road vehicles are purchasable vehicle definitions; residential and commercial assets feed the property and business portfolios; uploaded tools and construction supplies enter inventory and crafting; forestry assets can be installed as visible site props; industrial assets can be installed at owned industrial businesses; and neighborhood props can be placed and interacted with in the city.
-
-All source artwork is referenced in place. The asset registry and regression suite validate the exact repository paths, catalog membership, ownership actions, and world-placement behavior. Forestry timber-stand previews are composed from the supplied forestry PNG assets; Vehicle Studio continues to use its separate, dedicated WebP environment backgrounds. The two image systems are not interchangeable.
 
 ## Getting Started
 
@@ -668,6 +609,119 @@ BUY THE BLOCK is an interconnected browser RPG built around character developmen
 Build your character. Develop your reputation. Manage your heat. Grow your crew. Expand your businesses. Customize your vehicles. Compete across the city.
 
 **Your choices determine how you build your block.**
+
+## Changelog
+
+Release history is kept here so the README introduction and player instructions remain focused. Expand a version to view its changes.
+
+<details>
+<summary><strong>Version history</strong></summary>
+
+<details>
+<summary><strong>1.2.61 README changelog presentation</strong></summary>
+
+- Removed version-by-version change notes from the README opening so the introduction, launch link and getting-started guidance come first.
+- Consolidated the version history into a dedicated Changelog section near the end of the README.
+- Made the version history and individual release entries collapsible and collapsed by default.
+- Preserved existing release-note wording and links, with regression coverage for placement and disclosure structure.
+
+</details>
+
+<details>
+<summary><strong>1.2.60 crafting recipe pages, forestry directory and lumber-mill business</strong></summary>
+
+- Replaced the flat crafting recipe grid with vertically stacked category cards, dedicated category pages, and an individual detail page for every available recipe. Recipe pages show the output, crafting station, level requirement and consumed materials.
+- Split Forestry into separate stacked Machinery and Assets directory cards. Each opens its own page, and individual forestry items retain their dedicated detail and purchase or installation actions.
+- Moved the commercial Lumber Mill purchase into the Businesses catalog as Newell Lumber Mill. Buying the business activates the commercial lumber-processing line and retains passive business income; sawmills are no longer sold as forestry work equipment.
+- Kept the Home Wood Planer in Home Upgrades under Woodworking & carpentry, with its existing home-based processing behavior.
+- Added regression coverage for catalog navigation, lumber-mill business ownership and home-amenity classification. Existing supplied artwork and asset files remain unchanged.
+
+</details>
+
+<details>
+<summary><strong>1.2.59 location and building artwork consistency</strong></summary>
+
+- Reused the supplied bank and pharmacy storefront assets in their full destination pages, not only in Scope the Scene and business listings.
+- Replaced generic system glyphs across Hit the Block destination cards with matching supplied business, industrial, forestry, environment and vehicle artwork.
+- Updated remaining location-directory cards to use the appropriate supplied city, vehicle, education, housing and home-improvement images.
+- Added regression coverage for image presence and cross-directory artwork consistency; original asset files remain unchanged.
+
+</details>
+
+<details>
+<summary><strong>1.2.58 salvaged-metal materials, page guides and icon integrity</strong></summary>
+
+- Replaced the single multi-image salvaged-metal bundle with three separately named, independently inventoried pallet materials, each using its own supplied image.
+- Updated scavenging drops and crafting recipes to consume the correct distinct salvage material.
+- Migrated existing saved generic scrap-metal quantities into the three new materials without losing item count.
+- Moved authored Opportunities and Mission guides into the shared collapsible Help & instructions disclosure used by page workspaces.
+- Added strict icon registration, complete navigation/page/system icon coverage tests and checks that randomized building artwork remains present.
+
+</details>
+
+<details>
+<summary><strong>1.2.57 commercial investment properties, buyer leads and street-network progression</strong></summary>
+
+Commercial investment properties now operate as passive rental-income assets, separately from installable arcade, ATM and food-pantry fixtures. Bank and hospital directory cards use their supplied storefront artwork. Underground buyer offers survive save normalization, and street-network activities plus progression missions consume tiered lab products from inventory.
+
+</details>
+
+<details>
+<summary><strong>1.2.56 home amenities, workshop stations and production inventory</strong></summary>
+
+Home amenities are now grouped into categorized building, furniture, gathering and workstation cards. Garage, utility-hut and storage-building cards use clean names and responsive action layouts. Inventory supplies, watering cans, crates, barrels, buckets and pallet goods are separated from installable property additions. Watering cans are reusable required equipment for greenhouse batches; mission contracts require appropriate crates, barrels, buckets or caged containers. Locked-container artwork is used for random loot events. Automotive workshops can produce palletized racing parts; food preparation remains its own crafting category, and carpentry recipes require a crafted and installed carpentry station.
+
+</details>
+
+<details>
+<summary><strong>1.2.54 forestry products, profile artwork and navigation</strong></summary>
+
+The sawmill now produces a firewood stack alongside finished planks and boards, using the supplied `store_firewoodStack01.png` for firewood and retaining `store_sawmill.png` for harvested logs. Board-stack and firewood-stack product artwork is explicitly non-installable. Player Profile sections now show supplied business, pharmacy, bank and business/residence imagery. Locations, City and Hit the Block use consistent page-level back navigation with a separately aligned arrow and label.
+
+</details>
+
+<details>
+<summary><strong>1.2.53 uploaded asset registry, Library and Wiki documentation</strong></summary>
+
+Version 1.2.53 completes registration of all 483 supplied PNG assets across the seven uploaded folders, including all 60 tools, furniture and auto-parts images. The supplied `store_toolBox.png` is registered as a workshop supply. The Newell Timber & Sawmill business uses the supplied `store_sawmillUS.png` building image, while `store_sawmill.png` is correctly used for harvested log artwork. The in-game Library now includes seeded asset-registry and Wiki publishing documentation, and the repository contains version-controlled Wiki pages with an automated publishing workflow.
+
+</details>
+
+<details>
+<summary><strong>1.2.52 gameplay persistence, property and forestry corrections</strong></summary>
+
+Version 1.2.52 adds an immediate save when player XP changes and saves again when the app is hidden or exits, reducing progress loss after accidental browser or phone navigation. Building and property navigation artwork uses the supplied building PNG assets, Home Operations displays the active residence artwork, and residential properties receive generated street addresses using the game's street-name content. The sawmill is treated as a business rather than a forestry site machine; broken-tree assets are removed from placeable forestry props for conversion into loot and crafting materials. Crafting card artwork is sized to its available image frame.
+
+</details>
+
+<details>
+<summary><strong>1.2.51 marketplace and inventory artwork consistency</strong></summary>
+
+Version 1.2.51 unifies the item, inventory, weapon, vehicle and specialty-market card structure. Specialty & Limited Inventory is now a separate Marketplace category instead of appearing under every category. Item artwork frames use square aspect ratios. Emoji-backed item artwork temporarily displays the supplied `store_woodenCrate04.png`; Packaging Supplies is mapped directly to that crate. Vehicle profile links now resolve standard and specialty vehicle definitions correctly.
+
+The complete list of current catalog entries without a `store_` image mapping is in [the 1.2.51 store-image request list](docs/development/STORE_IMAGE_REQUEST_LIST_1.2.51.md). Existing non-store raster images are identified separately from entries that currently have no dedicated image. Send the replacement artwork using its item ID so the mapping can be updated without changing item identity or gameplay data.
+
+</details>
+
+<details>
+<summary><strong>1.2.50 image and location artwork correction</strong></summary>
+
+Version 1.2.50 corrects the low-resolution profile artwork regression from the 1.2.42 implementation. City and neighborhood cards now use the supplied full-size scene/building images, gang-spot cards use the supplied underground environment scene, and player/contact cards no longer enlarge tiny atlas cells as portraits. The source history, exact atlas downgrade, image mappings and regression checks are documented in [the 1.2.50 release notes](docs/releases/v1.2.50.md).
+
+</details>
+
+<details>
+<summary><strong>Uploaded asset gameplay integration · 1.2.43</strong></summary>
+
+The current development branch connects the 437 manually uploaded gameplay assets to the game's existing catalogs and systems. Road vehicles are purchasable vehicle definitions; residential and commercial assets feed the property and business portfolios; uploaded tools and construction supplies enter inventory and crafting; forestry assets can be installed as visible site props; industrial assets can be installed at owned industrial businesses; and neighborhood props can be placed and interacted with in the city.
+
+All source artwork is referenced in place. The asset registry and regression suite validate the exact repository paths, catalog membership, ownership actions, and world-placement behavior. Forestry timber-stand previews are composed from the supplied forestry PNG assets; Vehicle Studio continues to use its separate, dedicated WebP environment backgrounds. The two image systems are not interchangeable.
+
+</details>
+
+</details>
+
+---
 
 ## Development workspace deliverable
 
