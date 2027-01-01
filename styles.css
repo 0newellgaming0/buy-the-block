@@ -422,3 +422,38 @@ input,select,textarea{font-size:16px}
 .profile-directory-icon .profile-section-artwork-image{width:36px;height:36px;max-width:36px;max-height:36px;}
 .profile-detail-image .profile-section-artwork-image{width:48px;height:48px;max-width:48px;max-height:48px;}
 @media(max-width:520px){.subpage-back-row{margin-bottom:10px}.subpage-back-button{min-height:40px;padding:9px 12px}.profile-directory-icon .profile-section-artwork-image{width:34px;height:34px;}}
+
+/* 1.2.55 · employment career cards, underground buyers and mission briefings */
+.job-career-card{display:flex;flex-direction:column;gap:10px;min-width:0}
+.job-card-heading{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:13px}
+.job-card-artwork{display:block;width:104px;height:86px;object-fit:contain;object-position:center;border:1px solid var(--line);border-radius:12px;background:#111a14;padding:5px}
+.job-card-heading h3{margin:3px 0}
+.job-card-heading .card-top{display:flex;flex-wrap:wrap;gap:6px}
+.job-progress-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.job-progress-grid>div,.job-perk-card,.help-step-card{min-width:0;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.025);padding:11px}
+.job-progress-grid b,.job-progress-grid span{display:block}
+.job-progress-grid span{font-size:12px;color:var(--muted);margin-top:4px}
+.job-perk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}
+.job-perk-card{display:flex;flex-direction:column;gap:7px}
+.job-perk-card p{font-size:12px;margin:0}
+.job-perk-card .secondary{margin-top:auto}
+.gameplay-help-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin-top:10px}
+.help-step-card{display:flex;flex-direction:column;gap:5px}
+.help-step-card p{font-size:12px;color:var(--muted);margin:0}
+.help-step-icon{font-size:25px;line-height:1.2}
+.gameplay-help-card{border-color:#3a5141}
+.opportunity-icon-emoji{font-size:25px;line-height:1.2;display:grid;place-items:center}
+.opportunity-card--briefing{display:flex;flex-direction:column;gap:9px}
+.opportunity-card--briefing .primary{margin-top:auto}
+.mission-offer-card{display:flex;flex-direction:column;gap:9px}
+.mission-briefing{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:rgba(0,0,0,.12)}
+.mission-briefing summary{cursor:pointer;color:var(--green);font-weight:750}
+.mission-briefing ol{padding-left:22px;margin:10px 0}
+.mission-briefing li{padding:4px 0;color:var(--muted)}
+.buyer-sale-card{border:1px solid var(--gold);border-radius:13px;padding:14px;margin:12px 0;background:rgba(231,189,112,.06)}
+.buyer-lead-card{min-width:0}
+.buyer-lead-card .primary{margin-top:auto}
+.subpage-back-row{display:flex;align-items:center;justify-content:flex-start;min-width:0;width:100%;margin:0 0 12px}
+.subpage-back-button{display:inline-flex;align-items:center;justify-content:flex-start;gap:9px;min-height:38px;padding:8px 13px;border-radius:10px;line-height:1.2;white-space:nowrap;max-width:100%;width:auto}
+.subpage-back-button .back-arrow{display:inline-grid;place-items:center;width:16px;flex:0 0 16px;font-size:1.05em;line-height:1}
+@media(max-width:520px){.job-card-heading{grid-template-columns:82px minmax(0,1fr);gap:9px}.job-card-artwork{width:82px;height:76px}.job-progress-grid{grid-template-columns:1fr}.subpage-back-button{min-height:40px;padding:9px 12px}}
