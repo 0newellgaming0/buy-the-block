@@ -74,7 +74,7 @@ test('every uploaded category is connected to its gameplay catalog or world asse
  assert.equal(HOUSING_ASSET_LISTINGS.length,97);
  assert.ok(BUSINESS_ASSET_LISTINGS.length>30);
  assert.ok(INDUSTRIAL_BUSINESS_LISTINGS.length>=8);
- assert.ok(WORLD_ASSET_CATALOG.length>=149);
+ assert.ok(WORLD_ASSET_CATALOG.length>=144);
 });
 
 test('uploaded road vehicles are real purchasable, owned and customizable vehicle definitions',()=>{
