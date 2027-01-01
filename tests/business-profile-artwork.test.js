@@ -27,5 +27,5 @@ test('dedicated business profile heroes and catalog thumbnails share the deploym
  const hero=app.slice(app.indexOf('function assetProfileHero('),app.indexOf('function catalogIcon('));
  const icon=app.slice(app.indexOf('function catalogIcon('),app.indexOf('function syncMarketplaceView('));
  assert.match(hero,/resolveAssetPath\(image,document\.baseURI\)/);
- assert.match(icon,/resolveAssetPath\(item\.image,document\.baseURI\)/);
+ assert.match(icon,/resolveAssetPath\(image,document\.baseURI\)/);
 });
