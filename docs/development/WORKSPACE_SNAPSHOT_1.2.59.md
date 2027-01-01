@@ -44,3 +44,5 @@ The workspace packaging workflow runs `npm run verify`, the browser/offline-shel
 The versioned developer-workspace package workflow is enabled on the default branch and targets this branch. It validates the complete source, standalone app, PWA/Pages payload, browser smoke tests and artifact contents before publishing the workspace archive.
 
 Package workflow trigger commit: source and documentation snapshot are synchronized with main 1.2.59.
+
+The generated service-worker precache is synchronized with the main 1.2.59 release and includes the release notes.
