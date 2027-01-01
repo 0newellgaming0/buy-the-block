@@ -10,7 +10,6 @@ import {
  UPLOADED_INVENTORY_ITEMS,CONSTRUCTION_MATERIAL_ITEMS,WORLD_ASSET_CATALOG
 } from '../src/content/catalogs/uploaded-assets.js';
 import {ITEMS,VEHICLES} from '../src/content/catalogs/rpg.js';
-import {ROAD_VEHICLE_ASSETS} from '../src/content/catalogs/uploaded-assets.js';
 import {HOUSING_CATALOG,buyHome,ensureHousing} from '../src/systems/property.js';
 import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
 import {buyBusinessAsset,accrueBusinessIncome} from '../src/systems/businesses.js';
@@ -19,7 +18,7 @@ import {processLumber,buyForestryEquipment} from '../src/systems/forestry.js';
 import {buyIndustrialEquipment} from '../src/systems/world-assets.js';
 import {orderQuarryMaterials,startBusinessProduction,collectBusinessProduction} from '../src/systems/production.js';
 import {acceptMission,completeMission} from '../src/systems/missions.js';
-import {advanceVehicleWear,serviceVehicleAtBusiness,buyVehicle} from '../src/systems/vehicles.js';
+import {advanceVehicleWear,serviceVehicleAtBusiness} from '../src/systems/vehicles.js';
 import {buyRaceCarUpgrade} from '../src/systems/racing.js';
 import {hasHomeGarageAndJack} from '../src/systems/world-assets.js';
 import {buyItem,CRAFT_RECIPES,inventoryCapacity} from '../src/systems/inventory.js';
