@@ -1,29 +1,30 @@
 name: BUY THE BLOCK — Project Integration Contract
-
 on:
   pull_request:
   push:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
-concurrency:
-  group: btb-project-contract-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  qa:
-    name: Project Integration Contract
+  validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
-      - name: Run Project Integration Contract
-        run: node scripts/project/validate-project-schema.mjs && node scripts/qa/validate-workflow-catalog.mjs && node --test tests/project-automation.test.js tests/workflow-contract.test.js tests/module-projects.test.js
+      - name: Resolve complete npm workspace lockfile
+        run: npm install --package-lock-only --no-audit --no-fund
+      - name: Validate repository, workflow and Project contracts
+        run: node scripts/qa/check-project-contract.mjs && node scripts/qa/validate-workflow-catalog.mjs && node scripts/project/validate-project-schema.mjs
+      - name: Run module, Project and workflow contract tests
+        run: node --test tests/module-projects.test.js tests/project-automation.test.js tests/workflow-contract.test.js
+      - name: Upload resolved npm workspace lockfile
+        uses: actions/upload-artifact@v4
+        with:
+          name: btb-workspace-lock-${{ github.run_number }}
+          path: package-lock.json
+          if-no-files-found: error
+          retention-days: 7
