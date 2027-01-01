@@ -1,5 +1,5 @@
 import {PROPERTY_BALANCE} from '../content/catalogs/balance.js';
-import {HOUSING_ASSET_LISTINGS} from '../content/catalogs/uploaded-assets.js';
+import {HOUSING_ASSET_LISTINGS,HOUSING_ASSETS} from '../content/catalogs/uploaded-assets.js';
 import {spend,earn} from './economy.js';
 import {recordMilestoneProgress,ensureMilestones} from './milestones.js';import {clamp} from '../core/constants.js';
 const BASE_HOUSING_CATALOG = [
@@ -20,7 +20,26 @@ const BASE_HOUSING_CATALOG = [
  {id:'lakeview-townhouse',amenityTier:4,name:'Lakeview Townhouse',kind:'Townhouse',price:73500,level:18,description:'A spacious townhouse with premium comfort and security potential.'},
  {id:'executive-home',amenityTier:5,name:'Oak Crest Executive Home',kind:'Family home',price:128000,level:25,description:'A large residence with expanded capacity for high-end household improvements.'}
 ];
-export const HOUSING_CATALOG = [...BASE_HOUSING_CATALOG,...HOUSING_ASSET_LISTINGS];
+const BASE_HOUSING_IMAGE_FILES = Object.freeze({
+ 'mobile-home':'store_trailerHouse.png',
+ 'studio-apartment':'store_apartmentBuilding01.png',
+ 'one-bedroom-apartment':'store_apartmentBuilding02.png',
+ 'small-house':'store_residentialHouse03.png',
+ 'townhouse':'store_townBuilding01.png',
+ 'suburban-home':'store_residentialHouse09.png',
+ 'luxury-apartment':'store_apartmentBuilding03.png',
+ 'rooming-house-suite':'store_apartmentBuilding01.png',
+ 'renovated-mobile-home':'store_trailerHouse.png',
+ 'garden-apartment':'store_apartmentBuilding02.png',
+ 'row-house':'store_townBuilding02.png',
+ 'lakeview-townhouse':'store_townBuilding03.png',
+ 'executive-home':'store_residentialHouse09.png'
+});
+const baseHousingWithArtwork=BASE_HOUSING_CATALOG.map(home=>{
+ const file=BASE_HOUSING_IMAGE_FILES[home.id],asset=file?HOUSING_ASSETS.find(x=>x.file===file):null;
+ return asset?{...home,image:asset.path,assetId:asset.id}:home;
+});
+export const HOUSING_CATALOG = [...baseHousingWithArtwork,...HOUSING_ASSET_LISTINGS];
 export const HOUSING_UPGRADES = [
  {id:'structural',tier:1,name:'Structural restoration',price:450,description:'Repair the roof, plumbing and electrical systems.',buff:{health:3,defense:1}},
  {id:'bedroom',tier:1,name:'Comfortable bedroom',price:650,description:'Improve sleep quality and recovery.',buff:{health:5,energy:5}},
