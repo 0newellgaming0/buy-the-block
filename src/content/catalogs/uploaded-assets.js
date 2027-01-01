@@ -2307,6 +2307,6 @@ export const WORLD_ASSET_CATALOG = Object.freeze([
   return Object.freeze({...x,worldType:natural?'forestry-natural-feature':storageProp?'forestry-storage-prop':facility?'forestry-facility':'forestry-equipment',placement:natural?'non-placeable-natural-feature':'forestry-site'});
  }),
  ...INDUSTRIAL_ASSETS.map(x=>Object.freeze({...x,worldType:x.file==='store_steelDropDeck.png'?'industrial-transport-prop':'industrial-prop',placement:x.file==='store_steelDropDeck.png'?'industrial-yard':'industrial-site',name:x.file==='store_steelDropDeck.png'?'Drop-deck equipment trailer':x.name})),
- ...TOOL_FURNITURE_ASSETS.filter(x=>!UPLOADED_INVENTORY_ITEMS.some(i=>i.assetId===x.id)).map(x=>Object.freeze({...x,worldType:'workshop-prop',placement:'owned-property-or-workshop'}))
+ ...TOOL_FURNITURE_ASSETS.map(x=>Object.freeze({...x,worldType:UPLOADED_INVENTORY_ITEMS.some(item=>item.assetId===x.id)?'owned-tool-or-workshop-fixture':'workshop-prop',placement:'owned-property-or-workshop'}))
 ]);
 export const ASSET_REGISTRY_SUMMARY = Object.freeze({total:UPLOADED_GAMEPLAY_ASSETS.length,byFolder:Object.freeze(Object.fromEntries(['city-neighborhood-props','commercial-property-business-locations','forestry-lumber','industrial-construction','property-housing','road-vehicles','tools-furniture-auto-parts'].map(folder=>[folder,UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder===folder).length])))});
