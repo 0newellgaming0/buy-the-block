@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createInitialState} from '../src/core/state.js';
 import {FORESTRY_AREAS} from '../src/content/catalogs/forestry.js';
+import {FORESTRY_SCENES,FORESTRY_ENVIRONMENT_IMAGES} from '../src/systems/forestry-preview.js';
+import {FORESTRY_ASSETS} from '../src/content/catalogs/uploaded-assets.js';
 import {MANIFEST_ITEMS} from '../src/content/catalogs/manifest-expansions.js';
 import {DRUG_LABS,LAB_RECIPES,TRADE_GOODS} from '../src/content/catalogs/underground-market.js';
 import {buyDrugLab,startLabProduction} from '../src/systems/underground-market.js';
@@ -31,14 +33,21 @@ test('growhouse and forestry catalogs use their existing original artwork',()=>{
  const appSource=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
  assert.match(css,/forestry-preview-canvas/);
  assert.doesNotMatch(css,/forestry-scene::before/);
- assert.match(preview,/image:\s*''/);
- assert.match(preview,/focalX/);
- assert.match(preview,/focalY/);
- assert.match(preview,/zoom/);
+ assert.equal(FORESTRY_ENVIRONMENT_IMAGES.length,5,'Forestry uses exactly five replaceable WebP environment slots');
+ assert.equal(Object.keys(FORESTRY_SCENES).length,5,'All five environment slots have scene definitions');
+ for(const path of FORESTRY_ENVIRONMENT_IMAGES){
+  assert.match(path,/\.webp$/,'Every forestry environment uses WebP');
+  assert.doesNotThrow(()=>readFileSync(new URL('../'+path.replace(/^\.\//,''),import.meta.url)),'Forestry fallback image must exist');
+ }
+ for(const scene of Object.values(FORESTRY_SCENES)){
+  assert.equal(scene.source,'vehicle-shop-fallback');
+  assert.equal(scene.replaceable,true);
+  assert.match(scene.image,/\.webp$/);
+ }
  assert.match(preview,/devicePixelRatio/);
- assert.match(appSource,/data-forestry-adjust="image"/);
- assert.match(appSource,/data-forestry-adjust="zoom"/);
- assert.match(appSource,/data-forestry-adjust="focalX"/);
- assert.match(appSource,/data-forestry-adjust="focalY"/);
+ assert.doesNotMatch(appSource,/Adjust scene image/i,'Scene image adjustment UI must not return');
+ assert.doesNotMatch(appSource,/data-forestry-adjust=/,'Scene adjustment controls must not remain in the app');
+ assert.match(appSource,/FORESTRY_ASSETS\.map/,'Uploaded forestry assets are displayed in the forestry module');
+ assert.ok(FORESTRY_ASSETS.length>=25,'Uploaded forestry asset pack remains connected');
  assert.doesNotMatch(preview,/forestry-clearing\.svg/);
 });
