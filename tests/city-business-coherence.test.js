@@ -1,0 +1,88 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createInitialState} from '../src/core/state.js';
+import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
+import {COMMERCIAL_LOCATION_ASSETS} from '../src/content/catalogs/uploaded-assets.js';
+import {generateMission} from '../src/systems/missions.js';
+import {startBusinessProduction,collectBusinessProduction,businessProductionRecipes} from '../src/systems/production.js';
+
+test('bulk orders use merchandise, appropriate business requesters and retail fulfillment locations',()=>{
+ const state=createInitialState();
+ const mission=generateMission(state,{context:'bulk_order',random:()=>0,now:1000});
+ assert.match(mission.summary,/bulk order for \d+ fresh produce crate(?:s)?/);
+ assert.match(mission.summary,/Cornerstone Grocery|The Farmers Market|The Wholesale Club|The Fish Market/);
+ assert.doesNotMatch(mission.summary,/vendor shift|Electronics Counter|Tutor|Night Dust/i);
+ assert.match(mission.summary,/Sealed Cases/);
+ assert.ok(['Manager','Owner','Shopkeeper','Vendor','Organizer','Coordinator','Market'].includes(mission.requesterTitle));
+});
+
+test('four dealership-named assets are production factories and dealership04 is the vehicle dealer',()=>{
+ const expected=[
+  ['store_dealership.png','factory-smuckers','smuckers'],
+  ['store_dealership01.png','factory-jif-peanut-butter','jif-peanut-butter'],
+  ['store_dealership02.png','factory-smart-glass','smart-glass'],
+  ['store_dealership03.png','factory-folgers-coffee','folgers-coffee']
+ ];
+ for(const [file,id,type] of expected){
+  const asset=COMMERCIAL_LOCATION_ASSETS.find(x=>x.file===file);
+  const listing=BUSINESS_LISTINGS.find(x=>x.id===id);
+  assert.ok(asset,file+' asset exists');
+  assert.equal(listing?.assetId,asset.id);
+  assert.equal(listing?.productionType,type);
+  assert.ok(businessProductionRecipes(listing).length>0);
+ }
+ const dealerAsset=COMMERCIAL_LOCATION_ASSETS.find(x=>x.file==='store_dealership04.png');
+ const dealer=BUSINESS_LISTINGS.find(x=>x.assetId===dealerAsset?.id);
+ assert.equal(dealer?.name,'Vehicle Dealership');
+ assert.equal(dealer?.price,85000);
+ assert.equal(dealer?.image,dealerAsset.path);
+ assert.equal(BUSINESS_LISTINGS.some(x=>x.assetId===COMMERCIAL_LOCATION_ASSETS.find(a=>a.file==='store_dealership.png')?.id&&x.id!=='factory-smuckers'),false);
+});
+
+test('each branded factory can manufacture and collect its own finished product',()=>{
+ const expected=[
+  ['factory-smuckers','smuckers-jam-jar'],
+  ['factory-jif-peanut-butter','jif-peanut-butter-jar'],
+  ['factory-smart-glass','smart-glass-panel'],
+  ['factory-folgers-coffee','folgers-ground-coffee']
+ ];
+ for(const [businessId,outputId] of expected){
+  const state=createInitialState();
+  const definition=BUSINESS_LISTINGS.find(x=>x.id===businessId);
+  assert.ok(definition);
+  state.businessAssets.push({id:businessId,equipment:[],productionBatches:[]});
+  const recipe=businessProductionRecipes(definition)[0];
+  for(const [id,qty] of Object.entries(recipe.inputs))state.inventory.items.push({id,qty});
+  assert.match(startBusinessProduction(state,businessId,recipe.id,{now:1000}),/started/);
+  assert.match(collectBusinessProduction(state,businessId,{now:1000+10_000_000}),/Collected/);
+  assert.equal(state.inventory.items.find(x=>x.id===outputId)?.qty,recipe.quantity);
+ }
+});
+
+test('requested afterhours, lounge, private lab and laundromat images are assigned to the correct businesses',()=>{
+ const expected={
+  'afterhours-market':'store_storageShop.png',
+  'underground-lounge':'store_milkBar.png',
+  'private-lab':'store_investmentProperty16.png',
+  laundromat:'store_convenStore.png'
+ };
+ for(const [id,file] of Object.entries(expected)){
+  const listing=BUSINESS_LISTINGS.find(x=>x.id===id);
+  assert.ok(listing?.image?.endsWith('/'+file),id+' artwork');
+  assert.ok(COMMERCIAL_LOCATION_ASSETS.some(x=>x.file===file),file+' source asset');
+ }
+});
+
+test('Search the City is at the top of the City page, shows results there and never redirects search into a fight',()=>{
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+ const cityStart=html.indexOf('id="panel-city"'),search=html.indexOf('id="city-search-card"'),subsystems=html.indexOf('id="city-subsystems"');
+ assert.ok(cityStart>=0&&search>cityStart&&subsystems>search);
+ assert.match(html,/data-action="searchCityLoot" data-value="current"/);
+ assert.match(html,/id="city-search-results"/);
+ assert.match(app,/const citySearchResults=\$\('city-search-results'\)/);
+ const actLine=app.split('\n').find(x=>x.startsWith('function act('));
+ assert.ok(actLine);
+ assert.doesNotMatch(actLine,/\['travel','explore','searchDistrict','searchCityLoot'/);
+});

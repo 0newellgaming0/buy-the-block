@@ -1,4 +1,4 @@
-# BUY THE BLOCK 1.2.63
+# BUY THE BLOCK 1.2.64
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
@@ -616,6 +616,17 @@ Release history is kept here so the README introduction and player instructions 
 
 <details>
 <summary><strong>Version history</strong></summary>
+
+<details>
+<summary><strong>1.2.64 City search, coherent missions & branded factories</strong></summary>
+
+- Corrected bulk-order generation so requests contain actual merchandise rather than unrelated shift slots, use business-appropriate requester titles, and route orders to retail, market, grocery, food-service or supply destinations.
+- Added a top-of-City-page Search the City card with its own visible search history. City searches no longer trigger activity ambush redirects to the fighting screen.
+- Assigned store_dealership.png to the Smucker’s production facility, store_dealership01.png to the Jif peanut butter factory, store_dealership02.png to the Smart Glass Factory, and store_dealership03.png to the Folgers Coffee Factory.
+- Added production recipes and finished products for all four factories. Reserved store_dealership04.png for the $85,000 Vehicle Dealership.
+- Updated the Afterhours Exchange, Backroom Lounge, Private Research Lab and Corner Laundromat to use the specified supplied storefront artwork.
+
+</details>
 
 <details>
 <summary><strong>1.2.63 Centralized machinery marketplace</strong></summary>
