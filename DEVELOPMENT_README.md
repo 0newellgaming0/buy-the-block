@@ -4,7 +4,7 @@ This `developer-workspace-1.2.61` branch is the complete persistent development 
 
 ## 1.2.61 workspace update
 
-This workspace includes the 1.2.61 README presentation correction: version history has been removed from the opening and moved into nested collapsed disclosures, with all prior entries preserved. The application title, footer release link, PWA description, package and lockfile versions, and service-worker cache are synchronized. Regression coverage verifies the README structure. categorized property cards, crafted carpentry and garage workbench stations, gathering buffs, reusable greenhouse watering equipment, mission-container supplies, palletized racing-parts production, passive commercial rental properties, restricted arcade/ATM/food-pantry fixtures, corrected Bank and Hospital artwork, buyer-lead persistence, the Underground guide inside the standard collapsible Help & instructions card, and lab-product inventory costs consumed by all street-network activities and progression missions. The full implementation and regression tests are in src/ and tests/. Crafting categories and individual recipe pages use stacked linked cards; Forestry separates Machinery and Assets; Newell Lumber Mill is purchased through Businesses and activates commercial lumber processing; Home Wood Planer is categorized under Woodworking & carpentry. Details are in docs/releases/v1.2.61.md and tests/readme-changelog.test.js.
+This workspace includes the cumulative game source, systems and original assets through 1.2.60, plus the 1.2.61 README presentation correction. Version history has been removed from the opening and moved into nested collapsed disclosures, with all prior entries preserved. The application title, footer release link, PWA description, package and lockfile versions, and service-worker cache are synchronized. Regression coverage verifies the README structure. Details are in docs/releases/v1.2.61.md and tests/readme-changelog.test.js.
 ## 1.2.59 workspace update
 
 This workspace adds three independent salvaged-metal pallet materials, legacy-save quantity migration, recipe and scavenging updates, the shared collapsible Help & instructions treatment for every authored page guide, and strict icon registration with complete icon and building-artwork regression coverage. Implementation details are documented in docs/releases/v1.2.59.md.
@@ -58,5 +58,4 @@ The build scripts and tests use local project assets. Do not replace original ar
 - [1.2.61 workspace snapshot](docs/development/WORKSPACE_SNAPSHOT_1.2.61.md)
 - [System and section artwork](docs/development/system-and-section-artwork.md)
 - [Asset standard](docs/development/asset-standard.md)
-- [Branch and delivery workflow](docs/development/branch-and-delivery-workflow.md)
 - [Player-facing project README](README.md)
