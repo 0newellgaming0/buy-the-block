@@ -22,6 +22,8 @@ test('the dedicated Items Market machinery page owns industrial machinery purcha
  assert.match(market,/MACHINERY_ASSETS\.map/);
  assert.match(market,/data-action="buyIndustrialEquipment"/);
  assert.match(market,/data-action="buyForestryEquipment"/);
+ assert.match(market,/machinery-card-art/);
+ assert.match(market,/assets\.folder==='machinery'/);
 });
 
 test('machinery catalog includes industrial utility and work-machine families',()=>{
