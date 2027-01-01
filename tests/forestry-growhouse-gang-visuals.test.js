@@ -56,7 +56,7 @@ test('growhouse and forestry catalogs use their existing original artwork',()=>{
  assert.match(appSource,/CITY_PROP_ASSETS\.map/,'Uploaded neighborhood props are displayed in the neighborhood builder');
  assert.match(appSource,/COMMERCIAL_PROP_ASSETS\.map/,'Uploaded commercial fixtures are displayed in owned business profiles');
  assert.match(appSource,/INDUSTRIAL_ASSETS\.filter/,'Uploaded industrial equipment is displayed in owned facility profiles');
- assert.match(appSource,/TOOL_FURNITURE_ASSETS\.map/,'Uploaded workshop and auto-service assets are displayed in owned property profiles');
+ assert.match(appSource,/TOOL_FURNITURE_ASSETS\.filter\(asset=>!\/airPump\/i\.test\(asset\.file\)\)\.map/,'Home tools and furniture are displayed separately from gas-station air pumps');
  assert.match(appSource,/placeWorldAssetAtBusiness','placeWorldAssetAtProperty','removeWorldAsset','interactWorldAsset/,'Uploaded asset actions preserve string IDs through gameplay dispatch');
  assert.ok(FORESTRY_ASSETS.length>=25,'Uploaded forestry asset pack remains connected');
  assert.doesNotMatch(preview,/\.svg/i,'Forestry preview must not reference SVG artwork');
