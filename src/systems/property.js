@@ -43,7 +43,7 @@ const baseHousingWithArtwork=BASE_HOUSING_CATALOG.map(home=>{
  return {...home,address:residentialAddress(home.id),...(asset?{image:asset.path,assetId:asset.id}:{})};
 });
 const BUILDING_PROPERTY_ASSETS=HOUSING_ASSETS.filter(x=>/^store_(?:residentialHouse|residentialBuildingMotif|townBuilding|apartmentBuilding)/i.test(x.file));
-const uploadedHousingListings=HOUSING_ASSET_LISTINGS.map((home,index)=>{const asset=BUILDING_PROPERTY_ASSETS[index%Math.max(1,BUILDING_PROPERTY_ASSETS.length)];return {...home,address:home.address||residentialAddress(home.id),...(asset?{image:asset.path,assetId:asset.id}:{})};});
+const uploadedHousingListings=HOUSING_ASSET_LISTINGS.map((home,index)=>{const asset=BUILDING_PROPERTY_ASSETS[index%Math.max(1,BUILDING_PROPERTY_ASSETS.length)];return {...home,address:home.address||residentialAddress(home.id),...(asset?{image:asset.path}:{})};});
 export const HOUSING_CATALOG = [...baseHousingWithArtwork,...uploadedHousingListings];
 export const HOUSING_UPGRADES = [
  {id:'structural',tier:1,name:'Structural restoration',price:450,description:'Repair the roof, plumbing and electrical systems.',buff:{health:3,defense:1}},
