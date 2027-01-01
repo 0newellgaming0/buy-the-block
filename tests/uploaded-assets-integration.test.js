@@ -247,3 +247,36 @@ test('uploaded home air pump and floor jack assets perform vehicle service inter
  assert.match(interactWorldAsset(state,jack.id),/repaired the selected vehicle by 35%/);
  assert.equal(state.vehicles.owned[0].condition,85);
 });
+
+
+test('uploaded circular saw accelerates the selected forestry stand production line',()=>{
+ const state=createInitialState();
+ const circularSaw=FORESTRY_ASSETS.find(x=>x.file==='store_circularSaw.png');
+ assert.ok(circularSaw,'uploaded circular saw must remain registered');
+ state.forestry={selectedArea:'pine-ridge',siteAssets:{'pine-ridge':[{assetId:circularSaw.id}]}};
+ state.inventory.items.push({id:'wood-logs',qty:1});
+ state.forestry.lumberMill={owned:false,progressSeconds:0,lastProcessedAt:Date.now()-1800000};
+ const result=processLumber(state,Date.now());
+ assert.equal(result.equipment.tableSaw,true);
+ assert.ok(result.processed>=1,'circular saw installation enables lumber processing');
+ assert.ok(state.inventory.items.some(x=>x.id==='wood-planks'&&x.qty>0));
+});
+
+test('industrial excavators, quarries and storage assets receive operational facility roles',()=>{
+ const state=createInitialState();state.player.cash=100000000;state.player.progression.level=99;
+ const facility=INDUSTRIAL_BUSINESS_LISTINGS[0];buyBusinessAsset(state,facility.id);
+ const excavator=INDUSTRIAL_ASSETS.find(x=>x.file==='store_excavator.png');
+ const quarry=INDUSTRIAL_ASSETS.find(x=>x.file==='store_stoneQuarry.png');
+ const container=INDUSTRIAL_ASSETS.find(x=>x.file==='store_container.png');
+ assert.ok(excavator&&quarry&&container);
+ placeWorldAsset(state,excavator.id,facility.id);
+ placeWorldAsset(state,quarry.id,facility.id);
+ placeWorldAsset(state,container.id,facility.id);
+ const owned=state.businessAssets.find(x=>x.id===facility.id);
+ assert.equal(owned.installedAssets.find(x=>x.assetId===excavator.id).role,'handling');
+ assert.equal(owned.installedAssets.find(x=>x.assetId===quarry.id).role,'processing');
+ assert.equal(owned.installedAssets.find(x=>x.assetId===container.id).role,'storage');
+ assert.equal(owned.equipmentStats.handling,1);
+ assert.equal(owned.equipmentStats.processing,1);
+ assert.equal(owned.equipmentStats.storage,1);
+});
