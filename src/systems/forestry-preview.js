@@ -1,20 +1,20 @@
 /** Configurable forestry environment artwork and high-DPI scene renderer. */
 import {FORESTRY_ASSETS} from '../content/catalogs/uploaded-assets.js';
-// Temporary WebP environment plates reuse existing vehicle-shop artwork until dedicated forest images are supplied.
+// Temporary WebP environment plates reuse the exact live vehicle-preview environments until dedicated forest images are supplied.
 // Replace only these five paths when final forestry environment WebPs are ready; the renderer remains unchanged.
 export const FORESTRY_ENVIRONMENT_IMAGES=Object.freeze([
- './assets/progression/canonical/vehicle-07.webp',
- './assets/progression/canonical/vehicle-08.webp',
- './assets/progression/canonical/vehicle-09.webp',
- './assets/progression/canonical/vehicle-10.webp',
- './assets/progression/canonical/vehicle-11.webp'
+ './assets/environments/garage.webp',
+ './assets/environments/industrial.webp',
+ './assets/environments/showroom.webp',
+ './assets/environments/street.webp',
+ './assets/environments/track.webp'
 ]);
 export const FORESTRY_SCENES=Object.freeze({
- 'pine-ridge':Object.freeze({image:FORESTRY_ENVIRONMENT_IMAGES[0],source:'vehicle-shop-fallback',replaceable:true,focalX:.5,focalY:.5,zoom:1,overlay:.2,label:'Pine Ridge'}),
- 'hardwood-grove':Object.freeze({image:FORESTRY_ENVIRONMENT_IMAGES[1],source:'vehicle-shop-fallback',replaceable:true,focalX:.5,focalY:.5,zoom:1,overlay:.2,label:'Hardwood Grove'}),
- 'old-growth-basin':Object.freeze({image:FORESTRY_ENVIRONMENT_IMAGES[2],source:'vehicle-shop-fallback',replaceable:true,focalX:.5,focalY:.5,zoom:1,overlay:.22,label:'Old Growth Basin'}),
- 'cedar-highlands':Object.freeze({image:FORESTRY_ENVIRONMENT_IMAGES[3],source:'vehicle-shop-fallback',replaceable:true,focalX:.5,focalY:.5,zoom:1,overlay:.2,label:'Cedar Highlands'}),
- 'lumber-yard':Object.freeze({image:FORESTRY_ENVIRONMENT_IMAGES[4],source:'vehicle-shop-fallback',replaceable:true,focalX:.5,focalY:.5,zoom:1,overlay:.24,label:'Lumber Yard'})
+ 'pine-ridge':Object.freeze({image:FORESTRY_ENVIRONMENT_IMAGES[0],source:'vehicle-preview-environment-fallback',replaceable:true,focalX:.5,focalY:.5,zoom:1,overlay:.2,label:'Pine Ridge'}),
+ 'hardwood-grove':Object.freeze({image:FORESTRY_ENVIRONMENT_IMAGES[1],source:'vehicle-preview-environment-fallback',replaceable:true,focalX:.5,focalY:.5,zoom:1,overlay:.2,label:'Hardwood Grove'}),
+ 'old-growth-basin':Object.freeze({image:FORESTRY_ENVIRONMENT_IMAGES[2],source:'vehicle-preview-environment-fallback',replaceable:true,focalX:.5,focalY:.5,zoom:1,overlay:.22,label:'Old Growth Basin'}),
+ 'cedar-highlands':Object.freeze({image:FORESTRY_ENVIRONMENT_IMAGES[3],source:'vehicle-preview-environment-fallback',replaceable:true,focalX:.5,focalY:.5,zoom:1,overlay:.2,label:'Cedar Highlands'}),
+ 'lumber-yard':Object.freeze({image:FORESTRY_ENVIRONMENT_IMAGES[4],source:'vehicle-preview-environment-fallback',replaceable:true,focalX:.5,focalY:.5,zoom:1,overlay:.24,label:'Lumber Yard'})
 });
 const images=new Map();
 const forestryAssetsById=new Map(FORESTRY_ASSETS.map(asset=>[asset.id,asset]));
