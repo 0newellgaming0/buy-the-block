@@ -44,10 +44,10 @@ const BASE_MANIFEST_ITEMS = [
 export const MANIFEST_ITEMS = [...BASE_MANIFEST_ITEMS,...UPLOADED_INVENTORY_ITEMS,...CONSTRUCTION_MATERIAL_ITEMS];
 
 const BASE_MANIFEST_VEHICLES = [
-  {id:"pickup-truck",image:'/assets/vehicles/pickup.webp',name:"Utility pickup truck",price:11800,level:8,speed:4,attack:8,defense:8,capacity:75,description:"A versatile pickup for supply hauling and neighborhood work."},
-  {id:"motorcycle",image:'/assets/vehicles/motorcycle.webp',name:"Street motorcycle",price:7600,level:6,speed:7,attack:3,defense:3,capacity:12,description:"A nimble motorcycle with low cargo capacity."},
-  {id:"work-van",image:'/assets/vehicles/work-van.webp',name:"Work van",price:9200,level:7,speed:3,attack:5,defense:8,capacity:125,description:"A practical van for tools, furniture and delivery contracts."},
-  {id:"performance-sedan",image:'/assets/vehicles/performance-sedan.webp',name:"Performance sedan",price:18500,level:11,speed:7,attack:8,defense:7,capacity:35,description:"A refined sedan with strong acceleration and balanced handling."},
-  {id:"box-truck",image:'/assets/vehicles/box-truck.webp',name:"Box truck",price:24500,level:14,speed:2,attack:7,defense:12,capacity:220,description:"A high-capacity truck for commercial freight and large jobs."}
+  {id:"pickup-truck",icon:'🚗',name:"Utility pickup truck",price:11800,level:8,speed:4,attack:8,defense:8,capacity:75,description:"A versatile pickup for supply hauling and neighborhood work."},
+  {id:"motorcycle",icon:'🚗',name:"Street motorcycle",price:7600,level:6,speed:7,attack:3,defense:3,capacity:12,description:"A nimble motorcycle with low cargo capacity."},
+  {id:"work-van",icon:'🚗',name:"Work van",price:9200,level:7,speed:3,attack:5,defense:8,capacity:125,description:"A practical van for tools, furniture and delivery contracts."},
+  {id:"performance-sedan",icon:'🚗',name:"Performance sedan",price:18500,level:11,speed:7,attack:8,defense:7,capacity:35,description:"A refined sedan with strong acceleration and balanced handling."},
+  {id:"box-truck",icon:'🚗',name:"Box truck",price:24500,level:14,speed:2,attack:7,defense:12,capacity:220,description:"A high-capacity truck for commercial freight and large jobs."}
 ];
 export const MANIFEST_VEHICLES = [...BASE_MANIFEST_VEHICLES,...ROAD_VEHICLE_CATALOG];
