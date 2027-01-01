@@ -13,7 +13,7 @@ test('named business careers use supplied building artwork and job-specific perk
  assert.equal(dairy?.image,'/assets/commercial-property-business-locations/store_milkBar.png');
  assert.equal(mill?.employer,'Newell Timber & Sawmill');
  assert.equal(mill?.image,'/assets/forestry-lumber/store_sawmillUS.png');
- for(const job of JOBS){assert.ok(job.image,job.id+' must have business-building artwork');await access(new URL('../'+job.image.replace(/^\//,''),import.meta.url));assert.ok(BUSINESS_LISTINGS.some(x=>x.id===job.businessId),job.id+' must be attached to a named business listing');assert.equal(job.perks?.length,3,job.id+' must have three job-specific buffs');assert.equal(new Set(job.perks.map(x=>x.id)).size,3,job.id+' perk IDs must be unique');}
+ for(const job of JOBS){assert.ok(job.image,job.id+' must have business-building artwork');await access(new URL('../'+job.image.replace(/^\//,''),import.meta.url));const employer=BUSINESS_LISTINGS.find(x=>x.id===job.businessId);assert.ok(employer,job.id+' must be attached to a named business listing');assert.equal(employer.image,job.image,job.id+' must use the same supplied building image as its business');assert.equal(job.perks?.length,3,job.id+' must have three job-specific buffs');assert.equal(new Set(job.perks.map(x=>x.id)).size,3,job.id+' perk IDs must be unique');}
 });
 
 test('employment accrues passive income and working-stat XP while the player is away',()=>{
