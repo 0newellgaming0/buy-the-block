@@ -2242,6 +2242,8 @@ export const BUSINESS_ASSET_LISTINGS = Object.freeze(businessCandidates.map(asse
  return Object.freeze({id:asset.id,name:asset.name,owner:'Independent seller',category,...economy,description:`A purchasable ${category.toLowerCase()} location represented by the uploaded ${asset.name.toLowerCase()} property asset. Acquire it to add an independently managed business to your portfolio.`,efficiency:0,raidRisk:.025,image:asset.path,assetId:asset.id});
 }));
 
+export const COMMERCIAL_PROP_ASSETS = Object.freeze(COMMERCIAL_LOCATION_ASSETS.filter(asset=>!BUSINESS_ASSET_LISTINGS.some(listing=>listing.assetId===asset.id)));
+
 const inventoryItems = [
  ['store_airPump01.png','Air pump','equipment','tool','Tools',125,2,'A portable air pump for vehicle and equipment maintenance.'],
  ['store_boots.png','Work boots','equipment','feet','Workwear',180,2,'Durable work boots for outdoor and industrial jobs.'],
@@ -2269,6 +2271,7 @@ export const INDUSTRIAL_BUSINESS_LISTINGS = Object.freeze(INDUSTRIAL_ASSETS.filt
 
 export const WORLD_ASSET_CATALOG = Object.freeze([
  ...CITY_PROP_ASSETS.map(x=>Object.freeze({...x,worldType:'neighborhood-prop',placement:'district'})),
+ ...COMMERCIAL_PROP_ASSETS.map(x=>Object.freeze({...x,worldType:'commercial-fixture',placement:'owned-business'})),
  ...FORESTRY_ASSETS.map(x=>Object.freeze({...x,worldType:'forestry-prop',placement:'forestry-site'})),
  ...INDUSTRIAL_ASSETS.map(x=>Object.freeze({...x,worldType:'industrial-prop',placement:'industrial-site'})),
  ...TOOL_FURNITURE_ASSETS.filter(x=>!UPLOADED_INVENTORY_ITEMS.some(i=>i.assetId===x.id)).map(x=>Object.freeze({...x,worldType:'workshop-prop',placement:'owned-property-or-workshop'}))
