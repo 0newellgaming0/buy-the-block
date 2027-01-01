@@ -18,7 +18,7 @@ import {buyVehicle} from '../src/systems/vehicles.js';
 import {processLumber,buyForestryEquipment} from '../src/systems/forestry.js';
 import {buyIndustrialEquipment} from '../src/systems/world-assets.js';
 import {orderQuarryMaterials,startBusinessProduction,collectBusinessProduction} from '../src/systems/production.js';
-import {acceptMission} from '../src/systems/missions.js';
+import {acceptMission,completeMission} from '../src/systems/missions.js';
 import {advanceVehicleWear,serviceVehicleAtBusiness,buyVehicle} from '../src/systems/vehicles.js';
 import {buyRaceCarUpgrade} from '../src/systems/racing.js';
 import {hasHomeGarageAndJack} from '../src/systems/world-assets.js';
@@ -343,11 +343,13 @@ test('bakery and dairy businesses run timed production recipes using real invent
 
 test('mission contracts require and consume their listed inventory supplies',()=>{
  const state=createInitialState();
- state.missions.offers.push({id:'supply-contract',item:'delivery crates',task:'Prepare a delivery',requiredItems:[{id:'packaging',quantity:2}],status:'offered',stages:[]});
+ state.missions.offers.push({id:'supply-contract',item:'delivery crates',task:'Prepare a delivery',context:'delivery',requester:'Test customer',reward:10,xp:1,rep:0,heat:0,requiredItems:[{id:'packaging',quantity:2}],status:'offered',stages:[]});
  assert.throws(()=>acceptMission(state,'supply-contract'),/Mission supplies missing/);
  state.inventory.items.push({id:'packaging',qty:2});
  assert.match(acceptMission(state,'supply-contract'),/Mission accepted/);
  assert.equal(state.inventory.items.find(x=>x.id==='packaging').qty,2,'supplies are held until the mission is completed, not consumed on acceptance');
+ state.player.stamina=20;assert.match(completeMission(state),/completed/);
+ assert.equal(state.inventory.items.some(x=>x.id==='packaging'),false,'mission completion consumes the required supplies');
 });
 
 test('gas stations provide tire-air service across all neighborhood service locations',()=>{
