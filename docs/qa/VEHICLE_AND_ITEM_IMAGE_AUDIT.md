@@ -17,7 +17,7 @@ This audit records visual checks against the original PNG/WebP assets in the rep
 | `store_series200.png`, `store_series2001.png`, `store_series50003.png` | Pickup/utility trucks | Truck classification |
 | `store_pacific.png` | Heavy off-road mining truck | Truck classification |
 | `store_k51978.png` | Older off-road utility SUV | Utility vehicle classification |
-| `store_steelDropDeck.png` | Lowboy drop-deck equipment trailer | Moved out of construction materials and into the vehicle catalog as a commercial trailer |
+| `store_steelDropDeck.png` | Lowboy drop-deck equipment trailer | Removed from construction materials and registered as a static industrial transport/world-placement asset; it is not treated as a self-propelled vehicle |
 
 ## Progression vehicle artwork
 
@@ -58,7 +58,7 @@ The reviewed canonical artwork includes:
 | `store_constructionMaterial06.png` | Concrete drainage pipe |
 | `store_scrapPallet.png` | Caged equipment pallet |
 
-The drop-deck trailer is not a material bundle and is no longer listed as one.
+The drop-deck trailer is not a material bundle or a self-propelled vehicle. It remains an industrial-yard world asset rather than being offered as a drivable vehicle.
 
 ## Regression coverage
 
