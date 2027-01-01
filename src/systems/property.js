@@ -1,4 +1,5 @@
 import {PROPERTY_BALANCE} from '../content/catalogs/balance.js';
+import {RESIDENTIAL_STREET_NAMES} from '../content/catalogs/locations.js';
 import {HOUSING_ASSET_LISTINGS,HOUSING_ASSETS} from '../content/catalogs/uploaded-assets.js';
 import {spend,earn} from './economy.js';
 import {recordMilestoneProgress,ensureMilestones} from './milestones.js';
@@ -21,7 +22,6 @@ const BASE_HOUSING_CATALOG = [
  {id:'lakeview-townhouse',amenityTier:4,name:'Lakeview Townhouse',kind:'Townhouse',price:73500,level:18,description:'A spacious townhouse with premium comfort and security potential.'},
  {id:'executive-home',amenityTier:5,name:'Oak Crest Executive Home',kind:'Family home',price:128000,level:25,description:'A large residence with expanded capacity for high-end household improvements.'}
 ];
-const RESIDENTIAL_STREET_NAMES=Object.freeze(['Maple Street','Canal Street','Juniper Street','Foundry Row','Cedar Ridge Road','Willow Park Drive','Lakeview Avenue','Oak Crest Lane']);
 const residentialAddress=id=>{let hash=2166136261;for(const ch of String(id||'residence'))hash=Math.imul(hash^ch.charCodeAt(0),16777619);const value=hash>>>0,number=1000+(value%99000),street=RESIDENTIAL_STREET_NAMES[value%RESIDENTIAL_STREET_NAMES.length];return `${number} ${street}`;};
 const BASE_HOUSING_IMAGE_FILES = Object.freeze({
  'mobile-home':'store_trailerHouse.png',

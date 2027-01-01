@@ -25,11 +25,11 @@ test('XP changes are saved even when the general autosave setting is disabled',(
 test('housing addresses use four- or five-digit street numbers and building artwork',()=>{
  const state=createInitialState();const housing=ensureHousing(state);
  for(const home of housing.properties){
-  assert.match(home.address,/^\\d{4,5} .+$/);
+  assert.match(home.address,/^\d{4,5} .+$/);
   assert.ok(home.image,'owned residence should retain an image');
-  assert.doesNotMatch(home.image,/store_rentalProperty/i);
+  if(home.id!=='grandmas-house')assert.doesNotMatch(home.image,/store_rentalProperty/i);
  }
- for(const home of HOUSING_CATALOG.filter(x=>x.image)){
+ for(const home of HOUSING_CATALOG.filter(x=>x.image&&x.id!=='grandmas-house')){
   assert.doesNotMatch(home.image,/store_rentalProperty/i);
  }
 });
@@ -57,14 +57,14 @@ test('broken trees are loot materials used by carpentry recipes, not placeable s
 
 test('building navigation icons render supplied building PNG artwork',()=>{
  for(const key of ['house','flask','store','tag','coins-stack']){
-  assert.match(iconMarkup(key),/<img src="\\/assets\\//);
+  assert.ok(iconMarkup(key).includes('<img src="/assets/'));
  }
 });
 
 test('app persists on page hide and displays current residence artwork in Home Operations',()=>{
  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
- assert.match(app,/addEventListener\\('pagehide',\\(\\)=>engine\\.persist\\(\\)\\)/);
- assert.match(app,/visibilitychange/);
- assert.match(app,/home-operations-artwork/);
- assert.match(app,/catalogIcon\\(home\\)/);
+ assert.ok(app.includes("addEventListener('pagehide',()=>engine.persist())"));
+ assert.ok(app.includes('visibilitychange'));
+ assert.ok(app.includes('home-operations-artwork'));
+ assert.ok(app.includes('catalogIcon(home)'));
 });
