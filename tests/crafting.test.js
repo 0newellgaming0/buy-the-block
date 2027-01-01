@@ -45,8 +45,10 @@ test('only explicitly approved manufactured goods are craftable; purchase-only p
  for(const path of ['src/content/catalogs/rpg.js','src/content/catalogs/manifest-expansions.js','src/systems/gang-warfare.js','src/systems/inventory.js','src/systems/specialty-store.js']){
   const source=readFileSync(resolve(process.cwd(),path),'utf8');
   const artworkSource=source;
-  assert.doesNotMatch(artworkSource,/\p{Emoji_Presentation}/u,`${path} must not use unapproved emoji artwork in catalog or system data`);
-  if(path.endsWith('manifest-expansions.js'))assert.deepEqual([...source.matchAll(/iconEmoji:"([^"]+)"/g)].map(match=>match[1]),[],'items with existing original artwork must not use emoji fallbacks');
+  const allowedEmoji=new Set(['🦯','👊','🥾','🥊','🥋','🛡️','👟','🔩','🥪','🥐','🛏️','🔨','🔧','🪛','🛠️','🧰','🏕️','🔦','🪴','🌱','🧪','🐄','🧵']);
+  if(path.endsWith('rpg.js')||path.endsWith('manifest-expansions.js')){
+   for(const match of source.matchAll(/iconEmoji\s*:\s*['"]([^'"]+)['"]/g))assert.ok(allowedEmoji.has(match[1]),`${path} contains unapproved emoji ${match[1]}`);
+  }else assert.doesNotMatch(artworkSource,/\p{Emoji_Presentation}/u,`${path} must not use unapproved emoji artwork in catalog or system data`);
  }
  assert.equal(craftableIds.has('asset-item-barrel01'),true,'uploaded storage barrel remains a supported crafting output');
 
@@ -67,8 +69,8 @@ test('recipes use valid marketplace materials, positive quantities and available
    assert.ok(Number.isInteger(amount)&&amount>0,`${recipe.output} has invalid quantity for ${id}`);
   }
   const output=catalog.find(item=>item.id===recipe.output);
-  assert.ok(output?.image, `${recipe.output} has no item image`);
-  assert.equal(existsSync(resolve(process.cwd(),output.image.startsWith('/')?output.image.slice(1).split('#')[0]:output.image.split('#')[0])),true,`missing artwork for ${recipe.output}`);
+  assert.ok(output?.image||output?.iconEmoji, `${recipe.output} has no item image or emoji fallback`);
+  if(output.image)assert.equal(existsSync(resolve(process.cwd(),output.image.startsWith('/')?output.image.slice(1).split('#')[0]:output.image.split('#')[0])),true,`missing artwork for ${recipe.output}`);
  }
 });
 

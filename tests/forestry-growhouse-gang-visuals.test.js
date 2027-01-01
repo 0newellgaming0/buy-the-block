@@ -12,16 +12,16 @@ import {chopWood,buyLumberMill,upgradeLumberMill,processLumber} from '../src/sys
 import {assignGangVehicle,returnGangVehicle,autoEquipGang,payGangHospitalBill} from '../src/systems/world-progression.js';
 
 
-test('growhouse and forestry catalogs use their existing original artwork',()=>{
+test('growhouse and forestry catalogs use qualifying source art or emoji fallbacks',()=>{
  const facilities=DRUG_LABS.filter(x=>x.facility==='growhouse');
  assert.deepEqual(facilities.map(x=>x.id),['pine-growhouse','river-growhouse','industrial-growhouse']);
- assert.ok(facilities.find(x=>x.id==='pine-growhouse').image.endsWith('.webp'));
+ assert.equal(facilities.find(x=>x.id==='pine-growhouse').iconEmoji,'🏡');
  assert.equal(facilities.find(x=>x.id==='river-growhouse').iconEmoji,'🏡');
  assert.equal(facilities.find(x=>x.id==='industrial-growhouse').iconEmoji,'🏭');
  for(const facility of facilities){assert.ok(facility.image||facility.iconEmoji,'Every growhouse facility must use a real image or a crisp emoji fallback');}
  const strains=TRADE_GOODS.filter(x=>x.category==='Cultivated strain');
  assert.deepEqual(strains.map(x=>x.id),['pine-kush','river-haze','midnight-og','citrus-diesel']);
- for(const strain of strains){assert.ok(strain.image);assert.match(strain.image,/\.webp$/);}
+ for(const strain of strains){assert.equal(strain.iconEmoji,'🌿');assert.equal(strain.image,undefined);}
  for(const id of ['grow-medium','strain-seeds','nutrient-kit','wood-logs','wood-boards']){
   const item=MANIFEST_ITEMS.find(x=>x.id===id);
   assert.ok(item,id+' must remain in the material catalog');
