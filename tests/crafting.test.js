@@ -48,21 +48,13 @@ test('only explicitly approved manufactured goods are craftable; purchase-only p
   assert.doesNotMatch(artworkSource,/\p{Emoji_Presentation}/u,`${path} must not use unapproved emoji artwork in catalog or system data`);
   if(path.endsWith('manifest-expansions.js'))assert.deepEqual([...source.matchAll(/iconEmoji:"([^"]+)"/g)].map(match=>match[1]),[],'items with existing original artwork must not use emoji fallbacks');
  }
- const spriteManifest=JSON.parse(readFileSync(resolve(process.cwd(),'assets/catalog/sprite-manifest.json'),'utf8'));
- assert.equal(spriteManifest.sprites.length,35);
- assert.ok(spriteManifest.sprites.every(sprite=>sprite.image&&sprite.view&&sprite.cell.width===256&&sprite.cell.height===256));
- for(const item of catalog.filter(item=>item.image?.includes('sprite-atlas.svg'))) {
-  const atlas=item.image.split('#')[0].replace(/^\//,'');
-  assert.equal(existsSync(resolve(process.cwd(),atlas)),true,`missing sprite atlas for ${item.id}`);
-  assert.match(item.image,/#view-[a-z0-9-]+$/,`missing stable sprite view for ${item.id}`);
- }
+ assert.equal(craftableIds.has('asset-item-barrel01'),false,'decorative storage barrels are not crafting outputs');
+ assert.ok(!UPLOADED_INVENTORY_ITEMS?.some?.(item=>item.id==='asset-item-barrel01'),'decorative barrels are not player inventory products');
 
  assert.deepEqual(catalog.filter(item=>Object.hasOwn(item,'icon')).map(item=>item.id),[],'marketplace item and weapon catalogs must not supply emoji artwork');
- const vehicleAtlas=resolve(process.cwd(),'assets/catalog/vehicle-sprite-atlas.svg');
- assert.equal(existsSync(vehicleAtlas),true);
- for(const id of ['pickup-truck','motorcycle','work-van','performance-sedan','box-truck']) {
-  const vehicle=VEHICLES.find(row=>row.id===id);
-  assert.ok(vehicle?.image?.includes('#view-'),`missing sprite image for ${id}`);
+ for(const vehicle of VEHICLES.filter(row=>row.id.startsWith('asset-road-vehicle-'))) {
+  assert.ok(vehicle.image&&!vehicle.image.includes('.svg'),`vehicle ${vehicle.id} must use supplied raster artwork`);
+  assert.equal(existsSync(resolve(process.cwd(),vehicle.image.replace(/^\\//,''))),true,`missing vehicle artwork for ${vehicle.id}`);
  }
 });
 
