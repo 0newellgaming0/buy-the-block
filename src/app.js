@@ -43,7 +43,7 @@ import {getBusinessOwnerRelationship} from './systems/relationships.js';
 import {CRAFT_RECIPES,inventoryCapacity,inventoryLoad} from './systems/inventory.js';
 import {ownsCellphone,formatUniversalGameTime} from './systems/game-time.js';
 import {BUSINESS_LISTINGS} from './content/catalogs/businesses.js';
-import {CITY_PROP_ASSETS,COMMERCIAL_PROP_ASSETS,COMMERCIAL_FIXTURE_ASSETS,FORESTRY_ASSETS,INDUSTRIAL_ASSETS,TOOL_FURNITURE_ASSETS,CONSTRUCTION_MATERIAL_ITEMS,HOME_ADDITION_ASSETS,HOME_FURNITURE_ASSETS,UPLOADED_INVENTORY_ITEMS} from './content/catalogs/uploaded-assets.js';
+import {CITY_PROP_ASSETS,COMMERCIAL_PROP_ASSETS,COMMERCIAL_FIXTURE_ASSETS,FORESTRY_ASSETS,INDUSTRIAL_ASSETS,MACHINERY_ASSETS,TOOL_FURNITURE_ASSETS,CONSTRUCTION_MATERIAL_ITEMS,HOME_ADDITION_ASSETS,HOME_FURNITURE_ASSETS,UPLOADED_INVENTORY_ITEMS} from './content/catalogs/uploaded-assets.js';
 import {getWorldAssetPlacements,getWorldAssetCost,hasHomeGarageAndJack,canInstallCommercialFixture} from './systems/world-assets.js';
 import {BUSINESS_PORTFOLIO_UPGRADES} from './systems/businesses.js';
 import {businessProductionRecipes} from './systems/production.js';
@@ -52,6 +52,7 @@ import {UNDERGROUND_ACTIVITY_REQUIREMENTS} from './systems/underground.js';
 import {FORESTRY_AREAS,LUMBER_MILL,LUMBER_MILL_TIERS,LUMBER_YIELD_BY_RANK} from './content/catalogs/forestry.js';
 import {drawForestryPreview,FORESTRY_SCENES} from './systems/forestry-preview.js';
 import {processLumber} from './systems/forestry.js';
+import {TRAILER_CATALOG} from './systems/vehicles.js';
 import {marketPrice,marketIndicators} from './systems/underground-market.js';
 import {accrueEmployment,employmentBuffs} from './systems/employment.js';
 import {accrueBusinessIncome} from './systems/businesses.js';
@@ -367,6 +368,14 @@ function renderWorldAssetBuilder(s){
  const host=$('city-world-assets');if(!host)return;
  const location=s.player?.district||'The Bottom',placements=getWorldAssetPlacements(s,location);
  host.innerHTML=`<h3>Neighborhood improvements</h3><p class="muted">Current location: ${esc(location)}. Install a public-space asset to improve the neighborhood, then interact with recreation equipment.</p><details class="world-asset-directory"><summary>Browse ${CITY_PROP_ASSETS.length} uploaded neighborhood assets · ${placements.length} installed here</summary><div class="market-grid">${CITY_PROP_ASSETS.map(asset=>{const installed=placements.find(x=>x.assetId===asset.id),item={name:asset.name,image:asset.path};return `<article class="market-card"><div class="market-card-icon">${catalogIcon(item)}</div><div class="market-card-meta"><span class="tag">Neighborhood prop</span><span class="tag">${installed?'INSTALLED':money(getWorldAssetCost(asset.id))}</span></div><h4>${esc(asset.name)}</h4><p class="muted">${esc(asset.file)}</p>${installed?`<div class="button-row"><button class="secondary" data-action="interactWorldAsset" data-value="${installed.id}">Use / visit</button><button class="secondary" data-action="removeWorldAsset" data-value="${installed.id}">Remove</button></div>`:`<button class="primary" data-action="placeWorldAsset" data-value="${asset.id}">Install in ${esc(location)} · ${money(getWorldAssetCost(asset.id))}</button>`}</article>`;}).join('')}</div></details>`;
+}
+function renderMachineryMarket(s){
+ const host=$('machinery-market-list');if(!host)return;
+ const owned=(s.forestry?.equipment||[]).map(x=>x.assetId),facilities=(s.businessAssets||[]).filter(x=>BUSINESS_LISTINGS.some(b=>b.id===x.id&&b.category==='Industrial & logistics'));
+ host.innerHTML=MACHINERY_ASSETS.map(asset=>{
+  const isForestry=asset.folder==='forestry-lumber',isOwned=owned.includes(asset.id),price=/frontloader|wheelLoader/i.test(asset.file)?5200:/sawmill/i.test(asset.file)?6800:/tableSaw/i.test(asset.file)?1450:/circularSaw/i.test(asset.file)?950:Math.max(650,Math.round(asset.folder==='industrial-construction'?2800:1200)),level=/sawmill|excavator|crusher|quarry|factory/i.test(asset.file)?12:/frontloader|wheelLoader|crane/i.test(asset.file)?8:3;
+  return `<article class="market-card machinery-market-card"><div class="market-card-icon">${catalogIcon({name:asset.name,image:asset.path})}</div><div class="market-card-meta"><span class="tag">${isForestry?'Forestry machinery':'Industrial machinery'}</span><span class="tag">${isOwned?'OWNED':money(price)}</span></div><h3>${esc(asset.name)}</h3><p class="muted">${isForestry?'Owned forestry machinery increases timber harvest yields and supports lumber production.':'Industrial work machinery for handling, processing or facility utilities. Facility ownership is required.'}</p><small>Player level ${level} required</small>${isOwned?'<span class="tag">OWNED WORK MACHINERY</span>':isForestry?`<button class="primary" data-action="buyForestryEquipment" data-value="${asset.id}" ${s.player.progression.level<level?'disabled':''}>Purchase machinery · ${money(price)}</button>`:facilities.length?facilities.map(f=>`<button class="primary" data-action="buyIndustrialEquipment" data-value="${asset.id}:${f.id}" ${s.player.progression.level<level?'disabled':''}>Purchase for ${esc(BUSINESS_LISTINGS.find(b=>b.id===f.id)?.name||f.id)} · ${money(price)}</button>`).join(''):'<span class="small-note">Acquire an Industrial & Logistics business to purchase this machine for facility work.</span>'}</article>`;
+ }).join('')||'<p class="muted">No machinery assets are currently cataloged.</p>';
 }
 function renderExpansion(){
  const s=engine.state,displayLevel=s.settings.cheatMode&&s.settings.cheats?.unlockAll?999999:s.player.progression.level;
