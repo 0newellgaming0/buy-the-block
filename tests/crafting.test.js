@@ -108,10 +108,47 @@ test('failed crafting is atomic and does not consume partial ingredients',()=>{
  assert.equal(state.inventory.items.some(row=>row.id===recipe.output),false);
 });
 
-test('crafting recipes are grouped into sorted category sections with sorted station and item order',async()=>{
+test('crafting categories preserve deterministic category and recipe ordering',async()=>{
  const app=readFileSync(resolve(process.cwd(),'src/app.js'),'utf8');
  assert.match(app,/const recipeGroups=new Map\(\)/);
  assert.match(app,/String\(a\.category\|\|'Other'\)\.localeCompare\(String\(b\.category\|\|'Other'\)\)/);
- assert.match(app,/crafting-category-group/);
- assert.match(app,/recipes\.map\(r=>/);
+ assert.match(app,/crafting-category-directory/);
+ assert.match(app,/recipes\.map\(recipeCard\)/);
+});
+
+
+test('crafting categories and individual recipes have dedicated stacked navigation pages',()=>{
+ const app=readFileSync(resolve(process.cwd(),'src/app.js'),'utf8');
+ assert.match(app,/data-craft-category=/,'crafting category cards open category pages');
+ assert.match(app,/data-craft-recipe=/,'recipe cards open individual recipe pages');
+ assert.match(app,/INDIVIDUAL CRAFTING RECIPE/,'each recipe has its own dedicated detail page');
+ assert.match(app,/data-craft-category-back/,'category pages return to the crafting directory');
+ assert.match(app,/data-craft-recipe-back/,'recipe pages return to their category');
+ assert.match(app,/class="stacked-link-list crafting-category-directory"/,'crafting categories use vertically stacked linked cards');
+ assert.match(app,/class="stacked-link-card crafting-recipe-link"/,'recipes use vertically stacked linked cards');
+});
+
+test('forestry separates machinery and assets while the Lumber Mill is purchased as a business',()=>{
+ const app=readFileSync(resolve(process.cwd(),'src/app.js'),'utf8');
+ const businesses=readFileSync(resolve(process.cwd(),'src/content/catalogs/businesses.js'),'utf8');
+ const forestry=readFileSync(resolve(process.cwd(),'src/systems/forestry.js'),'utf8');
+ const businessSystem=readFileSync(resolve(process.cwd(),'src/systems/businesses.js'),'utf8');
+ assert.match(app,/data-forestry-category="machinery"/);
+ assert.match(app,/data-forestry-category="assets"/);
+ assert.match(app,/data-forestry-asset-profile=/);
+ assert.match(app,/data-business-profile="newell-sawmill"/,'Forestry links to the business purchase profile');
+ assert.match(businesses,/id:'newell-sawmill',name:'Newell Lumber Mill'/);
+ assert.match(businesses,/store_sawmillUS\.png/,'the business keeps its supplied sawmill building artwork');
+ assert.match(businessSystem,/id==='newell-sawmill'/);
+ assert.match(businessSystem,/s\.forestry\.lumberMill=/,'business ownership activates commercial lumber processing');
+ const forestryMachinePurchase=forestry.slice(forestry.indexOf('export function buyForestryEquipment'),forestry.indexOf('function siteEquipmentProfile'));
+ assert.doesNotMatch(forestryMachinePurchase,/sawmill/i,'sawmills are no longer purchasable as forestry work equipment');
+});
+
+test('the Home Wood Planer remains a dedicated home-improvement amenity',()=>{
+ const app=readFileSync(resolve(process.cwd(),'src/app.js'),'utf8');
+ const property=readFileSync(resolve(process.cwd(),'src/systems/property.js'),'utf8');
+ assert.match(property,/id:'wood-planer',tier:1,name:'Home wood planer'/);
+ assert.match(app,/item\.id==='wood-planer'\?'Woodworking & carpentry'/);
+ assert.match(app,/data-open-home-item="\$\{def\.id\}"/);
 });

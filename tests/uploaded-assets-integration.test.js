@@ -244,25 +244,30 @@ test('existing saved residences and businesses receive their matching uploaded a
  assert.ok(business.image&&business.image.endsWith('.png'));
 });
 
-test('installed forestry sawmill and table saw assets directly improve lumber processing and output',()=>{
+test('commercial lumber processing is activated by the purchasable Lumber Mill business, not forestry machinery',()=>{
  const state=createInitialState();
  const sawmill=FORESTRY_ASSETS.find(x=>x.file==='store_sawmillAS.png');
  const tableSaw=FORESTRY_ASSETS.find(x=>x.file==='store_tableSaw_PREFAB.png');
  assert.ok(sawmill&&tableSaw,'the original sawmill and table-saw artwork must remain registered');
- state.player.cash=100000;buyForestryEquipment(state,sawmill.id);buyForestryEquipment(state,tableSaw.id);state.forestry.selectedArea='pine-ridge';
+ state.player.cash=300000;state.player.progression.level=12;state.forestry.rank=2;
+ assert.throws(()=>buyForestryEquipment(state,sawmill.id),/Choose a forestry machine/,'commercial sawmill is not sold as forestry work equipment');
+ buyForestryEquipment(state,tableSaw.id);
+ buyBusinessAsset(state,'newell-sawmill');
+ assert.equal(state.forestry.lumberMill.owned,true,'owning Newell Lumber Mill activates commercial processing');
+ assert.equal(state.forestry.lumberMill.businessId,'newell-sawmill');
+ state.forestry.selectedArea='pine-ridge';
  state.inventory.items.push({id:'wood-logs',qty:4});
  const now=Date.now();
- state.forestry.lumberMill={owned:false,progressSeconds:0,lastProcessedAt:now-1800000};
+ state.forestry.lumberMill.progressSeconds=0;
+ state.forestry.lumberMill.lastProcessedAt=now-1800000;
  const result=processLumber(state,now);
- assert.equal(result.equipment.sawmill,true);
+ assert.equal(result.equipment.sawmill,false,'the commercial sawmill is represented by business ownership, not forestry equipment');
  assert.equal(result.equipment.tableSaw,true);
- assert.ok(result.secondsPerLog<1800,'owned work machinery increases processing speed');
- assert.ok(result.processed>=1,'owned machinery activates a lumber-processing workflow without requiring a purchased commercial mill');
+ assert.ok(result.secondsPerLog<600,'owned business and table saw improve processing speed');
+ assert.ok(result.processed>=1,'the business activates a lumber-processing workflow');
  assert.ok(state.inventory.items.some(x=>x.id==='wood-planks'&&x.qty>0),'milled logs produce planks');
  assert.ok(state.inventory.items.some(x=>x.id==='wood-boards'&&x.qty>0),'milled logs produce boards');
 });
-
-
 test('installed forestry storage assets increase unique-item inventory capacity at the selected timber stand',()=>{
  const state=createInitialState();
  const base=inventoryCapacity(state);
