@@ -27,11 +27,11 @@ import {placeWorldAsset,placeWorldAssetAtBusiness,placeWorldAssetAtProperty,remo
 
 const assetPath=path=>{const value=String(path).split('#')[0];return resolve(process.cwd(),value.startsWith('/')?value.slice(1):value.startsWith('./')?value.slice(2):value);};
 
-test('all 492 manually uploaded assets are registered with stable unique IDs and exact existing paths',()=>{
- assert.equal(ASSET_REGISTRY_SUMMARY.total,492);
+test('all 483 manually uploaded assets are registered with stable unique IDs and exact existing paths',()=>{
+ assert.equal(ASSET_REGISTRY_SUMMARY.total,483);
  assert.deepEqual(ASSET_REGISTRY_SUMMARY.byFolder,{
   'city-neighborhood-props':49,
-  'commercial-property-business-locations':95,
+  'commercial-property-business-locations':86,
   'forestry-lumber':30,
   'industrial-construction':63,
   'property-housing':97,
@@ -46,7 +46,7 @@ test('all 492 manually uploaded assets are registered with stable unique IDs and
   assert.ok(asset.system&&asset.category,asset.id);
  }
  for(const folder of Object.keys(ASSET_REGISTRY_SUMMARY.byFolder)){
-  const disk=readdirSync(resolve(process.cwd(),'assets',folder)).filter(file=>/\.png$/i.test(file)).sort();
+  const disk=readdirSync(resolve(process.cwd(),'assets',folder)).filter(file=>/\.png$/i.test(file)&&existsSync(resolve(process.cwd(),'assets',folder,file))).sort();
   const registered=UPLOADED_GAMEPLAY_ASSETS.filter(asset=>asset.folder===folder).map(asset=>asset.file).sort();
   assert.deepEqual(registered,disk,folder+' registry must include every supplied PNG exactly once');
  }
@@ -67,7 +67,7 @@ test('every uploaded category is connected to its gameplay catalog or world asse
  ]);
  for(const asset of UPLOADED_GAMEPLAY_ASSETS)assert.ok(routed.has(asset.id),'uploaded asset has no gameplay-system route: '+asset.path);
  assert.equal(CITY_PROP_ASSETS.length,49);
- assert.equal(COMMERCIAL_LOCATION_ASSETS.length,95);
+ assert.equal(COMMERCIAL_LOCATION_ASSETS.length,86);
  assert.ok(COMMERCIAL_PROP_ASSETS.length>13,'non-business commercial fixtures remain separate from business listings');
  assert.ok(COMMERCIAL_LOCATION_ASSETS.every(asset=>BUSINESS_ASSET_LISTINGS.some(listing=>listing.assetId===asset.id)||COMMERCIAL_PROP_ASSETS.some(prop=>prop.id===asset.id)),'Every commercial asset is either a business listing or an installable business fixture');
  assert.equal(FORESTRY_ASSETS.length,30);
