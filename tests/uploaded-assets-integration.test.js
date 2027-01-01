@@ -10,9 +10,9 @@ import {
  UPLOADED_INVENTORY_ITEMS,CONSTRUCTION_MATERIAL_ITEMS,WORLD_ASSET_CATALOG
 } from '../src/content/catalogs/uploaded-assets.js';
 import {ITEMS,VEHICLES} from '../src/content/catalogs/rpg.js';
-import {HOUSING_CATALOG,buyHome} from '../src/systems/property.js';
+import {HOUSING_CATALOG,buyHome,ensureHousing} from '../src/systems/property.js';
 import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
-import {buyBusinessAsset} from '../src/systems/businesses.js';
+import {buyBusinessAsset,accrueBusinessIncome} from '../src/systems/businesses.js';
 import {buyVehicle} from '../src/systems/vehicles.js';
 import {buyItem,CRAFT_RECIPES} from '../src/systems/inventory.js';
 import {placeWorldAsset,removeWorldAsset,interactWorldAsset,getWorldAssetPlacements} from '../src/systems/world-assets.js';
@@ -135,6 +135,7 @@ test('forestry props and industrial equipment install only in their supported ga
  const machine=INDUSTRIAL_ASSETS.find(x=>/cementMixer|craneSmall|debrisCrusher/i.test(x.file))||INDUSTRIAL_ASSETS[0];
  assert.match(placeWorldAsset(state,machine.id,facility.id),/installed/);
  assert.ok(state.businessAssets.find(x=>x.id===facility.id).installedAssets.some(x=>x.assetId===machine.id));
+ assert.throws(()=>placeWorldAsset(state,CONSTRUCTION_MATERIAL_ITEMS[0].assetId,facility.id),/construction supply bundle/i);
 });
 
 test('home workshop and furniture props require owned property and persist as installed assets',()=>{
@@ -143,4 +144,16 @@ test('home workshop and furniture props require owned property and persist as in
  assert.ok(fixture);
  assert.match(placeWorldAsset(state,fixture.id,'grandmas-house'),/installed at/);
  assert.ok(state.housing.properties.find(x=>x.id==='grandmas-house').installedAssets.some(x=>x.assetId===fixture.id));
+});
+
+test('existing saved residences and businesses receive their matching uploaded artwork without replacing records',()=>{
+ const state=createInitialState();state.player.cash=100000000;
+ state.housing.properties.push({id:'mobile-home',owner:'player',name:'Legacy Mobile Home',kind:'Mobile home',value:4200,condition:90,upgrades:[],installedBuffs:[]});
+ ensureHousing(state);
+ const home=state.housing.properties.find(x=>x.id==='mobile-home');
+ assert.equal(home.image,HOUSING_CATALOG.find(x=>x.id==='mobile-home').image);
+ state.businessAssets.push({id:'corner-store',owner:state.player.name,condition:100,efficiency:0,lastAccruedAt:Date.now()-3600000,uncollected:0});
+ accrueBusinessIncome(state,{now:Date.now(),random:()=>0});
+ const business=state.businessAssets.find(x=>x.id==='corner-store');
+ assert.ok(business.image&&business.image.endsWith('.png'));
 });
