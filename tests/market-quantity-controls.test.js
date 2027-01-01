@@ -17,7 +17,7 @@ test('trade-good quantity selection purchases and sells the requested stack size
   const state = createInitialState();
   state.player.progression.level = 99;
   state.player.cash = 100000;
-  const goodId = 'packaging';
+  const goodId = 'street-supply';
   const before = state.player.cash;
   buyTradeGood(state, goodId, 4);
   assert.equal(state.inventory.items.find(row => row.id === goodId)?.qty, 4);
