@@ -2,7 +2,7 @@
 
 **Game version: 1.2.66**
 
-The canonical registry is `src/content/catalogs/uploaded-assets.js`. It records exact supplied PNG paths and filenames. The eight tracked folders contain 539 source assets: road vehicles 98, property and housing 97, commercial property and business locations 87, industrial and construction 63, tools/furniture/auto parts 60, city and neighborhood props 49, and forestry/lumber 30.
+The canonical registry is `src/content/catalogs/uploaded-assets.js`. It records exact supplied PNG paths and filenames. The eight tracked folders contain 539 source assets: road vehicles 98, property and housing 97, commercial property and business locations 87, industrial and construction 63, machinery 55, tools/furniture/auto parts 60, city and neighborhood props 49, and forestry/lumber 30.
 
 Registry inclusion is not the same as purchasable inventory inclusion: decorative props, machinery, products and complete business premises have different gameplay roles. Forestry and industrial work machinery is grouped on Items Market → Machinery & Work Equipment; commercial sawmill buildings remain business premises, and the log-stack artwork remains a product/environment asset.
 
