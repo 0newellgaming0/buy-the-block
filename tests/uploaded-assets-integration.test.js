@@ -10,6 +10,7 @@ import {
  UPLOADED_INVENTORY_ITEMS,CONSTRUCTION_MATERIAL_ITEMS,WORLD_ASSET_CATALOG
 } from '../src/content/catalogs/uploaded-assets.js';
 import {ITEMS,VEHICLES} from '../src/content/catalogs/rpg.js';
+import {ROAD_VEHICLE_ASSETS} from '../src/content/catalogs/uploaded-assets.js';
 import {HOUSING_CATALOG,buyHome,ensureHousing} from '../src/systems/property.js';
 import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
 import {buyBusinessAsset,accrueBusinessIncome} from '../src/systems/businesses.js';
@@ -266,21 +267,20 @@ test('uploaded circular saw accelerates the selected forestry stand production l
 
 test('industrial excavators, quarries and storage assets receive operational facility roles',()=>{
  const state=createInitialState();state.player.cash=100000000;state.player.progression.level=99;
- const facility=INDUSTRIAL_BUSINESS_LISTINGS[0];buyBusinessAsset(state,facility.id);
- const excavator=INDUSTRIAL_ASSETS.find(x=>x.file==='store_excavator.png');
- const quarry=INDUSTRIAL_ASSETS.find(x=>x.file==='store_stoneQuarry.png');
- const container=INDUSTRIAL_ASSETS.find(x=>x.file==='store_container.png');
- assert.ok(excavator&&quarry&&container);
- placeWorldAsset(state,excavator.id,facility.id);
- placeWorldAsset(state,quarry.id,facility.id);
- placeWorldAsset(state,container.id,facility.id);
- const owned=state.businessAssets.find(x=>x.id===facility.id);
- assert.equal(owned.installedAssets.find(x=>x.assetId===excavator.id).role,'handling');
- assert.equal(owned.installedAssets.find(x=>x.assetId===quarry.id).role,'processing');
+ const quarryDef=INDUSTRIAL_BUSINESS_LISTINGS.find(def=>INDUSTRIAL_ASSETS.find(x=>x.id===def.assetId)?.file==='store_stoneQuarry.png');
+ const dump=VEHICLES.find(v=>ROAD_VEHICLE_ASSETS.find(asset=>asset.id===v.assetId&&/dumpTruck/i.test(asset.file)));
+ const excavator=INDUSTRIAL_ASSETS.find(x=>x.file==='store_excavator.png'),container=INDUSTRIAL_ASSETS.find(x=>x.file==='store_container.png');
+ assert.ok(quarryDef&&dump&&excavator&&container);
+ buyBusinessAsset(state,quarryDef.id);buyVehicle(state,dump.id);
+ assert.throws(()=>orderQuarryMaterials(state,CONSTRUCTION_MATERIAL_ITEMS[0].id,1),/excavator or stone crusher/);
+ buyIndustrialEquipment(state,excavator.id,quarryDef.id);
+ placeWorldAsset(state,container.id,quarryDef.id);
+ const owned=state.businessAssets.find(x=>x.id===quarryDef.id);
+ assert.equal(owned.equipment.find(x=>x.assetId===excavator.id).role,'handling');
  assert.equal(owned.installedAssets.find(x=>x.assetId===container.id).role,'storage');
- assert.equal(owned.equipmentStats.handling,1);
- assert.equal(owned.equipmentStats.processing,1);
- assert.equal(owned.equipmentStats.storage,1);
+ assert.ok(owned.storageCapacity>0);
+ assert.match(orderQuarryMaterials(state,CONSTRUCTION_MATERIAL_ITEMS[0].id,2),/Dump-truck delivery completed/);
+ assert.equal(state.inventory.items.find(x=>x.id===CONSTRUCTION_MATERIAL_ITEMS[0].id).qty,2);
 });
 
 
