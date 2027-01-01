@@ -13,6 +13,6 @@ const EMOJI_ASSET_MAP=Object.freeze({'🏪':'corner-store','🏬':'corner-store'
 Object.freeze(ICON_ASSET_MAP);
 export const ICON_IDS=Object.freeze(Object.keys(ICON_ASSET_MAP).filter(key=>/^[a-z0-9-]+$/.test(key)));
 export function iconMarkup(name,className='ui-icon'){
- const glyph=ICON_EMOJI_MAP[name]||'📍';
- return '<span class="'+className+' emoji-icon" aria-hidden="true">'+glyph+'</span>';
+ const asset=ICON_ASSET_MAP[name]||'city-map';
+ return '<span class="'+className+' system-image-icon system-image-icon--'+asset+'" aria-hidden="true"></span>';
 }
