@@ -9,10 +9,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: btb-accessibility-usability-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   qa:
     name: Accessibility and Player Usability
