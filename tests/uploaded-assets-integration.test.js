@@ -366,6 +366,20 @@ test('gas stations provide tire-air service across all neighborhood service loca
  assert.equal(state.vehicles.owned[0].tirePressure,77);
 });
 
+test('direct gas-station pump interactions apply elapsed tire wear before inflating',()=>{
+ const state=createInitialState();state.player.cash=1000000;state.player.progression.level=99;
+ const station=BUSINESS_ASSET_LISTINGS.find(x=>x.serviceType==='fuel-and-tire-air');
+ const pump=TOOL_FURNITURE_ASSETS.find(x=>x.file==='store_airPump01.png');
+ assert.ok(station&&pump);
+ buyBusinessAsset(state,station.id);
+ const now=Date.now();
+ state.vehicles.owned.push({id:'elapsed-air-service-car',condition:100,fuel:50,tirePressure:42,tireWearUpdatedAt:now-8*60*60*1000,tireWearRemainderMs:0});
+ state.vehicles.active='elapsed-air-service-car';
+ placeWorldAssetAtBusiness(state,pump.id+':'+station.id);
+ assert.match(interactWorldAsset(state,pump.id+':'+station.id),/restored 35% tire pressure/);
+ assert.equal(state.vehicles.owned[0].tirePressure,75,'eight elapsed hours remove 2 pressure points before the pump restores 35');
+});
+
 test('forge shops repair vehicles and car-repair businesses operate as tire shops',()=>{
  const state=createInitialState();state.player.cash=1000000;state.player.progression.level=99;
  const forge=BUSINESS_ASSET_LISTINGS.find(x=>x.serviceType==='vehicle-repair');
