@@ -11,6 +11,19 @@ const ensureForestry=s=>{s.forestry??={selectedArea:FORESTRY_AREAS[0]?.id||'pine
 const industrialEquipmentRole=file=>/crane|steelDropDeck|excavator|fork|loader/i.test(file)?'handling':/cementMixer|debrisCrusher|stoneCrusher|stoneQuarry|cementFactory|ironFactory|refinery|oilPlant/i.test(file)?'processing':/powerDistributor|electricBox|electricConnection|electricalOutside|electricityHouse|waterPump|waterTank/i.test(file)?'utilities':/warehouse|container|coveredStorage|metalShelves|storageEarthworks|cageContainer|containerPallet|waterBarrelRack|scrapPallet|brickStack|concreteBlocksPile|constructionMaterial/i.test(file)?'storage':'site-fixture';
 const commercialFixtureProfile=file=>/sign/i.test(file)?{role:'signage',efficiency:1}:/atm|bank/i.test(file)?{role:'financial-service',efficiency:2}:/arcade/i.test(file)?{role:'entertainment',efficiency:3}:/gasstationTank/i.test(file)?{role:'fuel-storage',efficiency:2}:/foodPantry/i.test(file)?{role:'food-storage',efficiency:2}:/shopBarberSet/i.test(file)?{role:'service-equipment',efficiency:2}:/garage|sawMillGarage|opentwoslot/i.test(file)?{role:'workspace',efficiency:2}:{role:'site-fixture',efficiency:0};
 
+const isHomeGarageAsset=asset=>!!asset&&asset.folder==='commercial-property-business-locations'&&/garage/i.test(asset.file);
+const isHomeStorageAsset=asset=>!!asset&&(
+ asset.folder==='forestry-lumber'&&/firewoodShed|sawmillContainer|woodBarrel|woodBox|woodenCrate|smallWoodDeposit/i.test(asset.file)||
+ asset.folder==='industrial-construction'&&/warehouse|container|coveredStorage|metalShelves|storageEarthworks|cageContainer|waterBarrelRack|scrapPallet|brickStack|concreteBlocksPile/i.test(asset.file)||
+ asset.folder==='city-neighborhood-props'&&/firePlugHut|garbageContainer/i.test(asset.file)||
+ asset.folder==='tools-furniture-auto-parts'&&/barrel/i.test(asset.file)
+);
+const homeAddon=asset=>isHomeGarageAsset(asset)||isHomeStorageAsset(asset);
+const propertyFor=(s,id)=> (s.housing?.properties||[]).find(x=>x.id===(id||s.housing?.currentHomeId)&&x.owner==='player');
+export function hasHomeGarageAndJack(s,homeId=s.housing?.currentHomeId){
+ const home=propertyFor(s,homeId),rows=home?.installedAssets||[];
+ return !!home&&rows.some(row=>isHomeGarageAsset(getWorldAsset(row.assetId)))&&rows.some(row=>/carJack/i.test(getWorldAsset(row.assetId)?.file||''));
+}
 const placementCost=asset=>asset.folder==='commercial-property-business-locations'?350:asset.folder==='city-neighborhood-props'?(/playground|basketball|football|weightBench/i.test(asset.file)?650:/busStation|busStop|billboard|observationTower|watchtower|waterTower/i.test(asset.file)?900:250):asset.folder==='industrial-construction'?(/factory|quarry|refinery|crusher|crane|excavator/i.test(asset.file)?4500:850):asset.folder==='tools-furniture-auto-parts'?(/carJack|airPump|carpentryTable/i.test(asset.file)?180:65):0;
 
 export {WORLD_ASSET_CATALOG,CITY_PROP_ASSETS,COMMERCIAL_PROP_ASSETS,FORESTRY_ASSETS,INDUSTRIAL_ASSETS,TOOL_FURNITURE_ASSETS};
@@ -29,6 +42,15 @@ export function placeWorldAsset(s,assetId,targetId=null){
   if(s.community)s.community.condition=Math.min(100,(Number(s.community.condition)||0)+1);
   if(Array.isArray(s.events))s.events.unshift({at:row.installedAt,text:`${asset.name} installed in ${location.name}.`});
   return `${asset.name} installed in ${location.name}.`;
+ }
+ if(homeAddon(asset)&&propertyFor(s,targetId)){
+  const home=propertyFor(s,targetId);home.installedAssets??=[];
+  if(home.installedAssets.some(row=>row.assetId===assetId))throw new Error('This home addition is already installed.');
+  if(/carJack/i.test(asset.file)&&!home.installedAssets.some(row=>isHomeGarageAsset(getWorldAsset(row.assetId))))throw new Error('Purchase and install a small or large garage at this residence before installing a floor jack.');
+  const cost=placementCost(asset);spend(s,cost,`Home addition: ${asset.name}`);
+  const role=isHomeGarageAsset(asset)?'home-garage':'home-storage',installed={assetId,installedAt:Date.now(),role};
+  home.installedAssets.push(installed);
+  return isHomeGarageAsset(asset)?`${asset.name} added to ${home.name}. Vehicle repairs and race upgrades can now be performed here with a floor jack.`:`${asset.name} added to ${home.name} as ${role}. Storage capacity increased.`;
  }
  if(asset.folder==='forestry-lumber'){
   if(asset.placement==='non-placeable-natural-feature')throw new Error('This is a natural forestry feature or loose site prop. It is not installable equipment or a business function.');
@@ -64,11 +86,20 @@ export function placeWorldAsset(s,assetId,targetId=null){
   return installed.role==='site-fixture'?`${asset.name} installed at the industrial facility.`:`${asset.name} installed as ${installed.role} equipment. ${owned.efficiency}% operating efficiency.`;
  }
  if(asset.folder==='tools-furniture-auto-parts'){
-  const home=(s.housing?.properties||[]).find(x=>x.id===(targetId||s.housing?.currentHomeId)&&x.owner==='player');
+  if(/airPump/i.test(asset.file)){
+   const business=(s.businessAssets||[]).find(x=>x.id===targetId),definition=BUSINESS_LISTINGS.find(x=>x.id===targetId);
+   if(!business||!definition||definition.category!=='Fuel & convenience')throw new Error('The air pump belongs at an owned gas station, not at a residence.');
+   business.installedAssets??=[];if(business.installedAssets.some(x=>x.assetId===assetId))throw new Error('An air pump is already installed at this gas station.');
+   spend(s,placementCost(asset),`Gas-station air pump: ${asset.name}`);
+   business.installedAssets.push({assetId,installedAt:Date.now(),role:'tire-air-pump'});
+   return `${asset.name} installed at ${definition.name}. Tire-pressure service is now available here.`;
+  }
+  const home=propertyFor(s,targetId);
   if(!home)throw new Error('Own a residence before installing this workshop or furniture asset.');
   home.installedAssets??=[];if(home.installedAssets.some(x=>x.assetId===assetId))throw new Error('This asset is already installed at this property.');
+  if(/carJack/i.test(asset.file)&&!home.installedAssets.some(row=>isHomeGarageAsset(getWorldAsset(row.assetId))))throw new Error('Install a small or large garage at this residence before adding the floor jack.');
   const cost=placementCost(asset);spend(s,cost,`Property fixture: ${asset.name}`);
-  home.installedAssets.push({assetId,installedAt:Date.now()});return `${asset.name} installed at ${home.name}.`;
+  home.installedAssets.push({assetId,installedAt:Date.now(),role:/carJack/i.test(asset.file)?'vehicle-floor-jack':'home-fixture'});return `${asset.name} installed at ${home.name}.`;
  }
  throw new Error('This asset cannot be placed in the current gameplay system.');
 }
@@ -106,20 +137,30 @@ export function interactWorldAsset(s,placementId){
   if(s.events)s.events.unshift({at:Date.now(),text:`You visited the ${asset.name} in ${placement.locationId}.`});
   return `You visited the ${asset.name} in ${placement.locationId}.`;
  }
+ for(const business of s.businessAssets||[]){
+  if(targetId&&business.id!==targetId)continue;
+  const installed=(business.installedAssets||[]).find(row=>row.id===placementId||row.assetId===assetId);
+  if(!installed)continue;
+  const asset=getWorldAsset(installed.assetId),definition=BUSINESS_LISTINGS.find(x=>x.id===business.id);
+  if(/airPump/i.test(asset?.file||'')){
+   if(definition?.category!=='Fuel & convenience')throw new Error('This air pump is not installed at a gas station.');
+   const vehicle=(s.vehicles?.owned||[]).find(row=>row.id===s.vehicles?.active);
+   if(!vehicle)throw new Error('Select an owned vehicle before using the gas-station tire pump.');
+   const current=Number(vehicle.tirePressure??100),restored=Math.min(35,100-current);
+   if(restored<=0)throw new Error('The selected vehicle tire pressure is already full.');
+   spend(s,5,'Gas-station tire air service');vehicle.tirePressure=current+restored;
+   return `${asset.name} restored ${restored}% tire pressure at ${definition.name}.`;
+  }
+ }
  for(const home of s.housing?.properties||[]){
   if(targetId&&home.id!==targetId)continue;
   const installed=(home.installedAssets||[]).find(row=>row.id===placementId||row.assetId===assetId);
   if(!installed)continue;
   const asset=getWorldAsset(installed.assetId);if(!asset)throw new Error('The installed property asset definition is unavailable.');
   const vehicle=(s.vehicles?.owned||[]).find(row=>row.id===s.vehicles?.active);
-  if(/airPump/i.test(asset.file)){
-   if(!vehicle)throw new Error('Own and select a vehicle before using the installed air pump.');
-   const restored=Math.min(50,100-(Number(vehicle.fuel)||0));
-   if(restored<=0)throw new Error('The selected vehicle already has a full tank.');
-   spend(s,15,'Home air-pump service');vehicle.fuel=(Number(vehicle.fuel)||0)+restored;
-   return `${asset.name} refueled the selected vehicle by ${restored}%.`;
-  }
+  if(/airPump/i.test(asset.file))throw new Error('Air pumps are gas-station tire-service equipment, not home fuel pumps.');
   if(/carJack/i.test(asset.file)){
+   if(!hasHomeGarageAndJack(s,home.id))throw new Error('A floor jack can only be used at a residence with an installed small or large garage.');
    if(!vehicle)throw new Error('Own and select a vehicle before using the installed floor jack.');
    const restored=Math.min(35,100-(Number(vehicle.condition)||0));
    if(restored<=0)throw new Error('The selected vehicle is already in perfect condition.');
