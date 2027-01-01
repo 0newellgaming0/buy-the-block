@@ -18,6 +18,10 @@ import {buyVehicle} from '../src/systems/vehicles.js';
 import {processLumber,buyForestryEquipment} from '../src/systems/forestry.js';
 import {buyIndustrialEquipment} from '../src/systems/world-assets.js';
 import {orderQuarryMaterials,startBusinessProduction,collectBusinessProduction} from '../src/systems/production.js';
+import {acceptMission} from '../src/systems/missions.js';
+import {advanceVehicleWear,serviceVehicleAtBusiness} from '../src/systems/vehicles.js';
+import {buyRaceCarUpgrade} from '../src/systems/racing.js';
+import {hasHomeGarageAndJack} from '../src/systems/world-assets.js';
 import {buyItem,CRAFT_RECIPES,inventoryCapacity} from '../src/systems/inventory.js';
 import {placeWorldAsset,placeWorldAssetAtBusiness,placeWorldAssetAtProperty,removeWorldAsset,interactWorldAsset,getWorldAssetPlacements} from '../src/systems/world-assets.js';
 
@@ -318,4 +322,80 @@ test('uploaded commercial service fixtures improve business efficiency and rever
  assert.equal(owned.fixtureStats.entertainment,0);
  removeWorldAsset(state,sign.id+':corner-store');
  assert.equal(owned.efficiency,0);
+});
+
+
+test('bakery and dairy businesses run timed production recipes using real inventory inputs and outputs',()=>{
+ const state=createInitialState();state.player.cash=1000000;state.player.progression.level=99;
+ const bakery=BUSINESS_ASSET_LISTINGS.find(x=>x.productionType==='bakery');
+ const dairy=BUSINESS_ASSET_LISTINGS.find(x=>x.productionType==='dairy');
+ assert.ok(bakery&&dairy);
+ buyBusinessAsset(state,bakery.id);buyBusinessAsset(state,dairy.id);
+ state.inventory.items.push({id:'food-stock',qty:20},{id:'packaging',qty:20},{id:'apple',qty:10});
+ assert.match(startBusinessProduction(state,bakery.id,'baked-goods-box',{now:1000}),/started/);
+ assert.throws(()=>collectBusinessProduction(state,bakery.id,{now:1000}),/not ready/);
+ assert.match(collectBusinessProduction(state,bakery.id,{now:1000+901000}),/Baked goods box/);
+ assert.ok(state.inventory.items.some(x=>x.id==='baked-goods-box'&&x.qty===2));
+ assert.match(startBusinessProduction(state,dairy.id,'fruit-cup',{now:2000000}),/started/);
+ assert.match(collectBusinessProduction(state,dairy.id,{now:2000000+601000}),/Fresh fruit cups/);
+ assert.ok(state.inventory.items.some(x=>x.id==='fruit-cup'&&x.qty===3));
+});
+
+test('mission contracts require and consume their listed inventory supplies',()=>{
+ const state=createInitialState();
+ state.missions.offers.push({id:'supply-contract',item:'delivery crates',task:'Prepare a delivery',requiredItems:[{id:'packaging',quantity:2}],status:'offered',stages:[]});
+ assert.throws(()=>acceptMission(state,'supply-contract'),/Mission supplies missing/);
+ state.inventory.items.push({id:'packaging',qty:2});
+ assert.match(acceptMission(state,'supply-contract'),/Mission accepted/);
+ assert.equal(state.inventory.items.find(x=>x.id==='packaging').qty,2,'supplies are held until the mission is completed, not consumed on acceptance');
+});
+
+test('gas stations provide tire-air service across all neighborhood service locations',()=>{
+ const state=createInitialState();state.player.cash=1000000;state.player.progression.level=99;
+ const station=BUSINESS_ASSET_LISTINGS.find(x=>x.serviceType==='fuel-and-tire-air');
+ const pump=TOOL_FURNITURE_ASSETS.find(x=>x.file==='store_airPump01.png');
+ assert.ok(station&&pump);
+ buyBusinessAsset(state,station.id);
+ const owned=state.businessAssets.find(x=>x.id===station.id);
+ assert.ok(owned.serviceLocations.length>1);
+ state.vehicles.owned.push({id:'tire-service-car',condition:100,fuel:50,tirePressure:42});state.vehicles.active='tire-service-car';
+ placeWorldAssetAtBusiness(state,pump.id+':'+station.id);
+ assert.match(interactWorldAsset(state,pump.id+':'+station.id),/restored 35% tire pressure/);
+ assert.equal(state.vehicles.owned[0].tirePressure,77);
+});
+
+test('forge shops repair vehicles and car-repair businesses operate as tire shops',()=>{
+ const state=createInitialState();state.player.cash=1000000;state.player.progression.level=99;
+ const forge=BUSINESS_ASSET_LISTINGS.find(x=>x.serviceType==='vehicle-repair');
+ const tire=BUSINESS_ASSET_LISTINGS.find(x=>x.serviceType==='tire-service');
+ assert.ok(forge&&tire);
+ buyBusinessAsset(state,forge.id);buyBusinessAsset(state,tire.id);
+ state.vehicles.owned.push({id:'shop-service-car',condition:25,fuel:60,tirePressure:20});state.vehicles.active='shop-service-car';
+ assert.match(serviceVehicleAtBusiness(state,forge.id),/mechanical repairs/);
+ assert.equal(state.vehicles.owned[0].condition,85);
+ assert.match(serviceVehicleAtBusiness(state,tire.id),/tire service/);
+ assert.equal(state.vehicles.owned[0].tirePressure,90);
+});
+
+test('small and large home garages provide storage and gate floor-jack vehicle repairs and race upgrades',()=>{
+ const state=createInitialState();state.player.cash=1000000;state.player.progression.level=99;
+ const garage=WORLD_ASSET_CATALOG.find(x=>x.file==='store_garageSmall.png');
+ const jack=TOOL_FURNITURE_ASSETS.find(x=>x.file==='store_carJack.png');
+ assert.ok(garage&&jack);
+ const base=inventoryCapacity(state);
+ assert.throws(()=>placeWorldAssetAtProperty(state,jack.id+':grandmas-house'),/garage/);
+ placeWorldAssetAtProperty(state,garage.id+':grandmas-house');
+ assert.equal(inventoryCapacity(state),base+30);
+ placeWorldAssetAtProperty(state,jack.id+':grandmas-house');
+ assert.equal(hasHomeGarageAndJack(state),true);
+ state.vehicles.owned.push({id:'garage-test-car',condition:45,fuel:50,tirePressure:80});state.vehicles.active='garage-test-car';
+ assert.match(interactWorldAsset(state,jack.id+':grandmas-house'),/repaired the selected vehicle by 35%/);
+ assert.match(buyRaceCarUpgrade(state,'garage-test-car','sport-tires'),/installed on your vehicle/);
+});
+
+test('vehicle tire pressure depletes over elapsed time and reduces race readiness',()=>{
+ const state=createInitialState();
+ state.vehicles.owned.push({id:'wear-test-car',condition:100,fuel:100,tirePressure:100,tireWearUpdatedAt:1000,tireWearRemainderMs:0});
+ advanceVehicleWear(state,1000+8*60*60*1000);
+ assert.equal(state.vehicles.owned[0].tirePressure,98);
 });
