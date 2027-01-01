@@ -438,3 +438,21 @@ test('every portable uploaded storage item has a usable capacity value',()=>{
  state.inventory.items.push({id:storage[0].id,qty:2});
  assert.equal(inventoryCapacity(state),base+Number(storage[0].capacity)*2);
 });
+
+
+test('home garages, forestry sheds, utility huts and warehouses add real carrying capacity',()=>{
+ const state=createInitialState();state.player.cash=100000;state.player.progression.level=99;
+ const base=inventoryCapacity(state);
+ const garage=COMMERCIAL_LOCATION_ASSETS.find(x=>x.file==='store_garageSmall.png');
+ const shed=FORESTRY_ASSETS.find(x=>x.file==='store_firewoodShed01.png');
+ const hut=CITY_PROP_ASSETS.find(x=>x.file==='store_firePlugHut.png');
+ const warehouse=INDUSTRIAL_ASSETS.find(x=>x.file==='store_warehouse01.png');
+ assert.ok(garage&&shed&&hut&&warehouse,'all supplied home storage additions must be registered');
+ placeWorldAssetAtProperty(state,garage.id+':grandmas-house');
+ placeWorldAssetAtProperty(state,shed.id+':grandmas-house');
+ placeWorldAssetAtProperty(state,hut.id+':grandmas-house');
+ placeWorldAssetAtProperty(state,warehouse.id+':grandmas-house');
+ assert.equal(inventoryCapacity(state),base+150,'garage +30, forestry shed +30, utility hut +30, and warehouse +60 capacity');
+ removeWorldAsset(state,warehouse.id+':grandmas-house');
+ assert.equal(inventoryCapacity(state),base+90,'removing a storage building removes only its own capacity');
+});
