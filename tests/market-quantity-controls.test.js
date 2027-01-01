@@ -6,7 +6,7 @@ import { buyTradeGood, sellTradeGood } from '../src/systems/underground-market.j
 
 test('street-market and trade-good profile interfaces expose quantity controls for both trade directions', async () => {
   const app = await readFile(new URL('../src/app.js', import.meta.url), 'utf8');
-  assert.match(app, /trade-qty-\$\{g\.id\}/);
+  assert.match(app, /qtyId='trade-qty-'\+g\.id/);
   assert.match(app, /data-action="buyTradeGood" data-value="\$\{g\.id\}" data-quantity-input="\$\{qtyId\}"/);
   assert.match(app, /data-action="sellTradeGood" data-value="\$\{g\.id\}" data-quantity-input="\$\{qtyId\}"/);
   assert.match(app, /profile-trade-qty-\$\{item\.id\}/);
