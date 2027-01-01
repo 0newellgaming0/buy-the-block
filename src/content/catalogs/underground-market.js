@@ -23,8 +23,8 @@ export const LAB_RECIPES=[
  {id:'blue-tabs-batch',name:'Blue Tabs Batch',output:'blue-tabs',quantity:30,inputs:{'lab-catalyst':2,'sealed-cases':1},durationMs:600000,level:5},
  {id:'night-dust-batch',name:'Night Dust Batch',output:'night-dust',quantity:20,inputs:{'lab-catalyst':3,'sealed-cases':2},durationMs:900000,level:8},
  {id:'red-crystal-batch',name:'Red Crystal Batch',output:'red-crystal',quantity:10,inputs:{'lab-catalyst':4,'sealed-cases':2},durationMs:1200000,level:11,facility:'lab'},
- {id:'pine-kush-grow',name:'Pine Kush Cultivar Batch',output:'pine-kush',quantity:8,inputs:{'strain-seeds':1,'grow-medium':2,'nutrient-kit':1},durationMs:900000,level:7,facility:'growhouse'},
- {id:'river-haze-grow',name:'River Haze Cultivar Batch',output:'river-haze',quantity:7,inputs:{'strain-seeds':1,'grow-medium':3,'nutrient-kit':2},durationMs:1200000,level:9,facility:'growhouse'},
- {id:'midnight-og-grow',name:'Midnight OG Cultivar Batch',output:'midnight-og',quantity:6,inputs:{'strain-seeds':2,'grow-medium':3,'nutrient-kit':2},durationMs:1800000,level:12,facility:'growhouse'},
- {id:'citrus-diesel-grow',name:'Citrus Diesel Cultivar Batch',output:'citrus-diesel',quantity:5,inputs:{'strain-seeds':2,'grow-medium':4,'nutrient-kit':3},durationMs:2400000,level:15,facility:'growhouse'}
+ {id:'pine-kush-grow',name:'Pine Kush Cultivar Batch',output:'pine-kush',quantity:8,inputs:{'strain-seeds':1,'grow-medium':2,'nutrient-kit':1},requiredEquipment:{'asset-item-wateringcan':1},durationMs:900000,level:7,facility:'growhouse'},
+ {id:'river-haze-grow',name:'River Haze Cultivar Batch',output:'river-haze',quantity:7,inputs:{'strain-seeds':1,'grow-medium':3,'nutrient-kit':2},requiredEquipment:{'asset-item-wateringcan':1},durationMs:1200000,level:9,facility:'growhouse'},
+ {id:'midnight-og-grow',name:'Midnight OG Cultivar Batch',output:'midnight-og',quantity:6,inputs:{'strain-seeds':2,'grow-medium':3,'nutrient-kit':2},requiredEquipment:{'asset-item-wateringcan':1},durationMs:1800000,level:12,facility:'growhouse'},
+ {id:'citrus-diesel-grow',name:'Citrus Diesel Cultivar Batch',output:'citrus-diesel',quantity:5,inputs:{'strain-seeds':2,'grow-medium':4,'nutrient-kit':3},requiredEquipment:{'asset-item-wateringcan':1},durationMs:2400000,level:15,facility:'growhouse'}
 ];
