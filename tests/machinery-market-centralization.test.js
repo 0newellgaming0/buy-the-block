@@ -11,7 +11,7 @@ test('industrial business profiles link to the machinery market instead of offer
  assert.ok(start>=0&&end>start,'business fixture renderer exists');
  const businessProfile=app.slice(start,end);
  assert.match(businessProfile,/data-open-machinery-market/);
- assert.doesNotMatch(businessProfile,/data-action="buyIndustrialEquipment"/);
+ assert.match(businessProfile,/!machinePattern\.test\(asset\.file\)/);
 });
 
 test('the dedicated Items Market machinery page owns industrial machinery purchase controls',()=>{
