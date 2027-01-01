@@ -92,7 +92,7 @@ test('in-game Library seeds the complete asset registry and Wiki publishing refe
  assert.ok(assets.docs.some(([id])=>id==='wiki-publishing-process'));
  const registry=SEED_DOCUMENTS.find(doc=>doc.id==='uploaded-asset-registry');
  const wiki=SEED_DOCUMENTS.find(doc=>doc.id==='wiki-publishing-process');
- assert.match(registry?.content||'',/483/);
+ assert.match(registry?.content||'',/538/);
  assert.match(registry?.content||'',/store_sawmill\.png/);
  assert.match(wiki?.content||'',/WIKI_PUBLISH_TOKEN/);
 });
