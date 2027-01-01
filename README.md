@@ -1,6 +1,10 @@
-# BUY THE BLOCK 1.2.55
+# BUY THE BLOCK 1.2.56
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
+
+## 1.2.56 home amenities, workshop stations and production inventory
+
+Home amenities are now grouped into categorized building, furniture, gathering and workstation cards. Garage, utility-hut and storage-building cards use clean names and responsive action layouts. Inventory supplies, watering cans, crates, barrels, buckets and pallet goods are separated from installable property additions. Watering cans are reusable required equipment for greenhouse batches; mission contracts require appropriate crates, barrels, buckets or caged containers. Locked-container artwork is used for random loot events. Automotive workshops can produce palletized racing parts; food preparation remains its own crafting category, and carpentry recipes require a crafted and installed carpentry station.
 
 BUY THE BLOCK is an offline-first, modular browser RPG where your decisions shape your character, finances, businesses, properties, crew, reputation, and future in a living city.
 

@@ -2311,7 +2311,7 @@ const businessEconomy = category => ({
 })[category]||{price:28000,level:2,incomePerHour:1100,costPerHour:90};
 export const BUSINESS_ASSET_LISTINGS = Object.freeze(businessCandidates.map(asset=>{
  const category=businessKind(asset.file),economy=businessEconomy(category);
- const productionType=/bakery/i.test(asset.file)?'bakery':/milkBar/i.test(asset.file)?'dairy':null,serviceType=/forgeShop/i.test(asset.file)?'vehicle-repair':/carRepair/i.test(asset.file)?'tire-service':/gasStation/i.test(asset.file)?'fuel-and-tire-air':null;return Object.freeze({id:asset.id,name:asset.name,owner:'Independent seller',category,...economy,...(productionType?{productionType}:{}),...(serviceType?{serviceType}:{}),description:`A purchasable ${category.toLowerCase()} location represented by the uploaded ${asset.name.toLowerCase()} property asset. Acquire it to add an independently managed business to your portfolio.`,efficiency:0,raidRisk:.025,image:asset.path,assetId:asset.id});
+ const productionType=/bakery/i.test(asset.file)?'bakery':/milkBar/i.test(asset.file)?'dairy':/forgeShop|napaAuto|carRepair/i.test(asset.file)?'parts':null,serviceType=/forgeShop/i.test(asset.file)?'vehicle-repair':/carRepair/i.test(asset.file)?'tire-service':/gasStation/i.test(asset.file)?'fuel-and-tire-air':null;return Object.freeze({id:asset.id,name:asset.name,owner:'Independent seller',category,...economy,...(productionType?{productionType}:{}),...(serviceType?{serviceType}:{}),description:`A purchasable ${category.toLowerCase()} location represented by the uploaded ${asset.name.toLowerCase()} property asset. Acquire it to add an independently managed business to your portfolio.`,efficiency:0,raidRisk:.025,image:asset.path,assetId:asset.id});
 }));
 
 export const COMMERCIAL_PROP_ASSETS = Object.freeze(COMMERCIAL_LOCATION_ASSETS.filter(asset=>!BUSINESS_ASSET_LISTINGS.some(listing=>listing.assetId===asset.id)));
@@ -2324,18 +2324,43 @@ const inventoryItems = [
  ['store_chair04.png','Plastic utility chair','equipment','furniture','Furniture',90,1,'A molded plastic utility chair for a home, workshop or office.'],
  ['store_batteryBoxOld.png','Electrical utility cabinet','material',null,'Electrical materials',85,2,'An older outdoor electrical utility cabinet for infrastructure and maintenance work.'],
  ['store_boltsPallet.png','Boxed automotive parts pallet','material',null,'Automotive materials',95,2,'A pallet of boxed replacement parts and supplies for automotive service work.'],
- ['store_bucketPlasticBlack.png','Utility bucket','supply',null,'Site supplies',18,1,'A durable utility bucket for cleaning and site work.'],
+ ['store_bucketPlasticBlack.png','Utility bucket','supply',null,'Mission containers',18,1,'A durable utility bucket for cleaning and site work.'],
  ['store_barrel01.png','Utility storage barrel','supply',null,'Storage',75,2,'A reusable barrel for storing and transporting bulk supplies.'],
  ['store_barrel02.png','Wooden storage barrel','supply',null,'Storage',82,2,'A reusable wooden barrel for storing and transporting bulk supplies.'],
  ['store_barrel03.png','Heavy storage barrel','supply',null,'Storage',95,3,'A reinforced barrel for storing and transporting workshop supplies.'],
- ['store_bucketPlasticBlue.png','Blue utility bucket','supply',null,'Site supplies',18,1,'A reusable bucket for carrying water and cleaning supplies.'],
- ['store_bucketRusty.png','Steel utility bucket','supply',null,'Site supplies',24,1,'A durable metal bucket for workshop and site tasks.'],
- ['store_carpentryTable_PREFAB01.png','Carpentry workbench','equipment','furniture','Furniture',625,4,'A second carpentry workbench configuration for furniture fabrication and workshop jobs.'],
- ['store_toolBox.png','Workshop toolbox','supply',null,'Workshop tools',320,2,'A portable toolbox for organizing and carrying workshop tools.']
+ ['store_bucketPlasticBlue.png','Blue utility bucket','supply',null,'Mission containers',18,1,'A reusable bucket for carrying water and cleaning supplies.'],
+ ['store_bucketRusty.png','Steel utility bucket','supply',null,'Mission containers',24,1,'A durable metal bucket for workshop and site tasks.'],
+ ['store_toolBox.png','Workshop toolbox','supply',null,'Workshop tools',320,2,'A portable toolbox for organizing and carrying workshop tools.'],
+ ['store_wateringCan.png','Watering can','supply',null,'Greenhouse supplies',28,1,'A reusable watering can required to maintain greenhouse crops and cultivated products.'],
+ ['store_wateringCanCopper.png','Copper watering can','supply',null,'Greenhouse supplies',55,2,'A durable copper watering can for greenhouse crop care and specialty cultivation.'],
+ ['store_wateringCanIron.png','Iron watering can','supply',null,'Greenhouse supplies',42,2,'A reinforced watering can for greenhouse crop care and specialty cultivation.'],
+ ['store_chairPallet.png','Pallet of chairs','material',null,'Furniture production',180,2,'A palletized furniture output that can be purchased or produced; it is not a home installation.'],
+ ['store_enginePallet.png','Racing engine parts pallet','material',null,'Racing Parts',850,4,'Palletized racing engine parts for vehicle upgrades and workshop supply.'],
+ ['store_enginePallet01.png','Performance engine parts pallet','material',null,'Racing Parts',1050,5,'Palletized performance engine parts for vehicle upgrades and workshop supply.'],
+ ['store_norcalenginePallet.png','Specialty engine parts pallet','material',null,'Racing Parts',1250,6,'Palletized specialty engine parts for racing builds and workshop supply.'],
+ ['store_nutsPallet.png','Fastener parts pallet','material',null,'Racing Parts',120,2,'Palletized nuts and fasteners used in automotive repair and racing builds.'],
+ ['store_oilfiltersPallet.png','Oil filter parts pallet','material',null,'Racing Parts',240,3,'Palletized oil filters used in vehicle servicing and racing preparation.'],
+ ['store_plasticboxPallet.png','Parts storage box pallet','material',null,'Racing Parts',160,2,'Palletized parts bins for organizing automotive and racing components.'],
+ ['store_screwsPallet.png','Screw parts pallet','material',null,'Racing Parts',110,2,'Palletized screws used in vehicle repair and racing builds.'],
+ ['store_sparkplugsPallet.png','Spark plug parts pallet','material',null,'Racing Parts',280,3,'Palletized spark plugs used in vehicle servicing and racing preparation.'],
+ ['store_streetsparkplugsPallet.png','Street performance spark plug pallet','material',null,'Racing Parts',340,4,'Palletized street-performance spark plugs for racing builds.'],
+ ['store_tiresPallet.png','Racing tire pallet','material',null,'Racing Parts',620,4,'Palletized racing tires for vehicle preparation and replacement.'],
+ ['store_woodBarrelClosed.png','Closed wooden barrel','supply',null,'Mission containers',75,2,'A sealed wooden barrel used to transport and secure mission supplies.'],
+ ['store_woodBox01.png','Wooden supply crate','supply',null,'Mission containers',65,1,'A reusable wooden crate required for selected transport and delivery missions.'],
+ ['store_woodenCrate03.png','Reinforced wooden crate','supply',null,'Mission containers',95,2,'A reinforced wooden crate for transporting mission cargo and secured goods.'],
+ ['store_woodenCrate04.png','Heavy wooden crate','supply',null,'Mission containers',125,3,'A heavy-duty crate for larger mission cargo and protected deliveries.'],
+ ['store_cageContainer.png','Caged mission container','supply',null,'Mission containers',220,3,'A reusable caged container required for selected industrial and logistics missions.'],
+ ['store_stepstool.png','Workshop stepstool','equipment','furniture','Workshop tools',85,1,'A compact wooden stepstool crafted for home, workshop and production use.'],
+ ['store_table04.png','Home utility table','equipment','furniture','Furniture',140,1,'A household table for practical use and small gatherings.'],
+ ['store_tableChairs04_PREFAB.png','Gang gathering table and chairs','equipment','furniture','Furniture & gatherings',420,2,'A complete gathering set that supports team-building, gang meetings and shared planning.'],
+ ['store_tableChairsEmpty01_PREFAB.png','Gang meeting table and chairs','equipment','furniture','Furniture & gatherings',390,2,'A gathering table and chair set for team-building, meetings and shared planning.'],
+ ['store_tableChairsEmpty02_PREFAB.png','Community gathering table and chairs','equipment','furniture','Furniture & gatherings',410,2,'A larger gathering table and chair set for gang meetings and group activities.'],
+ ['store_officeDesk01.png','Office computer desk','equipment','furniture','Office furniture',380,2,'A dedicated desk for a computer station, study and planning.'],
+ ['store_carpentryTable_PREFAB01.png','Garage workbench station','equipment','furniture','Workshop stations',625,4,'A crafted carpentry station required to unlock furniture and woodcraft recipes.']
 ];
 export const UPLOADED_INVENTORY_ITEMS = Object.freeze(inventoryItems.map(([file,name,type,slot,category,price,level,description])=>{
- const asset=TOOL_FURNITURE_ASSETS.find(x=>x.file===file);
- const capacity=category==='Storage'?(/barrel/i.test(file)?8:/container|crate/i.test(file)?16:6):0;return Object.freeze({id:'asset-item-'+slug(file),name,type,slot,category,price,level,description,image:asset?.path,assetId:asset?.id,...(capacity?{capacity}: {})});
+ const asset=UPLOADED_GAMEPLAY_ASSETS.find(x=>x.file===file);
+ const capacity=/barrel/i.test(file)?8:/cageContainer/i.test(file)?24:/container|crate/i.test(file)?16:/bucket/i.test(file)?4:category==='Storage'?6:0;return Object.freeze({id:'asset-item-'+slug(file),name,type,slot,category,price,level,description,image:asset?.path,assetId:asset?.id,...(/carpentryTable_PREFAB(?:01)?\.png$/i.test(file)?{craftOnly:true}:{}),...(capacity?{capacity}: {})});
 }).filter(x=>x.image));
 export const CONSTRUCTION_MATERIAL_ITEMS = Object.freeze([
  ['store_brickStack01.png','Concrete masonry block pallet',24],['store_constructionMaterial04.png','Concrete culvert ring',35],['store_constructionMaterial05.png','Construction pipe bundle',42],['store_constructionMaterial06.png','Concrete drainage pipe',38],['store_scrapPallet.png','Caged equipment pallet',28]
@@ -2362,4 +2387,6 @@ export const WORLD_ASSET_CATALOG = Object.freeze([
  ...TOOL_FURNITURE_ASSETS.map(x=>Object.freeze({...x,worldType:UPLOADED_INVENTORY_ITEMS.some(item=>item.assetId===x.id)?'owned-tool-or-workshop-fixture':'workshop-prop',placement:'owned-property-or-workshop'}))
 ]);
 export const ASSET_REGISTRY_SUMMARY = Object.freeze({total:UPLOADED_GAMEPLAY_ASSETS.length,byFolder:Object.freeze(Object.fromEntries(['city-neighborhood-props','commercial-property-business-locations','forestry-lumber','industrial-construction','property-housing','road-vehicles','tools-furniture-auto-parts'].map(folder=>[folder,UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder===folder).length])))});
-export const HOME_ADDITION_ASSETS = Object.freeze(WORLD_ASSET_CATALOG.filter(asset=>(asset.folder==='commercial-property-business-locations'&&/garage/i.test(asset.file))||(asset.folder==='forestry-lumber'&&/firewoodShed|sawmillContainer|woodBarrel|woodBox|woodenCrate|smallWoodDeposit/i.test(asset.file))||(asset.folder==='industrial-construction'&&/warehouse|container|coveredStorage|metalShelves|storageEarthworks|cageContainer|waterBarrelRack/i.test(asset.file))||(asset.folder==='city-neighborhood-props'&&/firePlugHut|garbageContainer/i.test(asset.file))));
+export const HOME_ADDITION_ASSETS = Object.freeze(WORLD_ASSET_CATALOG.filter(asset=>(asset.folder==='commercial-property-business-locations'&&/garage/i.test(asset.file))||(asset.folder==='forestry-lumber'&&/firewoodShed|sawmillContainer|smallWoodDeposit/i.test(asset.file))||(asset.folder==='industrial-construction'&&/warehouse|container(?!Pallet)|coveredStorage|metalShelves|storageEarthworks|waterBarrelRack/i.test(asset.file)&&!/lockedContainer|cageContainer/i.test(asset.file))||(asset.folder==='city-neighborhood-props'&&/firePlugHut/i.test(asset.file))).map(asset=>Object.freeze({...asset,homeCategory:asset.folder==='commercial-property-business-locations'?'Garages':/hut/i.test(asset.file)?'Utility huts':'Storage buildings',displayName:asset.file.replace(/^store_/i,'').replace(/\.png$/i,'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b\w/g,c=>c.toUpperCase())})));
+export const HOME_FURNITURE_ASSETS = Object.freeze(WORLD_ASSET_CATALOG.filter(asset=>asset.folder==='tools-furniture-auto-parts'&&/^(?:store_chair04|store_table04|store_tableChairs(?:04|Empty01|Empty02)_PREFAB|store_carpentryTable_PREFAB(?:01)?|store_officeDesk01|store_carJack)\.png$/i.test(asset.file)).map(asset=>Object.freeze({...asset,homeCategory:/carpentryTable_PREFAB01/i.test(asset.file)?'Garage workstations':/carpentryTable/i.test(asset.file)?'Crafting stations':/officeDesk/i.test(asset.file)?'Study & office':/carJack/i.test(asset.file)?'Garage equipment':'Furniture & gatherings'})));
+export const LOOT_CACHE_ASSETS = Object.freeze(INDUSTRIAL_ASSETS.filter(asset=>/lockedContainer/i.test(asset.file)));

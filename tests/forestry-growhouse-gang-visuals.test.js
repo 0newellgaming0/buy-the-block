@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {createInitialState} from '../src/core/state.js';
 import {FORESTRY_AREAS} from '../src/content/catalogs/forestry.js';
 import {FORESTRY_SCENES} from '../src/systems/forestry-preview.js';
-import {FORESTRY_ASSETS} from '../src/content/catalogs/uploaded-assets.js';
+import {FORESTRY_ASSETS,HOME_FURNITURE_ASSETS} from '../src/content/catalogs/uploaded-assets.js';
 import {MANIFEST_ITEMS} from '../src/content/catalogs/manifest-expansions.js';
 import {DRUG_LABS,LAB_RECIPES,TRADE_GOODS} from '../src/content/catalogs/underground-market.js';
 import {buyDrugLab,startLabProduction} from '../src/systems/underground-market.js';
@@ -56,7 +56,8 @@ test('growhouse and forestry catalogs use qualifying source art or emoji fallbac
  assert.match(appSource,/CITY_PROP_ASSETS\.map/,'Uploaded neighborhood props are displayed in the neighborhood builder');
  assert.match(appSource,/COMMERCIAL_PROP_ASSETS\.map/,'Uploaded commercial fixtures are displayed in owned business profiles');
  assert.match(appSource,/INDUSTRIAL_ASSETS\.filter/,'Uploaded industrial equipment is displayed in owned facility profiles');
- assert.match(appSource,/TOOL_FURNITURE_ASSETS\.filter\(asset=>!\/airPump\/i\.test\(asset\.file\)\)\.map/,'Home tools and furniture are displayed separately from gas-station air pumps');
+ assert.match(appSource,/HOME_FURNITURE_ASSETS/,'Only curated installable furniture and workshop fixtures are displayed in home amenities');
+ assert.ok(HOME_FURNITURE_ASSETS.some(asset=>/carpentryTable/i.test(asset.file)),'Carpentry station artwork remains available');
  assert.match(appSource,/placeWorldAssetAtBusiness','placeWorldAssetAtProperty','removeWorldAsset','interactWorldAsset/,'Uploaded asset actions preserve string IDs through gameplay dispatch');
  assert.ok(FORESTRY_ASSETS.length>=25,'Uploaded forestry asset pack remains connected');
  assert.doesNotMatch(preview,/\.svg/i,'Forestry preview must not reference SVG artwork');

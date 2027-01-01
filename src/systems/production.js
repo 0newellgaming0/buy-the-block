@@ -14,7 +14,14 @@ const RECIPES=Object.freeze({
   {id:'family-meal',name:'Chilled family meal packs',output:'family-meal',quantity:2,seconds:1200,inputs:{'food-stock':4,packaging:2}}
  ],
  cement:[{id:'concrete-culvert',name:'Concrete culvert batch',output:CONSTRUCTION_MATERIAL_ITEMS.find(x=>x.name==='Concrete culvert ring')?.id,quantity:2,seconds:1800,inputs:{'scrap-metal':2,packaging:1}}],
- metal:[{id:'repair-parts',name:'Fabricated repair-parts batch',output:'repair-parts',quantity:4,seconds:1500,inputs:{'scrap-metal':3,'fastener-kit':1}}]
+ metal:[{id:'repair-parts',name:'Fabricated repair-parts batch',output:'repair-parts',quantity:4,seconds:1500,inputs:{'scrap-metal':3,'fastener-kit':1}}],
+ parts:[
+  {id:'racing-engine-pallet',name:'Racing engine parts pallet',output:'asset-item-enginepallet',quantity:1,seconds:1800,inputs:{'scrap-metal':4,'repair-parts':2,'fastener-kit':2}},
+  {id:'performance-engine-pallet',name:'Performance engine parts pallet',output:'asset-item-enginepallet01',quantity:1,seconds:2400,inputs:{'scrap-metal':6,'repair-parts':3,'fastener-kit':3}},
+  {id:'racing-tire-pallet',name:'Racing tire pallet',output:'asset-item-tirespallet',quantity:1,seconds:1500,inputs:{'repair-parts':2,'fastener-kit':2,'scrap-metal':2}},
+  {id:'spark-plug-pallet',name:'Spark plug parts pallet',output:'asset-item-sparkplugspallet',quantity:2,seconds:1200,inputs:{'repair-parts':1,'fastener-kit':2,'scrap-metal':1}},
+  {id:'automotive-fastener-pallet',name:'Bolts and fasteners pallet',output:'asset-item-boltspallet',quantity:2,seconds:900,inputs:{'scrap-metal':2,'fastener-kit':1}}
+ ]
 });
 const ensureInventory=s=>{s.inventory??={items:[],equipped:{}};s.inventory.items??=[];return s.inventory.items;};
 const itemById=id=>ITEMS.find(x=>x.id===id);

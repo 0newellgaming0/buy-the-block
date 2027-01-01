@@ -1,4 +1,4 @@
-import {WORLD_ASSET_CATALOG,CITY_PROP_ASSETS,COMMERCIAL_PROP_ASSETS,FORESTRY_ASSETS,INDUSTRIAL_ASSETS,TOOL_FURNITURE_ASSETS,CONSTRUCTION_MATERIAL_ITEMS} from '../content/catalogs/uploaded-assets.js';
+import {WORLD_ASSET_CATALOG,CITY_PROP_ASSETS,COMMERCIAL_PROP_ASSETS,FORESTRY_ASSETS,INDUSTRIAL_ASSETS,TOOL_FURNITURE_ASSETS,CONSTRUCTION_MATERIAL_ITEMS,UPLOADED_INVENTORY_ITEMS} from '../content/catalogs/uploaded-assets.js';
 import {CITY_NEIGHBORHOODS} from '../content/catalogs/locations.js';
 import {FORESTRY_AREAS} from '../content/catalogs/forestry.js';
 import {BUSINESS_LISTINGS} from '../content/catalogs/businesses.js';
@@ -14,12 +14,13 @@ const commercialFixtureProfile=file=>/sign/i.test(file)?{role:'signage',efficien
 
 const isHomeGarageAsset=asset=>!!asset&&asset.folder==='commercial-property-business-locations'&&/garage/i.test(asset.file);
 const isHomeStorageAsset=asset=>!!asset&&(
- asset.folder==='forestry-lumber'&&/firewoodShed|sawmillContainer|woodBarrel|woodBox|woodenCrate|smallWoodDeposit/i.test(asset.file)||
- asset.folder==='industrial-construction'&&/warehouse|container|coveredStorage|metalShelves|storageEarthworks|cageContainer|waterBarrelRack/i.test(asset.file)||
+ asset.folder==='forestry-lumber'&&/firewoodShed|sawmillContainer|smallWoodDeposit/i.test(asset.file)||
+ asset.folder==='industrial-construction'&&/warehouse|container(?!.*(?:locked|cage|pallet))|coveredStorage|metalShelves|storageEarthworks|waterBarrelRack/i.test(asset.file)||
  asset.folder==='city-neighborhood-props'&&/firePlugHut|garbageContainer/i.test(asset.file)||
  asset.folder==='tools-furniture-auto-parts'&&/barrel/i.test(asset.file)
 );
-const homeAddon=asset=>isHomeGarageAsset(asset)||isHomeStorageAsset(asset);
+const isHomeFurnitureAsset=asset=>!!asset&&asset.folder==='tools-furniture-auto-parts'&&/^(?:store_chair04|store_table04|store_tableChairs(?:04|Empty01|Empty02)_PREFAB|store_carpentryTable_PREFAB(?:01)?|store_officeDesk01|store_carJack)\.png$/i.test(asset.file);
+const homeAddon=asset=>isHomeGarageAsset(asset)||isHomeStorageAsset(asset)||isHomeFurnitureAsset(asset);
 const propertyFor=(s,id)=> (s.housing?.properties||[]).find(x=>x.id===(id||s.housing?.currentHomeId)&&x.owner==='player');
 export function hasHomeGarageAndJack(s,homeId=s.housing?.currentHomeId){
  const home=propertyFor(s,homeId),rows=home?.installedAssets||[];
@@ -45,15 +46,24 @@ export function getWorldAssetCost(assetId){const asset=getWorldAsset(assetId);re
 
 export function placeWorldAsset(s,assetId,targetId=null){
  const asset=getWorldAsset(assetId);if(!asset)throw new Error('World asset not found.');
+ if(/lockedContainer/i.test(asset.file))throw new Error('Locked containers are loot-cache artwork for random finds and missions, not installable property or business assets.');
  if(asset.placement==='forestry-product-artwork')throw new Error('This is inventory product artwork for logs, firewood or milled boards, not an installable world asset.');
  if(homeAddon(asset)&&targetId&&propertyFor(s,targetId)){
   const home=propertyFor(s,targetId);home.installedAssets??=[];
   if(home.installedAssets.some(row=>row.assetId===assetId))throw new Error('This home addition is already installed.');
   if(/carJack/i.test(asset.file)&&!home.installedAssets.some(row=>isHomeGarageAsset(getWorldAsset(row.assetId))))throw new Error('Purchase and install a small or large garage at this residence before installing a floor jack.');
+  if(isHomeFurnitureAsset(asset)){
+   const item=UPLOADED_INVENTORY_ITEMS.find(x=>x.assetId===assetId);
+   if(item?.craftOnly){
+    const row=(s.inventory?.items||[]).find(x=>x.id===item.id&&Number(x.qty)>0);
+    if(!row)throw new Error(`Craft ${asset.name} and keep it in inventory before installing the carpentry station.`);
+    row.qty=Math.max(0,Number(row.qty)-1);s.inventory.items=s.inventory.items.filter(x=>Number(x.qty)>0);
+   }
+  }
   const cost=placementCost(asset);spend(s,cost,`Home addition: ${asset.name}`);
-  const role=isHomeGarageAsset(asset)?'home-garage':'home-storage',installed={assetId,installedAt:Date.now(),role};
+  const role=isHomeGarageAsset(asset)?'home-garage':isHomeStorageAsset(asset)?'home-storage':'home-furniture',installed={assetId,installedAt:Date.now(),role};
   home.installedAssets.push(installed);
-  return isHomeGarageAsset(asset)?`${asset.name} added to ${home.name}. Vehicle repairs and race upgrades can now be performed here with a floor jack.`:`${asset.name} added to ${home.name} as ${role}. Storage capacity increased.`;
+  return isHomeGarageAsset(asset)?`${asset.name} added to ${home.name}. Vehicle repairs and race upgrades can now be performed here with a floor jack.`:`${asset.name} installed at ${home.name} as ${role}. Storage capacity increased.`;
  }
  if(asset.folder==='city-neighborhood-props'){
   const location=cityLocation(targetId||s.player?.district);if(!location)throw new Error('Choose a valid city neighborhood before placing this prop.');
@@ -107,6 +117,7 @@ export function placeWorldAsset(s,assetId,targetId=null){
   }
   const home=propertyFor(s,targetId);
   if(!home)throw new Error('Own a residence before installing this workshop or furniture asset.');
+  if(!isHomeFurnitureAsset(asset))throw new Error('This is an inventory supply, production pallet or non-installable prop. Purchase or produce it for inventory instead of installing it as a home amenity.');
   home.installedAssets??=[];if(home.installedAssets.some(x=>x.assetId===assetId))throw new Error('This asset is already installed at this property.');
   if(/carJack/i.test(asset.file)&&!home.installedAssets.some(row=>isHomeGarageAsset(getWorldAsset(row.assetId))))throw new Error('Install a small or large garage at this residence before adding the floor jack.');
   const cost=placementCost(asset);spend(s,cost,`Property fixture: ${asset.name}`);

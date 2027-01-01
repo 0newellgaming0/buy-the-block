@@ -112,4 +112,18 @@ export function accrueResidentialRent(s,{now=Date.now()}={}){
 }
 export function collectHomeRent(s,id){const home=ensureHousing(s).properties.find(x=>x.id===id&&x.owner==='player');if(!home?.rental?.enabled)throw new Error('This residence is not currently rented.');const amount=Math.floor(Number(home.rental.uncollected)||0);if(amount<=0)throw new Error('No rent is ready to collect yet. Rent accrues each real-life hour.');home.rental.uncollected=0;earn(s,amount,`${home.name} rental income`);recordMilestoneProgress(s,'rentCollected',amount);return `Collected $${amount.toLocaleString('en-US')} in rent from ${home.name}.`;
 }
-export function activeHomeBuffs(s){const h=ensureHousing(s),home=h.properties.find(x=>x.id===h.currentHomeId&&x.owner==='player'&&x.occupant==='player');const result=(home?.installedBuffs||[]).reduce((tot,item)=>{for(const [key,value] of Object.entries(item.buff||{}))tot[key]=(tot[key]||0)+Number(value||0);return tot;},{});for(const row of home?.installedAssets||[]){const asset=WORLD_ASSET_CATALOG.find(x=>x.id===row.assetId);if(/carpentryTable/i.test(asset?.file||''))result.craftingDiscount=(result.craftingDiscount||0)+5;}return result;}
+export function activeHomeBuffs(s){
+ const h=ensureHousing(s),home=h.properties.find(x=>x.id===h.currentHomeId&&x.owner==='player'&&x.occupant==='player');
+ const result=(home?.installedBuffs||[]).reduce((tot,item)=>{for(const [key,value] of Object.entries(item.buff||{}))tot[key]=(tot[key]||0)+Number(value||0);return tot;},{});
+ const add=(key,value)=>result[key]=(Number(result[key])||0)+value;
+ for(const row of home?.installedAssets||[]){
+  const file=WORLD_ASSET_CATALOG.find(x=>x.id===row.assetId)?.file||'';
+  if(/carpentryTable_PREFAB01/i.test(file)){add('vehicleMaintenance',8);add('racingSkill',1);}
+  else if(/carpentryTable/i.test(file)){add('craftingDiscount',5);add('carpentrySkill',1);}
+  if(/officeDesk/i.test(file)){add('intelligence',1);add('studyXp',5);}
+  if(/toolBox/i.test(file)){add('vehicleMaintenance',8);add('racingSkill',1);}
+  if(/tableChairs/i.test(file)){add('teamBuilding',5);add('gangMorale',3);add('gangMeetingBonus',5);}
+  else if(/chair04|table04/i.test(file)){add('comfort',2);add('teamBuilding',1);}
+ }
+ return result;
+}
