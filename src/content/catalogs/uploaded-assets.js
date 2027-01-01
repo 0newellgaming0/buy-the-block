@@ -2273,7 +2273,6 @@ const inventoryItems = [
  ['store_carJack.png','Hydraulic floor jack','equipment','tool','Automotive tools',220,3,'A low-profile hydraulic floor jack for lifting a vehicle during workshop maintenance.'],
  ['store_carpentryTable_PREFAB.png','Carpentry worktable','equipment','furniture','Furniture',550,4,'A dedicated work surface for carpentry and furniture fabrication.'],
  ['store_chair04.png','Plastic utility chair','equipment','furniture','Furniture',90,1,'A molded plastic utility chair for a home, workshop or office.'],
- ['store_barrel01.png','Reusable storage barrel','supply',null,'Storage',35,1,'A reusable storage barrel for organizing workshop and site materials.'],
  ['store_batteryBoxOld.png','Electrical utility cabinet','material',null,'Electrical materials',85,2,'An older outdoor electrical utility cabinet for infrastructure and maintenance work.'],
  ['store_boltsPallet.png','Boxed automotive parts pallet','material',null,'Automotive materials',95,2,'A pallet of boxed replacement parts and supplies for automotive service work.'],
  ['store_bucketPlasticBlack.png','Utility bucket','supply',null,'Site supplies',18,1,'A durable utility bucket for cleaning and site work.']
