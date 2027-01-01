@@ -35,7 +35,11 @@ The merged PR branch passed:
 - Browser/offline-shell smoke tests
 - Accessibility, security, player-data, economy/progression, content/asset, documentation, deployment-readiness and PR QA workflows
 
-Post-merge main-branch deployment and artifact verification are tracked separately from the PR validation run.
+Main-branch deployment completed successfully through Approved GitHub Pages Release run `53205547701` for commit `d2cc3ee13433e64640ca14a2a187c9bfa3c9cded`. GitHub Pages reported deployment success at https://0newellgaming0.github.io/buy-the-block/.
+
+The complete developer workspace package was built and browser-verified by workflow run `53205654189`. Artifact ID: `18428530111`. Artifact SHA-256: `77ef403f3a102d2595d360a111ec9c5aa2cc3246695a767e5568bef50e2ab05a`. The downloaded ZIP was checked with `unzip -tq` and reported no compressed-data errors.
+
+The repository Wiki publish workflow validated its Markdown sources but could not publish because the required `WIKI_PUBLISH_TOKEN` secret is not configured. The in-repository documentation and wiki source files remain present and validated.
 
 ## Source and design references
 
