@@ -2264,14 +2264,14 @@ export const BUSINESS_ASSET_LISTINGS = Object.freeze(businessCandidates.map(asse
 export const COMMERCIAL_PROP_ASSETS = Object.freeze(COMMERCIAL_LOCATION_ASSETS.filter(asset=>!BUSINESS_ASSET_LISTINGS.some(listing=>listing.assetId===asset.id)));
 
 const inventoryItems = [
- ['store_airPump01.png','Air pump','equipment','tool','Tools',125,2,'A portable air pump for vehicle and equipment maintenance.'],
+ ['store_airPump01.png','Stationary tire air station','equipment','tool','Automotive service equipment',125,2,'A fixed air-service pump for inflating vehicle tires at a service bay.'],
  ['store_boots.png','Work boots','equipment','feet','Workwear',180,2,'Durable work boots for outdoor and industrial jobs.'],
- ['store_carJack.png','Vehicle jack','equipment','tool','Automotive tools',220,3,'A vehicle jack used for workshop maintenance tasks.'],
+ ['store_carJack.png','Hydraulic floor jack','equipment','tool','Automotive tools',220,3,'A low-profile hydraulic floor jack for lifting a vehicle during workshop maintenance.'],
  ['store_carpentryTable_PREFAB.png','Carpentry worktable','equipment','furniture','Furniture',550,4,'A dedicated work surface for carpentry and furniture fabrication.'],
- ['store_chair04.png','Workshop chair','equipment','furniture','Furniture',90,1,'A sturdy chair for a home, workshop or office.'],
+ ['store_chair04.png','Plastic utility chair','equipment','furniture','Furniture',90,1,'A molded plastic utility chair for a home, workshop or office.'],
  ['store_barrel01.png','Utility barrel','material',null,'Materials',35,1,'A reusable storage barrel for workshop and site supplies.'],
- ['store_batteryBoxOld.png','Battery storage box','material',null,'Materials',85,2,'A battery storage unit for electrical and maintenance work.'],
- ['store_boltsPallet.png','Fastener pallet','material',null,'Construction Materials',95,2,'Bulk fasteners for construction and workshop assembly.'],
+ ['store_batteryBoxOld.png','Electrical utility cabinet','material',null,'Electrical materials',85,2,'An older outdoor electrical utility cabinet for infrastructure and maintenance work.'],
+ ['store_boltsPallet.png','Boxed automotive parts pallet','material',null,'Automotive materials',95,2,'A pallet of boxed replacement parts and supplies for automotive service work.'],
  ['store_bucketPlasticBlack.png','Utility bucket','supply',null,'Site supplies',18,1,'A durable utility bucket for cleaning and site work.']
 ];
 export const UPLOADED_INVENTORY_ITEMS = Object.freeze(inventoryItems.map(([file,name,type,slot,category,price,level,description])=>{
