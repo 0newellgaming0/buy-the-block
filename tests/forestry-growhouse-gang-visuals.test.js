@@ -35,6 +35,7 @@ test('growhouse and forestry catalogs use their existing original artwork',()=>{
  assert.doesNotMatch(css,/forestry-scene::before/);
  assert.equal(FORESTRY_ENVIRONMENT_IMAGES.length,5,'Forestry uses exactly five replaceable WebP environment slots');
  assert.equal(Object.keys(FORESTRY_SCENES).length,5,'All five environment slots have scene definitions');
+ assert.deepEqual(Object.keys(FORESTRY_SCENES),FORESTRY_AREAS.map(area=>area.id),'Every forestry stand uses one of the five configured environments');
  for(const path of FORESTRY_ENVIRONMENT_IMAGES){
   assert.match(path,/\.webp$/,'Every forestry environment uses WebP');
   assert.doesNotThrow(()=>readFileSync(new URL('../'+path.replace(/^\.\//,''),import.meta.url)),'Forestry fallback image must exist');
