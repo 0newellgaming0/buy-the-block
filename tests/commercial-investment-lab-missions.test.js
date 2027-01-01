@@ -21,6 +21,9 @@ test('buyer leads survive state normalization and remain available to the UI',()
 test('every street-network activity requires and consumes its listed lab products',()=>{
  for(const [activity,requirements] of Object.entries(UNDERGROUND_ACTIVITY_REQUIREMENTS)){
   const state=createInitialState();
+  state.player.progression.level=activity==='favor'?1:activity==='resale'?2:activity==='backroom'?3:4;
+  state.player.progression.streetRep=activity==='favor'?0:activity==='resale'?8:activity==='backroom'?18:25;
+  if(activity==='crewjob')state.social.crew='test-crew';
   assert.throws(()=>runUndergroundActivity(state,activity,{random:()=>0}),/lab products in inventory/);
   for(const [id,qty] of Object.entries(requirements))state.inventory.items.push({id,qty});
   runUndergroundActivity(state,activity,{random:()=>0});
