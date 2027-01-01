@@ -32,7 +32,7 @@ The economy connects employment, business income, purchases, trading, production
 
 ## Forestry and lumber
 
-Forestry is a persistent resource-gathering and processing system. Chopping costs one stamina. Logs are stackable inventory items. Forestry rank increases the planks and boards obtained per log, while commercial mill tiers increase production speed and output. Refined lumber is consumed by supported carpentry, furniture, outdoor and tool recipes.
+Forestry is a persistent resource-gathering and processing system. Chopping costs one stamina. Logs are stackable inventory items. Each processed log produces rank-scaled planks and boards plus one stack of firewood. Commercial mill tiers increase processing speed and the plank/board output. Supplied board-stack and firewood-stack PNGs are product artwork only and are not installable world props. Refined lumber is consumed by supported carpentry, furniture, outdoor and tool recipes.
 
 See [Forestry and Lumber](development/forestry-and-lumber.md).
 
