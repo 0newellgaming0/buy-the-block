@@ -8,13 +8,13 @@ const byId=new Map(WORLD_ASSET_CATALOG.map(asset=>[asset.id,asset]));
 const cityLocation=value=>CITY_NEIGHBORHOODS.find(x=>x.id===value||x.name.toLowerCase()===String(value||'').toLowerCase()||x.districtId===value);
 const ensureWorld=s=>{s.worldAssets??={placements:[],history:[]};s.worldAssets.placements??=[];s.worldAssets.history??=[];return s.worldAssets;};
 const ensureForestry=s=>{s.forestry??={selectedArea:FORESTRY_AREAS[0]?.id||'pine-ridge'};s.forestry.siteAssets??={};return s.forestry;};
-const industrialEquipmentRole=file=>/crane|steelDropDeck|excavator|fork|loader/i.test(file)?'handling':/cementMixer|debrisCrusher|stoneCrusher|stoneQuarry|cementFactory|ironFactory|refinery|oilPlant/i.test(file)?'processing':/powerDistributor|electricBox|electricConnection|electricalOutside|electricityHouse|waterPump|waterTank/i.test(file)?'utilities':/warehouse|container|coveredStorage|metalShelves|storageEarthworks|cageContainer|containerPallet|waterBarrelRack|scrapPallet|brickStack|concreteBlocksPile|constructionMaterial/i.test(file)?'storage':'site-fixture';
+const industrialEquipmentRole=file=>/crane|steelDropDeck|excavator|fork|loader/i.test(file)?'handling':/cementMixer|debrisCrusher|stoneCrusher|stoneQuarry|cementFactory|ironFactory|refinery|oilPlant/i.test(file)?'processing':/powerDistributor|electricBox|electricConnection|electricalOutside|electricityHouse|waterPump|waterTank/i.test(file)?'utilities':/warehouse|container|coveredStorage|metalShelves|storageEarthworks|cageContainer|containerPallet|waterBarrelRack|constructionMaterial/i.test(file)?'storage':'site-fixture';
 const commercialFixtureProfile=file=>/sign/i.test(file)?{role:'signage',efficiency:1}:/atm|bank/i.test(file)?{role:'financial-service',efficiency:2}:/arcade/i.test(file)?{role:'entertainment',efficiency:3}:/gasstationTank/i.test(file)?{role:'fuel-storage',efficiency:2}:/foodPantry/i.test(file)?{role:'food-storage',efficiency:2}:/shopBarberSet/i.test(file)?{role:'service-equipment',efficiency:2}:/garage|sawMillGarage|opentwoslot/i.test(file)?{role:'workspace',efficiency:2}:{role:'site-fixture',efficiency:0};
 
 const isHomeGarageAsset=asset=>!!asset&&asset.folder==='commercial-property-business-locations'&&/garage/i.test(asset.file);
 const isHomeStorageAsset=asset=>!!asset&&(
  asset.folder==='forestry-lumber'&&/firewoodShed|sawmillContainer|woodBarrel|woodBox|woodenCrate|smallWoodDeposit/i.test(asset.file)||
- asset.folder==='industrial-construction'&&/warehouse|container|coveredStorage|metalShelves|storageEarthworks|cageContainer|waterBarrelRack|scrapPallet|brickStack|concreteBlocksPile/i.test(asset.file)||
+ asset.folder==='industrial-construction'&&/warehouse|container|coveredStorage|metalShelves|storageEarthworks|cageContainer|waterBarrelRack/i.test(asset.file)||
  asset.folder==='city-neighborhood-props'&&/firePlugHut|garbageContainer/i.test(asset.file)||
  asset.folder==='tools-furniture-auto-parts'&&/barrel/i.test(asset.file)
 );
