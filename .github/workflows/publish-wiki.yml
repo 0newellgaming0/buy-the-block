@@ -36,8 +36,13 @@ jobs:
           cd wiki
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet; then echo "Wiki is already synchronized."; exit 0; fi
           git add -- '*.md'
+          if git diff --cached --quiet; then echo "Wiki is already synchronized."; exit 0; fi
           git commit -m "docs: synchronize Buy the Block Wiki"
-          git push origin HEAD:master || git push origin HEAD:main
-          echo "Published Wiki commit: $(git rev-parse HEAD)"
+          target_branch="$(git ls-remote --symref origin HEAD | awk '/^ref:/ {sub("refs/heads/", "", $2); print $2}')"
+          if [ -z "$target_branch" ]; then target_branch=main; fi
+          git push origin "HEAD:$target_branch"
+          published="$(git rev-parse HEAD)"
+          remote="$(git ls-remote origin "refs/heads/$target_branch" | awk '{print $1}')"
+          if [ "$remote" != "$published" ]; then echo "::error::Wiki remote verification failed."; exit 1; fi
+          echo "Verified published Wiki commit: $published"
