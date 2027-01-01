@@ -1,0 +1,62 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync,readFileSync} from 'node:fs';
+import {FORESTRY_AREAS} from '../src/content/catalogs/forestry.js';
+import {MACHINERY_ASSETS} from '../src/content/catalogs/uploaded-assets.js';
+import {createInitialState} from '../src/core/state.js';
+import {buyForestryEquipment,chopWood} from '../src/systems/forestry.js';
+
+const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+
+test('all uploaded machinery PNGs are present in the marketplace catalog with resolvable source images',()=>{
+ const uploaded=MACHINERY_ASSETS.filter(x=>x.folder==='machinery');
+ assert.ok(uploaded.length>=50,'the complete supplied machinery directory is catalogued');
+ for(const asset of uploaded){
+  assert.ok(asset.path.startsWith('/assets/machinery/'),asset.file+' path');
+  assert.ok(existsSync(new URL('..'+asset.path,import.meta.url)),asset.file+' source image exists');
+ }
+});
+
+test('machinery marketplace renders large actual machine images and the correct environment artwork',()=>{
+ const start=app.indexOf('function renderMachineryMarket(s)'),end=app.indexOf('\nfunction renderExpansion',start);
+ assert.ok(start>=0&&end>start);
+ const renderer=app.slice(start,end);
+ assert.match(renderer,/MACHINERY_ASSETS/);
+ assert.match(renderer,/machinery-card-art/);
+ assert.match(html,/assets\/machinery\/store_fellerBuncher843L\.png/);
+ assert.match(html,/assets\/environments\/forest\.webp/);
+ assert.match(css,/\.machinery-card-art \.catalog-item-image/);
+ assert.match(css,/\.city-directory-icon--image img/);
+});
+
+test('Forestry & Lumber contains only timber stand destinations and lumber processing, not machinery or site asset directories',()=>{
+ const start=app.indexOf('function renderForestry(s)'),end=app.indexOf('\nfunction renderBusinessFixtures',start);
+ const renderer=app.slice(start,end);
+ assert.match(renderer,/data-timber-stand/);
+ assert.match(renderer,/timber-stand-location-hero/);
+ assert.match(renderer,/data-timber-stands-back/);
+ assert.doesNotMatch(renderer,/data-forestry-category|data-forestry-asset-profile|Forestry machinery|Forestry assets/);
+ assert.doesNotMatch(html.slice(html.indexOf('id="panel-forestry"'),html.indexOf('id="panel-businesses"')),/machinery-market|forestry-assets/);
+});
+
+test('each timber stand has its own real environment image and a stacked destination card',()=>{
+ assert.equal(FORESTRY_AREAS.length,5);
+ for(const stand of FORESTRY_AREAS){
+  assert.match(stand.image,/^assets\/environments\/forest(?:0[1-4])?\.(?:webp|jpg)$/);
+  assert.ok(existsSync(new URL('../'+stand.image,import.meta.url)),stand.id+' environment image');
+  assert.ok(stand.yield[1]>=stand.yield[0]);
+ }
+ assert.match(app,/closest\('\[data-timber-stand\]'\)/);
+});
+
+test('purchased machinery-directory equipment persists and contributes its configured forestry harvest bonus',()=>{
+ const asset=MACHINERY_ASSETS.find(x=>x.folder==='machinery'&&/fellerBuncher/i.test(x.file));
+ assert.ok(asset);
+ const state=createInitialState();state.player.cash=50000;state.player.stamina=100;
+ assert.match(buyForestryEquipment(state,asset.id),/purchased as forestry work equipment/);
+ assert.ok(state.forestry.equipment.some(x=>x.assetId===asset.id));
+ const result=chopWood(state,'pine-ridge',()=>0);
+ assert.match(result,/\+4 logs/);
+});
