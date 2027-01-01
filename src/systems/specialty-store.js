@@ -17,7 +17,7 @@ export function purchaseSpecialtyItem(s,itemId){
  if(item.type==='vehicle'&&s.vehicles.owned.some(x=>x.id===item.vehicle.id))throw new Error('You already own this specialty vehicle.');
  if(s.player.busTokens<item.cost)throw new Error('You need '+item.cost+' Bus Tokens for this item.');
  if(item.type==='vehicle'){
-  s.vehicles.owned.push({id:item.vehicle.id,name:item.vehicle.name,condition:100,fuel:100,value:item.vehicle.price,capacity:item.vehicle.capacity,speed:item.vehicle.speed,attack:item.vehicle.attack,defense:item.vehicle.defense,specialty:true});
+  s.vehicles.owned.push({id:item.vehicle.id,name:item.vehicle.name,image:item.image,condition:100,fuel:100,value:item.vehicle.price,capacity:item.vehicle.capacity,speed:item.vehicle.speed,attack:item.vehicle.attack,defense:item.vehicle.defense,specialty:true});
  }else{
   const definition=[...ITEMS,...WEAPONS].find(x=>x.id===item.itemId);
   if(!definition)throw new Error('The specialty catalog references an unavailable item.');
