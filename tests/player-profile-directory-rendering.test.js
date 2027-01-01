@@ -26,10 +26,18 @@ test('Player Profile directory uses semantic emoji artwork instead of text label
 test('visible application version matches package version and forces a new PWA cache generation',async()=>{
  const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const lock=JSON.parse(await readFile(new URL('../package-lock.json',import.meta.url),'utf8'));
+ const release=await readFile(new URL('../docs/releases/v'+pkg.version+'.md',import.meta.url),'utf8');
  const builder=await readFile(new URL('../scripts/build-pwa.mjs',import.meta.url),'utf8');
- assert.equal(pkg.version,'1.2.49');
+ const sw=await readFile(new URL('../sw.js',import.meta.url),'utf8');
+ assert.match(pkg.version,/^[0-9]+[.][0-9]+[.][0-9]+$/);
+ assert.equal(lock.version,pkg.version);
+ assert.equal(lock.packages[''].version,pkg.version);
+ assert.match(release,new RegExp(pkg.version));
  assert.match(html,new RegExp('BUY THE BLOCK '+pkg.version));
  assert.match(html,new RegExp('>'+pkg.version+'</a>'));
  assert.match(html,new RegExp('docs/releases/v'+pkg.version+'\\.md'));
  assert.match(builder,/const expected='buy-the-block-'\+packageInfo\.version\+'-shell-v'\+version/,'build:pages derives cache name from package version');
+ assert.ok(sw.includes('buy-the-block-'+pkg.version+'-shell-v'),'service-worker cache name matches package version');
+ for(const asset of ['assets/environments/street.webp','assets/environments/underground.webp','src/content/catalogs/location-artwork.js','docs/releases/v1.2.50.md'])assert.ok(sw.includes(asset),'service worker precaches '+asset);
 });

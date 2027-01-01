@@ -1,4 +1,4 @@
-# BUY THE BLOCK 1.2.43
+# BUY THE BLOCK 1.2.50
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
@@ -20,6 +20,10 @@ Open the game in a modern browser. For the best mobile experience, use Safari on
 > **Important:** The launch link requires the GitHub Pages site to be published and configured. If it does not open, the deployment may not yet be active.
 
 ---
+
+## 1.2.50 image and location artwork correction
+
+Version 1.2.50 corrects the low-resolution profile artwork regression from the 1.2.42 implementation. City and neighborhood cards now use the supplied full-size scene/building images, gang-spot cards use the supplied underground environment scene, and player/contact cards no longer enlarge tiny atlas cells as portraits. The source history, exact atlas downgrade, image mappings and regression checks are documented in [the 1.2.50 release notes](docs/releases/v1.2.50.md).
 
 ## Uploaded asset gameplay integration · 1.2.43
 
