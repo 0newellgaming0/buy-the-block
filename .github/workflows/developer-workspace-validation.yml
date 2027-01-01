@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: btb-developer-workspace-${{ github.ref }}
+  group: btb-developer-workspace-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:
