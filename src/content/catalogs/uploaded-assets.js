@@ -2246,7 +2246,11 @@ export const HOUSING_ASSET_LISTINGS = Object.freeze(HOUSING_ASSETS.map(asset=>{
 }));
 
 const businessKind = file => /bakery|cafe|food|market|grocery|convenstore|dollarGeneral|milkBar/i.test(file)?'Food & retail':/garage|carRepair|napaAuto|dealership|vehicleDealer|boatShop/i.test(file)?'Automotive & transport':/bank|atm|office|postOffice/i.test(file)?'Professional services':/gasStation|fuel/i.test(file)?'Fuel & convenience':/warehouse|storage|distribution|sawMill|sawmill|factory/i.test(file)?'Industrial & logistics':/barber|arcade|shoppingMall/i.test(file)?'Personal & entertainment':'Commercial property';
-const businessCandidates=COMMERCIAL_LOCATION_ASSETS.filter(a=>!/(sign|atm|PLACE|_AS\\.|_EU\\.|_PREFAB|blank|arcadeGames|arcadepacmanGame|gasstationTank|shopBarberSet02)/i.test(a.file));
+// Only recognizable, complete business premises are installable business listings.
+ // Generic investment-property shells, arcade machines, signs, ATMs, place markers and
+ // other fixtures remain commercial/world assets until they have a real gameplay role.
+const BUSINESS_PREMISE_FILE = /^store_(?:4bayGarage|bakery(?:AS|US)?|boatShop|bubbaMarket|carRepair|convenStore|dealership\\d*|dollarGeneral|farmersmarket|foodCart(?:Big|Medium|Small0[12])|forgeShop|garage(?:01|02|Big(?:Service|StorageService)?|Contractor|Small|WoodMid|WoodRoof)|gasStation(?:01(?:AS|EU)?|02(?:AS)?)?|generalStore|groceryStore|milkBar|napaAuto|ngOffice|officeBuilding01|pharmacy|postOffice|sawmillGarage|sellbuyWarehouse|shoppingMall|smallGroceryStore|smallKiosk|storageShop|twoslotGarage|vehicleDealer|vehicleFactory\\d*|warehouseShop|xlGarageOpen)\\.png$/i;
+const businessCandidates=COMMERCIAL_LOCATION_ASSETS.filter(a=>BUSINESS_PREMISE_FILE.test(a.file));
 const businessEconomy = category => ({
  'Food & retail':{price:42000,level:2,incomePerHour:1450,costPerHour:90},
  'Automotive & transport':{price:85000,level:5,incomePerHour:2100,costPerHour:140},
@@ -2291,7 +2295,12 @@ export const INDUSTRIAL_BUSINESS_LISTINGS = Object.freeze(INDUSTRIAL_ASSETS.filt
 export const WORLD_ASSET_CATALOG = Object.freeze([
  ...CITY_PROP_ASSETS.map(x=>Object.freeze({...x,worldType:'neighborhood-prop',placement:'district'})),
  ...COMMERCIAL_PROP_ASSETS.map(x=>Object.freeze({...x,worldType:'commercial-fixture',placement:'owned-business'})),
- ...FORESTRY_ASSETS.map(x=>Object.freeze({...x,worldType:/stump|treeBroken|decoTree|woodBarrel|woodBox|woodenCrate/i.test(x.file)?'forestry-natural-feature':'forestry-equipment',placement:/stump|treeBroken|decoTree|woodBarrel|woodBox|woodenCrate/i.test(x.file)?'non-placeable-natural-feature':'forestry-site'})),
+ ...FORESTRY_ASSETS.map(x=>{
+  const natural=/stump|treeBroken|decoTree/i.test(x.file);
+  const storageProp=/woodBarrel|woodBox|woodenCrate|smallWoodDeposit/i.test(x.file);
+  const facility=/sawmill|firewoodShed/i.test(x.file);
+  return Object.freeze({...x,worldType:natural?'forestry-natural-feature':storageProp?'forestry-storage-prop':facility?'forestry-facility':'forestry-equipment',placement:natural?'non-placeable-natural-feature':'forestry-site'});
+ }),
  ...INDUSTRIAL_ASSETS.map(x=>Object.freeze({...x,worldType:x.file==='store_steelDropDeck.png'?'industrial-transport-prop':'industrial-prop',placement:x.file==='store_steelDropDeck.png'?'industrial-yard':'industrial-site',name:x.file==='store_steelDropDeck.png'?'Drop-deck equipment trailer':x.name})),
  ...TOOL_FURNITURE_ASSETS.filter(x=>!UPLOADED_INVENTORY_ITEMS.some(i=>i.assetId===x.id)).map(x=>Object.freeze({...x,worldType:'workshop-prop',placement:'owned-property-or-workshop'}))
 ]);
