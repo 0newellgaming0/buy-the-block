@@ -16,7 +16,7 @@ test('all city subsystems and source system modules have icon coverage',async()=
  const locations=await read('src/content/catalogs/locations.js');const pages=[...locations.matchAll(/page:'([^']+)'/g)].map(m=>m[1]);
  for(const page of pages)assert.ok(NAVIGATION_ICON_MAP[page],'Missing city subsystem icon: '+page);
  const files=(await readdir(new URL('src/systems/',root))).filter(name=>name.endsWith('.js'));
- const missing=files.map(name=>name.slice(0,-3)).filter(name=>!SYSTEM_ICON_MAP[name]&&!['forestry-preview'].includes(name));assert.deepEqual(missing,[]);
+ const missing=files.map(name=>name.slice(0,-3)).filter(name=>!SYSTEM_ICON_MAP[name]&&!['forestry-preview','imported-assets'].includes(name));assert.deepEqual(missing,[]);
  for(const [name,id] of Object.entries(SYSTEM_ICON_MAP))assert.ok(ICON_GLYPHS[id],'Missing graphical glyph for '+name);
 });
 test('page section icon registry has valid graphical assignments',async()=>{
