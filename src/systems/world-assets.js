@@ -29,6 +29,17 @@ const placementCost=asset=>asset.folder==='commercial-property-business-location
 export {WORLD_ASSET_CATALOG,CITY_PROP_ASSETS,COMMERCIAL_PROP_ASSETS,FORESTRY_ASSETS,INDUSTRIAL_ASSETS,TOOL_FURNITURE_ASSETS};
 export function getWorldAsset(assetId){return byId.get(assetId)||null;}
 export function getWorldAssetPlacements(s,locationId=null){const rows=s.worldAssets?.placements||[];return locationId?rows.filter(x=>x.locationId===locationId):rows.slice();}
+export function buyIndustrialEquipment(s,assetId,businessId){
+ const asset=getWorldAsset(assetId),definition=BUSINESS_LISTINGS.find(x=>x.id===businessId),owned=(s.businessAssets||[]).find(x=>x.id===businessId);
+ if(!asset||asset.folder!=='industrial-construction'||!owned||!definition||definition.category!=='Industrial & logistics')throw new Error('Select industrial work equipment and an owned industrial facility.');
+ const role=industrialEquipmentRole(asset.file);
+ if(!['processing','handling','utilities'].includes(role))throw new Error('This uploaded asset is a storage or site fixture, not powered work machinery.');
+ owned.equipment??=[];if(owned.equipment.some(x=>x.assetId===assetId))throw new Error('This work machine is already owned by the facility.');
+ const cost=placementCost(asset)*10;spend(s,cost,`Industrial work equipment: ${asset.name}`);
+ owned.equipment.push({assetId,role,ownedAt:Date.now()});
+ owned.equipmentStats??={};owned.equipmentStats[role]=(Number(owned.equipmentStats[role])||0)+1;
+ return `${asset.name} purchased as ${role} work equipment for ${definition.name}. It is now available for the facility's work orders.`;
+}
 export function getWorldAssetCost(assetId){const asset=getWorldAsset(assetId);return asset?placementCost(asset):null;}
 
 export function placeWorldAsset(s,assetId,targetId=null){
@@ -76,15 +87,12 @@ export function placeWorldAsset(s,assetId,targetId=null){
   const owned=(s.businessAssets||[]).find(x=>x.id===(targetId||'')&&BUSINESS_LISTINGS.some(d=>d.id===x.id&&d.category==='Industrial & logistics'));
   if(!owned)throw new Error('Acquire an industrial facility before installing industrial equipment.');
   owned.installedAssets??=[];if(owned.installedAssets.some(x=>x.assetId===assetId))throw new Error('This asset is already installed at that facility.');
-  const cost=placementCost(asset);spend(s,cost,`Industrial equipment: ${asset.name}`);
-  const installed={assetId,installedAt:Date.now(),role:industrialEquipmentRole(asset.file)};
-  owned.installedAssets.push(installed);
-  if(installed.role!=='site-fixture'){
-   owned.equipmentStats??={};
-   owned.equipmentStats[installed.role]=(Number(owned.equipmentStats[installed.role])||0)+1;
-   owned.efficiency=Math.min(100,(Number(owned.efficiency)||0)+({processing:3,handling:2,utilities:2,storage:1}[installed.role]||1));
-  }
-  return installed.role==='site-fixture'?`${asset.name} installed at the industrial facility.`:`${asset.name} installed as ${installed.role} equipment. ${owned.efficiency}% operating efficiency.`;
+  const role=industrialEquipmentRole(asset.file);if(['processing','handling','utilities'].includes(role))throw new Error('Powered industrial machinery is purchased as owned work equipment, not installed as a decorative fixture.');
+  const cost=placementCost(asset);spend(s,cost,`Industrial storage or site fixture: ${asset.name}`);
+  const capacity=role==='storage'?(/warehouse|storageEarthworks/i.test(asset.file)?80:/container|cageContainer|coveredStorage/i.test(asset.file)?30:15):0;
+  owned.installedAssets.push({assetId,installedAt:Date.now(),role,capacity});
+  if(capacity)owned.storageCapacity=(Number(owned.storageCapacity)||0)+capacity;
+  return capacity?`${asset.name} installed. Facility storage capacity +${capacity}.`:`${asset.name} installed at the industrial facility.`;
  }
  if(asset.folder==='tools-furniture-auto-parts'){
   if(/airPump/i.test(asset.file)){
@@ -114,7 +122,7 @@ export function removeWorldAsset(s,placementId){
  for(const business of s.businessAssets||[]){
   if(targetId&&business.id!==targetId)continue;
   const rows=business.installedAssets||[],i=rows.findIndex(x=>x.id===placementId||x.assetId===assetId);
-  if(i>=0){const [row]=rows.splice(i,1),asset=getWorldAsset(row.assetId);if(asset?.folder==='industrial-construction'){const role=row.role||industrialEquipmentRole(asset.file),loss={processing:3,handling:2,utilities:2,storage:1}[role]||0;if(role!=='site-fixture'){business.equipmentStats??={};business.equipmentStats[role]=Math.max(0,(Number(business.equipmentStats[role])||1)-1);business.efficiency=Math.max(0,(Number(business.efficiency)||0)-loss);}}else if(asset?.folder==='commercial-property-business-locations'){const profile=commercialFixtureProfile(asset.file),loss=Number(row.efficiencyBonus??profile.efficiency)||0;if(loss){business.fixtureStats??={};business.fixtureStats[profile.role]=Math.max(0,(Number(business.fixtureStats[profile.role])||1)-1);business.efficiency=Math.max(0,(Number(business.efficiency)||0)-loss);}}return `${asset?.name||'Industrial asset'} removed from the facility.`;}
+  if(i>=0){const [row]=rows.splice(i,1),asset=getWorldAsset(row.assetId);if(asset?.folder==='industrial-construction'&&row.role==='storage'){business.storageCapacity=Math.max(0,(Number(business.storageCapacity)||0)-(Number(row.capacity)||0));}else if(asset?.folder==='commercial-property-business-locations'){const profile=commercialFixtureProfile(asset.file),loss=Number(row.efficiencyBonus??profile.efficiency)||0;if(loss){business.fixtureStats??={};business.fixtureStats[profile.role]=Math.max(0,(Number(business.fixtureStats[profile.role])||1)-1);business.efficiency=Math.max(0,(Number(business.efficiency)||0)-loss);}}return `${asset?.name||'Industrial asset'} removed from the facility.`;}
  }
  for(const home of s.housing?.properties||[]){
   if(targetId&&home.id!==targetId)continue;
