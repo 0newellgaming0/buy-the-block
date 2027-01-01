@@ -53,9 +53,12 @@ export function placeWorldAsset(s,assetId,targetId=null){
   if(home.installedAssets.some(row=>row.assetId===assetId))throw new Error('This home addition is already installed.');
   if(/carJack/i.test(asset.file)&&!home.installedAssets.some(row=>isHomeGarageAsset(getWorldAsset(row.assetId))))throw new Error('Purchase and install a small or large garage at this residence before installing a floor jack.');
   if(isHomeFurnitureAsset(asset)){
-   const item=UPLOADED_INVENTORY_ITEMS.find(x=>x.assetId===assetId),row=(s.inventory?.items||[]).find(x=>x.id===item?.id&&Number(x.qty)>0);
-   if(!item||!row)throw new Error(`Purchase or craft ${asset.name} and keep it in inventory before installing it at home.`);
-   row.qty=Math.max(0,Number(row.qty)-1);s.inventory.items=s.inventory.items.filter(x=>Number(x.qty)>0);
+   const item=UPLOADED_INVENTORY_ITEMS.find(x=>x.assetId===assetId);
+   if(item?.craftOnly){
+    const row=(s.inventory?.items||[]).find(x=>x.id===item.id&&Number(x.qty)>0);
+    if(!row)throw new Error(`Craft ${asset.name} and keep it in inventory before installing the carpentry station.`);
+    row.qty=Math.max(0,Number(row.qty)-1);s.inventory.items=s.inventory.items.filter(x=>Number(x.qty)>0);
+   }
   }
   const cost=placementCost(asset);spend(s,cost,`Home addition: ${asset.name}`);
   const role=isHomeGarageAsset(asset)?'home-garage':isHomeStorageAsset(asset)?'home-storage':'home-furniture',installed={assetId,installedAt:Date.now(),role};
