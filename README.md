@@ -1,6 +1,10 @@
-# BUY THE BLOCK 1.2.56
+# BUY THE BLOCK 1.2.57
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
+
+## 1.2.57 commercial investment properties, buyer leads and street-network progression
+
+Commercial investment properties now operate as passive rental-income assets, separately from installable arcade, ATM and food-pantry fixtures. Bank and hospital directory cards use their supplied storefront artwork. Underground buyer offers survive save normalization, and street-network activities plus progression missions consume tiered lab products from inventory.
 
 ## 1.2.56 home amenities, workshop stations and production inventory
 
