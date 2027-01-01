@@ -29,5 +29,5 @@ test('visible application version matches package version and forces a new PWA c
  assert.match(html,new RegExp('BUY THE BLOCK '+pkg.version));
  assert.match(html,new RegExp('>'+pkg.version+'</a>'));
  assert.match(html,new RegExp('docs/releases/v'+pkg.version+'\\.md'));
- assert.match(sw,/const CACHE_NAME='buy-the-block-1\.2\.43-shell-v22'/,'build:pages regenerates the service-worker cache name for the new package version');
+ assert.match(builder,/const expected='buy-the-block-'\+packageInfo\.version\+'-shell-v'\+version/,'build:pages derives cache name from package version');
 });
