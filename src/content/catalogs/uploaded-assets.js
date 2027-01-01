@@ -2231,15 +2231,290 @@ const RAW_ASSETS = [
   {"path":"assets/tools-furniture-auto-parts/store_transportBarrow.png","folder":"tools-furniture-auto-parts","file":"store_transportBarrow.png"},
   {"path":"assets/tools-furniture-auto-parts/store_wateringCan.png","folder":"tools-furniture-auto-parts","file":"store_wateringCan.png"},
   {"path":"assets/tools-furniture-auto-parts/store_wateringCanCopper.png","folder":"tools-furniture-auto-parts","file":"store_wateringCanCopper.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_wateringCanIron.png","folder":"tools-furniture-auto-parts","file":"store_wateringCanIron.png"}
+  {"path":"assets/tools-furniture-auto-parts/store_wateringCanIron.png","folder":"tools-furniture-auto-parts","file":"store_wateringCanIron.png"},
+  {
+    "path": "assets/machinery/store_combiplow.png",
+    "folder": "machinery",
+    "file": "store_combiplow.png"
+  },
+  {
+    "path": "assets/machinery/store_condorEndurance2.png",
+    "folder": "machinery",
+    "file": "store_condorEndurance2.png"
+  },
+  {
+    "path": "assets/machinery/store_cp690.png",
+    "folder": "machinery",
+    "file": "store_cp690.png"
+  },
+  {
+    "path": "assets/machinery/store_cultivator980.png",
+    "folder": "machinery",
+    "file": "store_cultivator980.png"
+  },
+  {
+    "path": "assets/machinery/store_dinoII.png",
+    "folder": "machinery",
+    "file": "store_dinoII.png"
+  },
+  {
+    "path": "assets/machinery/store_discOVigne.png",
+    "folder": "machinery",
+    "file": "store_discOVigne.png"
+  },
+  {
+    "path": "assets/machinery/store_efgS50S.png",
+    "folder": "machinery",
+    "file": "store_efgS50S.png"
+  },
+  {
+    "path": "assets/machinery/store_fellerBuncher843L.png",
+    "folder": "machinery",
+    "file": "store_fellerBuncher843L.png"
+  },
+  {
+    "path": "assets/machinery/store_frontloader663R.png",
+    "folder": "machinery",
+    "file": "store_frontloader663R.png"
+  },
+  {
+    "path": "assets/machinery/store_gasTrailer.png",
+    "folder": "machinery",
+    "file": "store_gasTrailer.png"
+  },
+  {
+    "path": "assets/machinery/store_gl86.png",
+    "folder": "machinery",
+    "file": "store_gl86.png"
+  },
+  {
+    "path": "assets/machinery/store_gooseneckFlatbed.png",
+    "folder": "machinery",
+    "file": "store_gooseneckFlatbed.png"
+  },
+  {
+    "path": "assets/machinery/store_header639.png",
+    "folder": "machinery",
+    "file": "store_header639.png"
+  },
+  {
+    "path": "assets/machinery/store_headerC16F.png",
+    "folder": "machinery",
+    "file": "store_headerC16F.png"
+  },
+  {
+    "path": "assets/machinery/store_headerHD45X.png",
+    "folder": "machinery",
+    "file": "store_headerHD45X.png"
+  },
+  {
+    "path": "assets/machinery/store_kExtreme500.png",
+    "folder": "machinery",
+    "file": "store_kExtreme500.png"
+  },
+  {
+    "path": "assets/machinery/store_lightOptitraxx.png",
+    "folder": "machinery",
+    "file": "store_lightOptitraxx.png"
+  },
+  {
+    "path": "assets/machinery/store_m504.png",
+    "folder": "machinery",
+    "file": "store_m504.png"
+  },
+  {
+    "path": "assets/machinery/store_macFlatbed.png",
+    "folder": "machinery",
+    "file": "store_macFlatbed.png"
+  },
+  {
+    "path": "assets/machinery/store_mach4R.png",
+    "folder": "machinery",
+    "file": "store_mach4R.png"
+  },
+  {
+    "path": "assets/machinery/store_miloStar1630.png",
+    "folder": "machinery",
+    "file": "store_miloStar1630.png"
+  },
+  {
+    "path": "assets/machinery/store_module4.png",
+    "folder": "machinery",
+    "file": "store_module4.png"
+  },
+  {
+    "path": "assets/machinery/store_mt655.png",
+    "folder": "machinery",
+    "file": "store_mt655.png"
+  },
+  {
+    "path": "assets/machinery/store_noahTTW140.png",
+    "folder": "machinery",
+    "file": "store_noahTTW140.png"
+  },
+  {
+    "path": "assets/machinery/store_northStar1230FB.png",
+    "folder": "machinery",
+    "file": "store_northStar1230FB.png"
+  },
+  {
+    "path": "assets/machinery/store_semiTrailer.png",
+    "folder": "machinery",
+    "file": "store_semiTrailer.png"
+  },
+  {
+    "path": "assets/machinery/store_series3650.png",
+    "folder": "machinery",
+    "file": "store_series3650.png"
+  },
+  {
+    "path": "assets/machinery/store_series7.png",
+    "folder": "machinery",
+    "file": "store_series7.png"
+  },
+  {
+    "path": "assets/machinery/store_series7R.png",
+    "folder": "machinery",
+    "file": "store_series7R.png"
+  },
+  {
+    "path": "assets/machinery/store_series8000.png",
+    "folder": "machinery",
+    "file": "store_series8000.png"
+  },
+  {
+    "path": "assets/machinery/store_series848L.png",
+    "folder": "machinery",
+    "file": "store_series848L.png"
+  },
+  {
+    "path": "assets/machinery/store_series8R.png",
+    "folder": "machinery",
+    "file": "store_series8R.png"
+  },
+  {
+    "path": "assets/machinery/store_series8RT.png",
+    "folder": "machinery",
+    "file": "store_series8RT.png"
+  },
+  {
+    "path": "assets/machinery/store_series8RX.png",
+    "folder": "machinery",
+    "file": "store_series8RX.png"
+  },
+  {
+    "path": "assets/machinery/store_series9000.png",
+    "folder": "machinery",
+    "file": "store_series9000.png"
+  },
+  {
+    "path": "assets/machinery/store_series9R.png",
+    "folder": "machinery",
+    "file": "store_series9R.png"
+  },
+  {
+    "path": "assets/machinery/store_series9RX.png",
+    "folder": "machinery",
+    "file": "store_series9RX.png"
+  },
+  {
+    "path": "assets/machinery/store_seriesS7.png",
+    "folder": "machinery",
+    "file": "store_seriesS7.png"
+  },
+  {
+    "path": "assets/machinery/store_seriesX9.png",
+    "folder": "machinery",
+    "file": "store_seriesX9.png"
+  },
+  {
+    "path": "assets/machinery/store_silverstar.png",
+    "folder": "machinery",
+    "file": "store_silverstar.png"
+  },
+  {
+    "path": "assets/machinery/store_terraDosT540.png",
+    "folder": "machinery",
+    "file": "store_terraDosT540.png"
+  },
+  {
+    "path": "assets/machinery/store_tractorSmall.png",
+    "folder": "machinery",
+    "file": "store_tractorSmall.png"
+  },
+  {
+    "path": "assets/machinery/store_tractorTrailer.png",
+    "folder": "machinery",
+    "file": "store_tractorTrailer.png"
+  },
+  {
+    "path": "assets/machinery/store_trailer14500L.png",
+    "folder": "machinery",
+    "file": "store_trailer14500L.png"
+  },
+  {
+    "path": "assets/machinery/store_trailer6000L.png",
+    "folder": "machinery",
+    "file": "store_trailer6000L.png"
+  },
+  {
+    "path": "assets/machinery/store_utilityTrailer.png",
+    "folder": "machinery",
+    "file": "store_utilityTrailer.png"
+  },
+  {
+    "path": "assets/machinery/store_ux5201Super.png",
+    "folder": "machinery",
+    "file": "store_ux5201Super.png"
+  },
+  {
+    "path": "assets/machinery/store_walkBehind.png",
+    "folder": "machinery",
+    "file": "store_walkBehind.png"
+  },
+  {
+    "path": "assets/machinery/store_waterTrailer.png",
+    "folder": "machinery",
+    "file": "store_waterTrailer.png"
+  },
+  {
+    "path": "assets/machinery/store_waterTrailer1600.png",
+    "folder": "machinery",
+    "file": "store_waterTrailer1600.png"
+  },
+  {
+    "path": "assets/machinery/store_waterTrailer550.png",
+    "folder": "machinery",
+    "file": "store_waterTrailer550.png"
+  },
+  {
+    "path": "assets/machinery/store_wheelLoader435S.png",
+    "folder": "machinery",
+    "file": "store_wheelLoader435S.png"
+  },
+  {
+    "path": "assets/machinery/store_wheelLoaderLogFork.png",
+    "folder": "machinery",
+    "file": "store_wheelLoaderLogFork.png"
+  },
+  {
+    "path": "assets/machinery/store_wilsoncarTrailer.png",
+    "folder": "machinery",
+    "file": "store_wilsoncarTrailer.png"
+  },
+  {
+    "path": "assets/machinery/store_x1112.png",
+    "folder": "machinery",
+    "file": "store_x1112.png"
+  }
 ];
 const slug = value => String(value).replace(/\.[^.]+$/,'').replace(/\s*\(\d+\)$/,'').replace(/^store_/i,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
 const title = value => String(value).replace(/\.[^.]+$/,'').replace(/\s*\(\d+\)$/,'').replace(/^store_/i,'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g,'$1 $2').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim().replace(/\b\w/g,c=>c.toUpperCase());
 const uniqueId = (prefix, asset, index) => `asset-${prefix}-${slug(asset.file)}${RAW_ASSETS.filter((x,i)=>i<index&&x.folder===asset.folder&&slug(x.file)===slug(asset.file)).length?'-'+(RAW_ASSETS.filter((x,i)=>i<=index&&x.folder===asset.folder&&slug(x.file)===slug(asset.file)).length):''}`;
 export const UPLOADED_GAMEPLAY_ASSETS = Object.freeze(RAW_ASSETS.map((asset,index)=>Object.freeze({
  id:uniqueId(asset.folder,asset,index),path:'/'+asset.path,name:title(asset.file),file:asset.file,folder:asset.folder,
- system:({ 'city-neighborhood-props':'city','commercial-property-business-locations':'business','forestry-lumber':'forestry','industrial-construction':'construction','property-housing':'housing','road-vehicles':'vehicles','tools-furniture-auto-parts':'inventory' })[asset.folder],
- category:({ 'city-neighborhood-props':'Neighborhood props','commercial-property-business-locations':'Commercial locations','forestry-lumber':'Forestry & lumber','industrial-construction':'Industrial & construction','property-housing':'Residential property','road-vehicles':'Road vehicles','tools-furniture-auto-parts':'Tools, furniture & auto parts' })[asset.folder]
+ system:({ 'city-neighborhood-props':'city','commercial-property-business-locations':'business','forestry-lumber':'forestry','industrial-construction':'construction','machinery':'machinery','property-housing':'housing','road-vehicles':'vehicles','tools-furniture-auto-parts':'inventory' })[asset.folder],
+ category:({ 'city-neighborhood-props':'Neighborhood props','commercial-property-business-locations':'Commercial locations','forestry-lumber':'Forestry & lumber','industrial-construction':'Industrial & construction','machinery':'Machinery & work equipment','property-housing':'Residential property','road-vehicles':'Road vehicles','tools-furniture-auto-parts':'Tools, furniture & auto parts' })[asset.folder]
 })));
 export const CITY_PROP_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='city-neighborhood-props'));
 export const COMMERCIAL_LOCATION_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='commercial-property-business-locations'));
@@ -2251,7 +2526,7 @@ export const TOOL_FURNITURE_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filt
 
 // Machinery directory source: only actual powered/heavy work machines, not loose materials, props or storage.
 const MACHINERY_FILE = /^(?:store_.*(?:frontloader|wheelLoader|circularSaw|tableSaw|excavator|cementMixer|crane|debrisCrusher|stoneCrusher|stoneQuarry|cementFactory|ironFactory|refinery|oilPlant|waterPump|waterTank|powerDistributor|electricBox|electricConnection|electricalOutside|electricityHouse|generator|compressor|forklift|tractor|harvester|bulldozer).*\.png)$/i;
-export const MACHINERY_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(asset=>MACHINERY_FILE.test(asset.file)));
+export const MACHINERY_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(asset=>(asset.folder==='machinery'&&/\.png$/i.test(asset.file))||MACHINERY_FILE.test(asset.file)));
 
 // Keep vehicle type inference tied to the actual asset, not broad brand-name matches.
 const vehicleClass = file =>
@@ -2401,7 +2676,7 @@ export const WORLD_ASSET_CATALOG = Object.freeze([
  ...INDUSTRIAL_ASSETS.map(x=>Object.freeze({...x,worldType:x.file==='store_steelDropDeck.png'?'industrial-transport-prop':'industrial-prop',placement:x.file==='store_steelDropDeck.png'?'industrial-yard':'industrial-site',name:x.file==='store_steelDropDeck.png'?'Drop-deck equipment trailer':x.name})),
  ...TOOL_FURNITURE_ASSETS.map(x=>Object.freeze({...x,worldType:UPLOADED_INVENTORY_ITEMS.some(item=>item.assetId===x.id)?'owned-tool-or-workshop-fixture':'workshop-prop',placement:'owned-property-or-workshop'}))
 ]);
-export const ASSET_REGISTRY_SUMMARY = Object.freeze({total:UPLOADED_GAMEPLAY_ASSETS.length,byFolder:Object.freeze(Object.fromEntries(['city-neighborhood-props','commercial-property-business-locations','forestry-lumber','industrial-construction','property-housing','road-vehicles','tools-furniture-auto-parts'].map(folder=>[folder,UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder===folder).length])))});
+export const ASSET_REGISTRY_SUMMARY = Object.freeze({total:UPLOADED_GAMEPLAY_ASSETS.length,byFolder:Object.freeze(Object.fromEntries(['city-neighborhood-props','commercial-property-business-locations','forestry-lumber','industrial-construction','machinery','property-housing','road-vehicles','tools-furniture-auto-parts'].map(folder=>[folder,UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder===folder).length])))});
 export const HOME_ADDITION_ASSETS = Object.freeze(WORLD_ASSET_CATALOG.filter(asset=>(asset.folder==='commercial-property-business-locations'&&/garage/i.test(asset.file))||(asset.folder==='forestry-lumber'&&/firewoodShed|sawmillContainer|smallWoodDeposit/i.test(asset.file))||(asset.folder==='industrial-construction'&&/warehouse|container(?!Pallet)|coveredStorage|metalShelves|storageEarthworks|waterBarrelRack/i.test(asset.file)&&!/lockedContainer|cageContainer/i.test(asset.file))||(asset.folder==='city-neighborhood-props'&&/firePlugHut/i.test(asset.file))).map(asset=>Object.freeze({...asset,homeCategory:asset.folder==='commercial-property-business-locations'?'Garages':/hut/i.test(asset.file)?'Utility huts':'Storage buildings',displayName:asset.file.replace(/^store_/i,'').replace(/\.png$/i,'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/\b\w/g,c=>c.toUpperCase())})));
 export const HOME_FURNITURE_ASSETS = Object.freeze(WORLD_ASSET_CATALOG.filter(asset=>asset.folder==='tools-furniture-auto-parts'&&/^(?:store_chair04|store_table04|store_tableChairs(?:04|Empty01|Empty02)_PREFAB|store_carpentryTable_PREFAB(?:01)?|store_officeDesk01|store_carJack)\.png$/i.test(asset.file)).map(asset=>Object.freeze({...asset,homeCategory:/carpentryTable_PREFAB01/i.test(asset.file)?'Garage workstations':/carpentryTable/i.test(asset.file)?'Crafting stations':/officeDesk/i.test(asset.file)?'Study & office':/carJack/i.test(asset.file)?'Garage equipment':'Furniture & gatherings'})));
 export const LOOT_CACHE_ASSETS = Object.freeze(INDUSTRIAL_ASSETS.filter(asset=>/lockedContainer/i.test(asset.file)));

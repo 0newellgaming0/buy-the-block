@@ -6,7 +6,7 @@ import {createInitialState} from '../src/core/state.js';
 import {SYSTEMS,SEED_DOCUMENTS} from '../src/systems/document-library.js';
 import {
  UPLOADED_GAMEPLAY_ASSETS,ASSET_REGISTRY_SUMMARY,CITY_PROP_ASSETS,COMMERCIAL_LOCATION_ASSETS,COMMERCIAL_PROP_ASSETS,
- FORESTRY_ASSETS,INDUSTRIAL_ASSETS,HOUSING_ASSETS,ROAD_VEHICLE_ASSETS,TOOL_FURNITURE_ASSETS,
+ FORESTRY_ASSETS,INDUSTRIAL_ASSETS,MACHINERY_ASSETS,HOUSING_ASSETS,ROAD_VEHICLE_ASSETS,TOOL_FURNITURE_ASSETS,
  ROAD_VEHICLE_CATALOG,HOUSING_ASSET_LISTINGS,BUSINESS_ASSET_LISTINGS,INDUSTRIAL_BUSINESS_LISTINGS,
  UPLOADED_INVENTORY_ITEMS,CONSTRUCTION_MATERIAL_ITEMS,WORLD_ASSET_CATALOG
 } from '../src/content/catalogs/uploaded-assets.js';
@@ -27,13 +27,14 @@ import {placeWorldAsset,placeWorldAssetAtBusiness,placeWorldAssetAtProperty,remo
 
 const assetPath=path=>{const value=String(path).split('#')[0];return resolve(process.cwd(),value.startsWith('/')?value.slice(1):value.startsWith('./')?value.slice(2):value);};
 
-test('all 483 manually uploaded assets are registered with stable unique IDs and exact existing paths',()=>{
- assert.equal(ASSET_REGISTRY_SUMMARY.total,483);
+test('all 538 manually uploaded assets are registered with stable unique IDs and exact existing paths',()=>{
+ assert.equal(ASSET_REGISTRY_SUMMARY.total,538);
  assert.deepEqual(ASSET_REGISTRY_SUMMARY.byFolder,{
   'city-neighborhood-props':49,
   'commercial-property-business-locations':86,
   'forestry-lumber':30,
   'industrial-construction':63,
+  'machinery':55,
   'property-housing':97,
   'road-vehicles':98,
   'tools-furniture-auto-parts':60
@@ -57,6 +58,7 @@ test('every uploaded category is connected to its gameplay catalog or world asse
   ...COMMERCIAL_PROP_ASSETS.map(x=>x.id),
   ...FORESTRY_ASSETS.map(x=>x.id),
   ...INDUSTRIAL_ASSETS.map(x=>x.id),
+  ...MACHINERY_ASSETS.map(x=>x.id),
   ...HOUSING_ASSET_LISTINGS.map(x=>x.assetId),
   ...ROAD_VEHICLE_CATALOG.map(x=>x.assetId),
   ...UPLOADED_INVENTORY_ITEMS.map(x=>x.assetId),
@@ -70,6 +72,7 @@ test('every uploaded category is connected to its gameplay catalog or world asse
  assert.ok(COMMERCIAL_LOCATION_ASSETS.every(asset=>BUSINESS_ASSET_LISTINGS.some(listing=>listing.assetId===asset.id)||COMMERCIAL_PROP_ASSETS.some(prop=>prop.id===asset.id)),'Every commercial asset is either a business listing or an installable business fixture');
  assert.equal(FORESTRY_ASSETS.length,30);
  assert.equal(INDUSTRIAL_ASSETS.length,63);
+ assert.equal(MACHINERY_ASSETS.filter(x=>x.folder==='machinery').length,55);
  assert.equal(HOUSING_ASSETS.length,97);
  assert.equal(ROAD_VEHICLE_ASSETS.length,98);
  assert.equal(TOOL_FURNITURE_ASSETS.length,60);
@@ -89,7 +92,7 @@ test('in-game Library seeds the complete asset registry and Wiki publishing refe
  assert.ok(assets.docs.some(([id])=>id==='wiki-publishing-process'));
  const registry=SEED_DOCUMENTS.find(doc=>doc.id==='uploaded-asset-registry');
  const wiki=SEED_DOCUMENTS.find(doc=>doc.id==='wiki-publishing-process');
- assert.match(registry?.content||'',/483/);
+ assert.match(registry?.content||'',/538/);
  assert.match(registry?.content||'',/store_sawmill\.png/);
  assert.match(wiki?.content||'',/WIKI_PUBLISH_TOKEN/);
 });

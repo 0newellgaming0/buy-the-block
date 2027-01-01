@@ -14,7 +14,7 @@ export function chopWood(s,areaId='pine-ridge',random=Math.random){
  if(s.player.stamina<1)throw new Error('Chopping wood requires 1 stamina.');
  const baseYield=area.yield[0]+Math.floor(Math.max(0,Math.min(.999999,Number(random())||0))*(area.yield[1]-area.yield[0]+1));
  const ownedMachineFiles=(ensure(s).equipment||[]).map(row=>MACHINERY_ASSETS.find(asset=>asset.id===row.assetId)?.file||'');
- const machineBonus=ownedMachineFiles.reduce((bonus,file)=>bonus+(/albuttFrontloaderLogFork|wheelLoaderLogFork/i.test(file)?2:/sawmill/i.test(file)?2:/circularSaw|tableSaw/i.test(file)?1:0),0);
+ const machineBonus=ownedMachineFiles.reduce((bonus,file)=>bonus+(/fellerBuncher/i.test(file)?3:/albuttFrontloaderLogFork|wheelLoaderLogFork|wheelLoader435S|frontloader663R/i.test(file)?2:/sawmill/i.test(file)?2:/circularSaw|tableSaw/i.test(file)?1:0),0);
  const yieldCount=baseYield+machineBonus;
  const hasLogs=s.inventory.items.some(x=>x.id==='wood-logs'&&x.qty>0);
  if(!hasLogs&&inventoryLoad(s)>=inventoryCapacity(s))throw new Error('Your carrying capacity is full. Make room before harvesting logs.');
@@ -44,10 +44,10 @@ export function upgradeLumberMill(s){
  mill.tier=next.tier;return `Commercial lumber mill upgraded to Tier ${next.tier}. Processing is faster and each log yields ${next.bonus} additional planks and boards.`;
 }
 export function buyForestryEquipment(s,assetId){
- const asset=FORESTRY_ASSETS.find(x=>x.id===assetId);
- if(!asset||!MACHINERY_ASSETS.some(machine=>machine.id===assetId)||asset.folder!=='forestry-lumber')throw new Error('Choose a forestry machine from the work-equipment catalog.');
+ const asset=MACHINERY_ASSETS.find(x=>x.id===assetId);
+ if(!asset||!['forestry-lumber','machinery'].includes(asset.folder)||asset.folder==='forestry-lumber'&&!FORESTRY_ASSETS.some(x=>x.id===assetId))throw new Error('Choose a forestry machine or machinery-directory work asset from the Items Market catalog.');
  const f=ensure(s);if(f.equipment.some(x=>x.assetId===assetId))throw new Error('You already own this forestry machine.');
- const price=/frontloader|wheelLoader/i.test(asset.file)?5200:/tableSaw/i.test(asset.file)?1450:/circularSaw/i.test(asset.file)?950:180;
+ const price=/fellerBuncher/i.test(asset.file)?14500:/frontloader|wheelLoader/i.test(asset.file)?5200:/tableSaw/i.test(asset.file)?1450:/circularSaw/i.test(asset.file)?950:asset.folder==='machinery'?Math.max(850,Math.round(1800+(asset.file.length%9)*275)):180;
  spend(s,price,`Forestry work equipment: ${asset.name}`);f.equipment.push({assetId,ownedAt:Date.now()});
  s.events?.unshift({at:Date.now(),text:`Purchased forestry work equipment: ${asset.name}. It is now available for timber work and lumber processing.`});
  return `${asset.name} purchased as forestry work equipment.`;

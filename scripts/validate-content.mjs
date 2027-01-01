@@ -53,7 +53,7 @@ for (const [relative, symbol] of imports) {
     }
   } catch (error) { check(false, `Unable to import ${symbol}: ${error.message}`); }
 }
-check(UPLOADED_GAMEPLAY_ASSETS.length===483&&ASSET_REGISTRY_SUMMARY.total===483,'All 483 manually uploaded gameplay assets are registered');
+check(UPLOADED_GAMEPLAY_ASSETS.length===538&&ASSET_REGISTRY_SUMMARY.total===538,'All 538 manually uploaded gameplay and machinery assets are registered');
 const uploadedIds=UPLOADED_GAMEPLAY_ASSETS.map(asset=>asset.id);
 check(new Set(uploadedIds).size===uploadedIds.length,'Uploaded gameplay asset IDs are unique');
 for(const asset of UPLOADED_GAMEPLAY_ASSETS)check(asset.path.startsWith('/assets/')&&existsSync(resolve(root,asset.path.slice(1))),`Uploaded asset exists: ${asset.path}`);

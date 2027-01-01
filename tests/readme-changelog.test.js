@@ -9,7 +9,7 @@ test('README keeps version history out of the opening section', () => {
   assert.ok(gettingStarted > 0, 'Getting Started section exists');
   const opening = readme.slice(0, gettingStarted);
   assert.doesNotMatch(opening, /^## (?:1\.2\.\d+|Uploaded asset gameplay integration)/m);
-  assert.match(opening, /^# BUY THE BLOCK 1\.2\.64$/m);
+  assert.match(opening, /^# BUY THE BLOCK 1\.2\.65$/m);
   assert.match(opening, /BUY THE BLOCK is an offline-first/);
 });
 
@@ -21,7 +21,7 @@ test('all README changelog entries are inside collapsed version disclosures', ()
   const changelog = readme.slice(changelogStart, developmentStart);
   assert.match(changelog, /<details>\s*<summary><strong>Version history<\/strong><\/summary>/);
   const entries = [...changelog.matchAll(/<details>\s*<summary><strong>(?:1\.2\.\d+|Uploaded asset gameplay integration)/g)];
-  assert.equal(entries.length, 15, 'all 15 version entries are retained as individual disclosures');
+  assert.equal(entries.length, 16, 'all 16 version entries are retained as individual disclosures');
   assert.doesNotMatch(changelog, /<details open>/, 'version history is collapsed by default');
   assert.equal((changelog.match(/<details>/g) || []).length, (changelog.match(/<\/details>/g) || []).length);
 });

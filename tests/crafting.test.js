@@ -133,9 +133,9 @@ test('forestry separates machinery and assets while the Lumber Mill is purchased
  const businesses=readFileSync(resolve(process.cwd(),'src/content/catalogs/businesses.js'),'utf8');
  const forestry=readFileSync(resolve(process.cwd(),'src/systems/forestry.js'),'utf8');
  const businessSystem=readFileSync(resolve(process.cwd(),'src/systems/businesses.js'),'utf8');
- assert.match(app,/data-forestry-category="machinery"/);
- assert.match(app,/data-forestry-category="assets"/);
- assert.match(app,/data-forestry-asset-profile=/);
+ assert.match(app,/data-timber-stand=/,'Timber stands are separate destination cards');
+ assert.match(app,/data-timber-stands-back/,'each chopping location has a back navigation control');
+ assert.doesNotMatch(app,/data-forestry-category|data-forestry-asset-profile/,'forestry machinery and site assets are not listed on Forestry & Lumber');
  assert.match(app,/data-business-profile="newell-sawmill"/,'Forestry links to the business purchase profile');
  assert.match(businesses,/id:'newell-sawmill',name:'Newell Lumber Mill'/);
  assert.match(businesses,/store_sawmillUS\.png/,'the business keeps its supplied sawmill building artwork');
