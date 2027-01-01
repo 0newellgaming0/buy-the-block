@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
-import {createInitialState} from '../src/core/state.js';
+import {createInitialState,normalizeState} from '../src/core/state.js';
 import {ITEMS,WEAPONS,VEHICLES} from '../src/content/catalogs/rpg.js';
 import {LAB_RECIPES} from '../src/content/catalogs/underground-market.js';
 import {CRAFT_RECIPES,CRAFTING_PROFILES,craftItem} from '../src/systems/inventory.js';
@@ -57,6 +57,18 @@ test('only explicitly approved manufactured goods are craftable; purchase-only p
   assert.ok(vehicle.image&&!vehicle.image.includes('.svg'),`vehicle ${vehicle.id} must use supplied raster artwork`);
   assert.equal(existsSync(resolve(process.cwd(),vehicle.image.replace(/^\//,''))),true,`missing vehicle artwork for ${vehicle.id}`);
  }
+});
+
+
+test('salvaged metal is three independent inventory materials with one original image each',()=>{
+ const expected=[['salvaged-steel-pallet','Sorted steel scrap pallet','store_scrapPallet.png'],['salvaged-mixed-metal-pallet','Mixed-metal salvage pallet','store_scrapPallet1.png'],['salvaged-metal-offcuts-pallet','Heavy metal offcuts pallet','store_scrapPallet2.png']];
+ for(const [id,name,file] of expected){const item=ITEMS.find(x=>x.id===id);assert.ok(item,id);assert.equal(item.name,name);assert.ok(item.image?.endsWith(file));assert.equal(Array.isArray(item.images),false);assert.equal(existsSync(resolve(process.cwd(),item.image.slice(1))),true);}
+ assert.equal(ITEMS.some(x=>x.id==='scrap-metal'),false,'the old single multi-image item is no longer in the playable catalog');
+ const recipes=CRAFT_RECIPES.flatMap(recipe=>Object.keys(recipe.materials));
+ for(const [id] of expected)assert.ok(recipes.includes(id),id+' must be used as an independently consumed recipe material');
+ const migrated=normalizeState({...createInitialState(),inventory:{items:[{id:'scrap-metal',qty:8}],equipped:{}}});
+ assert.equal(migrated.inventory.items.some(x=>x.id==='scrap-metal'),false);
+ assert.equal(migrated.inventory.items.filter(x=>expected.some(([id])=>id===x.id)).reduce((sum,x)=>sum+x.qty,0),8,'legacy salvage quantity is preserved');
 });
 
 test('recipes use valid marketplace materials, positive quantities and available item artwork',()=>{
