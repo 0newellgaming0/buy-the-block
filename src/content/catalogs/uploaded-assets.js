@@ -297,6 +297,11 @@ const RAW_ASSETS = [
     "file": "store_bubbaMarket.png"
   },
   {
+    "path": "assets/commercial-property-business-locations/store_carpentry.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_carpentry.png"
+  },
+  {
     "path": "assets/commercial-property-business-locations/store_carRepair.png",
     "folder": "commercial-property-business-locations",
     "file": "store_carRepair.png"
