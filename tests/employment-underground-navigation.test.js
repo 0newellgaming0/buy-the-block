@@ -60,7 +60,7 @@ test('Take Opportunity resolves an actual opportunity and advances mastery',()=>
 
 test('underground progression activities honor reputation gates and resolve successfully',()=>{
  const s=createInitialState();s.player.progression.level=20;s.player.progression.streetRep=30;s.player.stamina=100;s.player.hunger=100;
- const before=s.player.cash,stamina=s.player.stamina;
+ const before=s.player.cash,stamina=s.player.stamina;s.inventory.items.push({id:'street-supply',qty:1});
  const result=runUndergroundActivity(s,'favor',{random:()=>0});
  assert.match(result,/paid/);
  assert.ok(s.player.cash>before);
@@ -106,7 +106,11 @@ test('mission and opportunity resource indicators retain their emoji labels and 
  const app=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
  for(const emoji of ['💵','⭐','🔥','⏱️'])assert.ok(app.includes(emoji),'mission resource emoji '+emoji+' must remain');
- for(const heading of ['How opportunities work','Mission guide · your next steps','Street network & progression','Buyer leads & sales','Underground guide']){assert.ok(html.includes(heading),heading+' help card must be present');assert.ok(PAGE_SECTION_ICON_MAP[heading],heading+' must have a graphical section icon');}
+ for(const heading of ['How opportunities work','Mission guide · your next steps','Street network & progression','Buyer leads & sales']){assert.ok(html.includes(heading),heading+' section must be present');assert.ok(PAGE_SECTION_ICON_MAP[heading],heading+' must have a graphical section icon');}
+ assert.match(app,/summary>Help & instructions<\/summary>/);
+ assert.match(app,/subsystemGuide=panel\.id==='city-underground'/);
+ assert.match(app,/<h4>Underground guide<\/h4>/);
+ assert.doesNotMatch(html,/<h3>Underground guide<\/h3>/,'Underground guide must not be a standalone page card');
  assert.match(app,/mission-briefing/);
  assert.match(app,/opportunity-icon-emoji/);
 });

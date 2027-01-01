@@ -218,10 +218,9 @@ test('forestry props and industrial equipment install only in their supported ga
  assert.ok(industrialOwner.equipment.some(x=>x.assetId===machine.id),'machinery is owned as work equipment, not an installed prop');
  assert.equal(industrialOwner.equipmentStats.handling,1);
  assert.equal(industrialOwner.efficiency,0,'machinery does not create arbitrary passive efficiency bonuses');
- const fixture=COMMERCIAL_PROP_ASSETS[0];
- assert.match(placeWorldAssetAtBusiness(state,fixture.id+':'+facility.id),/installed at the business|operating efficiency/);
- assert.ok(state.businessAssets.find(x=>x.id===facility.id).installedAssets.some(x=>x.assetId===fixture.id));
- assert.match(removeWorldAsset(state,fixture.id),/removed from the facility/);
+ const commercialFixture=COMMERCIAL_LOCATION_ASSETS.find(x=>x.file==='store_arcadeGames.png');
+ assert.ok(commercialFixture);
+ assert.throws(()=>placeWorldAssetAtBusiness(state,commercialFixture.id+':'+facility.id),/not an installable fixture/,'industrial sites do not accept retail entertainment fixtures');
  assert.throws(()=>placeWorldAsset(state,CONSTRUCTION_MATERIAL_ITEMS[0].assetId,facility.id),/construction supply bundle/i);
 });
 
@@ -345,20 +344,20 @@ test('uploaded commercial service fixtures improve business efficiency and rever
  const state=createInitialState();state.player.cash=100000000;state.player.progression.level=99;
  buyBusinessAsset(state,'corner-store');
  const arcade=COMMERCIAL_PROP_ASSETS.find(x=>x.file==='store_arcadeGames.png');
- const sign=COMMERCIAL_PROP_ASSETS.find(x=>x.file==='store_dollarGeneralSign.png');
- assert.ok(arcade&&sign);
+ const atm=COMMERCIAL_PROP_ASSETS.find(x=>x.file==='store_bankATM.png');
+ assert.ok(arcade&&atm);
  placeWorldAssetAtBusiness(state,arcade.id+':corner-store');
- placeWorldAssetAtBusiness(state,sign.id+':corner-store');
+ placeWorldAssetAtBusiness(state,atm.id+':corner-store');
  const owned=state.businessAssets.find(x=>x.id==='corner-store');
  assert.equal(owned.installedAssets.find(x=>x.assetId===arcade.id).role,'entertainment');
- assert.equal(owned.installedAssets.find(x=>x.assetId===sign.id).role,'signage');
+ assert.equal(owned.installedAssets.find(x=>x.assetId===atm.id).role,'financial-service');
  assert.equal(owned.fixtureStats.entertainment,1);
- assert.equal(owned.fixtureStats.signage,1);
- assert.equal(owned.efficiency,4);
+ assert.equal(owned.fixtureStats['financial-service'],1);
+ assert.equal(owned.efficiency,5);
  removeWorldAsset(state,arcade.id+':corner-store');
- assert.equal(owned.efficiency,1);
+ assert.equal(owned.efficiency,2);
  assert.equal(owned.fixtureStats.entertainment,0);
- removeWorldAsset(state,sign.id+':corner-store');
+ removeWorldAsset(state,atm.id+':corner-store');
  assert.equal(owned.efficiency,0);
 });
 
@@ -385,9 +384,9 @@ test('mission contracts require and consume their listed inventory supplies',()=
  assert.throws(()=>acceptMission(state,'supply-contract'),/Mission supplies missing/);
  state.inventory.items.push({id:'packaging',qty:2});
  assert.match(acceptMission(state,'supply-contract'),/Mission accepted/);
- assert.equal(state.inventory.items.find(x=>x.id==='packaging').qty,2,'supplies are held until the mission is completed, not consumed on acceptance');
+ assert.equal(state.inventory.items.some(x=>x.id==='packaging'),false,'required supplies are consumed when the mission is accepted');
  state.player.stamina=20;assert.match(completeMission(state),/Mission complete/);
- assert.equal(state.inventory.items.some(x=>x.id==='packaging'),false,'mission completion consumes the required supplies');
+ assert.equal(state.inventory.items.some(x=>x.id==='packaging'),false,'consumed mission supplies remain absent after completion');
 });
 
 test('gas stations provide tire-air service across all neighborhood service locations',()=>{
