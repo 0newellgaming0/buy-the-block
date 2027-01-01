@@ -4,7 +4,7 @@ import {awardXp} from './progression.js';
 import {inventoryCapacity,inventoryLoad} from './inventory.js';
 import {spend} from './economy.js';
 import {activeHomeBuffs} from './property.js';
-const ensure=s=>{s.forestry??={logsChopped:0,totalLogs:0,selectedArea:'pine-ridge',history:[],level:1,xp:0,rank:1,rankName:'Woodland Rookie',skillPoints:0};s.forestry.history??=[];s.forestry.level=Math.max(1,Number(s.forestry.level)||1);s.forestry.xp=Math.max(0,Number(s.forestry.xp)||0);s.forestry.rank=Math.max(1,Math.min(10,Number(s.forestry.rank)||1));s.forestry.skillPoints=Math.max(0,Number(s.forestry.skillPoints)||0);return s.forestry;};
+const ensure=s=>{s.forestry??={logsChopped:0,totalLogs:0,selectedArea:'pine-ridge',history:[],level:1,xp:0,rank:1,rankName:'Woodland Rookie',skillPoints:0};s.forestry.history??=[];s.forestry.equipment??=[];s.forestry.level=Math.max(1,Number(s.forestry.level)||1);s.forestry.xp=Math.max(0,Number(s.forestry.xp)||0);s.forestry.rank=Math.max(1,Math.min(10,Number(s.forestry.rank)||1));s.forestry.skillPoints=Math.max(0,Number(s.forestry.skillPoints)||0);return s.forestry;};
 const add=(s,id,n)=>{const row=s.inventory.items.find(x=>x.id===id);if(row)row.qty+=n;else s.inventory.items.push({id,qty:n});};
 function yieldForRank(rank){return LUMBER_YIELD_BY_RANK[Math.max(0,Math.min(9,rank-1))]||LUMBER_YIELD_BY_RANK[0];}
 export function chopWood(s,areaId='pine-ridge',random=Math.random){
@@ -40,11 +40,20 @@ export function upgradeLumberMill(s){
  spend(s,next.price,`Commercial lumber mill Tier ${next.tier} upgrade`);
  mill.tier=next.tier;return `Commercial lumber mill upgraded to Tier ${next.tier}. Processing is faster and each log yields ${next.bonus} additional planks and boards.`;
 }
+export function buyForestryEquipment(s,assetId){
+ const asset=FORESTRY_ASSETS.find(x=>x.id===assetId);
+ if(!asset||!/^(?:store_(?:sawmill(?:AS|US)?|tableSaw_PREFAB|circularSaw|sawhorsehandSaw02_PREFAB|albuttFrontloaderLogFork|wheelLoaderLogFork))/i.test(asset.file))throw new Error('Choose a forestry machine from the work-equipment catalog.');
+ const f=ensure(s);if(f.equipment.some(x=>x.assetId===assetId))throw new Error('You already own this forestry machine.');
+ const price=/sawmill/i.test(asset.file)?4800:/frontloader|wheelLoader/i.test(asset.file)?3200:/tableSaw/i.test(asset.file)?1450:/circularSaw/i.test(asset.file)?950:180;
+ spend(s,price,`Forestry work equipment: ${asset.name}`);f.equipment.push({assetId,ownedAt:Date.now()});
+ s.events?.unshift({at:Date.now(),text:`Purchased forestry work equipment: ${asset.name}. It is now available for timber work and lumber processing.`});
+ return `${asset.name} purchased as forestry work equipment.`;
+}
 function siteEquipmentProfile(s,areaId){
- const rows=ensure(s).siteAssets?.[areaId]||[];
- const installed=rows.map(row=>FORESTRY_ASSETS.find(asset=>asset.id===row.assetId)).filter(Boolean);
- const has=pattern=>installed.some(asset=>pattern.test(asset.file));
- const sawmill=has(/sawmill/i),tableSaw=has(/tableSaw|circularSaw/i),handSaw=has(/handSaw/i),loader=has(/frontloader|wheelLoader|logFork/i),storage=has(/woodBarrel|woodBox|woodenCrate|smallWoodDeposit|sawmillContainer|firewoodShed/i);
+ const rows=ensure(s).equipment||[];
+ const owned=rows.map(row=>FORESTRY_ASSETS.find(asset=>asset.id===row.assetId)).filter(Boolean);
+ const has=pattern=>owned.some(asset=>pattern.test(asset.file));
+ const sawmill=has(/^store_sawmill(?:AS|US)?\\.png$/i),tableSaw=has(/tableSaw|circularSaw/i),handSaw=has(/handSaw/i),loader=has(/frontloader|wheelLoader|logFork/i),storage=(ensure(s).siteAssets?.[areaId]||[]).some(row=>/woodBarrel|woodBox|woodenCrate|smallWoodDeposit|sawmillContainer|firewoodShed/i.test(FORESTRY_ASSETS.find(asset=>asset.id===row.assetId)?.file||''));
  return {sawmill,tableSaw,handSaw,loader,storage,rateMultiplier:(sawmill?1.35:1)*(tableSaw?1.2:1)*(handSaw?1.08:1),outputBonus:(tableSaw?1:0)+(sawmill?1:0),storageBonus:storage?20:0,handlingBonus:loader?1:0};
 }
 export function processLumber(s,now=Date.now()){
