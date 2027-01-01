@@ -26,6 +26,14 @@ The browser application is the playable product. Core gameplay and saves run loc
 
 Character attributes and skill points support work, education, crafting, combat, racing and social systems. Street Reputation and Heat are distinct progression tracks. Each has at least ten ranks and five levels per rank; level and rank advances award skill points.
 
+## Employment and career progression
+
+Employment connects named businesses to playable career positions. Each position uses the employer's supplied business-building artwork, has its own entry requirements and shift costs, provides passive income and passive Intelligence, Manual Labor and Endurance XP while employed, and awards immediate gains when the player works an Energy-consuming shift. Promotions can be reached through shift experience or the relevant working-stat milestones. Job points unlock employer-specific buffs that improve pay, Energy efficiency, passive income or working-stat growth.
+
+## Underground market and player sales
+
+The Underground progression path combines tier-gated activities with a player-directed buyer and sale loop. Players source fictional trade goods, find limited-time buyer leads, compare requested quantities and payouts, accept one buyer order, fulfill it from inventory and manage the resulting heat. Successful sales pay cash and award XP and reputation; cancelling an accepted order does not consume stock. Mission and opportunity cards explain their costs, risks, objective sequences and rewards before the player commits.
+
 ## Economy, inventory and crafting
 
 The economy connects employment, business income, purchases, trading, production and expenses. Inventory capacity counts **unique item types**, not total units. Copies of the same item stack in one slot. Crafting recipes consume their defined materials and produce their specified outputs; material artwork is displayed in the Marketplace and inventory interfaces through the shared catalog image renderer.
