@@ -9,5 +9,6 @@ test('every dedicated player profile section renders its assigned emoji artwork'
  assert.match(app,/profile-detail-image">\$\{iconMarkup\(meta\[1\],'ui-icon profile-detail-artwork'\)\}/);
  assert.doesNotMatch(app,/<span class="icon-tile">\$\{meta\[1\]\}<\/span>/);
  assert.match(css,/\.profile-detail-artwork\{[^}]*width:48px/s);
- assert.match(css,/\.system-image-icon\{[^}]*system-icons\.webp/s);
+ assert.match(css,/\.system-image-icon--player-portrait::before\{content:'👤'\}/);
+ assert.doesNotMatch(css,/system-icons\.webp/);
 });
