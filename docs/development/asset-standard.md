@@ -4,7 +4,7 @@
 
 - Existing baseline catalog artwork and Vehicle Studio environment backgrounds use their verified WebP files. The Vehicle Studio renderer must continue to use the dedicated WebP backgrounds, never substitute uploaded PNG props or vector artwork into that screen.
 - User-supplied asset packs are preserved in their original file formats and bytes. The supplied neighborhood, forestry, industrial, property and road-vehicle source packs contain PNG artwork; keep those exact PNG files for their corresponding in-world props and asset catalog entries. Do not silently convert, replace, rename or discard them.
-- The system interface icon atlas is the original 4×4 WebP at `assets/system/system-icons.webp`. Profile sections and shared interface icons must use this atlas rather than text-only labels.
+- The system interface icon atlas is the original 4×4 WebP at `assets/system/system-icons.webp`. Player-profile directory entries and dedicated profile detail headers render their assigned artwork from this atlas; do not print internal icon keys as visible text.
 - Do not add SVG item illustrations, SVG scene artwork, data-URI substitutes or renamed files as replacements for raster artwork.
 - Existing baseline images are immutable source assets. Do not overwrite, crop, re-encode, resize or rename them as part of a feature change.
 
