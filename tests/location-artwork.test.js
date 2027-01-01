@@ -10,7 +10,7 @@ const read=path=>readFile(new URL(path,root),'utf8');
 test('every city neighborhood has an explicit original supplied artwork mapping',async()=>{
  const expected=CITY_NEIGHBORHOODS.map(x=>x.id).sort();
  assert.deepEqual(Object.keys(NEIGHBORHOOD_ARTWORK).sort(),expected);
- for(const path of Object.values(NEIGHBORHOOD_ARTWORK))await access(new URL(path,root));
+ for(const path of Object.values(NEIGHBORHOOD_ARTWORK)){await access(new URL(path,root));const bytes=await readFile(new URL(path,root));assert.equal(bytes.readUInt32BE(16),512,path+' width');assert.equal(bytes.readUInt32BE(20),512,path+' height');}
 });
 
 test('city and gang scenes use existing environment artwork',async()=>{

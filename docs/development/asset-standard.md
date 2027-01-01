@@ -6,7 +6,7 @@
 - Use the exact source asset that matches the catalog item, property, vehicle, environment or world prop being represented. Similar-looking assets are not interchangeable.
 - Do not add SVG artwork or SVG references. Do not create replacement artwork, generated illustrations, or generic stand-ins for supplied assets.
 - Compact interface glyphs are not profile artwork. Never enlarge a tiny icon or sprite cell to fill a profile, location, gang or catalog image area.
-- The former `assets/system/system-icons.webp` atlas was only 63 × 63 pixels across a 4 × 4 grid (about 16 × 16 pixels per cell). It is not an acceptable source for large images and must not be restored or enlarged for profile artwork.
+- The profile-image regression was introduced when commit `8b979b0` replaced the 256 × 256 atlas from `285238d` with the older 64 × 64 atlas (blob `8f15bfea291d753dbe8e7366d7f47bcdde962ae4`). Its 4 × 4 cells were only 16 × 16 pixels. The CSS continued enlarging those cells into 27–55 pixel directory and portrait slots. Do not restore or enlarge that 64 × 64 atlas for profile artwork.
 - The supplied 512 × 512 PNG world assets and 1280 × 720 environment WebP files are suitable for their corresponding large image placements when rendered without destructive resampling.
 
 ## Location and gang scene artwork
