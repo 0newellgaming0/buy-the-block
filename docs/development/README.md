@@ -5,6 +5,7 @@ This index describes the current source and development standards in the `develo
 - [1.2.60 release notes](../releases/v1.2.60.md) — dedicated crafting category and recipe pages, separate forestry directories, Lumber Mill business integration and Home Wood Planer classification.
 - [1.2.60 catalog design notes](../BUY_THE_BLOCK_1.2.60_CRAFTING_FORESTRY_CATALOG_PAGES.md)
 - [1.2.60 workspace snapshot](WORKSPACE_SNAPSHOT_1.2.60.md)
+- [1.2.59 workspace snapshot](WORKSPACE_SNAPSHOT_1.2.59.md) — previous cumulative workspace baseline.
 
 ## Core standards
 
@@ -32,11 +33,7 @@ This index describes the current source and development standards in the `develo
 - [workflow testing](workflow-testing.md)
 
 - [Home amenities and workshop stations](home-amenities-and-workshop-stations.md) — categorized home additions, craftable stations, production inventory, greenhouse equipment and mission supplies.
-- [1.2.60 workspace snapshot](WORKSPACE_SNAPSHOT_1.2.60.md)
-
-- [Commercial investments and underground progression](../COMMERCIAL_INVESTMENT_FIXTURES_AND_LAB_MISSIONS_1.2.60.md) — passive commercial rental properties, eligible fixtures, buyer persistence and lab-product mission requirements.
-- [1.2.60 release notes](../releases/v1.2.60.md)
-
+- [Commercial investments and underground progression](../COMMERCIAL_INVESTMENT_FIXTURES_AND_LAB_MISSIONS_1.2.59.md) — passive commercial rental properties, eligible fixtures, buyer persistence and lab-product mission requirements.
 ## Game design
 
 - [Game Design Document](../GAME_DESIGN_DOCUMENT.md) — product vision, design pillars, gameplay systems, asset rules and release requirements.
