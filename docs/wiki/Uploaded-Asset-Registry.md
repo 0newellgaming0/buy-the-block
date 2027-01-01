@@ -11,7 +11,7 @@ Registry inclusion is not the same as purchasable inventory inclusion: decorativ
 
 ## Sawmill and log artwork
 
-- `store_sawmill.png` is a stack of logs and is classified as log-stack/product artwork.
+- `assets/forestry-lumber/store_sawmill.png` is a stack of logs and is classified as log-stack/product artwork; `assets/commercial-property-business-locations/store_sawmill.png` is a separate commercial premises image.
 - `store_sawmillAS.png` and `store_sawmillUS.png` are sawmill building artwork variants.
 - Newell Lumber Mill uses `assets/commercial-property-business-locations/store_carpentry.png` as its business-card artwork. The forestry `store_sawmillAS.png` and `store_sawmillUS.png` variants remain separate building assets.
 - Board stacks, firewood stacks, storage props and log-handling equipment remain separate.
