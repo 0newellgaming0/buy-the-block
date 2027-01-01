@@ -82,8 +82,39 @@ export function removeWorldAsset(s,placementId){
 
 export function interactWorldAsset(s,placementId){
  const placement=getWorldAssetPlacements(s).find(x=>x.id===placementId);
- if(!placement)throw new Error('This neighborhood prop is not installed.');
- const asset=getWorldAsset(placement.assetId);if(!asset)throw new Error('The installed asset definition is unavailable.');
+ if(placement){
+  const asset=getWorldAsset(placement.assetId);if(!asset)throw new Error('The installed asset definition is unavailable.');
+  if(/basketball|football|weightBench|playground/i.test(asset.file)){
+   if((Number(s.player?.energy)||0)<5)throw new Error('You need 5 energy to use this recreation equipment.');
+   s.player.energy=Math.max(0,s.player.energy-5);s.player.gymExperience=(Number(s.player.gymExperience)||0)+2;
+   if(s.events)s.events.unshift({at:Date.now(),text:`You used the ${asset.name} in ${placement.locationId} for community recreation.`});
+   return `Community workout completed at the ${asset.name}. +2 Gym XP · −5 Energy.`;
+  }
+  if(s.events)s.events.unshift({at:Date.now(),text:`You visited the ${asset.name} in ${placement.locationId}.`});
+  return `You visited the ${asset.name} in ${placement.locationId}.`;
+ }
+ for(const home of s.housing?.properties||[]){
+  const installed=(home.installedAssets||[]).find(row=>row.id===placementId||row.assetId===placementId);
+  if(!installed)continue;
+  const asset=getWorldAsset(installed.assetId);if(!asset)throw new Error('The installed property asset definition is unavailable.');
+  const vehicle=(s.vehicles?.owned||[]).find(row=>row.id===s.vehicles?.active);
+  if(/airPump/i.test(asset.file)){
+   if(!vehicle)throw new Error('Own and select a vehicle before using the installed air pump.');
+   const restored=Math.min(50,100-(Number(vehicle.fuel)||0));
+   if(restored<=0)throw new Error('The selected vehicle already has a full tank.');
+   spend(s,15,'Home air-pump service');vehicle.fuel=(Number(vehicle.fuel)||0)+restored;
+   return `${asset.name} refueled the selected vehicle by ${restored}%.`;
+  }
+  if(/carJack/i.test(asset.file)){
+   if(!vehicle)throw new Error('Own and select a vehicle before using the installed floor jack.');
+   const restored=Math.min(35,100-(Number(vehicle.condition)||0));
+   if(restored<=0)throw new Error('The selected vehicle is already in perfect condition.');
+   spend(s,35,'Home floor-jack vehicle repair');vehicle.condition=(Number(vehicle.condition)||0)+restored;
+   return `${asset.name} repaired the selected vehicle by ${restored}%.`;
+  }
+  return `${asset.name} is installed at ${home.name}. This fixture has no direct-use action.`;
+ }
+ throw new Error('Installed world asset not found.');
  if(/basketball|football|weightBench|playground/i.test(asset.file)){
   if((Number(s.player?.energy)||0)<5)throw new Error('You need 5 energy to use this recreation equipment.');
   s.player.energy=Math.max(0,s.player.energy-5);s.player.gymExperience=(Number(s.player.gymExperience)||0)+2;
