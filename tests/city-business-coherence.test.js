@@ -12,8 +12,9 @@ test('bulk orders use merchandise, appropriate business requesters and retail fu
  const mission=generateMission(state,{context:'bulk_order',random:()=>0,now:1000});
  assert.match(mission.summary,/bulk order for \d+ fresh produce crate(?:s)?/);
  assert.match(mission.summary,/Cornerstone Grocery|The Farmers Market|The Wholesale Club|The Fish Market/);
- assert.doesNotMatch(mission.summary,/vendor shift|Electronics Counter|Tutor|Night Dust/i);
+ assert.doesNotMatch(mission.summary,/vendor shift|Electronics Counter|Tutor/i);
  assert.match(mission.summary,/Sealed Cases/);
+ assert.match(mission.summary,/Night Dust/,'bulk orders also request a sellable underground product');
  assert.ok(['Manager','Owner','Shopkeeper','Vendor','Organizer','Coordinator','Market'].includes(mission.requesterTitle));
 });
 
