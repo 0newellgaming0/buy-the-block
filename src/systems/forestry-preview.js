@@ -79,6 +79,13 @@ export function drawForestryPreview(canvas,sceneId='pine-ridge',adjustments={}){
   if(drawAsset(ctx,asset,w,h,x,.98,maxWidth))loaded++;
   else imageFor(asset,()=>{if(canvas.isConnected)drawForestryPreview(canvas,sceneId,adjustments);});
  });
+ const workEquipment=Array.isArray(scene.workEquipment)?scene.workEquipment:[];
+ workEquipment.forEach((row,index)=>{
+  const asset=forestryAssetsById.get(row.assetId);if(!asset)return;
+  const x=(index+1)/(workEquipment.length+1),maxWidth=Math.min(w*.25,190);
+  if(drawAsset(ctx,asset,w,h,x,.98,maxWidth))loaded++;
+  else imageFor(asset,()=>{if(canvas.isConnected)drawForestryPreview(canvas,sceneId,adjustments);});
+ });
  const overlay=Math.max(0,Math.min(.4,Number(scene.overlay)||0));
  if(overlay){ctx.fillStyle='rgba(4,10,7,'+overlay+')';ctx.fillRect(0,0,w,h);}
  const status=document.getElementById('forestry-preview-status');
