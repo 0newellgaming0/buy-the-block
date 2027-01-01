@@ -19,7 +19,7 @@ import {processLumber,buyForestryEquipment} from '../src/systems/forestry.js';
 import {buyIndustrialEquipment} from '../src/systems/world-assets.js';
 import {orderQuarryMaterials,startBusinessProduction,collectBusinessProduction} from '../src/systems/production.js';
 import {acceptMission} from '../src/systems/missions.js';
-import {advanceVehicleWear,serviceVehicleAtBusiness} from '../src/systems/vehicles.js';
+import {advanceVehicleWear,serviceVehicleAtBusiness,buyVehicle} from '../src/systems/vehicles.js';
 import {buyRaceCarUpgrade} from '../src/systems/racing.js';
 import {hasHomeGarageAndJack} from '../src/systems/world-assets.js';
 import {buyItem,CRAFT_RECIPES,inventoryCapacity} from '../src/systems/inventory.js';
