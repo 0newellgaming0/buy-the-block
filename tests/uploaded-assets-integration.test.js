@@ -40,6 +40,18 @@ test('all 437 manually uploaded assets are registered with stable unique IDs and
 });
 
 test('every uploaded category is connected to its gameplay catalog or world asset system',()=>{
+ const routed=new Set([
+  ...CITY_PROP_ASSETS.map(x=>x.id),
+  ...BUSINESS_ASSET_LISTINGS.map(x=>x.assetId),
+  ...COMMERCIAL_PROP_ASSETS.map(x=>x.id),
+  ...FORESTRY_ASSETS.map(x=>x.id),
+  ...INDUSTRIAL_ASSETS.map(x=>x.id),
+  ...HOUSING_ASSET_LISTINGS.map(x=>x.assetId),
+  ...ROAD_VEHICLE_CATALOG.map(x=>x.assetId),
+  ...UPLOADED_INVENTORY_ITEMS.map(x=>x.assetId),
+  ...CONSTRUCTION_MATERIAL_ITEMS.map(x=>x.assetId)
+ ]);
+ for(const asset of UPLOADED_GAMEPLAY_ASSETS)assert.ok(routed.has(asset.id),'uploaded asset has no gameplay-system route: '+asset.path);
  assert.equal(CITY_PROP_ASSETS.length,49);
  assert.equal(COMMERCIAL_LOCATION_ASSETS.length,86);
  assert.ok(COMMERCIAL_PROP_ASSETS.length>13,'non-business commercial fixtures remain separate from business listings');
