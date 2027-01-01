@@ -33,6 +33,6 @@ test('removed vector sprite assets and blurry icon sprite are not present',async
 test('all image references in primary catalog modules resolve to repository assets',async()=>{
  const paths=['src/content/catalogs/rpg.js','src/content/catalogs/businesses.js','src/content/catalogs/progression-assets.js','src/content/catalogs/forestry.js','src/content/catalogs/manifest-expansions.js'];
  const missing=new Set();
- for(const path of paths){const source=await read(path);for(const match of source.matchAll(/(?:\\.\\/|\\/)?assets\\/[A-Za-z0-9_./ -]+\\.(?:png|svg|webp|jpe?g|glb)/gi)){const asset=match[0].replace(/^\\.\\//,'').replace(/^\\//,'');try{await access(new URL(asset,root));}catch{missing.add(asset);}}}
+ for(const path of paths){const source=await read(path);for(const match of source.matchAll(/(?:\.\/|\/)?assets\/[A-Za-z0-9_./ -]+\.(?:png|svg|webp|jpe?g|glb)/gi)){const asset=match[0].replace(/^\.\//,'').replace(/^\//,'');try{await access(new URL(asset,root));}catch{missing.add(asset);}}}
  assert.deepEqual([...missing],[]);
 });
