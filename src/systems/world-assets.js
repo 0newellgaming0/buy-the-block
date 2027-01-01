@@ -76,7 +76,7 @@ export function removeWorldAsset(s,placementId){
  const world=ensureWorld(s),index=world.placements.findIndex(x=>x.id===placementId);
  if(index>=0){const [row]=world.placements.splice(index,1);world.history.unshift({at:Date.now(),action:'removed',assetId:row.assetId,locationId:row.locationId});return `${getWorldAsset(row.assetId)?.name||'World prop'} removed from ${row.locationId}.`;}
  const f=ensureForestry(s);
- if(!targetId)for(const [areaId,rows] of Object.entries(f.siteAssets)){const i=rows.findIndex(x=>x.id===placementId||x.assetId===assetId);if(i>=0){const [row]=rows.splice(i,1);return `${getWorldAsset(row.assetId)?.name||'Forestry asset'} removed from ${areaId}.`;}}
+ for(const [areaId,rows] of Object.entries(f.siteAssets)){if(targetId&&areaId!==targetId)continue;const i=rows.findIndex(x=>x.id===placementId||x.assetId===assetId);if(i>=0){const [row]=rows.splice(i,1);return `${getWorldAsset(row.assetId)?.name||'Forestry asset'} removed from ${areaId}.`;}}
  for(const business of s.businessAssets||[]){
   if(targetId&&business.id!==targetId)continue;
   const rows=business.installedAssets||[],i=rows.findIndex(x=>x.id===placementId||x.assetId===assetId);
