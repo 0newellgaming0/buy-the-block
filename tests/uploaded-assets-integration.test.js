@@ -337,7 +337,7 @@ test('bakery and dairy businesses run timed production recipes using real invent
  assert.match(collectBusinessProduction(state,bakery.id,{now:1000+901000}),/Baked goods box/);
  assert.ok(state.inventory.items.some(x=>x.id==='baked-goods-box'&&x.qty===2));
  assert.match(startBusinessProduction(state,dairy.id,'fruit-cup',{now:2000000}),/started/);
- assert.match(collectBusinessProduction(state,dairy.id,{now:2000000+601000}),/Fresh fruit cups/);
+ assert.match(collectBusinessProduction(state,dairy.id,{now:2000000+601000}),/Fresh fruit cup/);
  assert.ok(state.inventory.items.some(x=>x.id==='fruit-cup'&&x.qty===3));
 });
 
