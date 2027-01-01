@@ -2231,12 +2231,16 @@ const VEHICLE_PROFILE_OVERRIDES = Object.freeze({
  'store_suzukiClean.png': {name:'Suzuki compact sedan — clean trim',category:'Passenger vehicle'},
  'store_rx125.png': {name:'RX125 dual-sport motorcycle',category:'Dual-sport motorcycle'}
 });
-export const ROAD_VEHICLE_CATALOG = Object.freeze(ROAD_VEHICLE_ASSETS.map(asset=>{
- const profile=VEHICLE_PROFILE_OVERRIDES[asset.file]||{};
- const kind=profile.category||vehicleClass(asset.file),stats=vehicleStats(kind,asset.file);
- const description=kind==='Dual-sport motorcycle'?'A dual-sport motorcycle built for mixed paved and unpaved riding.':kind==='Police pursuit sedan'?'A police-spec pursuit sedan with a reinforced front push bar.':'A '+kind.toLowerCase()+' available through the vehicle marketplace. Its image and base specifications are tied to the uploaded model asset.';
- return Object.freeze({id:asset.id,name:profile.name||asset.name,image:asset.path,category:kind,vehicleClass:kind,assetId:asset.id,price:stats.price,level:stats.level,speed:stats.speed,attack:stats.attack,defense:stats.defense,capacity:stats.capacity,description});
-}));
+const dropDeckTrailerAsset = INDUSTRIAL_ASSETS.find(asset=>asset.file==='store_steelDropDeck.png');
+export const ROAD_VEHICLE_CATALOG = Object.freeze([
+ ...ROAD_VEHICLE_ASSETS.map(asset=>{
+  const profile=VEHICLE_PROFILE_OVERRIDES[asset.file]||{};
+  const kind=profile.category||vehicleClass(asset.file),stats=vehicleStats(kind,asset.file);
+  const description=kind==='Dual-sport motorcycle'?'A dual-sport motorcycle built for mixed paved and unpaved riding.':kind==='Police pursuit sedan'?'A police-spec pursuit sedan with a reinforced front push bar.':'A '+kind.toLowerCase()+' available through the vehicle marketplace. Its image and base specifications are tied to the uploaded model asset.';
+  return Object.freeze({id:asset.id,name:profile.name||asset.name,image:asset.path,category:kind,vehicleClass:kind,assetId:asset.id,price:stats.price,level:stats.level,speed:stats.speed,attack:stats.attack,defense:stats.defense,capacity:stats.capacity,description});
+ }),
+ ...(dropDeckTrailerAsset?[Object.freeze({id:dropDeckTrailerAsset.id,name:'Lowboy drop-deck equipment trailer',image:dropDeckTrailerAsset.path,category:'Commercial trailer',vehicleClass:'Commercial trailer',assetId:dropDeckTrailerAsset.id,price:14500,level:10,speed:2,attack:1,defense:8,capacity:260,description:'A lowboy drop-deck trailer for hauling heavy equipment. Trailer coupling and load-specific hauling bonuses are not yet implemented.'})]:[])
+]);
 
 const homeKind = file => /apartment|building|town|duplex/i.test(file)?'Apartment / multi-unit':/trailer|mobile|container/i.test(file)?'Manufactured home':'House';
 const homeTier = file => /luxury|executive|estate|mansion|penthouse|premium|large/i.test(file)?4:/town|duplex|apartment|multi|block/i.test(file)?3:/trailer|mobile|container|small|cabin/i.test(file)?1:2;
@@ -2279,7 +2283,7 @@ export const UPLOADED_INVENTORY_ITEMS = Object.freeze(inventoryItems.map(([file,
  return Object.freeze({id:'asset-item-'+slug(file),name,type,slot,category,price,level,description,image:asset?.path,assetId:asset?.id});
 }).filter(x=>x.image));
 export const CONSTRUCTION_MATERIAL_ITEMS = Object.freeze([
- ['store_brickStack01.png','Brick bundle',24],['store_constructionMaterial04.png','Construction supply bundle',35],['store_constructionMaterial05.png','Reinforcement materials',42],['store_constructionMaterial06.png','Masonry supply bundle',38],['store_scrapPallet.png','Sorted scrap pallet',28],['store_steelDropDeck.png','Steel stock pallet',65]
+ ['store_brickStack01.png','Concrete masonry block pallet',24],['store_constructionMaterial04.png','Concrete culvert ring',35],['store_constructionMaterial05.png','Construction pipe bundle',42],['store_constructionMaterial06.png','Concrete drainage pipe',38],['store_scrapPallet.png','Caged equipment pallet',28]
 ].map(([file,name,price])=>{const asset=INDUSTRIAL_ASSETS.find(x=>x.file===file);return Object.freeze({id:'asset-material-'+slug(file),name,type:'material',category:'Construction Materials',price,level:2,description:`A construction material bundle represented by the uploaded ${name.toLowerCase()} asset.`,image:asset?.path,assetId:asset?.id,foundOnly:false});}).filter(x=>x.image));
 
 export const INDUSTRIAL_BUSINESS_LISTINGS = Object.freeze(INDUSTRIAL_ASSETS.filter(asset=>/cementFactory(US)?|ironFactory|oilPlant(US)?|refinery|stoneQuarry|debrisCrusher|warehouse0[12]|storageEarthworks/i.test(asset.file)).map(asset=>{
@@ -2292,7 +2296,7 @@ export const WORLD_ASSET_CATALOG = Object.freeze([
  ...CITY_PROP_ASSETS.map(x=>Object.freeze({...x,worldType:'neighborhood-prop',placement:'district'})),
  ...COMMERCIAL_PROP_ASSETS.map(x=>Object.freeze({...x,worldType:'commercial-fixture',placement:'owned-business'})),
  ...FORESTRY_ASSETS.map(x=>Object.freeze({...x,worldType:'forestry-prop',placement:'forestry-site'})),
- ...INDUSTRIAL_ASSETS.map(x=>Object.freeze({...x,worldType:'industrial-prop',placement:'industrial-site'})),
+ ...INDUSTRIAL_ASSETS.filter(x=>x.file!=='store_steelDropDeck.png').map(x=>Object.freeze({...x,worldType:'industrial-prop',placement:'industrial-site'})),
  ...TOOL_FURNITURE_ASSETS.filter(x=>!UPLOADED_INVENTORY_ITEMS.some(i=>i.assetId===x.id)).map(x=>Object.freeze({...x,worldType:'workshop-prop',placement:'owned-property-or-workshop'}))
 ]);
 export const ASSET_REGISTRY_SUMMARY = Object.freeze({total:UPLOADED_GAMEPLAY_ASSETS.length,byFolder:Object.freeze(Object.fromEntries(['city-neighborhood-props','commercial-property-business-locations','forestry-lumber','industrial-construction','property-housing','road-vehicles','tools-furniture-auto-parts'].map(folder=>[folder,UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder===folder).length])))});
