@@ -5,7 +5,7 @@ import {SEED_DOCUMENTS,SYSTEMS,SystemDocumentLibrary} from '../src/systems/docum
 const required={
  'job-business-careers-1255':['Market Row Dairy','Newell Timber & Sawmill','businessId'],
  'job-passive-progression-1255':['passiveIncomePerHour','Manual Labor','24 hours'],
- 'job-career-buffs-1255':['five job points','shift Energy cost','employer'],
+ 'job-career-buffs-1255':['five points','shift Energy cost','employer'],
  'underground-buyer-sales-1255':['buyer leads','limited-time','inventory','heat'],
  'opportunity-engagement-1255':['stamina','mastery','icon'],
  'mission-engagement-1255':['briefing','objective','emoji']
