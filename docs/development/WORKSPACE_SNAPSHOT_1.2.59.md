@@ -48,3 +48,5 @@ Package workflow trigger commit: source and documentation snapshot are synchroni
 The generated service-worker precache is synchronized with the main 1.2.59 release and includes the release notes.
 
 Final source snapshot: location/building artwork and generated service-worker release-note precache are synchronized with main 1.2.59.
+
+The Scope the Scene Horse Track card now uses the supplied track environment artwork; location artwork tests cover the final directory image set.
