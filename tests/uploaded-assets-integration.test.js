@@ -27,11 +27,11 @@ import {placeWorldAsset,placeWorldAssetAtBusiness,placeWorldAssetAtProperty,remo
 
 const assetPath=path=>{const value=String(path).split('#')[0];return resolve(process.cwd(),value.startsWith('/')?value.slice(1):value.startsWith('./')?value.slice(2):value);};
 
-test('all 538 manually uploaded assets are registered with stable unique IDs and exact existing paths',()=>{
- assert.equal(ASSET_REGISTRY_SUMMARY.total,538);
+test('all 539 manually uploaded assets are registered with stable unique IDs and exact existing paths',()=>{
+ assert.equal(ASSET_REGISTRY_SUMMARY.total,539);
  assert.deepEqual(ASSET_REGISTRY_SUMMARY.byFolder,{
   'city-neighborhood-props':49,
-  'commercial-property-business-locations':86,
+  'commercial-property-business-locations':87,
   'forestry-lumber':30,
   'industrial-construction':63,
   'machinery':55,
@@ -67,7 +67,7 @@ test('every uploaded category is connected to its gameplay catalog or world asse
  ]);
  for(const asset of UPLOADED_GAMEPLAY_ASSETS)assert.ok(routed.has(asset.id),'uploaded asset has no gameplay-system route: '+asset.path);
  assert.equal(CITY_PROP_ASSETS.length,49);
- assert.equal(COMMERCIAL_LOCATION_ASSETS.length,86);
+ assert.equal(COMMERCIAL_LOCATION_ASSETS.length,87);
  assert.ok(COMMERCIAL_PROP_ASSETS.length>13,'non-business commercial fixtures remain separate from business listings');
  assert.ok(COMMERCIAL_LOCATION_ASSETS.every(asset=>BUSINESS_ASSET_LISTINGS.some(listing=>listing.assetId===asset.id)||COMMERCIAL_PROP_ASSETS.some(prop=>prop.id===asset.id)),'Every commercial asset is either a business listing or an installable business fixture');
  assert.equal(FORESTRY_ASSETS.length,30);
@@ -92,14 +92,14 @@ test('in-game Library seeds the complete asset registry and Wiki publishing refe
  assert.ok(assets.docs.some(([id])=>id==='wiki-publishing-process'));
  const registry=SEED_DOCUMENTS.find(doc=>doc.id==='uploaded-asset-registry');
  const wiki=SEED_DOCUMENTS.find(doc=>doc.id==='wiki-publishing-process');
- assert.match(registry?.content||'',/538/);
+ assert.match(registry?.content||'',/539/);
  assert.match(registry?.content||'',/store_sawmill\.png/);
  assert.match(wiki?.content||'',/WIKI_PUBLISH_TOKEN/);
 });
 
 test('sawmill, logs, firewood and board-stack artwork have distinct product and building roles',()=>{
  const sawmill=BUSINESS_LISTINGS.find(item=>item.id==='newell-sawmill');
- assert.equal(sawmill?.image,'/assets/forestry-lumber/store_sawmillUS.png');
+ assert.equal(sawmill?.image,'/assets/commercial-property-business-locations/store_carpentry.png');
  assert.equal(ITEMS.find(item=>item.id==='wood-logs')?.image,'/assets/forestry-lumber/store_sawmill.png');
  assert.equal(ITEMS.find(item=>item.id==='firewood')?.image,'/assets/forestry-lumber/store_firewoodStack01.png');
  const logs=FORESTRY_ASSETS.find(asset=>asset.file==='store_sawmill.png');
