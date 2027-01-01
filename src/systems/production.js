@@ -65,6 +65,7 @@ export function orderQuarryMaterials(s,materialId,quantity=1){
  if(!quarry)throw new Error('Acquire a quarry or aggregate-processing business before ordering bulk materials.');
  const quarryEquipment=(quarry.equipment||[]).map(row=>INDUSTRIAL_ASSETS.find(asset=>asset.id===row.assetId));
  if(!quarryEquipment.some(asset=>asset&&/excavator|stoneCrusher|debrisCrusher/i.test(asset.file)))throw new Error('Quarry extraction requires an owned excavator or stone crusher work machine at the quarry.');
+ if((Number(quarry.storageCapacity)||0)<amount)throw new Error('Install enough containers, covered storage or a warehouse at the quarry before staging this delivery.');
  const dumpTruck=(s.vehicles?.owned||[]).some(row=>{const def=VEHICLES.find(x=>x.id===row.id)||row,asset=ROAD_VEHICLE_ASSETS.find(x=>x.id===def.assetId);return /dump|tipper/i.test(`${def.name||''} ${asset?.file||''}`);});
  if(!dumpTruck)throw new Error('A dump truck is required to collect and deliver quarry materials.');
  const rows=ensureInventory(s),existing=rows.find(x=>x.id===materialId);
