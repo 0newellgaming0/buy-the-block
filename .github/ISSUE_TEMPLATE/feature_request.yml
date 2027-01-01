@@ -1,0 +1,22 @@
+name: Feature request
+description: Propose a player-facing capability or improvement.
+title: "[Feature]: "
+labels: ["feature", "needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Player problem or opportunity
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome and acceptance criteria
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Affected game system
+      options: [Player, Missions, Economy, Inventory, Businesses, Employment, Education, Crafting, Forestry, Vehicles, Racing, Gang Management, Persistence, User Interface, Offline/PWA, Other]

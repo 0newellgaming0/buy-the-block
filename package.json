@@ -16,7 +16,13 @@
     "build:pages": "npm run build:pwa && node scripts/prepare-pages.mjs",
     "build:pwa": "node scripts/build-pwa.mjs",
     "build:workspace": "node scripts/package-workspace.mjs",
-    "test:modules": "node --test tests/module-projects.test.js"
+    "test:modules": "node --test tests/module-projects.test.js",
+    "test:economy-progression": "node --test tests/qa/economy-progression.test.js",
+    "test:accessibility-usability": "node --test tests/qa/accessibility-usability.test.js",
+    "test:performance-soak": "node --test tests/qa/performance-soak.test.js",
+    "test:content-integrity": "node --test tests/qa/content-integrity.test.js",
+    "test:security-privacy": "node --test tests/qa/security-privacy.test.js",
+    "test:deployment-recovery": "node --test tests/qa/deployment-recovery.test.js"
   },
   "devDependencies": {
     "playwright": "^1.57.0"

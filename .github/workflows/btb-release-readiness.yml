@@ -1,0 +1,30 @@
+name: BUY THE BLOCK — Release Readiness
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: btb-release-readiness-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    name: Release Readiness
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run Release Readiness
+        run: npm run verify && npm run test:browser

@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';const html=fs.readFileSync('index.html','utf8'),css=fs.readFileSync('styles.css','utf8');
+test('game shell exposes semantic landmarks and named navigation',()=>{assert.match(html,/<main(?:\\s|>)/i);assert.match(html,/<nav[^>]+aria-label=/i);assert.match(html,/<header(?:\\s|>)/i);assert.match(html,/<title>BUY THE BLOCK/i);});
+test('primary navigation and save controls have programmatic labels',()=>{assert.match(html,/aria-label="Save status"/);assert.match(html,/aria-label="Open game navigation"/);assert.match(html,/aria-controls="sticky-navigation-links"/);});
+test('responsive layout and keyboard focus treatment are present',()=>{assert.match(css,/@media\\s*\\(/);assert.match(css,/:focus-visible/);assert.match(css,/min-width:\\s*600px/);});

@@ -1,0 +1,31 @@
+name: BUY THE BLOCK — Dependency Security Audit
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * 3'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: btb-security-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    name: Dependency Security Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run Dependency Security Audit
+        run: npm audit --audit-level=high

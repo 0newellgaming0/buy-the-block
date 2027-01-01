@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {spawnSync} from 'node:child_process';import {performance} from 'node:perf_hooks';
+test('seeded 30-day simulation completes within the 60-second stability budget',()=>{const start=performance.now(),r=spawnSync(process.execPath,['scripts/run-simulations.mjs','--seed','20261231','--days','30'],{encoding:'utf8',timeout:60000});assert.equal(r.error,undefined,r.error?.message);assert.equal(r.status,0,(r.stdout||'')+'\\n'+(r.stderr||''));assert.ok(performance.now()-start<60000);});

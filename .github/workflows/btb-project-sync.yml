@@ -1,0 +1,47 @@
+name: BUY THE BLOCK — GitHub Project Synchronization
+
+on:
+  issues:
+    types: [opened, reopened, edited, labeled, closed]
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review, labeled, closed]
+  workflow_run:
+    workflows: ['BUY THE BLOCK — Pull Request QA', 'BUY THE BLOCK — Nightly Regression', 'BUY THE BLOCK — Release Readiness']
+    types: [completed]
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+env:
+  GITHUB_REPOSITORY: ${{ github.repository }}
+  BTB_PROJECTS_TOKEN: ${{ secrets.BTB_PROJECTS_TOKEN }}
+  BTB_PROJECT_NUMBER: ${{ vars.BTB_PROJECT_NUMBER }}
+
+concurrency:
+  group: btb-project-sync-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    name: GitHub Project Synchronization
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Synchronize issue, PR and QA state
+        if: env.BTB_PROJECTS_TOKEN != '' && env.BTB_PROJECT_NUMBER != ''
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+          BTB_PROJECTS_TOKEN: ${{ secrets.BTB_PROJECTS_TOKEN }}
+          BTB_PROJECT_NUMBER: ${{ vars.BTB_PROJECT_NUMBER }}
+        run: node scripts/project/sync-project-item.mjs
+      - name: Explain skipped synchronization
+        if: secrets.BTB_PROJECTS_TOKEN == '' || vars.BTB_PROJECT_NUMBER == ''
+        run: echo 'Configure BTB_PROJECTS_TOKEN and BTB_PROJECT_NUMBER; see docs/development/GITHUB_PROJECT_SETUP.md.'

@@ -1,0 +1,28 @@
+name: BUY THE BLOCK — Weekly Development Report
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 13 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: btb-weekly-development-report-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    name: Weekly Development Report
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run Weekly Development Report
+        run: node scripts/qa/generate-development-report.mjs

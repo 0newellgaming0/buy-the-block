@@ -1,0 +1,30 @@
+name: BUY THE BLOCK — Browser Smoke Compatibility
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 10 * * 5'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: btb-browser-compatibility-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    name: Browser Smoke Compatibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run Browser Smoke Compatibility
+        run: npx playwright install --with-deps chromium && npm run test:browser

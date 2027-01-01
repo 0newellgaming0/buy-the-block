@@ -1,0 +1,29 @@
+name: BUY THE BLOCK — Documentation and Asset Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: btb-docs-assets-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    name: Documentation and Asset Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run Documentation and Asset Audit
+        run: node scripts/qa/audit-docs-assets.mjs

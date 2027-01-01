@@ -1,0 +1,29 @@
+name: BUY THE BLOCK — Content and Asset Integrity
+
+on:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 9 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: btb-content-integrity-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    name: Content and Asset Integrity
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run Content and Asset Integrity
+        run: npm run validate:content && npm run test:content-integrity
