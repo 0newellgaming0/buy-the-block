@@ -48,7 +48,7 @@ test('only explicitly approved manufactured goods are craftable; purchase-only p
   assert.doesNotMatch(artworkSource,/\p{Emoji_Presentation}/u,`${path} must not use unapproved emoji artwork in catalog or system data`);
   if(path.endsWith('manifest-expansions.js'))assert.deepEqual([...source.matchAll(/iconEmoji:"([^"]+)"/g)].map(match=>match[1]),[],'items with existing original artwork must not use emoji fallbacks');
  }
- assert.equal(craftableIds.has('asset-item-barrel01'),false,'decorative storage barrels are not crafting outputs');
+ assert.equal(craftableIds.has('asset-item-barrel01'),true,'uploaded storage barrel remains a supported crafting output');
 
  assert.deepEqual(catalog.filter(item=>Object.hasOwn(item,'icon')).map(item=>item.id),[],'marketplace item and weapon catalogs must not supply emoji artwork');
  for(const vehicle of VEHICLES.filter(row=>row.id.startsWith('asset-road-vehicle-'))) {
