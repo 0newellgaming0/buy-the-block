@@ -1,29 +1,46 @@
-# System and section artwork
+# System, location and section artwork
 
-BUY THE BLOCK keeps three visual layers separate:
+BUY THE BLOCK separates compact interface glyphs from large, source-backed artwork.
 
-- **Navigation artwork:** compact menu glyphs, retaining the original navigation labels and icon presentation.
-- **System icons:** compact supplemental UI glyphs from `assets/system/system-icons.webp`; this small 4×4 sheet is not enlarged for section cards.
-- **Section and subsystem artwork:** large, responsive artwork sourced from the original item and vehicle vector atlases and the original marketplace sprite sheet.
+## Exact history and cause of the blurry profile artwork
 
-## Large section artwork
+The regression occurred inside version 1.2.42, on December 31, 2026:
 
-The section registry is `src/ui/section-artwork.js`. It uses:
+1. **21:04:31 UTC — commit `285238d` (“Add WebP system image atlas and profile image persistence”).** This introduced `src/systems/image-profile.js`, the `profileImageIcon` renderer, and the first city-directory and city-subsystem profile glyphs. Its new `assets/system/system-icons.webp` was 256 × 256 pixels, giving each cell in its 4 × 4 atlas 64 × 64 pixels.
+2. **21:19:14 UTC — commit `8b979b0` (“Finalize valid WebP atlas and profile-driven player portrait rendering”).** This replaced that 256 × 256 image with the older 64 × 64 WebP (blob SHA `8f15bfea291d753dbe8e7366d7f47bcdde962ae4`). The CSS still used `background-size:400% 400%`, so each atlas cell became only 16 × 16 pixels. Those cells were then enlarged into the player portrait, city-directory and subsystem slots. This is the exact low-resolution source and scaling cause of the blur.
+3. **21:43:24 UTC — commit `6df4b9e` (“Render contact portraits and update WebP navigation regression”).** This extended the same profile-icon renderer to contact portraits in 42 × 42 pixel slots, further magnifying the 16 × 16 source cells.
+4. **23:30:40 UTC — commit `62cb2a9` (version 1.2.42 artwork/release commit).** Its artwork documentation and icon regression test retained the 64 × 64 atlas as the expected source. The old documentation described it as 63 × 63; the WebP canvas header is 64 × 64, which still yields exactly 16 × 16 pixels per cell.
 
-- `assets/source/marketplace-items-spritesheet.png` — the original 4×4 high-resolution marketplace sheet, rendered as individual large cells with CSS background positioning. The source image is not modified.
-- `assets/catalog/item-crafting-sprite-atlas.svg` — 256×256 vector item artwork, addressed through its named SVG view fragments.
-- `assets/catalog/vehicle-sprite-atlas.svg` — 256×256 vector vehicle artwork, addressed through its named SVG view fragments.
+The first profile implementation was not the source of the blur: its 256 × 256 atlas had 64 × 64 pixel cells. The downgrade in `8b979b0` is the point where the low-resolution source was reintroduced. The subsequent removal of the atlas and emoji fallback did not provide real location or gang artwork; it only changed the fallback presentation.
 
-Every icon used by `PAGE_SECTION_ICON_MAP` must resolve to one of these large-artwork sources or an explicit approved fallback. Exactly eight section icons currently have no suitable large source asset: `dna`, `target`, `moon-star`, `chart-line`, `chart-bar`, `flame`, `neighborhoods`, and `horse`. These retain their compact glyphs in the artwork tile; they are not enlarged from the 16px system sheet and do not introduce extra emoji artwork. The fallback set is regression-tested and must not grow silently.
+## What the 1.2.42 implementation actually did
 
-The 63px `assets/system/system-icons.webp` remains reserved for compact interface glyphs. It is not stretched into large section artwork. The original marketplace sheet and item images remain separate from this presentation layer.
+- City and subsystem directory entries were changed to render keys from the generic system atlas rather than dedicated location artwork.
+- Neighborhood cards used generic atlas keys/fallbacks, not the supplied neighborhood/building source images.
+- The player card was changed to a generic `player-portrait` atlas key.
+- Contact cards were later changed to a generic `people-group` atlas key.
+- Gang-spot cards did **not** receive gang artwork: their markup used a generic map glyph. Fighter profiles used role glyphs. The repository contains no dedicated individual gang-member portrait pack, so the old implementation never had authentic gang portraits to blur.
 
-## Responsive rendering
+## Correct source-backed implementation
 
-Section cards use a large artwork tile that scales with the card layout. Vector artwork preserves its native aspect ratio. Marketplace cells use a 4×4 background grid with the original sheet at 400% background sizing, selecting one source cell without modifying or duplicating the original image. CSS keeps the artwork centered and prevents the small system glyph sheet from being used as a large image.
+The canonical mappings live in `src/content/catalogs/location-artwork.js`.
 
-## Forestry scene artwork
+- Newell Metro uses the supplied `assets/environments/street.webp` scene.
+- Neighborhoods use their corresponding supplied PNG assets: residential home, farmers market, rail-yard warehouse, office building, riverfront home and warehouse logistics.
+- Gang-spot cards use `assets/environments/underground.webp` as environmental artwork. It is not represented as an individual gang portrait.
+- No dedicated player, contact or gang-member portrait pack exists in the current repository asset tree. Until matching portrait assets are supplied, the UI retains compact semantic glyphs instead of magnifying a tiny sprite or assigning unrelated art.
 
-Forestry uses a separate live canvas preview. Each stand has its own saved image path, zoom, and focal-point adjustments. Add high-resolution WebP or PNG images under `assets/environments/forestry/`, then set the path in Forestry's **Adjust scene image** controls. The renderer reports the loaded source dimensions and uses a high-DPI canvas. Aim for at least 1600 × 900 for desktop scenes. No replacement scene art is bundled.
+Scene backgrounds use `object-fit: cover`; transparent building PNGs use `object-fit: contain`. Every path is resolved against `document.baseURI` so the same image works on GitHub Pages project paths and local standalone builds.
 
-Forestry preview controls are independent of the section artwork registry. Neither system modifies original item images or sprite sheets.
+## Section artwork
+
+Section artwork remains a separate presentation layer. Use only verified, supplied raster artwork and approved compact glyph fallbacks. Do not add SVG artwork, SVG references, generated replacements or enlarged system-icon cells. Preserve the original marketplace source sheet and all supplied catalog images byte-for-byte.
+
+## Regression requirements
+
+- Every location artwork mapping must point to an existing exact repository file.
+- Every neighborhood in the city directory must have an explicit source mapping.
+- Gang-spot cards must use the supplied environment image, not a generic map icon.
+- Player/contact/fighter identities must not be presented as portraits unless a matching supplied portrait image exists.
+- No renderer may upscale the 16 × 16 cells from the downgraded atlas.
+- Test both source paths and actual rendered markup; run browser smoke tests at desktop and mobile widths.
