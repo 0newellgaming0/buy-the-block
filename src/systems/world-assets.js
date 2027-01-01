@@ -2,6 +2,7 @@ import {WORLD_ASSET_CATALOG,CITY_PROP_ASSETS,COMMERCIAL_PROP_ASSETS,FORESTRY_ASS
 import {CITY_NEIGHBORHOODS} from '../content/catalogs/locations.js';
 import {FORESTRY_AREAS} from '../content/catalogs/forestry.js';
 import {BUSINESS_LISTINGS} from '../content/catalogs/businesses.js';
+import {COMMERCIAL_FIXTURE_ASSETS} from '../content/catalogs/uploaded-assets.js';
 import {spend} from './economy.js';
 import {advanceVehicleWear} from './vehicles.js';
 
@@ -10,7 +11,15 @@ const cityLocation=value=>CITY_NEIGHBORHOODS.find(x=>x.id===value||x.name.toLowe
 const ensureWorld=s=>{s.worldAssets??={placements:[],history:[]};s.worldAssets.placements??=[];s.worldAssets.history??=[];return s.worldAssets;};
 const ensureForestry=s=>{s.forestry??={selectedArea:FORESTRY_AREAS[0]?.id||'pine-ridge'};s.forestry.siteAssets??={};return s.forestry;};
 const industrialEquipmentRole=file=>/crane|steelDropDeck|excavator|fork|loader/i.test(file)?'handling':/cementMixer|debrisCrusher|stoneCrusher|stoneQuarry|cementFactory|ironFactory|refinery|oilPlant/i.test(file)?'processing':/powerDistributor|electricBox|electricConnection|electricalOutside|electricityHouse|waterPump|waterTank/i.test(file)?'utilities':/warehouse|container|coveredStorage|metalShelves|storageEarthworks|cageContainer|containerPallet|waterBarrelRack|constructionMaterial/i.test(file)?'storage':'site-fixture';
-const commercialFixtureProfile=file=>/sign/i.test(file)?{role:'signage',efficiency:1}:/atm|bank/i.test(file)?{role:'financial-service',efficiency:2}:/arcade/i.test(file)?{role:'entertainment',efficiency:3}:/gasstationTank/i.test(file)?{role:'fuel-storage',efficiency:2}:/foodPantry/i.test(file)?{role:'food-storage',efficiency:2}:/shopBarberSet/i.test(file)?{role:'service-equipment',efficiency:2}:/garage|sawMillGarage|opentwoslot/i.test(file)?{role:'workspace',efficiency:2}:{role:'site-fixture',efficiency:0};
+const commercialFixtureProfile=file=>/bankATM/i.test(file)?{role:'financial-service',efficiency:2}:/arcade/i.test(file)?{role:'entertainment',efficiency:3}:/foodPantry/i.test(file)?{role:'food-storage',efficiency:2}:{role:'site-fixture',efficiency:0};
+const EXCLUDED_FIXTURE_BUSINESS=/company01|community-bank|bank|4bayGarage|garage|pharmacy|property-group|research-lab/i;
+export function canInstallCommercialFixture(assetId,businessId){
+ const asset=byId.get(assetId),business=BUSINESS_LISTINGS.find(x=>x.id===businessId);
+ if(!asset||!business||!COMMERCIAL_FIXTURE_ASSETS.some(x=>x.id===assetId)||business.investmentProperty||EXCLUDED_FIXTURE_BUSINESS.test(`${business.id} ${business.assetId||''} ${business.image||''}`))return false;
+ if(/foodPantry/i.test(asset.file))return /food|retail|cafe|dairy|market|delivery/i.test(`${business.category} ${business.name}`);
+ if(/arcade/i.test(asset.file))return /entertainment|retail|cafe|market|legitimate business/i.test(business.category)||/market|lounge|cafe/i.test(business.id);
+ return /retail|food|fuel|entertainment|legitimate business|delivery/i.test(business.category)||/corner-store|community-cafe|delivery-depot|afterhours-market|underground-lounge/i.test(business.id);
+}
 
 const isHomeGarageAsset=asset=>!!asset&&asset.folder==='commercial-property-business-locations'&&/garage/i.test(asset.file);
 const isHomeStorageAsset=asset=>!!asset&&(
@@ -86,7 +95,8 @@ export function placeWorldAsset(s,assetId,targetId=null){
  }
  if(asset.folder==='commercial-property-business-locations'){
   const owned=(s.businessAssets||[]).find(x=>x.id===(targetId||''));
-  if(!owned)throw new Error('Acquire a business before installing its storefront signage or fixtures.');
+  if(!owned)throw new Error('Acquire a business before installing its storefront fixtures.');
+  if(!canInstallCommercialFixture(assetId,targetId))throw new Error('This asset is not an installable fixture for this location. Commercial investment properties, banks, office/company buildings and garages are not fixture-installation targets.');
   owned.installedAssets??=[];if(owned.installedAssets.some(x=>x.assetId===assetId))throw new Error('This commercial fixture is already installed at that business.');
   const cost=placementCost(asset);spend(s,cost,`Business fixture: ${asset.name}`);
   const profile=commercialFixtureProfile(asset.file),installed={assetId,installedAt:Date.now(),role:profile.role,efficiencyBonus:profile.efficiency};
