@@ -2185,7 +2185,53 @@ const RAW_ASSETS = [
     "path": "assets/tools-furniture-auto-parts/store_chair04.png",
     "folder": "tools-furniture-auto-parts",
     "file": "store_chair04.png"
-  }
+  },
+  {"path":"assets/tools-furniture-auto-parts/store_chairPallet.png","folder":"tools-furniture-auto-parts","file":"store_chairPallet.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_doubleBenchTable.png","folder":"tools-furniture-auto-parts","file":"store_doubleBenchTable.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_engineCrane.png","folder":"tools-furniture-auto-parts","file":"store_engineCrane.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_enginePallet.png","folder":"tools-furniture-auto-parts","file":"store_enginePallet.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_enginePallet01.png","folder":"tools-furniture-auto-parts","file":"store_enginePallet01.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_furniture38_lod.png","folder":"tools-furniture-auto-parts","file":"store_furniture38_lod.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_furniturePlastic01_chair.png","folder":"tools-furniture-auto-parts","file":"store_furniturePlastic01_chair.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_furniturePlastic01_table.png","folder":"tools-furniture-auto-parts","file":"store_furniturePlastic01_table.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_furnitureWood01_table_PREFAB.png","folder":"tools-furniture-auto-parts","file":"store_furnitureWood01_table_PREFAB.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_furnitureWood01_table_PREFAB01.png","folder":"tools-furniture-auto-parts","file":"store_furnitureWood01_table_PREFAB01.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_gasCanister.png","folder":"tools-furniture-auto-parts","file":"store_gasCanister.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_lobbyArmchair.png","folder":"tools-furniture-auto-parts","file":"store_lobbyArmchair.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_lobbyChair.png","folder":"tools-furniture-auto-parts","file":"store_lobbyChair.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_lobbyDecoTable.png","folder":"tools-furniture-auto-parts","file":"store_lobbyDecoTable.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_lobbyFileCabinet.png","folder":"tools-furniture-auto-parts","file":"store_lobbyFileCabinet.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_lobbyTable.png","folder":"tools-furniture-auto-parts","file":"store_lobbyTable.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_lobbyTableSmall.png","folder":"tools-furniture-auto-parts","file":"store_lobbyTableSmall.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_metalShelf.png","folder":"tools-furniture-auto-parts","file":"store_metalShelf.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_metalShelf01.png","folder":"tools-furniture-auto-parts","file":"store_metalShelf01.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_metalShelf_PREFAB.png","folder":"tools-furniture-auto-parts","file":"store_metalShelf_PREFAB.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_norcalenginePallet.png","folder":"tools-furniture-auto-parts","file":"store_norcalenginePallet.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_nutsPallet.png","folder":"tools-furniture-auto-parts","file":"store_nutsPallet.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_officeDesk01.png","folder":"tools-furniture-auto-parts","file":"store_officeDesk01.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_oilfiltersPallet.png","folder":"tools-furniture-auto-parts","file":"store_oilfiltersPallet.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_plasticBox.png","folder":"tools-furniture-auto-parts","file":"store_plasticBox.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_plasticBoxes01.png","folder":"tools-furniture-auto-parts","file":"store_plasticBoxes01.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_plasticboxPallet.png","folder":"tools-furniture-auto-parts","file":"store_plasticboxPallet.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_scrapBarrel.png","folder":"tools-furniture-auto-parts","file":"store_scrapBarrel.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_screwsPallet.png","folder":"tools-furniture-auto-parts","file":"store_screwsPallet.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_sparkplugsPallet.png","folder":"tools-furniture-auto-parts","file":"store_sparkplugsPallet.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_sportsBag.png","folder":"tools-furniture-auto-parts","file":"store_sportsBag.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_stepstool.png","folder":"tools-furniture-auto-parts","file":"store_stepstool.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_streetsparkplugsPallet.png","folder":"tools-furniture-auto-parts","file":"store_streetsparkplugsPallet.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_table04.png","folder":"tools-furniture-auto-parts","file":"store_table04.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_tableChairs04_PREFAB.png","folder":"tools-furniture-auto-parts","file":"store_tableChairs04_PREFAB.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_tableChairsEmpty01_PREFAB.png","folder":"tools-furniture-auto-parts","file":"store_tableChairsEmpty01_PREFAB.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_tableChairsEmpty02_PREFAB.png","folder":"tools-furniture-auto-parts","file":"store_tableChairsEmpty02_PREFAB.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_tireBig_PREFAB.png","folder":"tools-furniture-auto-parts","file":"store_tireBig_PREFAB.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_tireBuoy.png","folder":"tools-furniture-auto-parts","file":"store_tireBuoy.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_tireHuge.png","folder":"tools-furniture-auto-parts","file":"store_tireHuge.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_tiresPallet.png","folder":"tools-furniture-auto-parts","file":"store_tiresPallet.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_toolBox.png","folder":"tools-furniture-auto-parts","file":"store_toolBox.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_transportBarrow.png","folder":"tools-furniture-auto-parts","file":"store_transportBarrow.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_wateringCan.png","folder":"tools-furniture-auto-parts","file":"store_wateringCan.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_wateringCanCopper.png","folder":"tools-furniture-auto-parts","file":"store_wateringCanCopper.png"},
+  {"path":"assets/tools-furniture-auto-parts/store_wateringCanIron.png","folder":"tools-furniture-auto-parts","file":"store_wateringCanIron.png"}
 ];
 const slug = value => String(value).replace(/\.[^.]+$/,'').replace(/\s*\(\d+\)$/,'').replace(/^store_/i,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
 const title = value => String(value).replace(/\.[^.]+$/,'').replace(/\s*\(\d+\)$/,'').replace(/^store_/i,'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g,'$1 $2').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim().replace(/\b\w/g,c=>c.toUpperCase());
@@ -2284,7 +2330,8 @@ const inventoryItems = [
  ['store_barrel03.png','Heavy storage barrel','supply',null,'Storage',95,3,'A reinforced barrel for storing and transporting workshop supplies.'],
  ['store_bucketPlasticBlue.png','Blue utility bucket','supply',null,'Site supplies',18,1,'A reusable bucket for carrying water and cleaning supplies.'],
  ['store_bucketRusty.png','Steel utility bucket','supply',null,'Site supplies',24,1,'A durable metal bucket for workshop and site tasks.'],
- ['store_carpentryTable_PREFAB01.png','Carpentry workbench','equipment','furniture','Furniture',625,4,'A second carpentry workbench configuration for furniture fabrication and workshop jobs.']
+ ['store_carpentryTable_PREFAB01.png','Carpentry workbench','equipment','furniture','Furniture',625,4,'A second carpentry workbench configuration for furniture fabrication and workshop jobs.',
+ ['store_toolBox.png','Workshop toolbox','equipment','tool','Workshop tools',320,2,'A portable toolbox for organizing and carrying workshop tools.']]
 ];
 export const UPLOADED_INVENTORY_ITEMS = Object.freeze(inventoryItems.map(([file,name,type,slot,category,price,level,description])=>{
  const asset=TOOL_FURNITURE_ASSETS.find(x=>x.file===file);
@@ -2303,12 +2350,12 @@ export const INDUSTRIAL_BUSINESS_LISTINGS = Object.freeze(INDUSTRIAL_ASSETS.filt
 export const WORLD_ASSET_CATALOG = Object.freeze([
  ...CITY_PROP_ASSETS.map(x=>Object.freeze({...x,worldType:'neighborhood-prop',placement:'district'})),
  ...COMMERCIAL_PROP_ASSETS.map(x=>Object.freeze({...x,worldType:/garage/i.test(x.file)?'home-garage-addition':'commercial-fixture',placement:'owned-business'})),
- ...FORESTRY_ASSETS.filter(x=>!/^store_(?:sawmill(?:AS|US)?|treeBroken\d+)\.png$/i.test(x.file)).map(x=>{
+ ...FORESTRY_ASSETS.filter(x=>!/^store_(?:sawmill(?:AS|US)|treeBroken\d+)\.png$/i.test(x.file)).map(x=>{
   const natural=/stump|treeBroken|decoTree/i.test(x.file);
   const machine=/^store_(?:sawmill(?:AS|US)|tableSaw_PREFAB|circularSaw|sawhorsehandSaw02_PREFAB|albuttFrontloaderLogFork(?: \(2\))?|wheelLoaderLogFork)\.png$/i.test(x.file);
   const storageProp=/woodBarrel|woodBox|woodenCrate|smallWoodDeposit|sawmillContainer|firewoodShed/i.test(x.file);
   const facility=/firewoodShed/i.test(x.file);
-  return Object.freeze({...x,worldType:natural?'forestry-natural-feature':storageProp?'forestry-storage-prop':facility?'forestry-facility':machine?'forestry-work-equipment':'forestry-site-prop',placement:natural?'non-placeable-natural-feature':machine?'forestry-work-equipment':'forestry-site'});
+  return Object.freeze({...x,worldType:x.file==='store_sawmill.png'?'forestry-log-stack':natural?'forestry-natural-feature':storageProp?'forestry-storage-prop':facility?'forestry-facility':machine?'forestry-work-equipment':'forestry-site-prop',placement:x.file==='store_sawmill.png'?'forestry-product-artwork':natural?'non-placeable-natural-feature':machine?'forestry-work-equipment':'forestry-site'});
  }),
  ...INDUSTRIAL_ASSETS.map(x=>Object.freeze({...x,worldType:x.file==='store_steelDropDeck.png'?'industrial-transport-prop':'industrial-prop',placement:x.file==='store_steelDropDeck.png'?'industrial-yard':'industrial-site',name:x.file==='store_steelDropDeck.png'?'Drop-deck equipment trailer':x.name})),
  ...TOOL_FURNITURE_ASSETS.map(x=>Object.freeze({...x,worldType:UPLOADED_INVENTORY_ITEMS.some(item=>item.assetId===x.id)?'owned-tool-or-workshop-fixture':'workshop-prop',placement:'owned-property-or-workshop'}))
