@@ -46,7 +46,8 @@ test('all 483 manually uploaded assets are registered with stable unique IDs and
   assert.ok(asset.system&&asset.category,asset.id);
  }
  for(const folder of Object.keys(ASSET_REGISTRY_SUMMARY.byFolder)){
-  const disk=readdirSync(resolve(process.cwd(),'assets',folder)).filter(file=>/\.png$/i.test(file)&&existsSync(resolve(process.cwd(),'assets',folder,file))&&!['store_7eleven.png','store_carpentry.png','store_churchsChicken.png','store_generalStore01.png','store_house01.png','store_kfc01.png','store_officeBuilding.png','store_sawmill.png','store_sawmillPlaceable.png'].includes(file)).sort();
+  const unavailablePlaceholders=folder==='commercial-property-business-locations'?new Set(['store_7eleven.png','store_carpentry.png','store_churchsChicken.png','store_generalStore01.png','store_house01.png','store_kfc01.png','store_officeBuilding.png','store_sawmill.png','store_sawmillPlaceable.png']):new Set();
+  const disk=readdirSync(resolve(process.cwd(),'assets',folder)).filter(file=>/\.png$/i.test(file)&&existsSync(resolve(process.cwd(),'assets',folder,file))&&!unavailablePlaceholders.has(file)).sort();
   const registered=UPLOADED_GAMEPLAY_ASSETS.filter(asset=>asset.folder===folder).map(asset=>asset.file).sort();
   assert.deepEqual(registered,disk,folder+' registry must include every supplied PNG exactly once');
  }
