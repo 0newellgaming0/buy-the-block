@@ -1,4 +1,4 @@
-# Employment, Underground and Mission Engagement — 1.2.55
+# Employment, Underground and Mission Engagement — 1.2.62
 
 ## Employment model
 
@@ -18,7 +18,9 @@ The Underground page now provides a player-directed selling loop using fictional
 
 ## Mission engagement
 
-Mission offers expose a briefing before acceptance, including the objective sequence and operational context. The in-game guide explains the four-step gameplay loop: review, accept, complete each timed objective, and claim rewards/mastery. Cash, XP, heat, stamina and time retain their emoji resource cues.
+Mission offers expose a briefing before acceptance, including the objective sequence, operational context, scaled cargo quantity and transport requirements. The Neighborhood Missions hub is navigation-only: seven stacked cards open dedicated pages for Active Mission, Mission Board, Story Chapters & Rivalries, Mission-Type Mastery, Completed Missions, Reward Records and Mission Guide. Mission content remains on its corresponding destination page. The in-game guide explains the four-step gameplay loop: review, accept, complete each timed objective, and claim rewards/mastery. Cash, XP, heat, stamina and time retain their emoji resource cues.
+
+Delivery, bulk-order, restock and logistics quantities increase with player level. Higher-volume contracts enforce an appropriate owned road vehicle class and sufficient cargo capacity. The vehicle marketplace offers a Steel Drop-Deck Utility Trailer with 240 additional cargo capacity; sufficiently large logistics loads require both the appropriate truck and the owned trailer. Requirements are validated at acceptance and completion.
 
 ## Navigation
 

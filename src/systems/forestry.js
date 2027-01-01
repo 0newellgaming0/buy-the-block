@@ -1,5 +1,5 @@
 import {FORESTRY_AREAS,LUMBER_MILL,LUMBER_MILL_TIERS,LUMBER_YIELD_BY_RANK} from '../content/catalogs/forestry.js';
-import {FORESTRY_ASSETS} from '../content/catalogs/uploaded-assets.js';
+import {FORESTRY_ASSETS,MACHINERY_ASSETS} from '../content/catalogs/uploaded-assets.js';
 import {awardXp} from './progression.js';
 import {inventoryCapacity,inventoryLoad} from './inventory.js';
 import {spend} from './economy.js';
@@ -12,7 +12,10 @@ export function chopWood(s,areaId='pine-ridge',random=Math.random){
  if(s.player.progression.level<area.level)throw new Error(`Reach player level ${area.level} to work this timber stand.`);
  const f=ensure(s);if(f.rank<area.rank)throw new Error(`Reach Forestry Rank ${area.rank} to work this timber stand.`);
  if(s.player.stamina<1)throw new Error('Chopping wood requires 1 stamina.');
- const yieldCount=area.yield[0]+Math.floor(Math.max(0,Math.min(.999999,Number(random())||0))*(area.yield[1]-area.yield[0]+1));
+ const baseYield=area.yield[0]+Math.floor(Math.max(0,Math.min(.999999,Number(random())||0))*(area.yield[1]-area.yield[0]+1));
+ const ownedMachineFiles=(ensure(s).equipment||[]).map(row=>MACHINERY_ASSETS.find(asset=>asset.id===row.assetId)?.file||'');
+ const machineBonus=ownedMachineFiles.reduce((bonus,file)=>bonus+(/albuttFrontloaderLogFork|wheelLoaderLogFork/i.test(file)?2:/sawmill/i.test(file)?2:/circularSaw|tableSaw/i.test(file)?1:0),0);
+ const yieldCount=baseYield+machineBonus;
  const hasLogs=s.inventory.items.some(x=>x.id==='wood-logs'&&x.qty>0);
  if(!hasLogs&&inventoryLoad(s)>=inventoryCapacity(s))throw new Error('Your carrying capacity is full. Make room before harvesting logs.');
  s.player.stamina-=1;add(s,'wood-logs',yieldCount);
@@ -42,9 +45,9 @@ export function upgradeLumberMill(s){
 }
 export function buyForestryEquipment(s,assetId){
  const asset=FORESTRY_ASSETS.find(x=>x.id===assetId);
- if(!asset||!/^(?:store_(?:tableSaw_PREFAB|circularSaw|sawhorsehandSaw02_PREFAB|albuttFrontloaderLogFork(?: \(2\))?|wheelLoaderLogFork)\.png)$/i.test(asset.file))throw new Error('Choose a forestry machine from the work-equipment catalog.');
+ if(!asset||!MACHINERY_ASSETS.some(machine=>machine.id===assetId)||asset.folder!=='forestry-lumber')throw new Error('Choose a forestry machine from the work-equipment catalog.');
  const f=ensure(s);if(f.equipment.some(x=>x.assetId===assetId))throw new Error('You already own this forestry machine.');
- const price=/frontloader|wheelLoader/i.test(asset.file)?3200:/tableSaw/i.test(asset.file)?1450:/circularSaw/i.test(asset.file)?950:180;
+ const price=/frontloader|wheelLoader/i.test(asset.file)?5200:/tableSaw/i.test(asset.file)?1450:/circularSaw/i.test(asset.file)?950:180;
  spend(s,price,`Forestry work equipment: ${asset.name}`);f.equipment.push({assetId,ownedAt:Date.now()});
  s.events?.unshift({at:Date.now(),text:`Purchased forestry work equipment: ${asset.name}. It is now available for timber work and lumber processing.`});
  return `${asset.name} purchased as forestry work equipment.`;

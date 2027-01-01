@@ -1,8 +1,8 @@
-# Forestry and Lumber · Version 1.2.47
+# Forestry and Lumber · Version 1.2.62
 
 ## Player navigation
 
-Forestry is available from the primary navigation (**🌲 Forestry & Lumber**) and **Hit the Block → Forestry & Lumber**. The forestry workspace shows timber stands, progression, stored logs and refined lumber.
+Forestry is available from the primary navigation (**🌲 Forestry & Lumber**) and **Hit the Block → Forestry & Lumber**. The forestry workspace shows timber stands, progression, stored logs and refined lumber. Machinery purchases are centralized in Items Market → Machinery & Work Equipment; the Forestry machinery shortcut routes to that dedicated marketplace page.
 
 ## Timber stands and harvesting
 
@@ -14,6 +14,12 @@ Forestry is available from the primary navigation (**🌲 Forestry & Lumber**) a
 | Cedar Highlands | 15 | 4 | 3–4 | 1 |
 
 Every successful chop costs exactly **1 stamina**, regardless of stand. The player must still meet the stand's player-level and Forestry-rank requirements. Each log grants 10 Forestry XP; a successful chop also grants 2 player XP. Every fifth chopping session increases manual labor by one.
+
+## Machinery marketplace and harvest bonuses
+
+Forestry machinery is purchased from the dedicated **Items Market → Machinery & Work Equipment** page. The Forestry workspace links to this page instead of duplicating a machinery purchase catalog. Owned Forestry loaders increase each chop by two logs; owned circular/table saw machinery increases each chop by one log. Bonuses stack with the selected timber stand's normal random yield. Machinery does not replace stamina costs or player-level/Forestry-rank access checks.
+
+The commercial Newell Lumber Mill remains a separate business acquisition. Sawmill buildings and log-stack product artwork are not sold as Forestry work machines. The Home Wood Planer remains a Home Improvement amenity.
 
 ## Forestry progression and lumber yield
 

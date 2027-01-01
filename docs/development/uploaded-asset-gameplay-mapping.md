@@ -1,4 +1,4 @@
-# Uploaded Asset Gameplay Mapping — 1.2.53
+# Uploaded Asset Gameplay Mapping — 1.2.62
 
 ## Source of truth
 
@@ -11,11 +11,15 @@ The seven manually uploaded folders on `main` contain 483 files. The canonical s
 | `assets/commercial-property-business-locations/` | 86 | Commercial business listings, acquisition, operating income and business upgrades |
 | `assets/industrial-construction/` | 63 | Construction supply items, industrial facilities, equipment installation and business efficiency |
 | `assets/city-neighborhood-props/` | 49 | Neighborhood placement, community condition and recreation interactions |
-| `assets/forestry-lumber/` | 30 | Forestry site assets, visible scene props and lumber-workflow presentation |
+| `assets/forestry-lumber/` | 30 | Forestry site assets, visible scene props, lumber workflow and the dedicated machinery marketplace |
 | `assets/tools-furniture-auto-parts/` | 60 | Inventory equipment, material/supply listings, crafting recipes and owned-property fixtures |
 | **Total** | **483** | |
 
 ## Catalog integration
+
+- `MACHINERY_ASSETS` classifies the uploaded Forestry and industrial machinery artwork for the dedicated Items Market → Machinery & Work Equipment page. The Forestry page links to that directory instead of duplicating the machine purchase list.
+- Commercial sawmill building variants are not purchasable Forestry work machines; the Newell Lumber Mill remains a business listing. Log-stack, firewood, board-stack, storage and machinery artwork keep distinct roles.
+
 
 - `ROAD_VEHICLE_CATALOG` is appended to the existing vehicle catalog. Each entry carries the source image, class, purchase price, level requirement, speed, attack, defense and carrying capacity.
 - `HOUSING_ASSET_LISTINGS` is appended to `HOUSING_CATALOG`. Existing homes receive artwork only where a filename match is unambiguous.
