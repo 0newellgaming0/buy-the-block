@@ -2276,7 +2276,7 @@ const inventoryItems = [
  ['store_batteryBoxOld.png','Electrical utility cabinet','material',null,'Electrical materials',85,2,'An older outdoor electrical utility cabinet for infrastructure and maintenance work.'],
  ['store_boltsPallet.png','Boxed automotive parts pallet','material',null,'Automotive materials',95,2,'A pallet of boxed replacement parts and supplies for automotive service work.'],
  ['store_bucketPlasticBlack.png','Utility bucket','supply',null,'Site supplies',18,1,'A durable utility bucket for cleaning and site work.'],
- ['store_barrel01.png','Utility storage barrel','supply',null,'Storage & containers',75,2,'A reusable barrel for storing and transporting bulk supplies.'],
+ ['store_barrel01.png','Utility storage barrel','supply',null,'Storage',75,2,'A reusable barrel for storing and transporting bulk supplies.'],
  ['store_barrel02.png','Wooden storage barrel','supply',null,'Storage',82,2,'A reusable wooden barrel for storing and transporting bulk supplies.'],
  ['store_barrel03.png','Heavy storage barrel','supply',null,'Storage',95,3,'A reinforced barrel for storing and transporting workshop supplies.'],
  ['store_bucketPlasticBlue.png','Blue utility bucket','supply',null,'Site supplies',18,1,'A reusable bucket for carrying water and cleaning supplies.'],
