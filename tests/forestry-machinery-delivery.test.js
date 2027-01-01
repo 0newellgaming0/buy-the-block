@@ -48,6 +48,20 @@ test('mission cargo requirements enforce suitable owned road vehicles and traile
  assert.doesNotThrow(()=>acceptMission(state,mission.id));
 });
 
+test('high-level deliveries require an owned cargo van with sufficient capacity',()=>{
+ const state=createInitialState();state.player.progression.level=41;
+ const mission=generateMission(state,{context:'delivery',random:()=>0,now:2000});
+ assert.ok(mission.quantity>=7);
+ assert.equal(mission.requiredVehicle.class,'cargo-van');
+ const van=ROAD_VEHICLE_ASSETS.find(x=>/cargoVan/i.test(x.file));
+ assert.ok(van,'cargo van artwork is registered');
+ state.missions.offers=[mission];
+ assert.throws(()=>acceptMission(state,mission.id),/owned cargo van/);
+ state.vehicles.owned.push({id:'test-delivery-cargo-van',assetId:van.id,capacity:mission.requiredVehicle.capacity});
+ for(const req of mission.requiredItems){const row=state.inventory.items.find(x=>x.id===req.id);if(row)row.qty=Math.max(row.qty,req.quantity);else state.inventory.items.push({id:req.id,qty:req.quantity});}
+ assert.doesNotThrow(()=>acceptMission(state,mission.id));
+});
+
 test('mission delivery quantities scale upward with player level',()=>{
  const low=createInitialState(),high=createInitialState();
  low.player.progression.level=1;high.player.progression.level=31;
