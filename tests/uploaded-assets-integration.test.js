@@ -14,6 +14,7 @@ import {HOUSING_CATALOG,buyHome,ensureHousing} from '../src/systems/property.js'
 import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
 import {buyBusinessAsset,accrueBusinessIncome} from '../src/systems/businesses.js';
 import {buyVehicle} from '../src/systems/vehicles.js';
+import {processLumber} from '../src/systems/forestry.js';
 import {buyItem,CRAFT_RECIPES} from '../src/systems/inventory.js';
 import {placeWorldAsset,placeWorldAssetAtBusiness,removeWorldAsset,interactWorldAsset,getWorldAssetPlacements} from '../src/systems/world-assets.js';
 
@@ -192,4 +193,22 @@ test('existing saved residences and businesses receive their matching uploaded a
  accrueBusinessIncome(state,{now:Date.now(),random:()=>0});
  const business=state.businessAssets.find(x=>x.id==='corner-store');
  assert.ok(business.image&&business.image.endsWith('.png'));
+});
+
+test('installed forestry sawmill and table saw assets directly improve lumber processing and output',()=>{
+ const state=createInitialState();
+ const sawmill=FORESTRY_ASSETS.find(x=>x.file==='store_sawmill.png');
+ const tableSaw=FORESTRY_ASSETS.find(x=>x.file==='store_tableSaw_PREFAB.png');
+ assert.ok(sawmill&&tableSaw,'the original sawmill and table-saw artwork must remain registered');
+ state.forestry={selectedArea:'pine-ridge',siteAssets:{'pine-ridge':[{assetId:sawmill.id},{assetId:tableSaw.id}]}};
+ state.inventory.items.push({id:'wood-logs',qty:4});
+ const now=Date.now();
+ state.forestry.lumberMill={owned:false,progressSeconds:0,lastProcessedAt:now-1800000};
+ const result=processLumber(state,now);
+ assert.equal(result.equipment.sawmill,true);
+ assert.equal(result.equipment.tableSaw,true);
+ assert.ok(result.secondsPerLog<1800,'installed machinery increases processing speed');
+ assert.ok(result.processed>=1,'installed machinery activates a lumber-processing workflow without requiring a purchased commercial mill');
+ assert.ok(state.inventory.items.some(x=>x.id==='wood-planks'&&x.qty>0),'milled logs produce planks');
+ assert.ok(state.inventory.items.some(x=>x.id==='wood-boards'&&x.qty>0),'milled logs produce boards');
 });
