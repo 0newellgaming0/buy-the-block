@@ -59,7 +59,7 @@ Tables and chairs are home additions with team-building, gang-morale and meeting
 
 Greenhouse production requires a reusable watering can as equipment. Automotive workshops can produce palletized racing parts, including engine, tire, spark-plug and fastener pallets. Mission contracts can require wooden crates, barrels, buckets and caged containers as transport and site supplies.
 
-See [Home Amenities and Workshop Stations](development/home-amenities-and-workshop-stations.md).
+See [1.2.60 release notes](../releases/v1.2.60.md).
 
 ## Forestry and lumber
 
