@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Offline-first urban life and crime simulator",
+  "workspaces": [
+    "projects/modules/*"
+  ],
   "scripts": {
     "test": "node --test tests/*.test.js",
     "validate:content": "node scripts/validate-content.mjs",
@@ -12,7 +15,8 @@
     "test:browser": "node scripts/browser-smoke.mjs",
     "build:pages": "npm run build:pwa && node scripts/prepare-pages.mjs",
     "build:pwa": "node scripts/build-pwa.mjs",
-    "build:workspace": "node scripts/package-workspace.mjs"
+    "build:workspace": "node scripts/package-workspace.mjs",
+    "test:modules": "node --test tests/module-projects.test.js"
   },
   "devDependencies": {
     "playwright": "^1.57.0"

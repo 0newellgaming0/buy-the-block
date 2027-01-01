@@ -1,0 +1,8 @@
+{
+  "name": "@buy-the-block/districts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent Buy the Block districts system module project.",
+  "exports": "./src/index.js"
+}

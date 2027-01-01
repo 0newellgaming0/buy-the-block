@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+const root=process.cwd();
+const manifest=JSON.parse(fs.readFileSync(path.join(root,'projects/modules/manifest.json'),'utf8'));
+test('all 44 independent module projects are registered exactly once',()=>{assert.equal(manifest.moduleProjects.length,44);const names=manifest.moduleProjects.map(x=>x.name);assert.equal(new Set(names).size,names.length);for(const row of manifest.moduleProjects){assert.ok(fs.existsSync(path.join(root,row.project,'package.json')),row.name);assert.ok(fs.existsSync(path.join(root,row.entrypoint)),row.name);assert.ok(fs.existsSync(path.join(root,row.implementation)),row.name);const pkg=JSON.parse(fs.readFileSync(path.join(root,row.project,'package.json'),'utf8'));assert.equal(pkg.name,`@buy-the-block/${row.name}`);assert.equal(pkg.exports,'./src/index.js');assert.equal(fs.readFileSync(path.join(root,row.entrypoint),'utf8').trim(),`export * from '../../../../${row.implementation}.js';`);}});
+test('all module entrypoints resolve and expose their canonical system exports',async()=>{for(const row of manifest.moduleProjects){const namespace=await import(pathToFileURL(path.join(root,row.entrypoint)).href);assert.ok(Object.keys(namespace).length>0,`${row.name} exports no symbols`);}});
+test('root package declares the module projects as npm workspaces',()=>{const pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));assert.ok(pkg.workspaces?.includes('projects/modules/*'));});

@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "moduleProjects": [
+    {
+      "name": "business-expansion",
+      "project": "projects/modules/business-expansion",
+      "implementation": "src/systems/business-expansion.js",
+      "entrypoint": "projects/modules/business-expansion/src/index.js"
+    },
+    {
+      "name": "businesses",
+      "project": "projects/modules/businesses",
+      "implementation": "src/systems/businesses.js",
+      "entrypoint": "projects/modules/businesses/src/index.js"
+    },
+    {
+      "name": "character-bonuses",
+      "project": "projects/modules/character-bonuses",
+      "implementation": "src/systems/character-bonuses.js",
+      "entrypoint": "projects/modules/character-bonuses/src/index.js"
+    },
+    {
+      "name": "community",
+      "project": "projects/modules/community",
+      "implementation": "src/systems/community.js",
+      "entrypoint": "projects/modules/community/src/index.js"
+    },
+    {
+      "name": "difficulty",
+      "project": "projects/modules/difficulty",
+      "implementation": "src/systems/difficulty.js",
+      "entrypoint": "projects/modules/difficulty/src/index.js"
+    },
+    {
+      "name": "districts",
+      "project": "projects/modules/districts",
+      "implementation": "src/systems/districts.js",
+      "entrypoint": "projects/modules/districts/src/index.js"
+    },
+    {
+      "name": "document-library",
+      "project": "projects/modules/document-library",
+      "implementation": "src/systems/document-library.js",
+      "entrypoint": "projects/modules/document-library/src/index.js"
+    },
+    {
+      "name": "economy",
+      "project": "projects/modules/economy",
+      "implementation": "src/systems/economy.js",
+      "entrypoint": "projects/modules/economy/src/index.js"
+    },
+    {
+      "name": "education",
+      "project": "projects/modules/education",
+      "implementation": "src/systems/education.js",
+      "entrypoint": "projects/modules/education/src/index.js"
+    },
+    {
+      "name": "employment",
+      "project": "projects/modules/employment",
+      "implementation": "src/systems/employment.js",
+      "entrypoint": "projects/modules/employment/src/index.js"
+    },
+    {
+      "name": "forestry-preview",
+      "project": "projects/modules/forestry-preview",
+      "implementation": "src/systems/forestry-preview.js",
+      "entrypoint": "projects/modules/forestry-preview/src/index.js"
+    },
+    {
+      "name": "forestry",
+      "project": "projects/modules/forestry",
+      "implementation": "src/systems/forestry.js",
+      "entrypoint": "projects/modules/forestry/src/index.js"
+    },
+    {
+      "name": "game-time",
+      "project": "projects/modules/game-time",
+      "implementation": "src/systems/game-time.js",
+      "entrypoint": "projects/modules/game-time/src/index.js"
+    },
+    {
+      "name": "gameplay-intelligence",
+      "project": "projects/modules/gameplay-intelligence",
+      "implementation": "src/systems/gameplay-intelligence.js",
+      "entrypoint": "projects/modules/gameplay-intelligence/src/index.js"
+    },
+    {
+      "name": "gang-warfare",
+      "project": "projects/modules/gang-warfare",
+      "implementation": "src/systems/gang-warfare.js",
+      "entrypoint": "projects/modules/gang-warfare/src/index.js"
+    },
+    {
+      "name": "gym",
+      "project": "projects/modules/gym",
+      "implementation": "src/systems/gym.js",
+      "entrypoint": "projects/modules/gym/src/index.js"
+    },
+    {
+      "name": "hustle",
+      "project": "projects/modules/hustle",
+      "implementation": "src/systems/hustle.js",
+      "entrypoint": "projects/modules/hustle/src/index.js"
+    },
+    {
+      "name": "image-profile",
+      "project": "projects/modules/image-profile",
+      "implementation": "src/systems/image-profile.js",
+      "entrypoint": "projects/modules/image-profile/src/index.js"
+    },
+    {
+      "name": "imported-assets",
+      "project": "projects/modules/imported-assets",
+      "implementation": "src/systems/imported-assets.js",
+      "entrypoint": "projects/modules/imported-assets/src/index.js"
+    },
+    {
+      "name": "inventory",
+      "project": "projects/modules/inventory",
+      "implementation": "src/systems/inventory.js",
+      "entrypoint": "projects/modules/inventory/src/index.js"
+    },
+    {
+      "name": "item-market",
+      "project": "projects/modules/item-market",
+      "implementation": "src/systems/item-market.js",
+      "entrypoint": "projects/modules/item-market/src/index.js"
+    },
+    {
+      "name": "life",
+      "project": "projects/modules/life",
+      "implementation": "src/systems/life.js",
+      "entrypoint": "projects/modules/life/src/index.js"
+    },
+    {
+      "name": "milestones",
+      "project": "projects/modules/milestones",
+      "implementation": "src/systems/milestones.js",
+      "entrypoint": "projects/modules/milestones/src/index.js"
+    },
+    {
+      "name": "missions",
+      "project": "projects/modules/missions",
+      "implementation": "src/systems/missions.js",
+      "entrypoint": "projects/modules/missions/src/index.js"
+    },
+    {
+      "name": "npc-director",
+      "project": "projects/modules/npc-director",
+      "implementation": "src/systems/npc-director.js",
+      "entrypoint": "projects/modules/npc-director/src/index.js"
+    },
+    {
+      "name": "online-order",
+      "project": "projects/modules/online-order",
+      "implementation": "src/systems/online-order.js",
+      "entrypoint": "projects/modules/online-order/src/index.js"
+    },
+    {
+      "name": "player-creation",
+      "project": "projects/modules/player-creation",
+      "implementation": "src/systems/player-creation.js",
+      "entrypoint": "projects/modules/player-creation/src/index.js"
+    },
+    {
+      "name": "profile",
+      "project": "projects/modules/profile",
+      "implementation": "src/systems/profile.js",
+      "entrypoint": "projects/modules/profile/src/index.js"
+    },
+    {
+      "name": "progression",
+      "project": "projects/modules/progression",
+      "implementation": "src/systems/progression.js",
+      "entrypoint": "projects/modules/progression/src/index.js"
+    },
+    {
+      "name": "property",
+      "project": "projects/modules/property",
+      "implementation": "src/systems/property.js",
+      "entrypoint": "projects/modules/property/src/index.js"
+    },
+    {
+      "name": "racing",
+      "project": "projects/modules/racing",
+      "implementation": "src/systems/racing.js",
+      "entrypoint": "projects/modules/racing/src/index.js"
+    },
+    {
+      "name": "relationships",
+      "project": "projects/modules/relationships",
+      "implementation": "src/systems/relationships.js",
+      "entrypoint": "projects/modules/relationships/src/index.js"
+    },
+    {
+      "name": "resources",
+      "project": "projects/modules/resources",
+      "implementation": "src/systems/resources.js",
+      "entrypoint": "projects/modules/resources/src/index.js"
+    },
+    {
+      "name": "scavenging",
+      "project": "projects/modules/scavenging",
+      "implementation": "src/systems/scavenging.js",
+      "entrypoint": "projects/modules/scavenging/src/index.js"
+    },
+    {
+      "name": "social",
+      "project": "projects/modules/social",
+      "implementation": "src/systems/social.js",
+      "entrypoint": "projects/modules/social/src/index.js"
+    },
+    {
+      "name": "specialty-store",
+      "project": "projects/modules/specialty-store",
+      "implementation": "src/systems/specialty-store.js",
+      "entrypoint": "projects/modules/specialty-store/src/index.js"
+    },
+    {
+      "name": "story",
+      "project": "projects/modules/story",
+      "implementation": "src/systems/story.js",
+      "entrypoint": "projects/modules/story/src/index.js"
+    },
+    {
+      "name": "underground",
+      "project": "projects/modules/underground",
+      "implementation": "src/systems/underground.js",
+      "entrypoint": "projects/modules/underground/src/index.js"
+    },
+    {
+      "name": "underground-market",
+      "project": "projects/modules/underground-market",
+      "implementation": "src/systems/underground-market.js",
+      "entrypoint": "projects/modules/underground-market/src/index.js"
+    },
+    {
+      "name": "vehicle-models",
+      "project": "projects/modules/vehicle-models",
+      "implementation": "src/systems/vehicle-models.js",
+      "entrypoint": "projects/modules/vehicle-models/src/index.js"
+    },
+    {
+      "name": "vehicle-preview-3d",
+      "project": "projects/modules/vehicle-preview-3d",
+      "implementation": "src/systems/vehicle-preview-3d.js",
+      "entrypoint": "projects/modules/vehicle-preview-3d/src/index.js"
+    },
+    {
+      "name": "vehicle-studio",
+      "project": "projects/modules/vehicle-studio",
+      "implementation": "src/systems/vehicle-studio.js",
+      "entrypoint": "projects/modules/vehicle-studio/src/index.js"
+    },
+    {
+      "name": "vehicles",
+      "project": "projects/modules/vehicles",
+      "implementation": "src/systems/vehicles.js",
+      "entrypoint": "projects/modules/vehicles/src/index.js"
+    },
+    {
+      "name": "world-progression",
+      "project": "projects/modules/world-progression",
+      "implementation": "src/systems/world-progression.js",
+      "entrypoint": "projects/modules/world-progression/src/index.js"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "@buy-the-block/vehicle-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent Buy the Block vehicle studio system module project.",
+  "exports": "./src/index.js"
+}

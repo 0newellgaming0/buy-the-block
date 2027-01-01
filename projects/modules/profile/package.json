@@ -1,0 +1,8 @@
+{
+  "name": "@buy-the-block/profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent Buy the Block profile system module project.",
+  "exports": "./src/index.js"
+}

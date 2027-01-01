@@ -1,0 +1,8 @@
+{
+  "name": "@buy-the-block/community",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent Buy the Block community system module project.",
+  "exports": "./src/index.js"
+}
