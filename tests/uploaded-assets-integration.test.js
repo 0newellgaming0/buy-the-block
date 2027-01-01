@@ -295,3 +295,25 @@ test('uploaded property fixtures install and remove from the exact selected resi
  assert.equal(state.housing.properties.find(x=>x.id==='asset-test-home').installedAssets.some(x=>x.assetId===airPump.id),false);
  assert.equal(state.housing.properties.find(x=>x.id==='grandmas-house').installedAssets.some(x=>x.assetId===airPump.id),true);
 });
+
+
+test('uploaded commercial service fixtures improve business efficiency and reverse cleanly when removed',()=>{
+ const state=createInitialState();state.player.cash=100000000;state.player.progression.level=99;
+ buyBusinessAsset(state,'corner-store');
+ const arcade=COMMERCIAL_PROP_ASSETS.find(x=>x.file==='store_arcadeGames.png');
+ const sign=COMMERCIAL_PROP_ASSETS.find(x=>x.file==='store_dollarGeneralSign.png');
+ assert.ok(arcade&&sign);
+ placeWorldAssetAtBusiness(state,arcade.id+':corner-store');
+ placeWorldAssetAtBusiness(state,sign.id+':corner-store');
+ const owned=state.businessAssets.find(x=>x.id==='corner-store');
+ assert.equal(owned.installedAssets.find(x=>x.assetId===arcade.id).role,'entertainment');
+ assert.equal(owned.installedAssets.find(x=>x.assetId===sign.id).role,'signage');
+ assert.equal(owned.fixtureStats.entertainment,1);
+ assert.equal(owned.fixtureStats.signage,1);
+ assert.equal(owned.efficiency,4);
+ removeWorldAsset(state,arcade.id+':corner-store');
+ assert.equal(owned.efficiency,1);
+ assert.equal(owned.fixtureStats.entertainment,0);
+ removeWorldAsset(state,sign.id+':corner-store');
+ assert.equal(owned.efficiency,0);
+});
