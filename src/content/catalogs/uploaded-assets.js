@@ -2268,7 +2268,7 @@ export const BUSINESS_ASSET_LISTINGS = Object.freeze(businessCandidates.map(asse
 export const COMMERCIAL_PROP_ASSETS = Object.freeze(COMMERCIAL_LOCATION_ASSETS.filter(asset=>!BUSINESS_ASSET_LISTINGS.some(listing=>listing.assetId===asset.id)));
 
 const inventoryItems = [
- ['store_airPump01.png','Stationary tire air station','equipment','tool','Automotive service equipment',125,2,'A fixed air-service pump for inflating vehicle tires at a service bay.'],
+ ['store_airPump01.png','Stationary tire air station','supply',null,'Automotive service equipment',125,2,'A fixed air-service pump for inflating vehicle tires at a service bay.'],
  ['store_boots.png','Work boots','equipment','feet','Workwear',180,2,'Durable work boots for outdoor and industrial jobs.'],
  ['store_carJack.png','Hydraulic floor jack','equipment','tool','Automotive tools',220,3,'A low-profile hydraulic floor jack for lifting a vehicle during workshop maintenance.'],
  ['store_carpentryTable_PREFAB.png','Carpentry worktable','equipment','furniture','Furniture',550,4,'A dedicated work surface for carpentry and furniture fabrication.'],
