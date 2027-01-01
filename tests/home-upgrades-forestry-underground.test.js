@@ -22,7 +22,9 @@ test('home upgrade directory uses stacked category links and opens categorized u
 test('commercial lumber mill uses carpentry artwork and forestry history/help disclosures start collapsed',async()=>{
  const app=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
  assert.match(app,/Commercial Lumber Mill.*store_carpentry\.png/s);
- assert.match(app,/Home Wood Planer.*store_tableSaw_PREFAB\.png/s);
+ assert.match(app,/def\.id==='wood-planer'\?'\/assets\/forestry-lumber\/store_tableSaw_PREFAB\.png'/);
+ const lumber=app.slice(app.indexOf('const lumber='),app.indexOf('const forestryHelp'));
+ assert.doesNotMatch(lumber,/store_tableSaw_PREFAB/,'home-only planer artwork must not be placed on the Forestry workspace');
  assert.match(app,/<details class="card forestry-history-disclosure"><summary>Recent harvests<\/summary>/);
  assert.match(app,/<details class="help-disclosure"><summary>Forestry help<\/summary>/);
  assert.match(app,/<details class="help-disclosure"><summary>Lumber processing help<\/summary>/);
