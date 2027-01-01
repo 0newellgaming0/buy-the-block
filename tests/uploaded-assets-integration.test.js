@@ -418,3 +418,14 @@ test('industrial factory production requires owned work machinery and creates co
  assert.match(collectBusinessProduction(state,factory.id,{now:1000+1801000}),/Concrete culvert ring/);
  assert.ok(state.inventory.items.some(x=>x.id===culvert.id&&x.qty===2));
 });
+
+
+test('logistics missions require an owned dump truck before acceptance',()=>{
+ const state=createInitialState();
+ const dump=VEHICLES.find(v=>ROAD_VEHICLE_ASSETS.some(asset=>asset.id===v.assetId&&/dumpTruck/i.test(asset.file)));
+ assert.ok(dump);
+ state.missions.offers.push({id:'dump-truck-contract',item:'aggregate delivery',task:'Deliver quarry materials',requiredItems:[],requiredEquipment:['dump-truck'],status:'offered'});
+ assert.throws(()=>acceptMission(state,'dump-truck-contract'),/requires an owned dump truck/);
+ state.vehicles.owned.push({id:dump.id,condition:100,fuel:100,tirePressure:100});
+ assert.match(acceptMission(state,'dump-truck-contract'),/Mission accepted/);
+});
