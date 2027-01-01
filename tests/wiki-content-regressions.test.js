@@ -21,7 +21,7 @@ test('player Wiki includes dedicated Home Upgrades guidance and supplied Wood Pl
 test('player Wiki documents forestry destinations, collapsed help and the correct lumber mill image',()=>{
  const forestry=page('forestry-and-lumber');
  assert.ok(forestry,'Forestry & Lumber page exists');
- assert.match(forestry.body,/timber-stand destination cards/);
+ assert.match(forestry.body,/separate stacked destination cards/);
  assert.match(forestry.body,/Chop Wood/);
  assert.match(forestry.body,/Recent Harvests/);
  assert.match(forestry.body,/collapsed by default/);
