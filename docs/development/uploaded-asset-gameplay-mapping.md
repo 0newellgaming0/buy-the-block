@@ -1,8 +1,8 @@
-# Uploaded Asset Gameplay Mapping — 1.2.47
+# Uploaded Asset Gameplay Mapping — 1.2.53
 
 ## Source of truth
 
-The seven manually uploaded folders on `main` contain 437 files. The canonical source registry is `src/content/catalogs/uploaded-assets.js`. It records each exact path, filename, source folder, gameplay system and category. Do not rename or replace source assets as part of gameplay mapping.
+The seven manually uploaded folders on `main` contain 483 files. The canonical source registry is `src/content/catalogs/uploaded-assets.js`. It records each exact path, filename, source folder, gameplay system and category. Do not rename or replace source assets as part of gameplay mapping.
 
 | Uploaded directory | Files | Gameplay connection |
 |---|---:|---|
@@ -12,8 +12,8 @@ The seven manually uploaded folders on `main` contain 437 files. The canonical s
 | `assets/industrial-construction/` | 63 | Construction supply items, industrial facilities, equipment installation and business efficiency |
 | `assets/city-neighborhood-props/` | 49 | Neighborhood placement, community condition and recreation interactions |
 | `assets/forestry-lumber/` | 30 | Forestry site assets, visible scene props and lumber-workflow presentation |
-| `assets/tools-furniture-auto-parts/` | 14 | Inventory equipment, material/supply listings, crafting recipes and owned-property fixtures |
-| **Total** | **437** | |
+| `assets/tools-furniture-auto-parts/` | 60 | Inventory equipment, material/supply listings, crafting recipes and owned-property fixtures |
+| **Total** | **483** | |
 
 ## Catalog integration
 
@@ -39,6 +39,13 @@ The seven manually uploaded folders on `main` contain 437 files. The canonical s
 - Mission offers carry explicit material/supply requirements. Acceptance checks the player's inventory and mission completion consumes the required supplies.
 
 
+## Version 1.2.53 implementation notes
+
+- Registered all 60 tracked files in `assets/tools-furniture-auto-parts/`; total registered source assets: 483.
+- Corrected the stale toolbox request: the supplied `store_toolBox.png` exists and is registered.
+- Corrected Newell Timber & Sawmill to use `store_sawmillUS.png`. The separate `store_sawmill.png` depicts a stack of logs and is classified as log-stack artwork.
+- Added in-game Library seed documents for the complete asset registry and Wiki publishing process.
+
 ## Version 1.2.47 implementation notes
 
 The following additions are implemented on the `feature/asset-profile-gameplay-1.2.47` development branch and covered by regression tests:
@@ -58,7 +65,7 @@ Relevant regression coverage:
 
 ## Regression protection
 
-- `tests/uploaded-assets-integration.test.js` checks all 437 paths, unique IDs, catalog membership, purchase/ownership flows, crafting recipe membership and world placement/interactions.
+- `tests/uploaded-assets-integration.test.js` checks all 483 paths, unique IDs, catalog membership, purchase/ownership flows, crafting recipe membership and world placement/interactions.
 - `tests/forestry-growhouse-gang-visuals.test.js` checks the five replaceable WebP environment slots, source-file existence, removal of the old scene-adjustment UI and forestry prop rendering.
 - `scripts/validate-content.mjs` validates the registry and all cross-catalog image mappings before the gameplay test suite runs.
 
