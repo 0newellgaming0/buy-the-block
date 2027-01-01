@@ -12,7 +12,7 @@ const placementCost=asset=>asset.folder==='city-neighborhood-props'?(/playground
 
 export {WORLD_ASSET_CATALOG,CITY_PROP_ASSETS,FORESTRY_ASSETS,INDUSTRIAL_ASSETS,TOOL_FURNITURE_ASSETS};
 export function getWorldAsset(assetId){return byId.get(assetId)||null;}
-export function getWorldAssetPlacements(s,locationId=null){const rows=ensureWorld(s).placements;return locationId?rows.filter(x=>x.locationId===locationId):rows.slice();}
+export function getWorldAssetPlacements(s,locationId=null){const rows=s.worldAssets?.placements||[];return locationId?rows.filter(x=>x.locationId===locationId):rows.slice();}
 export function getWorldAssetCost(assetId){const asset=getWorldAsset(assetId);return asset?placementCost(asset):null;}
 
 export function placeWorldAsset(s,assetId,targetId=null){
