@@ -43,7 +43,7 @@ export function placeWorldAsset(s,assetId,targetId=null){
   if(Array.isArray(s.events))s.events.unshift({at:row.installedAt,text:`${asset.name} installed in ${location.name}.`});
   return `${asset.name} installed in ${location.name}.`;
  }
- if(homeAddon(asset)&&propertyFor(s,targetId)){
+ if(homeAddon(asset)&&targetId&&propertyFor(s,targetId)){
   const home=propertyFor(s,targetId);home.installedAssets??=[];
   if(home.installedAssets.some(row=>row.assetId===assetId))throw new Error('This home addition is already installed.');
   if(/carJack/i.test(asset.file)&&!home.installedAssets.some(row=>isHomeGarageAsset(getWorldAsset(row.assetId))))throw new Error('Purchase and install a small or large garage at this residence before installing a floor jack.');
