@@ -53,7 +53,7 @@ test('all 619 manually uploaded assets are registered with stable unique IDs and
 
 test('every PNG in all eight supplied asset directories is present in the canonical registry',()=>{
  for(const [folder,count] of Object.entries(ASSET_REGISTRY_SUMMARY.byFolder)){
-  const files=readdirSync(resolve(process.cwd(),'assets',folder)).filter(file=>/\\.png$/i.test(file));
+  const files=readdirSync(resolve(process.cwd(),'assets',folder)).filter(file=>/\.png$/i.test(file));
   assert.equal(files.length,count,folder+' directory file count matches the registry');
   for(const file of files)assert.ok(UPLOADED_GAMEPLAY_ASSETS.some(asset=>asset.path==='/assets/'+folder+'/'+file),folder+' image is registered: '+file);
  }
