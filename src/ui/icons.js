@@ -14,10 +14,16 @@ Object.freeze(ICON_ASSET_MAP);
 export const ICON_IDS=Object.freeze(Object.keys(ICON_ASSET_MAP).filter(key=>/^[a-z0-9-]+$/.test(key)));
 const BUILDING_ARTWORK=Object.freeze(['/assets/property-housing/store_residentialHouse03.png','/assets/property-housing/store_residentialHouse09.png','/assets/property-housing/store_townBuilding01.png','/assets/property-housing/store_townBuilding02.png','/assets/property-housing/store_townBuilding03.png','/assets/property-housing/store_apartmentBuilding01.png','/assets/property-housing/store_apartmentBuilding02.png','/assets/property-housing/store_apartmentBuilding03.png','/assets/commercial-property-business-locations/store_officeBuilding01.png']);
 const BUILDING_ICON_NAMES=new Set(['home','house','store','corner-store','building','city','city-skyline','neighborhood','neighborhoods','bank','hospital','rail-yard','flask','tag','coins-stack']);
-export function hasIcon(name){return Object.hasOwn(ICON_ASSET_MAP,name)&&Object.hasOwn(ICON_EMOJI_MAP,name);}
+const ICON_ALIASES=Object.freeze({
+ '📚':'book-open','🧭':'compass','💼':'briefcase','🛠️':'workshop','🔧':'wrench','💪':'fist','🏃':'route','🥊':'fist','🧩':'materials','📈':'chart-line','🛡️':'shield','👁️':'search','🏋️':'dumbbell','🧘':'heart','🧠':'brain',
+ SHADE:'street-crew',SCOUT:'search',BRAWLER:'fist',GUARD:'shield',LOOKOUT:'search',STRIKE:'fist'
+});
+export function resolveIconId(name){return ICON_ALIASES[name]||name;}
+export function hasIcon(name){const id=resolveIconId(name);return Object.hasOwn(ICON_ASSET_MAP,id)&&Object.hasOwn(ICON_EMOJI_MAP,id);}
 export function iconMarkup(name,className='ui-icon'){
- if(!hasIcon(name))throw new Error('Missing registered icon: '+name);
- const asset=ICON_ASSET_MAP[name];
- if(BUILDING_ICON_NAMES.has(name)){const path=BUILDING_ARTWORK[Math.floor(Math.random()*BUILDING_ARTWORK.length)];return '<span class="'+className+' building-store-art" aria-hidden="true"><img src="'+path+'" alt="" loading="eager" decoding="async"></span>';}
+ const id=resolveIconId(name);
+ if(!hasIcon(id))throw new Error('Missing registered icon: '+name);
+ const asset=ICON_ASSET_MAP[id];
+ if(BUILDING_ICON_NAMES.has(id)){const path=BUILDING_ARTWORK[Math.floor(Math.random()*BUILDING_ARTWORK.length)];return '<span class="'+className+' building-store-art" aria-hidden="true"><img src="'+path+'" alt="" loading="eager" decoding="async"></span>';}
  return '<span class="'+className+' system-image-icon system-image-icon--'+asset+'" aria-hidden="true"></span>';
 }
