@@ -2291,12 +2291,16 @@ export const HOUSING_ASSET_LISTINGS = Object.freeze(HOUSING_ASSETS.map(asset=>{
  return Object.freeze({id:asset.id,name:asset.name,kind,price:base,level:1+tier*3,amenityTier:tier,description:`A residence listing using the uploaded ${asset.name.toLowerCase()} property asset. Purchase, occupy, maintain, improve or rent this property through the existing housing system.`,image:asset.path,assetId:asset.id});
 }));
 
+export const COMMERCIAL_INVESTMENT_ASSETS = Object.freeze(COMMERCIAL_LOCATION_ASSETS.filter(asset=>/^store_(?:company01_PLACE(?:0[12])?|4bayGarage)\.png$/i.test(asset.file)));
+export const COMMERCIAL_FIXTURE_ASSETS = Object.freeze(COMMERCIAL_LOCATION_ASSETS.filter(asset=>/^store_(?:arcadeGames|arcadepacmanGame|bankATM|foodPantry01)\.png$/i.test(asset.file)));
+
 const businessKind = file => /forgeShop/i.test(file)?'Automotive repair':/carRepair/i.test(file)?'Tire & wheel service':/bakery|milkBar/i.test(file)?'Food production':/cafe|food|market|grocery|convenstore|dollarGeneral/i.test(file)?'Food & retail':/garage|napaAuto|dealership|vehicleDealer|boatShop/i.test(file)?'Automotive & transport':/bank|atm|office|postOffice/i.test(file)?'Professional services':/gasStation|fuel/i.test(file)?'Fuel & convenience':/warehouse|storage|distribution|sawMill|sawmill|factory/i.test(file)?'Industrial & logistics':/barber|arcade|shoppingMall/i.test(file)?'Personal & entertainment':'Commercial property';
 // Only recognizable, complete business premises are installable business listings.
  // Generic investment-property shells, arcade machines, signs, ATMs, place markers and
  // other fixtures remain commercial/world assets until they have a real gameplay role.
 const BUSINESS_PREMISE_FILE = /^store_(?:4bayGarage|bakery(?:AS|US)?|boatShop|bubbaMarket|carRepair|convenStore|dealership\d*|dollarGeneral|farmersmarket|foodCart(?:Big|Medium|Small0[12])|forgeShop|garage(?:01|02|Big(?:Service|StorageService)?|Contractor|Small|WoodMid|WoodRoof)|gasStation(?:01(?:AS|EU)?|02(?:AS)?)?|generalStore|groceryStore|milkBar|napaAuto|ngOffice|officeBuilding01|pharmacy|postOffice|sawmillGarage|sellbuyWarehouse|shoppingMall|smallGroceryStore|smallKiosk|storageShop|twoslotGarage|vehicleDealer|vehicleFactory\d*|warehouseShop|xlGarageOpen)\.png$/i;
 const businessCandidates=COMMERCIAL_LOCATION_ASSETS.filter(a=>BUSINESS_PREMISE_FILE.test(a.file)&&!/garage/i.test(a.file));
+const investmentCandidates=COMMERCIAL_INVESTMENT_ASSETS;
 const businessEconomy = category => ({
  'Food & retail':{price:42000,level:2,incomePerHour:1450,costPerHour:90},
  'Food production':{price:72000,level:4,incomePerHour:1850,costPerHour:260},
@@ -2307,12 +2311,13 @@ const businessEconomy = category => ({
  'Fuel & convenience':{price:65000,level:4,incomePerHour:1700,costPerHour:120},
  'Industrial & logistics':{price:145000,level:10,incomePerHour:2800,costPerHour:350},
  'Personal & entertainment':{price:55000,level:4,incomePerHour:1600,costPerHour:120},
- 'Commercial property':{price:28000,level:2,incomePerHour:1100,costPerHour:90}
+ 'Commercial property':{price:28000,level:2,incomePerHour:1100,costPerHour:90},
+ 'Commercial property investment':{price:125000,level:6,incomePerHour:1250,costPerHour:120}
 })[category]||{price:28000,level:2,incomePerHour:1100,costPerHour:90};
-export const BUSINESS_ASSET_LISTINGS = Object.freeze(businessCandidates.map(asset=>{
+export const BUSINESS_ASSET_LISTINGS = Object.freeze([...businessCandidates.map(asset=>{
  const category=businessKind(asset.file),economy=businessEconomy(category);
  const productionType=/bakery/i.test(asset.file)?'bakery':/milkBar/i.test(asset.file)?'dairy':/forgeShop|napaAuto|carRepair/i.test(asset.file)?'parts':null,serviceType=/forgeShop/i.test(asset.file)?'vehicle-repair':/carRepair/i.test(asset.file)?'tire-service':/gasStation/i.test(asset.file)?'fuel-and-tire-air':null;return Object.freeze({id:asset.id,name:asset.name,owner:'Independent seller',category,...economy,...(productionType?{productionType}:{}),...(serviceType?{serviceType}:{}),description:`A purchasable ${category.toLowerCase()} location represented by the uploaded ${asset.name.toLowerCase()} property asset. Acquire it to add an independently managed business to your portfolio.`,efficiency:0,raidRisk:.025,image:asset.path,assetId:asset.id});
-}));
+}),...investmentCandidates.map((asset,index)=>Object.freeze({id:`commercial-investment-${asset.id}`,name:asset.file.includes('4bayGarage')?'Four-Bay Commercial Garage Investment':`Commercial Property Investment ${index+1}`,owner:'Independent property seller',category:'Commercial property investment',price:asset.file.includes('4bayGarage')?165000:125000+index*18000,level:6+index,incomePerHour:1250+index*225,costPerHour:120,efficiency:0,raidRisk:.01,investmentProperty:true,passiveRentalIncome:true,description:`A commercial real-estate investment represented by ${asset.name}. Own the property and collect passive commercial rental income; this is not an installable fixture at another business.`,image:asset.path,assetId:asset.id}))]);
 
 export const COMMERCIAL_PROP_ASSETS = Object.freeze(COMMERCIAL_LOCATION_ASSETS.filter(asset=>!BUSINESS_ASSET_LISTINGS.some(listing=>listing.assetId===asset.id)));
 
