@@ -2231,7 +2231,7 @@ const RAW_ASSETS = [
   {"path":"assets/tools-furniture-auto-parts/store_transportBarrow.png","folder":"tools-furniture-auto-parts","file":"store_transportBarrow.png"},
   {"path":"assets/tools-furniture-auto-parts/store_wateringCan.png","folder":"tools-furniture-auto-parts","file":"store_wateringCan.png"},
   {"path":"assets/tools-furniture-auto-parts/store_wateringCanCopper.png","folder":"tools-furniture-auto-parts","file":"store_wateringCanCopper.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_wateringCanIron.png","folder":"tools-furniture-auto-parts","file":"store_wateringCanIron.png"}
+  {"path":"assets/tools-furniture-auto-parts/store_wateringCanIron.png","folder":"tools-furniture-auto-parts","file":"store_wateringCanIron.png"},
   {
     "path": "assets/machinery/store_combiplow.png",
     "folder": "machinery",
