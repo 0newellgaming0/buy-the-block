@@ -2245,7 +2245,7 @@ export const HOUSING_ASSET_LISTINGS = Object.freeze(HOUSING_ASSETS.map(asset=>{
  return Object.freeze({id:asset.id,name:asset.name,kind,price:base,level:1+tier*3,amenityTier:tier,description:`A residence listing using the uploaded ${asset.name.toLowerCase()} property asset. Purchase, occupy, maintain, improve or rent this property through the existing housing system.`,image:asset.path,assetId:asset.id});
 }));
 
-const businessKind = file => /bakery|cafe|food|market|grocery|convenstore|dollarGeneral|milkBar/i.test(file)?'Food & retail':/garage|carRepair|napaAuto|dealership|vehicleDealer|boatShop/i.test(file)?'Automotive & transport':/bank|atm|office|postOffice/i.test(file)?'Professional services':/gasStation|fuel/i.test(file)?'Fuel & convenience':/warehouse|storage|distribution|sawMill|sawmill|factory/i.test(file)?'Industrial & logistics':/barber|arcade|shoppingMall/i.test(file)?'Personal & entertainment':'Commercial property';
+const businessKind = file => /forgeShop/i.test(file)?'Automotive repair':/carRepair/i.test(file)?'Tire & wheel service':/bakery|milkBar/i.test(file)?'Food production':/cafe|food|market|grocery|convenstore|dollarGeneral/i.test(file)?'Food & retail':/garage|napaAuto|dealership|vehicleDealer|boatShop/i.test(file)?'Automotive & transport':/bank|atm|office|postOffice/i.test(file)?'Professional services':/gasStation|fuel/i.test(file)?'Fuel & convenience':/warehouse|storage|distribution|sawMill|sawmill|factory/i.test(file)?'Industrial & logistics':/barber|arcade|shoppingMall/i.test(file)?'Personal & entertainment':'Commercial property';
 // Only recognizable, complete business premises are installable business listings.
  // Generic investment-property shells, arcade machines, signs, ATMs, place markers and
  // other fixtures remain commercial/world assets until they have a real gameplay role.
@@ -2253,6 +2253,9 @@ const BUSINESS_PREMISE_FILE = /^store_(?:4bayGarage|bakery(?:AS|US)?|boatShop|bu
 const businessCandidates=COMMERCIAL_LOCATION_ASSETS.filter(a=>BUSINESS_PREMISE_FILE.test(a.file));
 const businessEconomy = category => ({
  'Food & retail':{price:42000,level:2,incomePerHour:1450,costPerHour:90},
+ 'Food production':{price:72000,level:4,incomePerHour:1850,costPerHour:260},
+ 'Automotive repair':{price:98000,level:6,incomePerHour:2300,costPerHour:180},
+ 'Tire & wheel service':{price:76000,level:5,incomePerHour:1950,costPerHour:150},
  'Automotive & transport':{price:85000,level:5,incomePerHour:2100,costPerHour:140},
  'Professional services':{price:110000,level:7,incomePerHour:1900,costPerHour:160},
  'Fuel & convenience':{price:65000,level:4,incomePerHour:1700,costPerHour:120},
@@ -2262,7 +2265,7 @@ const businessEconomy = category => ({
 })[category]||{price:28000,level:2,incomePerHour:1100,costPerHour:90};
 export const BUSINESS_ASSET_LISTINGS = Object.freeze(businessCandidates.map(asset=>{
  const category=businessKind(asset.file),economy=businessEconomy(category);
- return Object.freeze({id:asset.id,name:asset.name,owner:'Independent seller',category,...economy,description:`A purchasable ${category.toLowerCase()} location represented by the uploaded ${asset.name.toLowerCase()} property asset. Acquire it to add an independently managed business to your portfolio.`,efficiency:0,raidRisk:.025,image:asset.path,assetId:asset.id});
+ const productionType=/bakery/i.test(asset.file)?'bakery':/milkBar/i.test(asset.file)?'dairy':null,serviceType=/forgeShop/i.test(asset.file)?'vehicle-repair':/carRepair/i.test(asset.file)?'tire-service':/gasStation/i.test(asset.file)?'fuel-and-tire-air':null;return Object.freeze({id:asset.id,name:asset.name,owner:'Independent seller',category,...economy,...(productionType?{productionType}:{}),...(serviceType?{serviceType}:{}),description:`A purchasable ${category.toLowerCase()} location represented by the uploaded ${asset.name.toLowerCase()} property asset. Acquire it to add an independently managed business to your portfolio.`,efficiency:0,raidRisk:.025,image:asset.path,assetId:asset.id});
 }));
 
 export const COMMERCIAL_PROP_ASSETS = Object.freeze(COMMERCIAL_LOCATION_ASSETS.filter(asset=>!BUSINESS_ASSET_LISTINGS.some(listing=>listing.assetId===asset.id)));
