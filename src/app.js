@@ -668,6 +668,7 @@ function render(){
  document.body.classList.toggle('pref-reduced-motion',!!s.settings.reducedMotion);const displayLevel=s.settings.cheatMode&&s.settings.cheats?.unlockAll?999999:s.player.progression.level;
  const employmentAccrual=accrueEmployment(s);const businessAccrual=accrueBusinessIncome(s);const residentialAccrual=accrueResidentialRent(s);const marketShift=shiftMarket(s);if(employmentAccrual>0||businessAccrual>0||residentialAccrual>0||marketShift.startsWith('The street market shifted'))engine.persist();
  renderCharacterCreation();
+ renderMachineryMarket(s);
  $('home-price') && ($('home-price').textContent=money(PROPERTY_BALANCE.home.price));$('store-price').textContent=money(PROPERTY_BALANCE.store.price);$('community-investment-cost').textContent=money(COMMUNITY_BALANCE.investmentCost);$('level').textContent=s.player.progression.level;const heat=Math.round(Number(s.player.progression.heat)||0),heatVisible=heat>70;$('heat').textContent=heatVisible?String(heat):'—';$('heat').closest('div')?.classList.toggle('hidden',!heatVisible);$('cash').textContent=money(s.player.cash);
  const energyMax=s.player.maxEnergy||100,staminaMax=s.player.maxStamina||100;
  $('hud-energy').textContent=`${Math.floor(s.player.energy)} / ${energyMax}`;$('hud-stamina').textContent=`${Math.floor(s.player.stamina)} / ${staminaMax}`;
