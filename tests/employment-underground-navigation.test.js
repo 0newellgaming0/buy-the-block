@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {access,readFile} from 'node:fs/promises';
 import {createInitialState} from '../src/core/state.js';
 import {JOBS} from '../src/content/catalogs/jobs.js';
+import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
 import {getHired,workShift,accrueEmployment,spendJobPoints} from '../src/systems/employment.js';
 import {refreshUndergroundBuyers,acceptUndergroundBuyer,completeUndergroundSale,cancelUndergroundSale} from '../src/systems/underground-market.js';
 
