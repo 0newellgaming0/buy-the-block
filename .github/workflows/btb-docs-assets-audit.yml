@@ -27,3 +27,12 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Run Documentation and Asset Audit
         run: node scripts/qa/audit-docs-assets.mjs
+      - name: Audit every raster image dimension
+        run: npm run audit:images
+      - name: Preserve complete image inventory
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-asset-audit-${{ github.sha }}
+          path: docs/development/image-asset-audit.json
+          if-no-files-found: error
