@@ -247,7 +247,6 @@ const RAW_ASSETS = [
     "file": "store_woodFence01.png"
   },
   {
-  {
     "path": "assets/commercial-property-business-locations/store_7eleven.png",
     "folder": "commercial-property-business-locations",
     "file": "store_7eleven.png"
@@ -292,6 +291,7 @@ const RAW_ASSETS = [
     "folder": "commercial-property-business-locations",
     "file": "store_sawmillPlaceable.png"
   },
+  {
     "path": "assets/commercial-property-business-locations/store_4bayGarage.png",
     "folder": "commercial-property-business-locations",
     "file": "store_4bayGarage.png"
