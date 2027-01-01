@@ -48,11 +48,11 @@ test('uploaded vehicle identity and image match the inspected source artwork', (
   const suzuki = ROAD_VEHICLE_CATALOG.find(x => x.name === 'Suzuki compact sedan');
   const suzukiClean = ROAD_VEHICLE_CATALOG.find(x => x.name === 'Suzuki compact sedan — clean trim');
   const rx125 = ROAD_VEHICLE_CATALOG.find(x => x.name === 'RX125 dual-sport motorcycle');
-  assert.ok(suzuki && /store_suzuki\\.png$/i.test(suzuki.image));
+  assert.ok(suzuki && /store_suzuki\.png$/i.test(suzuki.image));
   assert.equal(suzuki.category, 'Passenger vehicle');
-  assert.ok(suzukiClean && /store_suzukiClean\\.png$/i.test(suzukiClean.image));
+  assert.ok(suzukiClean && /store_suzukiClean\.png$/i.test(suzukiClean.image));
   assert.equal(suzukiClean.category, 'Passenger vehicle');
-  assert.ok(rx125 && /store_rx125\\.png$/i.test(rx125.image));
+  assert.ok(rx125 && /store_rx125\.png$/i.test(rx125.image));
   assert.equal(rx125.category, 'Dual-sport motorcycle');
   assert.match(rx125.description, /mixed paved and unpaved riding/i);
   const expectedVehicleClasses = [
