@@ -17,7 +17,7 @@ import {buyVehicle} from '../src/systems/vehicles.js';
 import {buyItem,CRAFT_RECIPES} from '../src/systems/inventory.js';
 import {placeWorldAsset,removeWorldAsset,interactWorldAsset,getWorldAssetPlacements} from '../src/systems/world-assets.js';
 
-const assetPath=path=>resolve(process.cwd(),String(path).replace(/^\\//,'').split('#')[0]);
+const assetPath=path=>{const value=String(path).split('#')[0];return resolve(process.cwd(),value.startsWith('/')?value.slice(1):value.startsWith('./')?value.slice(2):value);};
 
 test('all 437 manually uploaded assets are registered with stable unique IDs and exact existing paths',()=>{
  assert.equal(ASSET_REGISTRY_SUMMARY.total,437);
