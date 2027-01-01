@@ -2,6 +2,25 @@
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
+BUY THE BLOCK is an offline-first, modular browser RPG where your decisions shape your character, finances, businesses, properties, crew, reputation, and future in a living city.
+
+The game brings together career development, education, entrepreneurship, property ownership, vehicle customization, racing, exploration, underground markets, gang management, combat, missions, and criminal progression in one connected experience.
+
+## 🎮 Play BUY THE BLOCK
+
+**[LAUNCH BUY THE BLOCK](https://0newellgaming0.github.io/buy-the-block/)**
+
+Open the game in a modern browser. For the best mobile experience, use Safari on iPhone or iPad, or install the game from your browser using the instructions below.
+
+- [View the GitHub project](https://github.com/0newellgaming0/buy-the-block)
+- [iPhone and iPad installation instructions](#iphone-and-ipad)
+- [Save data and recovery](#save-data-and-offline-play)
+- [Player instructions](#player-instructions)
+
+> **Important:** The launch link requires the GitHub Pages site to be published and configured. If it does not open, the deployment may not yet be active.
+
+---
+
 ## Getting Started
 
 <details open>
@@ -641,25 +660,6 @@ Commercial investment properties now operate as passive rental-income assets, se
 <summary><strong>1.2.56 home amenities, workshop stations and production inventory</strong></summary>
 
 Home amenities are now grouped into categorized building, furniture, gathering and workstation cards. Garage, utility-hut and storage-building cards use clean names and responsive action layouts. Inventory supplies, watering cans, crates, barrels, buckets and pallet goods are separated from installable property additions. Watering cans are reusable required equipment for greenhouse batches; mission contracts require appropriate crates, barrels, buckets or caged containers. Locked-container artwork is used for random loot events. Automotive workshops can produce palletized racing parts; food preparation remains its own crafting category, and carpentry recipes require a crafted and installed carpentry station.
-
-BUY THE BLOCK is an offline-first, modular browser RPG where your decisions shape your character, finances, businesses, properties, crew, reputation, and future in a living city.
-
-The game brings together career development, education, entrepreneurship, property ownership, vehicle customization, racing, exploration, underground markets, gang management, combat, missions, and criminal progression in one connected experience.
-
-## 🎮 Play BUY THE BLOCK
-
-**[LAUNCH BUY THE BLOCK](https://0newellgaming0.github.io/buy-the-block/)**
-
-Open the game in a modern browser. For the best mobile experience, use Safari on iPhone or iPad, or install the game from your browser using the instructions below.
-
-- [View the GitHub project](https://github.com/0newellgaming0/buy-the-block)
-- [iPhone and iPad installation instructions](#iphone-and-ipad)
-- [Save data and recovery](#save-data-and-offline-play)
-- [Player instructions](#player-instructions)
-
-> **Important:** The launch link requires the GitHub Pages site to be published and configured. If it does not open, the deployment may not yet be active.
-
----
 
 </details>
 
