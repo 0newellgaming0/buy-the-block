@@ -6,7 +6,7 @@ import {createInitialState} from '../src/core/state.js';
 import {SYSTEMS,SEED_DOCUMENTS} from '../src/systems/document-library.js';
 import {
  UPLOADED_GAMEPLAY_ASSETS,ASSET_REGISTRY_SUMMARY,CITY_PROP_ASSETS,COMMERCIAL_LOCATION_ASSETS,COMMERCIAL_PROP_ASSETS,
- FORESTRY_ASSETS,INDUSTRIAL_ASSETS,HOUSING_ASSETS,ROAD_VEHICLE_ASSETS,TOOL_FURNITURE_ASSETS,
+ FORESTRY_ASSETS,INDUSTRIAL_ASSETS,MACHINERY_ASSETS,HOUSING_ASSETS,ROAD_VEHICLE_ASSETS,TOOL_FURNITURE_ASSETS,
  ROAD_VEHICLE_CATALOG,HOUSING_ASSET_LISTINGS,BUSINESS_ASSET_LISTINGS,INDUSTRIAL_BUSINESS_LISTINGS,
  UPLOADED_INVENTORY_ITEMS,CONSTRUCTION_MATERIAL_ITEMS,WORLD_ASSET_CATALOG
 } from '../src/content/catalogs/uploaded-assets.js';
@@ -58,6 +58,7 @@ test('every uploaded category is connected to its gameplay catalog or world asse
   ...COMMERCIAL_PROP_ASSETS.map(x=>x.id),
   ...FORESTRY_ASSETS.map(x=>x.id),
   ...INDUSTRIAL_ASSETS.map(x=>x.id),
+  ...MACHINERY_ASSETS.map(x=>x.id),
   ...HOUSING_ASSET_LISTINGS.map(x=>x.assetId),
   ...ROAD_VEHICLE_CATALOG.map(x=>x.assetId),
   ...UPLOADED_INVENTORY_ITEMS.map(x=>x.assetId),
@@ -71,6 +72,7 @@ test('every uploaded category is connected to its gameplay catalog or world asse
  assert.ok(COMMERCIAL_LOCATION_ASSETS.every(asset=>BUSINESS_ASSET_LISTINGS.some(listing=>listing.assetId===asset.id)||COMMERCIAL_PROP_ASSETS.some(prop=>prop.id===asset.id)),'Every commercial asset is either a business listing or an installable business fixture');
  assert.equal(FORESTRY_ASSETS.length,30);
  assert.equal(INDUSTRIAL_ASSETS.length,63);
+ assert.equal(MACHINERY_ASSETS.filter(x=>x.folder==='machinery').length,55);
  assert.equal(HOUSING_ASSETS.length,97);
  assert.equal(ROAD_VEHICLE_ASSETS.length,98);
  assert.equal(TOOL_FURNITURE_ASSETS.length,60);
