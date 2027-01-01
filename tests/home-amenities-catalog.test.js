@@ -17,7 +17,7 @@ test('home building and furniture catalogs contain only purpose-built installabl
  assert.ok(HOME_FURNITURE_ASSETS.some(x=>/tableChairs/i.test(x.file)));
  assert.ok(HOME_FURNITURE_ASSETS.some(x=>/carpentryTable/i.test(x.file)));
  assert.ok(HOME_FURNITURE_ASSETS.some(x=>/officeDesk/i.test(x.file)));
- assert.ok(HOME_FURNITURE_ASSETS.some(x=>/toolBox/i.test(x.file)));
+ assert.ok(HOME_FURNITURE_ASSETS.some(x=>/carpentryTable_PREFAB01/i.test(x.file)));
  for(const file of ['store_wateringCan.png','store_enginePallet.png','store_tiresPallet.png','store_woodenCrate03.png','store_cageContainer.png']){
   const asset=UPLOADED_GAMEPLAY_ASSETS.find(x=>x.file===file);
   assert.ok(asset,file+' must remain registered');
@@ -46,7 +46,7 @@ test('home gathering furniture and workstations contribute their intended active
   {assetId:assetId('store_tableChairs04_PREFAB.png')},
   {assetId:assetId('store_carpentryTable_PREFAB.png')},
   {assetId:assetId('store_officeDesk01.png')},
-  {assetId:assetId('store_toolBox.png')}
+  {assetId:assetId('store_carpentryTable_PREFAB01.png')}
  ];
  const buffs=activeHomeBuffs(state);
  assert.equal(buffs.teamBuilding,5);
