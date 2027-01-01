@@ -15,7 +15,7 @@ import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
 import {buyBusinessAsset,accrueBusinessIncome} from '../src/systems/businesses.js';
 import {buyVehicle} from '../src/systems/vehicles.js';
 import {processLumber} from '../src/systems/forestry.js';
-import {buyItem,CRAFT_RECIPES} from '../src/systems/inventory.js';
+import {buyItem,CRAFT_RECIPES,inventoryCapacity} from '../src/systems/inventory.js';
 import {placeWorldAsset,placeWorldAssetAtBusiness,removeWorldAsset,interactWorldAsset,getWorldAssetPlacements} from '../src/systems/world-assets.js';
 
 const assetPath=path=>{const value=String(path).split('#')[0];return resolve(process.cwd(),value.startsWith('/')?value.slice(1):value.startsWith('./')?value.slice(2):value);};
@@ -218,4 +218,32 @@ test('installed forestry sawmill and table saw assets directly improve lumber pr
  assert.ok(result.processed>=1,'installed machinery activates a lumber-processing workflow without requiring a purchased commercial mill');
  assert.ok(state.inventory.items.some(x=>x.id==='wood-planks'&&x.qty>0),'milled logs produce planks');
  assert.ok(state.inventory.items.some(x=>x.id==='wood-boards'&&x.qty>0),'milled logs produce boards');
+});
+
+
+test('installed forestry storage assets increase unique-item inventory capacity at the selected timber stand',()=>{
+ const state=createInitialState();
+ const base=inventoryCapacity(state);
+ const storage=FORESTRY_ASSETS.find(x=>/woodBarrel|woodBox|woodenCrate|smallWoodDeposit|sawmillContainer|firewoodShed/i.test(x.file));
+ assert.ok(storage,'uploaded forestry storage artwork must be registered');
+ state.forestry={selectedArea:'pine-ridge',siteAssets:{'pine-ridge':[{assetId:storage.id}]}};
+ assert.equal(inventoryCapacity(state),base+20,'installed timber-site storage adds 20 unique item slots');
+ state.forestry.selectedArea='hardwood-grove';
+ assert.equal(inventoryCapacity(state),base,'storage at another timber stand does not increase current-site capacity');
+});
+
+test('uploaded home air pump and floor jack assets perform vehicle service interactions',()=>{
+ const state=createInitialState();state.player.cash=100000;
+ const airPump=TOOL_FURNITURE_ASSETS.find(x=>x.file==='store_airPump01.png');
+ const jack=TOOL_FURNITURE_ASSETS.find(x=>x.file==='store_carJack.png');
+ assert.ok(airPump&&jack);
+ state.vehicles.owned.push({id:'service-test-car',condition:50,fuel:20,value:1000,capacity:40});
+ state.vehicles.active='service-test-car';
+ state.housing.properties.find(x=>x.id==='grandmas-house').installedAssets=[
+  {assetId:airPump.id},{assetId:jack.id}
+ ];
+ assert.match(interactWorldAsset(state,airPump.id),/refueled the selected vehicle by 50%/);
+ assert.equal(state.vehicles.owned[0].fuel,70);
+ assert.match(interactWorldAsset(state,jack.id),/repaired the selected vehicle by 35%/);
+ assert.equal(state.vehicles.owned[0].condition,85);
 });
