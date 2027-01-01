@@ -1,5 +1,5 @@
 import { readFile, readdir } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {UPLOADED_GAMEPLAY_ASSETS,ASSET_REGISTRY_SUMMARY,COMMERCIAL_PROP_ASSETS,ROAD_VEHICLE_ASSETS,ROAD_VEHICLE_CATALOG,HOUSING_ASSET_LISTINGS,BUSINESS_ASSET_LISTINGS,INDUSTRIAL_BUSINESS_LISTINGS,UPLOADED_INVENTORY_ITEMS,CONSTRUCTION_MATERIAL_ITEMS,WORLD_ASSET_CATALOG} from '../src/content/catalogs/uploaded-assets.js';
@@ -54,6 +54,11 @@ for (const [relative, symbol] of imports) {
   } catch (error) { check(false, `Unable to import ${symbol}: ${error.message}`); }
 }
 check(UPLOADED_GAMEPLAY_ASSETS.length===619&&ASSET_REGISTRY_SUMMARY.total===619,'All 619 manually uploaded gameplay and machinery assets are registered');
+for(const [folder,count] of Object.entries(ASSET_REGISTRY_SUMMARY.byFolder)){
+ const directory=resolve(root,'assets',folder),files=readdirSync(directory).filter(file=>/\.png$/i.test(file));
+ check(files.length===count,folder+' source directory count matches registry');
+ for(const file of files)check(UPLOADED_GAMEPLAY_ASSETS.some(asset=>asset.path==='/assets/'+folder+'/'+file),folder+' PNG is registered: '+file);
+}
 const uploadedIds=UPLOADED_GAMEPLAY_ASSETS.map(asset=>asset.id);
 check(new Set(uploadedIds).size===uploadedIds.length,'Uploaded gameplay asset IDs are unique');
 for(const asset of UPLOADED_GAMEPLAY_ASSETS)check(asset.path.startsWith('/assets/')&&existsSync(resolve(root,asset.path.slice(1))),`Uploaded asset exists: ${asset.path}`);
