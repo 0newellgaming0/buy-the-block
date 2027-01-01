@@ -2209,8 +2209,8 @@ const vehicleClass = file =>
  /boat/i.test(file)?'Watercraft':
  /rx125/i.test(file)?'Dual-sport motorcycle':
  /charger\.png$/i.test(file)?'Police pursuit sedan':
- /truck|pickup|van|kenworth|peterbilt|pete|pinnacle|superliner|k100|k519|titan|ram|chevy.?1500|chevy.?3500|3500hd|4500|f150|f250|f350|fh16|cvseries|denali|sierra|silverado|raptor|cement|dump|wrecker|garbage|flareside/i.test(file)?'Truck':
- /excavator|firetruck|train|tractor|rubicon/i.test(file)?'Utility vehicle':
+ /truck|pickup|van|kenworth|peterbilt|pete|pinnacle|superliner|k100|titan|ram|1500chevy|17cc|21ford|86ford|fordlightning|series200|series500|tacoma|pacific|chevy.?1500|chevy.?3500|3500hd|4500|f150|f250|f350|fh16|cvseries|denali|sierra|silverado|raptor|cement|dump|wrecker|garbage|flareside/i.test(file)?'Truck':
+ /excavator|firetruck|train|tractor|rubicon|k519/i.test(file)?'Utility vehicle':
  /mustang|charger|challenger|chevelle|impala|fury|barracuda|cougar|cutlass|gnx|supersnake|foxbody|lightning|caprice|civic|toyota|coupe|sedan|crown/i.test(file)?'Performance / passenger car':'Passenger vehicle';
 const vehicleTier = file => /supersnake|super.?sport|racing|limited|hellcat|raptor|lightning|gnx|performance|sport/i.test(file)?4:/denali|platinum|titan|3500|4500|5500|heavy.?duty|pinnacle|superliner|fh16/i.test(file)?3:/classic|vintage|198[0-9]|199[0-9]|old.?school/i.test(file)?1:2;
 const vehicleStats = (kind,file) => {
