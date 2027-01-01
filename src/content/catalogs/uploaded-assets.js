@@ -2232,6 +2232,281 @@ const RAW_ASSETS = [
   {"path":"assets/tools-furniture-auto-parts/store_wateringCan.png","folder":"tools-furniture-auto-parts","file":"store_wateringCan.png"},
   {"path":"assets/tools-furniture-auto-parts/store_wateringCanCopper.png","folder":"tools-furniture-auto-parts","file":"store_wateringCanCopper.png"},
   {"path":"assets/tools-furniture-auto-parts/store_wateringCanIron.png","folder":"tools-furniture-auto-parts","file":"store_wateringCanIron.png"}
+  {
+    "path": "assets/machinery/store_combiplow.png",
+    "folder": "machinery",
+    "file": "store_combiplow.png"
+  },
+  {
+    "path": "assets/machinery/store_condorEndurance2.png",
+    "folder": "machinery",
+    "file": "store_condorEndurance2.png"
+  },
+  {
+    "path": "assets/machinery/store_cp690.png",
+    "folder": "machinery",
+    "file": "store_cp690.png"
+  },
+  {
+    "path": "assets/machinery/store_cultivator980.png",
+    "folder": "machinery",
+    "file": "store_cultivator980.png"
+  },
+  {
+    "path": "assets/machinery/store_dinoII.png",
+    "folder": "machinery",
+    "file": "store_dinoII.png"
+  },
+  {
+    "path": "assets/machinery/store_discOVigne.png",
+    "folder": "machinery",
+    "file": "store_discOVigne.png"
+  },
+  {
+    "path": "assets/machinery/store_efgS50S.png",
+    "folder": "machinery",
+    "file": "store_efgS50S.png"
+  },
+  {
+    "path": "assets/machinery/store_fellerBuncher843L.png",
+    "folder": "machinery",
+    "file": "store_fellerBuncher843L.png"
+  },
+  {
+    "path": "assets/machinery/store_frontloader663R.png",
+    "folder": "machinery",
+    "file": "store_frontloader663R.png"
+  },
+  {
+    "path": "assets/machinery/store_gasTrailer.png",
+    "folder": "machinery",
+    "file": "store_gasTrailer.png"
+  },
+  {
+    "path": "assets/machinery/store_gl86.png",
+    "folder": "machinery",
+    "file": "store_gl86.png"
+  },
+  {
+    "path": "assets/machinery/store_gooseneckFlatbed.png",
+    "folder": "machinery",
+    "file": "store_gooseneckFlatbed.png"
+  },
+  {
+    "path": "assets/machinery/store_header639.png",
+    "folder": "machinery",
+    "file": "store_header639.png"
+  },
+  {
+    "path": "assets/machinery/store_headerC16F.png",
+    "folder": "machinery",
+    "file": "store_headerC16F.png"
+  },
+  {
+    "path": "assets/machinery/store_headerHD45X.png",
+    "folder": "machinery",
+    "file": "store_headerHD45X.png"
+  },
+  {
+    "path": "assets/machinery/store_kExtreme500.png",
+    "folder": "machinery",
+    "file": "store_kExtreme500.png"
+  },
+  {
+    "path": "assets/machinery/store_lightOptitraxx.png",
+    "folder": "machinery",
+    "file": "store_lightOptitraxx.png"
+  },
+  {
+    "path": "assets/machinery/store_m504.png",
+    "folder": "machinery",
+    "file": "store_m504.png"
+  },
+  {
+    "path": "assets/machinery/store_macFlatbed.png",
+    "folder": "machinery",
+    "file": "store_macFlatbed.png"
+  },
+  {
+    "path": "assets/machinery/store_mach4R.png",
+    "folder": "machinery",
+    "file": "store_mach4R.png"
+  },
+  {
+    "path": "assets/machinery/store_miloStar1630.png",
+    "folder": "machinery",
+    "file": "store_miloStar1630.png"
+  },
+  {
+    "path": "assets/machinery/store_module4.png",
+    "folder": "machinery",
+    "file": "store_module4.png"
+  },
+  {
+    "path": "assets/machinery/store_mt655.png",
+    "folder": "machinery",
+    "file": "store_mt655.png"
+  },
+  {
+    "path": "assets/machinery/store_noahTTW140.png",
+    "folder": "machinery",
+    "file": "store_noahTTW140.png"
+  },
+  {
+    "path": "assets/machinery/store_northStar1230FB.png",
+    "folder": "machinery",
+    "file": "store_northStar1230FB.png"
+  },
+  {
+    "path": "assets/machinery/store_semiTrailer.png",
+    "folder": "machinery",
+    "file": "store_semiTrailer.png"
+  },
+  {
+    "path": "assets/machinery/store_series3650.png",
+    "folder": "machinery",
+    "file": "store_series3650.png"
+  },
+  {
+    "path": "assets/machinery/store_series7.png",
+    "folder": "machinery",
+    "file": "store_series7.png"
+  },
+  {
+    "path": "assets/machinery/store_series7R.png",
+    "folder": "machinery",
+    "file": "store_series7R.png"
+  },
+  {
+    "path": "assets/machinery/store_series8000.png",
+    "folder": "machinery",
+    "file": "store_series8000.png"
+  },
+  {
+    "path": "assets/machinery/store_series848L.png",
+    "folder": "machinery",
+    "file": "store_series848L.png"
+  },
+  {
+    "path": "assets/machinery/store_series8R.png",
+    "folder": "machinery",
+    "file": "store_series8R.png"
+  },
+  {
+    "path": "assets/machinery/store_series8RT.png",
+    "folder": "machinery",
+    "file": "store_series8RT.png"
+  },
+  {
+    "path": "assets/machinery/store_series8RX.png",
+    "folder": "machinery",
+    "file": "store_series8RX.png"
+  },
+  {
+    "path": "assets/machinery/store_series9000.png",
+    "folder": "machinery",
+    "file": "store_series9000.png"
+  },
+  {
+    "path": "assets/machinery/store_series9R.png",
+    "folder": "machinery",
+    "file": "store_series9R.png"
+  },
+  {
+    "path": "assets/machinery/store_series9RX.png",
+    "folder": "machinery",
+    "file": "store_series9RX.png"
+  },
+  {
+    "path": "assets/machinery/store_seriesS7.png",
+    "folder": "machinery",
+    "file": "store_seriesS7.png"
+  },
+  {
+    "path": "assets/machinery/store_seriesX9.png",
+    "folder": "machinery",
+    "file": "store_seriesX9.png"
+  },
+  {
+    "path": "assets/machinery/store_silverstar.png",
+    "folder": "machinery",
+    "file": "store_silverstar.png"
+  },
+  {
+    "path": "assets/machinery/store_terraDosT540.png",
+    "folder": "machinery",
+    "file": "store_terraDosT540.png"
+  },
+  {
+    "path": "assets/machinery/store_tractorSmall.png",
+    "folder": "machinery",
+    "file": "store_tractorSmall.png"
+  },
+  {
+    "path": "assets/machinery/store_tractorTrailer.png",
+    "folder": "machinery",
+    "file": "store_tractorTrailer.png"
+  },
+  {
+    "path": "assets/machinery/store_trailer14500L.png",
+    "folder": "machinery",
+    "file": "store_trailer14500L.png"
+  },
+  {
+    "path": "assets/machinery/store_trailer6000L.png",
+    "folder": "machinery",
+    "file": "store_trailer6000L.png"
+  },
+  {
+    "path": "assets/machinery/store_utilityTrailer.png",
+    "folder": "machinery",
+    "file": "store_utilityTrailer.png"
+  },
+  {
+    "path": "assets/machinery/store_ux5201Super.png",
+    "folder": "machinery",
+    "file": "store_ux5201Super.png"
+  },
+  {
+    "path": "assets/machinery/store_walkBehind.png",
+    "folder": "machinery",
+    "file": "store_walkBehind.png"
+  },
+  {
+    "path": "assets/machinery/store_waterTrailer.png",
+    "folder": "machinery",
+    "file": "store_waterTrailer.png"
+  },
+  {
+    "path": "assets/machinery/store_waterTrailer1600.png",
+    "folder": "machinery",
+    "file": "store_waterTrailer1600.png"
+  },
+  {
+    "path": "assets/machinery/store_waterTrailer550.png",
+    "folder": "machinery",
+    "file": "store_waterTrailer550.png"
+  },
+  {
+    "path": "assets/machinery/store_wheelLoader435S.png",
+    "folder": "machinery",
+    "file": "store_wheelLoader435S.png"
+  },
+  {
+    "path": "assets/machinery/store_wheelLoaderLogFork.png",
+    "folder": "machinery",
+    "file": "store_wheelLoaderLogFork.png"
+  },
+  {
+    "path": "assets/machinery/store_wilsoncarTrailer.png",
+    "folder": "machinery",
+    "file": "store_wilsoncarTrailer.png"
+  },
+  {
+    "path": "assets/machinery/store_x1112.png",
+    "folder": "machinery",
+    "file": "store_x1112.png"
+  }
 ];
 const slug = value => String(value).replace(/\.[^.]+$/,'').replace(/\s*\(\d+\)$/,'').replace(/^store_/i,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
 const title = value => String(value).replace(/\.[^.]+$/,'').replace(/\s*\(\d+\)$/,'').replace(/^store_/i,'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g,'$1 $2').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim().replace(/\b\w/g,c=>c.toUpperCase());
