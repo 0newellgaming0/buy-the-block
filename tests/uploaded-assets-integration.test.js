@@ -47,7 +47,7 @@ test('all 483 manually uploaded assets are registered with stable unique IDs and
   assert.ok(asset.system&&asset.category,asset.id);
  }
  for(const folder of Object.keys(ASSET_REGISTRY_SUMMARY.byFolder)){
-  const disk=execFileSync('git',['ls-files','--',`assets/${folder}`],{encoding:'utf8'}).split(/\r?\n/).filter(Boolean).map(path=>path.split('/').pop()).filter(file=>/\.png$/i.test(file)).sort();
+  const disk=execFileSync('git',['ls-files','--',`assets/${folder}`],{encoding:'utf8'}).split(/\r?\n/).filter(path=>/\.png$/i.test(path)&&existsSync(resolve(process.cwd(),path))).map(path=>path.split('/').pop()).sort();
   const registered=UPLOADED_GAMEPLAY_ASSETS.filter(asset=>asset.folder===folder).map(asset=>asset.file).sort();
   assert.deepEqual(registered,disk,folder+' registry must include every supplied PNG exactly once');
  }
