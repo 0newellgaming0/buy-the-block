@@ -98,6 +98,7 @@ test('static and generated back controls use the dedicated page-level row struct
  assert.doesNotMatch(app,/<button class="secondary"[^>]*>\s*←/,'generated page back arrows must be separate aligned spans');
  assert.match(html,/class="subpage-back-row"><button class="secondary subpage-back-button"/);
  assert.match(app,/class="subpage-back-row"><button class="secondary subpage-back-button"/);
+ assert.ok(app.includes('page-pagination-button'),'market pagination must use its own inline control');
  assert.doesNotMatch(html,/<div class="section-head">[^<]*<button[^>]*(?:back|return)/i);
 });
 
