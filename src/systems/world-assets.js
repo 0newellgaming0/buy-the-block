@@ -91,6 +91,7 @@ export function removeWorldAsset(s,placementId){
 }
 
 export function interactWorldAsset(s,placementId){
+ const [assetId,targetId]=String(placementId||'').split(':');
  const placement=getWorldAssetPlacements(s).find(x=>x.id===placementId);
  if(placement){
   const asset=getWorldAsset(placement.assetId);if(!asset)throw new Error('The installed asset definition is unavailable.');
@@ -104,7 +105,8 @@ export function interactWorldAsset(s,placementId){
   return `You visited the ${asset.name} in ${placement.locationId}.`;
  }
  for(const home of s.housing?.properties||[]){
-  const installed=(home.installedAssets||[]).find(row=>row.id===placementId||row.assetId===placementId);
+  if(targetId&&home.id!==targetId)continue;
+  const installed=(home.installedAssets||[]).find(row=>row.id===placementId||row.assetId===assetId);
   if(!installed)continue;
   const asset=getWorldAsset(installed.assetId);if(!asset)throw new Error('The installed property asset definition is unavailable.');
   const vehicle=(s.vehicles?.owned||[]).find(row=>row.id===s.vehicles?.active);
