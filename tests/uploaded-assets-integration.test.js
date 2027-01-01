@@ -209,7 +209,7 @@ test('existing saved residences and businesses receive their matching uploaded a
 
 test('installed forestry sawmill and table saw assets directly improve lumber processing and output',()=>{
  const state=createInitialState();
- const sawmill=FORESTRY_ASSETS.find(x=>x.file==='store_sawmill.png');
+ const sawmill=FORESTRY_ASSETS.find(x=>x.file==='store_sawmillAS.png');
  const tableSaw=FORESTRY_ASSETS.find(x=>x.file==='store_tableSaw_PREFAB.png');
  assert.ok(sawmill&&tableSaw,'the original sawmill and table-saw artwork must remain registered');
  state.player.cash=100000;buyForestryEquipment(state,sawmill.id);buyForestryEquipment(state,tableSaw.id);state.forestry.selectedArea='pine-ridge';
