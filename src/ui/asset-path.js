@@ -3,6 +3,6 @@
 export function resolveAssetPath(value,baseUrl){
  const raw=String(value??'').trim();
  if(!raw)return '';
- const relative=raw.replace(/^(?:\\.\\/|\\/)+/,'');
+ const relative=raw.replace(/^(?:\.\/|\/)+/,'');
  return new URL(relative,baseUrl).href;
 }
