@@ -47,7 +47,7 @@ The build scripts and tests use local project assets. Do not replace original ar
 
 - [Game Design Document](docs/GAME_DESIGN_DOCUMENT.md)
 - [Development documentation index](docs/development/README.md)
-- [Growhouses and cultivars](docs/development/growhouses-and-cultivars.md)
+- [Forestry and Lumber](docs/development/forestry-and-lumber.md)
 - [Branch and delivery workflow](docs/development/branch-and-delivery-workflow.md)
 - [Player-facing project README](README.md)
 
