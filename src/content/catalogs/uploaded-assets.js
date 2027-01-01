@@ -2305,9 +2305,10 @@ export const WORLD_ASSET_CATALOG = Object.freeze([
  ...COMMERCIAL_PROP_ASSETS.map(x=>Object.freeze({...x,worldType:'commercial-fixture',placement:'owned-business'})),
  ...FORESTRY_ASSETS.map(x=>{
   const natural=/stump|treeBroken|decoTree/i.test(x.file);
-  const storageProp=/woodBarrel|woodBox|woodenCrate|smallWoodDeposit/i.test(x.file);
-  const facility=/sawmill|firewoodShed/i.test(x.file);
-  return Object.freeze({...x,worldType:natural?'forestry-natural-feature':storageProp?'forestry-storage-prop':facility?'forestry-facility':'forestry-equipment',placement:natural?'non-placeable-natural-feature':'forestry-site'});
+  const machine=/^store_(?:sawmill(?:AS|US)?|tableSaw_PREFAB|circularSaw|sawhorsehandSaw02_PREFAB|albuttFrontloaderLogFork|wheelLoaderLogFork)/i.test(x.file);
+  const storageProp=/woodBarrel|woodBox|woodenCrate|smallWoodDeposit|sawmillContainer|firewoodShed/i.test(x.file);
+  const facility=/firewoodShed/i.test(x.file);
+  return Object.freeze({...x,worldType:natural?'forestry-natural-feature':storageProp?'forestry-storage-prop':facility?'forestry-facility':machine?'forestry-work-equipment':'forestry-site-prop',placement:natural?'non-placeable-natural-feature':machine?'forestry-work-equipment':'forestry-site'});
  }),
  ...INDUSTRIAL_ASSETS.map(x=>Object.freeze({...x,worldType:x.file==='store_steelDropDeck.png'?'industrial-transport-prop':'industrial-prop',placement:x.file==='store_steelDropDeck.png'?'industrial-yard':'industrial-site',name:x.file==='store_steelDropDeck.png'?'Drop-deck equipment trailer':x.name})),
  ...TOOL_FURNITURE_ASSETS.map(x=>Object.freeze({...x,worldType:UPLOADED_INVENTORY_ITEMS.some(item=>item.assetId===x.id)?'owned-tool-or-workshop-fixture':'workshop-prop',placement:'owned-property-or-workshop'}))
