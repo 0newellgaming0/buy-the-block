@@ -14,7 +14,7 @@ export const FORESTRY_SCENES=Object.freeze({
  'hardwood-grove':Object.freeze({image:FORESTRY_ENVIRONMENT_IMAGES[1],source:'vehicle-preview-environment-fallback',replaceable:true,focalX:.5,focalY:.5,zoom:1,overlay:.2,label:'Hardwood Grove'}),
  'old-growth-basin':Object.freeze({image:FORESTRY_ENVIRONMENT_IMAGES[2],source:'vehicle-preview-environment-fallback',replaceable:true,focalX:.5,focalY:.5,zoom:1,overlay:.22,label:'Old Growth Basin'}),
  'cedar-highlands':Object.freeze({image:FORESTRY_ENVIRONMENT_IMAGES[3],source:'vehicle-preview-environment-fallback',replaceable:true,focalX:.5,focalY:.5,zoom:1,overlay:.2,label:'Cedar Highlands'}),
- 'lumber-yard':Object.freeze({image:FORESTRY_ENVIRONMENT_IMAGES[4],source:'vehicle-preview-environment-fallback',replaceable:true,focalX:.5,focalY:.5,zoom:1,overlay:.24,label:'Lumber Yard'})
+ 'riverbend-forest':Object.freeze({image:FORESTRY_ENVIRONMENT_IMAGES[4],source:'vehicle-preview-environment-fallback',replaceable:true,focalX:.5,focalY:.5,zoom:1,overlay:.24,label:'Riverbend Forest'})
 });
 const images=new Map();
 const forestryAssetsById=new Map(FORESTRY_ASSETS.map(asset=>[asset.id,asset]));
