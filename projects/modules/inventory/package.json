@@ -1,0 +1,8 @@
+{
+  "name": "@buy-the-block/inventory",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent Buy the Block inventory system module project.",
+  "exports": "./src/index.js"
+}

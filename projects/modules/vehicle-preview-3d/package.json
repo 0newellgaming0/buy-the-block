@@ -1,0 +1,8 @@
+{
+  "name": "@buy-the-block/vehicle-preview-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent Buy the Block vehicle preview 3d system module project.",
+  "exports": "./src/index.js"
+}

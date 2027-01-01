@@ -1,0 +1,23 @@
+{
+  "package": "BUY THE BLOCK QA & Progressive Development Workflows",
+  "packageVersion": "1.3.0",
+  "targetProjectVersion": "1.2.43",
+  "type": "additive-overlay",
+  "existingWorkflowFilesReplaced": false,
+  "workflowCount": 20,
+  "projectAutomationWorkflowCount": 4,
+  "optionalQaGroups": [
+    "economy-progression",
+    "accessibility-usability",
+    "performance-soak",
+    "content-integrity",
+    "security-privacy",
+    "deployment-recovery"
+  ],
+  "notes": [
+    "All new workflow files use the btb- prefix.",
+    "The six QA groups map to executable test scripts.",
+    "GitHub Projects API mutations require BTB_PROJECTS_TOKEN and BTB_PROJECT_NUMBER.",
+    "Feature statuses remain not-assessed until explicit evidence is recorded."
+  ]
+}

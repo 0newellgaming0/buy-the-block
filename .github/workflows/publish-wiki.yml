@@ -1,0 +1,48 @@
+name: Publish GitHub Wiki
+
+on:
+  push:
+    branches: [main]
+    paths: ['docs/wiki/**', '.github/workflows/publish-wiki.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Wiki source
+        run: |
+          set -euo pipefail
+          test -s docs/wiki/Home.md
+          test -s docs/wiki/_Sidebar.md
+          test -s docs/wiki/Wiki-Publishing-Process.md
+      - name: Require Wiki publishing credential
+        env:
+          WIKI_PUBLISH_TOKEN: ${{ secrets.WIKI_PUBLISH_TOKEN }}
+        run: |
+          if [ -z "$WIKI_PUBLISH_TOKEN" ]; then echo "::error::Add WIKI_PUBLISH_TOKEN with write access to this repository's Wiki."; exit 1; fi
+      - name: Publish tracked Markdown pages
+        env:
+          WIKI_PUBLISH_TOKEN: ${{ secrets.WIKI_PUBLISH_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          git clone "https://x-access-token:${WIKI_PUBLISH_TOKEN}@github.com/${REPOSITORY}.wiki.git" wiki
+          find docs/wiki -maxdepth 1 -type f -name '*.md' -print0 | while IFS= read -r -d '' source; do cp "$source" "wiki/$(basename "$source")"; done
+          cd wiki
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- '*.md'
+          if git diff --cached --quiet; then echo "Wiki is already synchronized."; exit 0; fi
+          git commit -m "docs: synchronize Buy the Block Wiki"
+          target_branch="$(git ls-remote --symref origin HEAD | awk '/^ref:/ {sub("refs/heads/", "", $2); print $2}')"
+          if [ -z "$target_branch" ]; then target_branch=main; fi
+          git push origin "HEAD:$target_branch"
+          published="$(git rev-parse HEAD)"
+          remote="$(git ls-remote origin "refs/heads/$target_branch" | awk '{print $1}')"
+          if [ "$remote" != "$published" ]; then echo "::error::Wiki remote verification failed."; exit 1; fi
+          echo "Verified published Wiki commit: $published"

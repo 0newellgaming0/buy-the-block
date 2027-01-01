@@ -27,14 +27,14 @@ const BASE_ITEMS = [
  {id:'impact-padding',name:'Impact padding set',type:'equipment',slot:'armor',price:880,level:5,description:'Protective sports padding for supervised training and game encounters.',bonus:{defense:8,attack:1},image:'/assets/catalog/impact-padding.webp'},
  {id:'knee-pads',name:'Protective knee pads',type:'equipment',slot:'legs',price:115,level:2,description:'Protective pads that improve defensive readiness.',bonus:{defense:2,attack:1},image:'/assets/catalog/knee-pads.webp'},
  {id:'elbow-pads',name:'Protective elbow pads',type:'equipment',slot:'arms',price:105,level:2,description:'Protective arm pads for training and rough work.',bonus:{defense:2,attack:1},image:'/assets/catalog/elbow-pads.webp'},
- {id:'training-shoes',name:'Training shoes',type:'equipment',slot:'feet',price:140,level:2,description:'Supportive footwear that improves speed and movement.',bonus:{combat:1,defense:1},image:'/assets/catalog/training-shoes.webp'},
- {id:'utility-belt',name:'Utility belt',type:'equipment',slot:'belt',price:160,level:2,description:'Organizes small tools and adds 25 carrying capacity.',capacity:25,bonus:{technical:1},image:'/assets/catalog/utility-belt.webp'},
+ {id:'training-shoes',name:'Training shoes',type:'equipment',slot:'feet',price:140,level:2,description:'Supportive footwear that improves speed and movement.',bonus:{combat:1,defense:1},iconEmoji:'👟'},
+ {id:'utility-belt',name:'Utility belt',type:'equipment',slot:'belt',price:160,level:2,description:'Organizes small tools and adds 25 carrying capacity.',capacity:25,bonus:{technical:1},image:'/assets/items/utility-belt.webp'},
  {id:'first-aid-pouch',image:'/assets/catalog/first-aid-pouch.webp',name:'First-aid pouch',type:'equipment',slot:'medical',price:125,level:2,description:'A compact medical pouch for emergency readiness.',bonus:{defense:1,mission:1}},
  {id:'snack-pack',image:'/assets/catalog/snack-pack.webp',name:'Sealed snack pack',type:'consumable',category:'Food',price:14,level:1,description:'A compact snack for a quick hunger boost. Restores 12 hunger.',rarity:'common',foundOnly:true,effect:{hunger:12}},
  {id:'bus-pass',name:'Transit pass',type:'supply',price:20,level:1,description:'A useful transit pass with resale value.',rarity:'common',foundOnly:true,image:'/assets/catalog/bus-pass.webp'},
  {id:'collectible-pin',name:'Neighborhood enamel pin',type:'collectible',price:38,level:1,description:'A small local collectible. Finds vary by district.',rarity:'uncommon',foundOnly:true,image:'/assets/catalog/collectible-pin.webp'},
  {id:'phone-charger',name:'Portable phone charger',type:'supply',price:32,level:1,description:'A useful everyday accessory with resale value.',rarity:'uncommon',foundOnly:true,image:'/assets/catalog/phone-charger.webp'},
- {id:'scrap-metal',name:'Salvaged metal bundle',type:'material',category:'Materials',price:15,level:1,description:'Reusable metal stock for workshop and equipment recipes.',rarity:'common',image:'/assets/catalog/scrap-metal.webp'},
+ {id:'scrap-metal',name:'Salvaged metal bundle',type:'material',category:'Materials',price:15,level:1,description:'Reusable metal stock for workshop and equipment recipes.',rarity:'common',images:['/assets/industrial-construction/store_scrapPallet.png','/assets/industrial-construction/store_scrapPallet1.png','/assets/industrial-construction/store_scrapPallet2.png']},
  {id:'heavy-fabric',name:'Heavy-duty fabric',type:'material',category:'Materials',price:18,level:1,description:'Durable fabric used in bags and protective clothing.',image:'/assets/catalog/heavy-fabric.webp'},
  {id:'fastener-kit',name:'Fastener and hardware kit',type:'material',category:'Materials',price:12,level:1,description:'Buckles, clips and fittings for equipment assembly.',image:'/assets/catalog/fastener-kit.webp'},
  {id:'foam-padding',name:'Protective foam padding',type:'material',category:'Materials',price:20,level:2,description:'Padding used in protective sports equipment.',image:'/assets/catalog/foam-padding.webp'},
@@ -47,17 +47,17 @@ const BASE_ITEMS = [
  {id:'repair-parts',image:'/assets/catalog/repair-parts.webp',name:'General repair parts',type:'material',category:'Materials',price:15,level:2,description:'Common parts used in equipment and property maintenance.'},
  {id:'food-stock',name:'Food preparation stock',type:'material',category:'Materials',price:2,level:1,description:'Basic ingredients used for crafted meals and drinks.'},
  {id:'electronic-components',name:'Electronic components',type:'material',category:'Materials',price:18,level:1,description:'General-purpose components used in devices and small electronics.'},
- {id:'packaging',name:'Packaging supplies',type:'material',category:'Materials',price:1,level:1,description:'Boxes, wraps and seals used to finish and protect crafted goods.'},
+ {id:'packaging',image:'/assets/forestry-lumber/store_woodenCrate04.png',name:'Packaging supplies',type:'material',category:'Materials',price:1,level:1,description:'Boxes, wraps and seals used to finish and protect crafted goods.'},
  {id:'first-aid-refill',image:'/assets/catalog/first-aid-refill.webp',name:'First-aid refill pack',type:'supply',price:85,level:2,description:'Replacement supplies for first-aid kits and medical pouches.'},
- {id:'training-gloves',name:'Training gloves',type:'equipment',slot:'hands',price:90,level:1,description:'Protective sports gloves for supervised training.',buff:'Training readiness +2',bonus:{combat:2},image:'/assets/catalog/training-gloves.webp'},
- {id:'practice-baton',name:'Practice baton',type:'equipment',slot:'training',price:180,level:2,description:'A non-lethal training prop for controlled combat drills.',buff:'Training readiness +3',bonus:{combat:3},image:'/assets/catalog/practice-baton.webp'},
- {id:'focus-mitts',name:'Focus mitts',type:'equipment',slot:'training',price:135,level:1,description:'Training mitts for controlled sparring and combat drills.',buff:'Training readiness +3',bonus:{combat:3},image:'/assets/catalog/focus-mitts.webp'},
- {id:'training-shield',name:'Training shield',type:'equipment',slot:'training',price:240,level:2,description:'A padded training shield that improves defensive drills.',buff:'Training defense +3',bonus:{defense:3},image:'/assets/catalog/training-shield.webp'},
- {id:'practice-staff',name:'Practice staff',type:'equipment',slot:'training',price:310,level:3,description:'A padded staff for supervised martial-arts practice.',buff:'Training readiness +4',bonus:{combat:4},image:'/assets/catalog/practice-staff.webp'},
- {id:'advanced-training-gloves',name:'Competition training gloves',type:'equipment',slot:'hands',price:1250,level:6,description:'High-quality gloves improve combat readiness.',bonus:{combat:5,defense:2},image:'/assets/catalog/advanced-training-gloves.webp'},
+ {id:'training-gloves',name:'Training gloves',type:'equipment',slot:'hands',price:90,level:1,description:'Protective sports gloves for supervised training.',buff:'Training readiness +2',bonus:{combat:2},iconEmoji:'🥊'},
+ {id:'practice-baton',name:'Practice baton',type:'equipment',slot:'training',price:180,level:2,description:'A non-lethal training prop for controlled combat drills.',buff:'Training readiness +3',bonus:{combat:3},image:'/assets/items/street-baton.webp'},
+ {id:'focus-mitts',name:'Focus mitts',type:'equipment',slot:'training',price:135,level:1,description:'Training mitts for controlled sparring and combat drills.',buff:'Training readiness +3',bonus:{combat:3},iconEmoji:'🥊'},
+ {id:'training-shield',name:'Training shield',type:'equipment',slot:'training',price:240,level:2,description:'A padded training shield that improves defensive drills.',buff:'Training defense +3',bonus:{defense:3},iconEmoji:'🛡️'},
+ {id:'practice-staff',name:'Practice staff',type:'equipment',slot:'training',price:310,level:3,description:'A padded staff for supervised martial-arts practice.',buff:'Training readiness +4',bonus:{combat:4},iconEmoji:'🥋'},
+ {id:'advanced-training-gloves',name:'Competition training gloves',type:'equipment',slot:'hands',price:1250,level:6,description:'High-quality gloves improve combat readiness.',bonus:{combat:5,defense:2},iconEmoji:'🥊'},
  {id:'reinforced-carry-rig',image:'/assets/catalog/reinforced-carry-rig.webp',name:'Reinforced carry rig',type:'equipment',slot:'backpack',price:1850,level:9,description:'A reinforced carry rig adds 42 carrying capacity.',capacity:42,bonus:{mission:4}},
- {id:'elite-protection-suit',image:'/assets/catalog/elite-protection-suit.webp',name:'Elite protective suit',type:'equipment',slot:'armor',price:7800,level:12,description:'Advanced protective gear for high-tier encounters.',bonus:{defense:18}},
- {id:'advanced-footwear',name:'Performance footwear',type:'equipment',slot:'feet',price:2600,level:9,description:'Premium footwear improves movement and defensive balance.',bonus:{combat:4,defense:4,speed:5},image:'/assets/catalog/advanced-footwear.webp'},
+ {id:'elite-protection-suit',image:'/assets/items/ballistic-vest.webp',name:'Elite protective suit',type:'equipment',slot:'armor',price:7800,level:12,description:'Advanced protective gear for high-tier encounters.',bonus:{defense:18}},
+ {id:'advanced-footwear',name:'Performance footwear',type:'equipment',slot:'feet',price:2600,level:9,description:'Premium footwear improves movement and defensive balance.',bonus:{combat:4,defense:4,speed:5},iconEmoji:'🥾'},
  {id:'specialist-toolkit',image:'/assets/catalog/specialist-toolkit.webp',name:'Specialist tool kit',type:'equipment',slot:'tool',price:3400,level:10,description:'A professional kit that improves technical work.',bonus:{technical:7,mission:3}} 
 ];
 
@@ -127,17 +127,17 @@ export const WEAPONS = [
  {id:'street-shotgun',image:'/assets/catalog/street-shotgun.webp',name:'Street revolver',type:'equipment',slot:'weapon',price:12500,level:12,description:'A revolver-style sidearm.',category:'Firearm',buff:'Combat rating +28',bonus:{combat:28,attack:18,defense:2}},
  {id:'patrol-rifle',image:'/assets/catalog/patrol-rifle.webp',name:'Patrol pistol',type:'equipment',slot:'weapon',price:22000,level:15,description:'A duty-style semi-automatic pistol.',category:'Firearm',buff:'Combat rating +38',bonus:{combat:38,attack:25,defense:2}},
  {id:'ballistic-vest',image:'/assets/catalog/ballistic-vest.webp',name:'Reinforced protective helmet',type:'equipment',slot:'head',price:3200,level:6,description:'A reinforced helmet for head protection.',category:'Head protection',buff:'Defense +12',bonus:{defense:12,attack:1}},
- {id:'reinforced-helmet',image:'/assets/catalog/reinforced-helmet.webp',name:'Reinforced ballistic vest',type:'equipment',slot:'armor',price:1850,level:5,description:'A reinforced ballistic vest for body protection.',category:'Armor',buff:'Defense +7',bonus:{defense:7,attack:1}},
+ {id:'reinforced-helmet',image:'/assets/items/ballistic-vest.webp',name:'Reinforced ballistic vest',type:'equipment',slot:'armor',price:1850,level:5,description:'A reinforced ballistic vest for body protection.',category:'Armor',buff:'Defense +7',bonus:{defense:7,attack:1}},
  {id:'heavy-duty-baton',image:'/assets/catalog/heavy-duty-baton.webp',name:'Heavy-duty baton',type:'equipment',slot:'weapon',price:4800,level:8,description:'A heavy-duty steel baton.',category:'Melee weapon',buff:'Combat rating +17',bonus:{combat:17,attack:11,defense:2}},
  {id:'reinforced-impact-gear',image:'/assets/catalog/reinforced-impact-gear.webp',name:'Reinforced impact vest',type:'equipment',slot:'armor',price:9200,level:11,description:'A reinforced impact vest for body protection.',category:'Armor',buff:'Defense +19',bonus:{defense:19,attack:1}},
  {id:'elite-training-sidearm',image:'/assets/catalog/elite-training-sidearm.webp',name:'Elite training revolver',type:'equipment',slot:'weapon',price:16500,level:13,description:'A high-grade training revolver.',category:'Firearm',buff:'Combat rating +36',bonus:{combat:36,attack:23,defense:2}},
  {id:'masterwork-rifle',image:'/assets/catalog/masterwork-rifle.webp',name:'Masterwork pistol',type:'equipment',slot:'weapon',price:34000,level:18,description:'A precision-built premium sidearm.',category:'Firearm',buff:'Combat rating +43',bonus:{combat:43,attack:28,defense:2}},
  {id:'advanced-ballistic-vest',image:'/assets/catalog/advanced-ballistic-vest.webp',name:'Advanced protective helmet',type:'equipment',slot:'head',price:18500,level:16,description:'An advanced protective helmet.',category:'Head protection',buff:'Defense +27',bonus:{defense:27,attack:1}},
- {id:'brass-knuckles',image:'/assets/catalog/brass-knuckles.webp',name:'Advanced brass knuckles',type:'equipment',slot:'weapon',price:950,level:2,rarity:'common',progressionTier:1,description:'Reinforced brass knuckles for close-range game encounters.',category:'Melee weapon',buff:'Combat rating +8',bonus:{combat:8,attack:5,defense:2}},
- {id:'38-revolver',image:'/assets/catalog/38-revolver.webp',name:'Heavy steel baton',type:'equipment',slot:'weapon',price:3600,level:5,rarity:'uncommon',progressionTier:2,description:'A heavy steel baton.',category:'Melee weapon',buff:'Combat rating +15',bonus:{combat:15,attack:10,defense:2}},
+ {id:'brass-knuckles',image:'/assets/items/brass-knuckles.webp',name:'Advanced brass knuckles',type:'equipment',slot:'weapon',price:950,level:2,rarity:'common',progressionTier:1,description:'Reinforced brass knuckles for close-range game encounters.',category:'Melee weapon',buff:'Combat rating +8',bonus:{combat:8,attack:5,defense:2}},
+ {id:'38-revolver',image:'/assets/items/street-baton.webp',name:'Heavy steel baton',type:'equipment',slot:'weapon',price:3600,level:5,rarity:'uncommon',progressionTier:2,description:'A heavy steel baton.',category:'Melee weapon',buff:'Combat rating +15',bonus:{combat:15,attack:10,defense:2}},
  {id:'45-sidearm',image:'/assets/catalog/45-sidearm.webp',name:'Reinforced brass knuckles',type:'equipment',slot:'weapon',price:7900,level:8,rarity:'rare',progressionTier:3,description:'Reinforced brass knuckles with a heavier striking profile.',category:'Melee weapon',buff:'Combat rating +23',bonus:{combat:23,attack:15,defense:2}},
  {id:'50-hand-cannon',image:'/assets/catalog/50-hand-cannon.webp',name:'Heavy revolver',type:'equipment',slot:'weapon',price:16800,level:12,rarity:'epic',progressionTier:4,description:'A large-frame heavy revolver.',category:'Firearm',buff:'Combat rating +32',bonus:{combat:32,attack:21,defense:2}},
- {id:'ar15-rifle',image:'/assets/catalog/ar15-rifle.webp',name:'Advanced carbine rifle',type:'equipment',slot:'weapon',price:28500,level:16,rarity:'legendary',progressionTier:5,description:'An advanced rifle platform.',category:'Firearm',buff:'Combat rating +41',bonus:{combat:41,attack:27,defense:2}}
+ {id:'ar15-rifle',image:'/assets/items/ar15-rifle.webp',name:'Advanced carbine rifle',type:'equipment',slot:'weapon',price:28500,level:16,rarity:'legendary',progressionTier:5,description:'An advanced rifle platform.',category:'Firearm',buff:'Combat rating +41',bonus:{combat:41,attack:27,defense:2}}
 ];
 
 const PROGRESSION_UNLOCK_LEVELS = [1, 3, 5, 7, 8, 9, 10, 11, 14, 17, 19, 21, 25, 29, 32, 35, 40, 43, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 220, 240, 260, 280, 300, 350, 400, 450, 500];
@@ -174,13 +174,35 @@ const PROGRESSION_ART={
  ]
 };
 const progressionName=(kind,level,index)=>PROGRESSION_ART[kind][index%PROGRESSION_ART[kind].length].name;
+// Progression vehicle names are selected from the actual canonical image target.
+// This prevents the 49 unlock tiers from cycling bicycle/scooter/sedan labels over unrelated images.
+export const PROGRESSION_VEHICLE_ART = Object.freeze({
+ 'vehicle-07.webp':{name:'Road bicycle',category:'Bicycle',description:'A road bicycle for low-cost local travel.'},
+ 'vehicle-08.webp':{name:'Classic muscle car',category:'Muscle car',description:'A classic two-door muscle car.'},
+ 'vehicle-09.webp':{name:'Performance sedan',category:'Performance sedan',description:'A modern high-performance four-door sedan.'},
+ 'vehicle-10.webp':{name:'Full-size pickup',category:'Pickup truck',description:'A full-size pickup truck for road and utility work.'},
+ 'vehicle-11.webp':{name:'Classic full-size sedan',category:'Sedan',description:'A classic full-size four-door sedan.'},
+ 'vehicle-12.webp':{name:'Armored off-road SUV',category:'Armored SUV',description:'A heavily reinforced off-road utility vehicle.'},
+ 'vehicle-13.webp':{name:'Luxury utility SUV',category:'Luxury SUV',description:'A premium full-size utility SUV.'},
+ 'vehicle-14.webp':{name:'City scooter',category:'Scooter',description:'A compact motor scooter for city travel.'},
+ 'vehicle-15.webp':{name:'Compact hatchback',category:'Hatchback',description:'A compact hatchback for everyday city travel.'},
+ 'vehicle-16.webp':{name:'Older four-door sedan',category:'Sedan',description:'A practical older four-door sedan.'},
+ 'vehicle-17.webp':{name:'Luxury executive sedan',category:'Luxury sedan',description:'A premium executive sedan. This artwork does not depict an armored vehicle.'},
+ 'vehicle-18.webp':{name:'Cargo van',category:'Commercial vehicle',description:'A cargo van with useful carrying capacity.'},
+ 'vehicle-19.webp':{name:'Sports coupe',category:'Sports car',description:'A modern two-door sports coupe.'},
+ 'vehicle-20.webp':{name:'Heavy armored off-road SUV',category:'Armored SUV',description:'A heavily armored off-road utility vehicle.'},
+ 'vehicle-21.webp':{name:'Rally performance SUV',category:'Performance SUV',description:'A rally-inspired performance utility vehicle.'},
+ 'vehicle-22.webp':{name:'Exotic supercar',category:'Supercar',description:'A high-performance exotic supercar.'}
+});
 const progressiveEquipment=(kind)=>PROGRESSION_UNLOCK_LEVELS.map((level,index)=>{
  const scale=index+1,weapon=kind==='weapon',protection=kind==='protection';
  const atk=weapon?Math.round(5+scale*3.4):protection?Math.max(1,Math.round(scale*.35)):Math.round(1+scale*1.15);
  const def=protection?Math.round(4+scale*3.1):weapon?Math.max(1,Math.round(scale*.18)):Math.round(2+scale*1.45);
  const id=`${kind}-progression-${level}`;
- const art=PROGRESSION_ART[kind][index%PROGRESSION_ART[kind].length];
- return {id,name:progressionName(kind,level,index),image:resolveProgressionAsset(`${kind}-${level}.webp`),type:'equipment',slot:weapon?'weapon':protection?art.slot:'vehicle',category:art.category,price:Math.round((kind==='vehicle'?180:kind==='protection'?95:120)*Math.pow(level,1.42)),level,description:`${art.description} Progression level ${level}; item bonuses scale with its unlock tier.`,buff:`ATK +${atk} · DEF +${def}`,attack:atk,defense:def,bonus:{attack:atk,defense:def,combat:weapon?Math.round(atk*.35):0},speed:kind==='vehicle'?Math.round(2+scale*.8):0,capacity:kind==='vehicle'?Math.max(10,Math.round(2+scale*.45)):0};
+ const image=resolveProgressionAsset(`${kind}-${level}.webp`);
+ const art=kind==='vehicle'?(PROGRESSION_VEHICLE_ART[image.split('/').pop()]||PROGRESSION_ART.vehicle[index%PROGRESSION_ART.vehicle.length]):PROGRESSION_ART[kind][index%PROGRESSION_ART[kind].length];
+ const name=kind==='vehicle'?art.name:progressionName(kind,level,index);
+ return {id,name,image,type:'equipment',slot:weapon?'weapon':protection?art.slot:'vehicle',category:art.category,price:Math.round((kind==='vehicle'?180:kind==='protection'?95:120)*Math.pow(level,1.42)),level,description:`${art.description} Progression level ${level}; item bonuses scale with its unlock tier.`,buff:`ATK +${atk} · DEF +${def}`,attack:atk,defense:def,bonus:{attack:atk,defense:def,combat:weapon?Math.round(atk*.35):0},speed:kind==='vehicle'?Math.round(2+scale*.8):0,capacity:kind==='vehicle'?Math.max(10,Math.round(2+scale*.45)):0};
 });
 WEAPONS.push(...progressiveEquipment('weapon'),...progressiveEquipment('protection'));
 VEHICLES.push(...progressiveEquipment('vehicle'));

@@ -1,0 +1,29 @@
+name: BUY THE BLOCK — Pull Request QA
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: btb-pull-request-qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    name: Pull Request QA
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Run Pull Request QA
+        run: node scripts/qa/check-project-contract.mjs && node scripts/qa/validate-feature-register.mjs && node scripts/qa/validate-workflow-catalog.mjs && npm run verify

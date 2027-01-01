@@ -1,0 +1,8 @@
+{
+  "name": "@buy-the-block/world-progression",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent Buy the Block world progression system module project.",
+  "exports": "./src/index.js"
+}

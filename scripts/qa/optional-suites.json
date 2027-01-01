@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "policy": "Each QA group maps to an executable repository-owned test suite. Missing commands remain not-configured and are never represented as passed.",
+  "suites": {
+    "economy-progression": {
+      "commands": [
+        "test:economy-progression"
+      ]
+    },
+    "accessibility-usability": {
+      "commands": [
+        "test:accessibility-usability"
+      ]
+    },
+    "performance-soak": {
+      "commands": [
+        "test:performance-soak"
+      ]
+    },
+    "content-integrity": {
+      "commands": [
+        "test:content-integrity"
+      ]
+    },
+    "security-privacy": {
+      "commands": [
+        "test:security-privacy"
+      ]
+    },
+    "deployment-recovery": {
+      "commands": [
+        "test:deployment-recovery"
+      ]
+    }
+  }
+}

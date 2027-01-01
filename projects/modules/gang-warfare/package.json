@@ -1,0 +1,8 @@
+{
+  "name": "@buy-the-block/gang-warfare",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent Buy the Block gang warfare system module project.",
+  "exports": "./src/index.js"
+}

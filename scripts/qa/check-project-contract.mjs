@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+const pkg=JSON.parse(fs.readFileSync('package.json','utf8')),errors=[];
+for(const name of ['test','validate:content','simulate','verify','test:browser','build:pages','build:pwa','build:workspace'])if(!pkg.scripts?.[name])errors.push('Missing npm script '+name);
+const html=fs.readFileSync('index.html','utf8');
+if(!html.includes('BUY THE BLOCK '+pkg.version))errors.push('Visible application title does not match package version '+pkg.version);
+if(!html.includes('>'+pkg.version+'</a>'))errors.push('Visible application footer does not match package version '+pkg.version);
+if(!html.includes('docs/releases/v'+pkg.version+'.md'))errors.push('Missing version-matched release notes link for '+pkg.version);
+if(!fs.existsSync('docs/releases/v'+pkg.version+'.md'))errors.push('Missing release notes file for '+pkg.version);
+if(!pkg.workspaces?.includes('projects/modules/*'))errors.push('Missing npm workspace projects/modules/*');
+if(!fs.existsSync('package-lock.json'))errors.push('Missing package-lock.json');
+const manifest=JSON.parse(fs.readFileSync('projects/modules/manifest.json','utf8'));
+if(manifest.moduleProjects?.length!==44)errors.push('Expected 44 module projects');
+for(const p of ['src','tests','scripts','docs','wiki','assets','projects/modules'])if(!fs.existsSync(p))errors.push('Missing '+p);
+if(errors.length){console.error(errors.join('\\n'));process.exit(1);}
+console.log('Repository contract valid: BUY THE BLOCK '+pkg.version+', 44 npm workspaces.');

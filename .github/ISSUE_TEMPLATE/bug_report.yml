@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a reproducible gameplay or platform defect.
+title: "[Bug]: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the observed behavior and expected behavior.
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options: [P0 Critical, P1 High, P2 Normal, P3 Low]
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Affected game system
+      options: [Player, Missions, Economy, Inventory, Businesses, Employment, Education, Crafting, Forestry, Vehicles, Racing, Gang Management, Persistence, User Interface, Offline/PWA, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: impact
+    attributes:
+      label: Player impact
+      options: [Data Loss, Progression, Gameplay, Usability, Performance, Security, None Assessed]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Game version and commit
+      placeholder: "1.2.43 / commit SHA"

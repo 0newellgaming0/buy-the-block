@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "fixture-only",
+  "saveId": "synthetic-profile-001",
+  "revision": 7,
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T01:00:00.000Z",
+  "payload": {
+    "player": {
+      "level": 12,
+      "cash": 4500,
+      "xp": 8700
+    },
+    "inventory": [
+      {
+        "id": "wood",
+        "quantity": 8
+      }
+    ],
+    "missions": {
+      "completed": [
+        "intro-001"
+      ]
+    }
+  },
+  "checksum": "97be2dc633b7c658b2545628d24fd83d3c5d54bb48d40b9b85ff0a1b72fef818"
+}

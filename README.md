@@ -1,4 +1,4 @@
-# BUY THE BLOCK 1.2.42
+# BUY THE BLOCK 1.2.53
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
@@ -20,6 +20,30 @@ Open the game in a modern browser. For the best mobile experience, use Safari on
 > **Important:** The launch link requires the GitHub Pages site to be published and configured. If it does not open, the deployment may not yet be active.
 
 ---
+
+## 1.2.53 uploaded asset registry, Library and Wiki documentation
+
+Version 1.2.53 completes registration of all 483 supplied PNG assets across the seven uploaded folders, including all 60 tools, furniture and auto-parts images. The supplied `store_toolBox.png` is registered as a workshop supply. The Newell Timber & Sawmill business uses the supplied `store_sawmillUS.png` building image, while `store_sawmill.png` is correctly used for harvested log artwork. The in-game Library now includes seeded asset-registry and Wiki publishing documentation, and the repository contains version-controlled Wiki pages with an automated publishing workflow.
+
+## 1.2.52 gameplay persistence, property and forestry corrections
+
+Version 1.2.52 adds an immediate save when player XP changes and saves again when the app is hidden or exits, reducing progress loss after accidental browser or phone navigation. Building and property navigation artwork uses the supplied building PNG assets, Home Operations displays the active residence artwork, and residential properties receive generated street addresses using the game's street-name content. The sawmill is treated as a business rather than a forestry site machine; broken-tree assets are removed from placeable forestry props for conversion into loot and crafting materials. Crafting card artwork is sized to its available image frame.
+
+## 1.2.51 marketplace and inventory artwork consistency
+
+Version 1.2.51 unifies the item, inventory, weapon, vehicle and specialty-market card structure. Specialty & Limited Inventory is now a separate Marketplace category instead of appearing under every category. Item artwork frames use square aspect ratios. Emoji-backed item artwork temporarily displays the supplied `store_woodenCrate04.png`; Packaging Supplies is mapped directly to that crate. Vehicle profile links now resolve standard and specialty vehicle definitions correctly.
+
+The complete list of current catalog entries without a `store_` image mapping is in [the 1.2.51 store-image request list](docs/development/STORE_IMAGE_REQUEST_LIST_1.2.51.md). Existing non-store raster images are identified separately from entries that currently have no dedicated image. Send the replacement artwork using its item ID so the mapping can be updated without changing item identity or gameplay data.
+
+## 1.2.50 image and location artwork correction
+
+Version 1.2.50 corrects the low-resolution profile artwork regression from the 1.2.42 implementation. City and neighborhood cards now use the supplied full-size scene/building images, gang-spot cards use the supplied underground environment scene, and player/contact cards no longer enlarge tiny atlas cells as portraits. The source history, exact atlas downgrade, image mappings and regression checks are documented in [the 1.2.50 release notes](docs/releases/v1.2.50.md).
+
+## Uploaded asset gameplay integration · 1.2.43
+
+The current development branch connects the 437 manually uploaded gameplay assets to the game's existing catalogs and systems. Road vehicles are purchasable vehicle definitions; residential and commercial assets feed the property and business portfolios; uploaded tools and construction supplies enter inventory and crafting; forestry assets can be installed as visible site props; industrial assets can be installed at owned industrial businesses; and neighborhood props can be placed and interacted with in the city.
+
+All source artwork is referenced in place. The asset registry and regression suite validate the exact repository paths, catalog membership, ownership actions, and world-placement behavior. Forestry timber-stand previews are composed from the supplied forestry PNG assets; Vehicle Studio continues to use its separate, dedicated WebP environment backgrounds. The two image systems are not interchangeable.
 
 ## Getting Started
 

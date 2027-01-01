@@ -1,0 +1,35 @@
+name: BUY THE BLOCK — GitHub Project Synchronization
+on:
+  issues:
+    types: [opened, reopened, edited, labeled, closed]
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review, labeled, closed]
+  workflow_run:
+    workflows: ['BUY THE BLOCK — Pull Request QA', 'BUY THE BLOCK — Nightly Regression', 'BUY THE BLOCK — Release Readiness']
+    types: [completed]
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+env:
+  GITHUB_REPOSITORY: ${{ github.repository }}
+  BTB_PROJECTS_TOKEN: ${{ secrets.BTB_PROJECTS_TOKEN }}
+  BTB_PROJECT_NUMBER: ${{ vars.BTB_PROJECT_NUMBER }}
+jobs:
+  sync:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Sync Project item
+        if: env.BTB_PROJECTS_TOKEN != '' && env.BTB_PROJECT_NUMBER != ''
+        env:
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+        run: node scripts/project/sync-project-item.mjs
+      - name: Explain skipped sync
+        if: env.BTB_PROJECTS_TOKEN == '' || env.BTB_PROJECT_NUMBER == ''
+        run: echo 'Configure BTB_PROJECTS_TOKEN and BTB_PROJECT_NUMBER in repository settings.'

@@ -1,18 +1,18 @@
-name: Developer Workspace CI
+name: Gameplay CI
 on:
   push:
-    branches: [main, "automation/**", developer]
+    branches: [main, "automation/**"]
   pull_request:
-    branches: [main, developer]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: developer-workspace-ci-${{ github.ref }}
+  group: gameplay-ci-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   validate:
-    name: Content, gameplay, documentation and workspace package
+    name: Content, gameplay tests and deterministic simulation
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,9 +25,6 @@ jobs:
       - run: npm test
       - run: npm run simulate -- --seed 20261231 --days 30
       - run: npm run build:pages
-      - run: npm run build:workspace
-        env:
-          BTB_WORKSPACE_OUTPUT: artifacts/workspace
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -35,14 +32,8 @@ jobs:
           path: artifacts/gameplay-simulation-report.json
           if-no-files-found: ignore
           retention-days: 14
-      - uses: actions/upload-artifact@v4
-        with:
-          name: buy-the-block-complete-development-workspace
-          path: artifacts/workspace
-          if-no-files-found: error
-          retention-days: 30
   browser:
-    name: Source and packaged standalone browser smoke tests
+    name: Browser and offline-shell smoke test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -52,11 +43,4 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: node --check src/app.js && node --check src/systems/gang-warfare.js && node --check src/systems/specialty-store.js && node --check src/systems/resources.js && node --check src/systems/player-creation.js && node --check src/systems/milestones.js && node --check src/systems/world-progression.js && node --check src/systems/vehicles.js && node --check scripts/generate-monthly-promo.mjs
       - run: npx playwright install --with-deps chromium
-      - run: npm run build:pages
-      - run: npm run build:workspace
-        env:
-          BTB_WORKSPACE_OUTPUT: artifacts/workspace
       - run: npm run test:browser
-      - run: npm run test:browser
-        env:
-          BTB_BROWSER_ROOT: artifacts/workspace/standalone

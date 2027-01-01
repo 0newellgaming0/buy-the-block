@@ -1,0 +1,32 @@
+name: BUY THE BLOCK — Project Progress Report
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * 1'
+permissions:
+  contents: read
+env:
+  GITHUB_REPOSITORY: ${{ github.repository }}
+  BTB_PROJECTS_TOKEN: ${{ secrets.BTB_PROJECTS_TOKEN }}
+  BTB_PROJECT_NUMBER: ${{ vars.BTB_PROJECT_NUMBER }}
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate paginated report
+        if: env.BTB_PROJECTS_TOKEN != '' && env.BTB_PROJECT_NUMBER != ''
+        run: node scripts/project/project-progress-report.mjs
+      - name: Upload report
+        if: env.BTB_PROJECTS_TOKEN != '' && env.BTB_PROJECT_NUMBER != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: btb-project-progress-${{ github.run_number }}
+          path: artifacts/reports/project-progress-*
+          if-no-files-found: error
+      - name: Explain skipped report
+        if: env.BTB_PROJECTS_TOKEN == '' || env.BTB_PROJECT_NUMBER == ''
+        run: echo 'Configure BTB_PROJECTS_TOKEN and BTB_PROJECT_NUMBER in repository settings.'

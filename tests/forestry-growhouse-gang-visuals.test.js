@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createInitialState} from '../src/core/state.js';
 import {FORESTRY_AREAS} from '../src/content/catalogs/forestry.js';
+import {FORESTRY_SCENES} from '../src/systems/forestry-preview.js';
+import {FORESTRY_ASSETS} from '../src/content/catalogs/uploaded-assets.js';
 import {MANIFEST_ITEMS} from '../src/content/catalogs/manifest-expansions.js';
 import {DRUG_LABS,LAB_RECIPES,TRADE_GOODS} from '../src/content/catalogs/underground-market.js';
 import {buyDrugLab,startLabProduction} from '../src/systems/underground-market.js';
@@ -10,35 +12,52 @@ import {chopWood,buyLumberMill,upgradeLumberMill,processLumber} from '../src/sys
 import {assignGangVehicle,returnGangVehicle,autoEquipGang,payGangHospitalBill} from '../src/systems/world-progression.js';
 
 
-test('growhouse and forestry catalogs use their existing original artwork',()=>{
+test('growhouse and forestry catalogs use qualifying source art or emoji fallbacks',()=>{
  const facilities=DRUG_LABS.filter(x=>x.facility==='growhouse');
  assert.deepEqual(facilities.map(x=>x.id),['pine-growhouse','river-growhouse','industrial-growhouse']);
- assert.ok(facilities.find(x=>x.id==='pine-growhouse').image.endsWith('.webp'));
- assert.equal(facilities.find(x=>x.id==='river-growhouse').image,'/assets/catalog/growhouse-riverfront.svg');
- assert.equal(facilities.find(x=>x.id==='industrial-growhouse').image,'/assets/catalog/growhouse-industrial.svg');
- for(const facility of facilities){assert.ok(facility.image,'Every growhouse facility must use its existing artwork');assert.equal(facility.iconEmoji,undefined,'Available facility artwork must not be replaced with emoji');}
+ assert.equal(facilities.find(x=>x.id==='pine-growhouse').iconEmoji,'🏡');
+ assert.equal(facilities.find(x=>x.id==='river-growhouse').iconEmoji,'🏡');
+ assert.equal(facilities.find(x=>x.id==='industrial-growhouse').iconEmoji,'🏭');
+ for(const facility of facilities){assert.ok(facility.image||facility.iconEmoji,'Every growhouse facility must use a real image or a crisp emoji fallback');}
  const strains=TRADE_GOODS.filter(x=>x.category==='Cultivated strain');
  assert.deepEqual(strains.map(x=>x.id),['pine-kush','river-haze','midnight-og','citrus-diesel']);
- for(const strain of strains){assert.ok(strain.image);assert.match(strain.image,/\.webp$/);}
- for(const [id,path] of [['grow-medium','grow-medium.svg'],['strain-seeds','strain-seeds.svg'],['nutrient-kit','nutrient-kit.svg'],['wood-logs','wood-logs.svg'],['wood-boards','wood-boards.svg']]){
+ for(const strain of strains){assert.equal(strain.iconEmoji,'🌿');assert.equal(strain.image,undefined);}
+ for(const id of ['grow-medium','strain-seeds','nutrient-kit','wood-logs','wood-boards']){
   const item=MANIFEST_ITEMS.find(x=>x.id===id);
-  assert.equal(item?.image,'/assets/catalog/'+path,id+' must use its existing original artwork');
-  assert.equal(item?.iconEmoji,undefined,id+' must not replace available artwork with emoji');
-  assert.doesNotThrow(()=>readFileSync(new URL('../assets/catalog/'+path,import.meta.url)),id+' artwork must exist');
+  assert.ok(item,id+' must remain in the material catalog');
+  assert.ok(item.image||item.iconEmoji,id+' must use a valid raster image or crisp emoji fallback');
+  assert.doesNotMatch(item.image||'',/\\.svg/i,id+' must not use vector icon artwork');
  }
  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
  const preview=readFileSync(new URL('../src/systems/forestry-preview.js',import.meta.url),'utf8');
  const appSource=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
  assert.match(css,/forestry-preview-canvas/);
  assert.doesNotMatch(css,/forestry-scene::before/);
- assert.match(preview,/image:\s*''/);
- assert.match(preview,/focalX/);
- assert.match(preview,/focalY/);
- assert.match(preview,/zoom/);
+ assert.equal(Object.keys(FORESTRY_SCENES).length,5,'All five timber stands have scene definitions');
+ assert.deepEqual(Object.keys(FORESTRY_SCENES),FORESTRY_AREAS.map(area=>area.id),'Every timber stand has its own uploaded-asset scene');
+ for(const scene of Object.values(FORESTRY_SCENES)){
+  assert.equal(scene.source,'uploaded-forestry-assets');
+  assert.ok(scene.environmentAssets.length>=3,'Each scene uses multiple uploaded forestry assets');
+  for(const placement of scene.environmentAssets){
+   const asset=FORESTRY_ASSETS.find(item=>item.file===placement.file);
+   assert.ok(asset,'Scene asset '+placement.file+' must be part of the supplied forestry pack');
+   assert.doesNotThrow(()=>readFileSync(new URL('../'+asset.path.replace(/^\//,''),import.meta.url)),'Uploaded forestry scene asset must exist');
+  }
+ }
  assert.match(preview,/devicePixelRatio/);
- assert.match(appSource,/data-forestry-adjust="image"/);
- assert.match(appSource,/data-forestry-adjust="zoom"/);
- assert.match(appSource,/data-forestry-adjust="focalX"/);
- assert.match(appSource,/data-forestry-adjust="focalY"/);
- assert.doesNotMatch(preview,/forestry-clearing\.svg/);
+ assert.match(preview,/forestryAssetsById/);
+ assert.match(preview,/scene\.siteAssets/);
+ assert.match(preview,/scene\.workEquipment/,'Owned forestry machines are rendered at the timber stand without being installed as props.');
+ assert.match(preview,/drawAsset\(ctx,asset/);
+ assert.doesNotMatch(preview,/vehicle-preview-environment-fallback|assets\/environments\/(?:garage|industrial|showroom|street|track)\.webp/,'Forestry must not use unrelated vehicle-preview backgrounds');
+ assert.doesNotMatch(appSource,/Adjust scene image/i,'Scene image adjustment UI must not return');
+ assert.doesNotMatch(appSource,/data-forestry-adjust=/,'Scene adjustment controls must not remain in the app');
+ assert.match(appSource,/FORESTRY_ASSETS\.filter\(asset=>/,'Forestry view filters business and loot assets before displaying the remaining uploaded forestry assets');
+ assert.match(appSource,/CITY_PROP_ASSETS\.map/,'Uploaded neighborhood props are displayed in the neighborhood builder');
+ assert.match(appSource,/COMMERCIAL_PROP_ASSETS\.map/,'Uploaded commercial fixtures are displayed in owned business profiles');
+ assert.match(appSource,/INDUSTRIAL_ASSETS\.filter/,'Uploaded industrial equipment is displayed in owned facility profiles');
+ assert.match(appSource,/TOOL_FURNITURE_ASSETS\.filter\(asset=>!\/airPump\/i\.test\(asset\.file\)\)\.map/,'Home tools and furniture are displayed separately from gas-station air pumps');
+ assert.match(appSource,/placeWorldAssetAtBusiness','placeWorldAssetAtProperty','removeWorldAsset','interactWorldAsset/,'Uploaded asset actions preserve string IDs through gameplay dispatch');
+ assert.ok(FORESTRY_ASSETS.length>=25,'Uploaded forestry asset pack remains connected');
+ assert.doesNotMatch(preview,/\.svg/i,'Forestry preview must not reference SVG artwork');
 });

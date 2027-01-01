@@ -50,3 +50,10 @@ The build scripts and tests use local project assets. Do not replace original ar
 - [Growhouses and cultivars](docs/development/growhouses-and-cultivars.md)
 - [Branch and delivery workflow](docs/development/branch-and-delivery-workflow.md)
 - [Player-facing project README](README.md)
+
+
+## 1.2.53 workspace synchronization
+
+The dedicated developer workspace has been synchronized with the tested and deployed 1.2.53 main release while retaining this development-specific guide, the Game Design Document, development workflow documentation, and the original non-SVG PNG/WebP platform and catalog artwork. The synchronized source includes the complete 483-file uploaded PNG registry across all seven source folders, the corrected distinction between the log-stack image (`store_sawmill.png`) and sawmill building artwork (`store_sawmillAS.png` / `store_sawmillUS.png`), updated in-game Library seed documents, versioned GitHub Wiki source pages, the Wiki publisher workflow, and the 1.2.53 release metadata. No legacy SVG artwork was restored.
+
+The public GitHub Wiki publisher requires the repository Actions secret `WIKI_PUBLISH_TOKEN`; the source pages are in `docs/wiki/` and publishing is complete only after the workflow verifies the remote Wiki commit.

@@ -1,0 +1,8 @@
+{
+  "name": "@buy-the-block/forestry",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent Buy the Block forestry system module project.",
+  "exports": "./src/index.js"
+}

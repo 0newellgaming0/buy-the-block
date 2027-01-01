@@ -45,24 +45,17 @@ test('only explicitly approved manufactured goods are craftable; purchase-only p
  for(const path of ['src/content/catalogs/rpg.js','src/content/catalogs/manifest-expansions.js','src/systems/gang-warfare.js','src/systems/inventory.js','src/systems/specialty-store.js']){
   const source=readFileSync(resolve(process.cwd(),path),'utf8');
   const artworkSource=source;
-  assert.doesNotMatch(artworkSource,/\p{Emoji_Presentation}/u,`${path} must not use unapproved emoji artwork in catalog or system data`);
-  if(path.endsWith('manifest-expansions.js'))assert.deepEqual([...source.matchAll(/iconEmoji:"([^"]+)"/g)].map(match=>match[1]),[],'items with existing original artwork must not use emoji fallbacks');
+  const allowedEmoji=new Set(['🦯','👊','🥾','🥊','🥋','🛡️','👟','🔩','🥪','🥐','🛏️','🔨','🔧','🪛','🛠️','🧰','🏕️','🔦','🪴','🌱','🧪','🐄','🧵']);
+  if(path.endsWith('rpg.js')||path.endsWith('manifest-expansions.js')){
+   for(const match of source.matchAll(/iconEmoji\s*:\s*['"]([^'"]+)['"]/g))assert.ok(allowedEmoji.has(match[1]),`${path} contains unapproved emoji ${match[1]}`);
+  }else assert.doesNotMatch(artworkSource,/\p{Emoji_Presentation}/u,`${path} must not use unapproved emoji artwork in catalog or system data`);
  }
- const spriteManifest=JSON.parse(readFileSync(resolve(process.cwd(),'assets/catalog/sprite-manifest.json'),'utf8'));
- assert.equal(spriteManifest.sprites.length,35);
- assert.ok(spriteManifest.sprites.every(sprite=>sprite.image&&sprite.view&&sprite.cell.width===256&&sprite.cell.height===256));
- for(const item of catalog.filter(item=>item.image?.includes('sprite-atlas.svg'))) {
-  const atlas=item.image.split('#')[0].replace(/^\//,'');
-  assert.equal(existsSync(resolve(process.cwd(),atlas)),true,`missing sprite atlas for ${item.id}`);
-  assert.match(item.image,/#view-[a-z0-9-]+$/,`missing stable sprite view for ${item.id}`);
- }
+ assert.equal(craftableIds.has('asset-item-barrel01'),true,'uploaded storage barrel remains a supported crafting output');
 
  assert.deepEqual(catalog.filter(item=>Object.hasOwn(item,'icon')).map(item=>item.id),[],'marketplace item and weapon catalogs must not supply emoji artwork');
- const vehicleAtlas=resolve(process.cwd(),'assets/catalog/vehicle-sprite-atlas.svg');
- assert.equal(existsSync(vehicleAtlas),true);
- for(const id of ['pickup-truck','motorcycle','work-van','performance-sedan','box-truck']) {
-  const vehicle=VEHICLES.find(row=>row.id===id);
-  assert.ok(vehicle?.image?.includes('#view-'),`missing sprite image for ${id}`);
+ for(const vehicle of VEHICLES.filter(row=>row.id.startsWith('asset-road-vehicle-'))) {
+  assert.ok(vehicle.image&&!vehicle.image.includes('.svg'),`vehicle ${vehicle.id} must use supplied raster artwork`);
+  assert.equal(existsSync(resolve(process.cwd(),vehicle.image.replace(/^\//,''))),true,`missing vehicle artwork for ${vehicle.id}`);
  }
 });
 
@@ -76,8 +69,8 @@ test('recipes use valid marketplace materials, positive quantities and available
    assert.ok(Number.isInteger(amount)&&amount>0,`${recipe.output} has invalid quantity for ${id}`);
   }
   const output=catalog.find(item=>item.id===recipe.output);
-  assert.ok(output?.image, `${recipe.output} has no item image`);
-  assert.equal(existsSync(resolve(process.cwd(),output.image.startsWith('/')?output.image.slice(1).split('#')[0]:output.image.split('#')[0])),true,`missing artwork for ${recipe.output}`);
+  assert.ok(output?.image||output?.iconEmoji, `${recipe.output} has no item image or emoji fallback`);
+  if(output.image)assert.equal(existsSync(resolve(process.cwd(),output.image.startsWith('/')?output.image.slice(1).split('#')[0]:output.image.split('#')[0])),true,`missing artwork for ${recipe.output}`);
  }
 });
 
@@ -101,4 +94,12 @@ test('failed crafting is atomic and does not consume partial ingredients',()=>{
  assert.throws(()=>craftItem(state,recipe.id),/You need/);
  assert.deepEqual(state.inventory.items,before);
  assert.equal(state.inventory.items.some(row=>row.id===recipe.output),false);
+});
+
+test('crafting recipes are grouped into sorted category sections with sorted station and item order',async()=>{
+ const app=readFileSync(resolve(process.cwd(),'src/app.js'),'utf8');
+ assert.match(app,/const recipeGroups=new Map\(\)/);
+ assert.match(app,/String\(a\.category\|\|'Other'\)\.localeCompare\(String\(b\.category\|\|'Other'\)\)/);
+ assert.match(app,/crafting-category-group/);
+ assert.match(app,/recipes\.map\(r=>/);
 });

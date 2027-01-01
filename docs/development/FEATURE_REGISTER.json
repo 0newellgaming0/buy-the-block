@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "project": "BUY THE BLOCK",
+  "targetVersion": "1.2.43",
+  "policy": "All entries begin not-assessed. Do not infer implementation or verification from commits, code presence, UI presence, or workflow pass status.",
+  "features": [
+    {
+      "id": "module-workspaces",
+      "name": "44 canonical gameplay module workspaces",
+      "system": "Architecture",
+      "status": "not-assessed",
+      "evidence": ""
+    },
+    {
+      "id": "qa-progressive-workflows",
+      "name": "20 progressive QA and development workflows",
+      "system": "Quality Assurance",
+      "status": "not-assessed",
+      "evidence": ""
+    },
+    {
+      "id": "github-projects-automation",
+      "name": "GitHub Projects bootstrap and issue/PR synchronization",
+      "system": "Development Operations",
+      "status": "not-assessed",
+      "evidence": ""
+    },
+    {
+      "id": "imported-assets-api",
+      "name": "Imported asset registry query API",
+      "system": "Assets",
+      "status": "not-assessed",
+      "evidence": ""
+    }
+  ]
+}

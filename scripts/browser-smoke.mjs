@@ -4,7 +4,7 @@ import { resolve, extname, normalize } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 const root = resolve(process.env.BTB_BROWSER_ROOT || process.cwd());
-const types = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json', '.webp':'image/webp', '.svg':'image/svg+xml', '.png':'image/png' };
+const types = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json', '.webp':'image/webp', '.png':'image/png' };
 const server = createServer(async (req, res) => {
   try {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
@@ -39,11 +39,6 @@ try {
     const paths = [
       '/assets/catalog/phone-basic.webp',
       '/assets/catalog/premium-phone.webp',
-      '/assets/catalog/item-crafting-sprite-atlas.svg#view-bandage-roll',
-      '/assets/catalog/item-crafting-sprite-atlas.svg#view-folding-chair',
-      '/assets/catalog/item-crafting-sprite-atlas.svg#view-hammer',
-      '/assets/catalog/item-crafting-sprite-atlas.svg#view-barbecue-plate',
-      '/assets/catalog/vehicle-sprite-atlas.svg#view-pickup'
     ];
     return Promise.all(paths.map(src => new Promise(resolve => {
       const image = new Image();
@@ -52,7 +47,7 @@ try {
       image.src = src;
     })));
   });
-  if (artwork.some(item => !item.ok)) throw new Error('One or more cellphone or manifest sprite images failed to load: ' + JSON.stringify(artwork));
+  if (artwork.some(item => !item.ok)) throw new Error('One or more supported WebP catalog images failed to load: ' + JSON.stringify(artwork));
   if (errors.length) throw new Error('Browser console errors: ' + errors.join(' | '));
   console.log(JSON.stringify({ ok: true, status: response.status(), title, bodyCharacters: bodyText.length, consoleErrors: errors.length }, null, 2));
 } finally {

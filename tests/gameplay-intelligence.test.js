@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { NPC_STATES, transitionNpcState, createNpcMemory, rememberNpcInteraction, chooseNpcAction, selectMissionOffer, proposeWorldEvent, simulateBusinessEconomy } from '../src/systems/gameplay-intelligence.js';
 import { evaluateNpcTurn } from '../src/systems/npc-director.js';
+import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
 test('NPC state machine accepts valid transitions and rejects invalid ones', () => {
   assert.equal(transitionNpcState('idle','observe'), 'observe');
   assert.throws(()=>transitionNpcState('idle','engage'), /Invalid NPC transition/);
@@ -55,7 +56,7 @@ test('community event recommendation is read-only', () => {
 });
 test('business system exposes a read-only economy projection', () => {
   const projection=previewBusinessEconomy({days:2,seed:99,startingCash:600});
-  assert.equal(projection.businesses.length,9);
+  assert.equal(projection.businesses.length,BUSINESS_LISTINGS.length);
   assert.equal(projection.days,2);
 });
 

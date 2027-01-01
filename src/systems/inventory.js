@@ -4,7 +4,8 @@ const CATALOG=[...ITEMS,...WEAPONS];
 import {spend,earn} from './economy.js';
 import {clamp,money} from '../core/constants.js';
 import {activeHomeBuffs} from './property.js';
-export function buyItem(s,id){const item=CATALOG.find(x=>x.id===id);if(!item)throw new Error('Item not found.');if(s.player.progression.level<item.level)throw new Error(`Reach level ${item.level} to buy this item.`);if(!s.inventory.items.some(x=>x.id===id&&Number(x.qty)>0)&&inventoryLoad(s)>=inventoryCapacity(s))throw new Error('Your carrying capacity is full. Equip a backpack or sell an item type before buying more.');spend(s,item.price,`Purchase: ${item.name}`);const row=s.inventory.items.find(x=>x.id===id);if(row)row.qty++;else s.inventory.items.push({id,qty:1});return `${item.name} added to your inventory.`}
+import {FORESTRY_ASSETS,WORLD_ASSET_CATALOG,UPLOADED_INVENTORY_ITEMS} from '../content/catalogs/uploaded-assets.js';
+export function buyItem(s,id,quantity=1){const item=CATALOG.find(x=>x.id===id);if(!item)throw new Error('Item not found.');const amount=Math.max(1,Math.min(99,Math.floor(Number(quantity)||1)));if(s.player.progression.level<item.level)throw new Error(`Reach level ${item.level} to buy this item.`);if(!s.inventory.items.some(x=>x.id===id&&Number(x.qty)>0)&&inventoryLoad(s)>=inventoryCapacity(s))throw new Error('Your carrying capacity is full. Equip a backpack or sell an item type before buying more.');spend(s,item.price*amount,`Purchase: ${item.name} × ${amount}`);const row=s.inventory.items.find(x=>x.id===id);if(row)row.qty=(Number(row.qty)||0)+amount;else s.inventory.items.push({id,qty:amount});return `${amount} × ${item.name} added to your inventory.`}
 export function addInventoryCopy(s,id){
  const row=(s.inventory.items||[]).find(x=>x.id===id);
  if(row)row.qty=Math.max(0,Number(row.qty)||0)+1;
@@ -68,7 +69,7 @@ export const CRAFTING_PROFILES = Object.freeze({
  protection: Object.freeze({station:'Protective-gear workshop',category:'Protection & armor',materials:item=>({ 'heavy-fabric':qty(2,recipeTier(item),6),'foam-padding':qty(1,recipeTier(item),4),'fastener-kit':qty(1,Math.floor(recipeTier(item)/2),3) })}),
  carrying: Object.freeze({station:'Sewing & assembly bench',category:'Bags & carrying gear',materials:item=>({ 'heavy-fabric':qty(2,recipeTier(item),7),'fastener-kit':qty(1,Math.floor(recipeTier(item)/2),4),packaging:1 })}),
  training: Object.freeze({station:'Training-equipment bench',category:'Training equipment',materials:item=>({ 'heavy-fabric':qty(1,recipeTier(item),4),'foam-padding':qty(1,recipeTier(item),4),'fastener-kit':1 })}),
- furniture: Object.freeze({station:'Carpentry bench',category:'Furniture & storage',materials:item=>({'wood-planks':qty(item.id==='folding-chair'?2:3,recipeTier(item),8),'wood-boards':qty(item.id==='folding-chair'?1:2,recipeTier(item),6),'fastener-kit':qty(1,Math.floor(recipeTier(item)/2),4),...(item.id==='bookshelf'||item.id==='workbench'?{'steel-stock':1}:{})})}),
+ furniture: Object.freeze({station:'Carpentry bench',category:'Furniture & storage',materials:item=>({'wood-planks':qty(item.id==='folding-chair'?2:3,recipeTier(item),8),'wood-boards':qty(item.id==='folding-chair'?1:2,recipeTier(item),6),...(item.id==='workbench'?{'broken-tree-01':1}:item.id==='bookshelf'?{'broken-tree-02':1}:{}),'fastener-kit':qty(1,Math.floor(recipeTier(item)/2),4),...(item.id==='bookshelf'||item.id==='workbench'?{'steel-stock':1}:{})})}),
  camping: Object.freeze({station:'Sewing & outdoor bench',category:'Camping & outdoor gear',materials:item=>({'cloth-roll':qty(1,recipeTier(item),4),'thread-spool':1,'wood-planks':item.id==='camp-kit'?2:1,'wood-boards':1,'packaging':1})}),
  medicalWrap: Object.freeze({station:'Medical bench',category:'Bandages & dressings',materials:item=>({'medical-supplies':qty(1,recipeTier(item),4),'heavy-fabric':1,'thread-spool':1,'packaging':1})}),
 
@@ -118,6 +119,9 @@ export const CRAFTABLE_OUTPUT_IDS = Object.freeze(new Set([
  'service-revolver','street-shotgun','patrol-rifle','ballistic-vest','reinforced-helmet',
  'heavy-duty-baton','reinforced-impact-gear','elite-training-sidearm','masterwork-rifle',
  'advanced-ballistic-vest','brass-knuckles','38-revolver','45-sidearm','50-hand-cannon','ar15-rifle',
+ 'asset-item-airpump01','asset-item-boots','asset-item-carjack','asset-item-carpentrytable-prefab','asset-item-chair04',
+ 'asset-item-barrel01',
+ 'asset-item-barrel02','asset-item-barrel03','asset-item-bucketplasticblack','asset-item-bucketplasticblue','asset-item-bucketrusty','asset-item-carpentrytable-prefab01',
  'breakfast-sandwich','barbecue-plate','baked-goods-box','fruit-cup',
  'bandage-roll','gauze-wrap','sports-wrap','bedroll','folding-chair','side-table','bookshelf','workbench','storage-crate',
  'hammer','wrench','screwdriver','hand-saw','cordless-drill','flashlight','tool-chest',
@@ -140,14 +144,31 @@ export const CRAFT_RECIPES = Object.freeze(CATALOG
    materials:recipeMaterialsFor(item)
   };
  }));
-export function inventoryCapacity(s){const packId=s.inventory?.equipped?.backpack;const pack=CATALOG.find(x=>x.id===packId);const beltId=s.inventory?.equipped?.belt;const belt=CATALOG.find(x=>x.id===beltId);return 12+(pack?.capacity||0)+(belt?.capacity||0)+(activeHomeBuffs(s).storage||0)}
+const storageAssetCapacity=asset=>{
+ if(!asset)return 0;const file=asset.file||'';
+ if(/xlGarage|garageBig|largeGarage|4bayGarage|warehouse/i.test(file))return 60;
+ if(/garage|sawmillGarage|firewoodShed|hut|shed/i.test(file))return 30;
+ if(/container|cageContainer|cargoContainer|storageEarthworks|coveredStorage/i.test(file))return 24;
+ if(/woodenCrate|woodBox|smallWoodDeposit|barrel|waterBarrelRack|scrapPallet|brickStack|metalShelves/i.test(file))return 12;
+ return 0;
+};
+export function inventoryCapacity(s){
+ const packId=s.inventory?.equipped?.backpack,pack=CATALOG.find(x=>x.id===packId);
+ const beltId=s.inventory?.equipped?.belt,belt=CATALOG.find(x=>x.id===beltId);
+ const portableStorage=(s.inventory?.items||[]).reduce((total,row)=>{const item=UPLOADED_INVENTORY_ITEMS.find(x=>x.id===row.id);return total+Math.max(0,Number(item?.capacity)||0)*Math.max(0,Number(row.qty)||0);},0);
+ const homeStorage=(s.housing?.properties||[]).filter(home=>home.owner==='player').reduce((total,home)=>total+(home.installedAssets||[]).reduce((sum,row)=>sum+storageAssetCapacity(WORLD_ASSET_CATALOG.find(asset=>asset.id===row.assetId)),0),0);
+ const areaId=s.forestry?.selectedArea||'pine-ridge',installed=s.forestry?.siteAssets?.[areaId]||[];
+ const siteStorage=installed.reduce((total,row)=>total+storageAssetCapacity(WORLD_ASSET_CATALOG.find(asset=>asset.id===row.assetId)),0);
+ return 12+(pack?.capacity||0)+(belt?.capacity||0)+(activeHomeBuffs(s).storage||0)+portableStorage+homeStorage+siteStorage;
+}
 export function inventoryLoad(s){return new Set((s.inventory?.items||[]).filter(row=>Number(row.qty)>0).map(row=>row.id)).size}
 export function craftItem(s,recipeId){
  const recipe=CRAFT_RECIPES.find(x=>x.id===recipeId);
  if(!recipe)throw new Error('Crafting recipe not found.');
  if((Number(s.player?.progression?.level)||1)<recipe.level)throw new Error(`Reach level ${recipe.level} to craft this item.`);
  const inventory=s.inventory?.items||[];
- const requirements=Object.entries(recipe.materials||{});
+ const craftingDiscount=Math.max(0,Math.min(25,Number(activeHomeBuffs(s).craftingDiscount)||0));
+ const requirements=Object.entries(recipe.materials||{}).map(([id,required])=>[id,Math.max(1,Math.ceil(required*(1-craftingDiscount/100)))]);
  if(!requirements.length)throw new Error('This recipe has no valid material requirements.');
  for(const [id,required] of requirements){
   const material=ITEMS.find(x=>x.id===id&&x.type==='material');
