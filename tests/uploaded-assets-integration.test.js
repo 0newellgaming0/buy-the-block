@@ -42,7 +42,7 @@ test('all 437 manually uploaded assets are registered with stable unique IDs and
 test('every uploaded category is connected to its gameplay catalog or world asset system',()=>{
  assert.equal(CITY_PROP_ASSETS.length,49);
  assert.equal(COMMERCIAL_LOCATION_ASSETS.length,86);
- assert.equal(COMMERCIAL_PROP_ASSETS.length,9);
+ assert.equal(COMMERCIAL_PROP_ASSETS.length,13);
  assert.ok(COMMERCIAL_LOCATION_ASSETS.every(asset=>BUSINESS_ASSET_LISTINGS.some(listing=>listing.assetId===asset.id)||COMMERCIAL_PROP_ASSETS.some(prop=>prop.id===asset.id)),'Every commercial asset is either a business listing or an installable business fixture');
  assert.equal(FORESTRY_ASSETS.length,30);
  assert.equal(INDUSTRIAL_ASSETS.length,63);
@@ -101,7 +101,7 @@ test('uploaded tools and construction supplies are marketplace items with valid 
   assert.ok(ITEMS.some(x=>x.id===item.id),'item '+item.id+' missing from ITEMS');
   assert.ok(item.image&&existsSync(assetPath(item.image)),'item artwork missing for '+item.id);
  }
- for(const id of ['asset-item-airpump01','asset-item-boots','asset-item-carjack','asset-item-carpentrytable-prefab','asset-item-chair04']){
+ for(const id of ['asset-item-airpump01','asset-item-boots','asset-item-carjack','asset-item-carpentrytable-prefab','asset-item-chair04','asset-item-barrel01']){
   const item=ITEMS.find(x=>x.id===id);
   assert.ok(item,'new equipment '+id+' missing');
   assert.ok(CRAFT_RECIPES.some(x=>x.output===id),'new equipment '+id+' has no recipe');
@@ -128,11 +128,11 @@ test('neighborhood props can be installed and recreation props can be used in ga
 
 test('forestry props and industrial equipment install only in their supported gameplay sites',()=>{
  const state=createInitialState();state.player.cash=100000000;state.player.progression.level=99;
- const forestryAsset=FORESTRY_ASSETS[0];
+ const stump=FORESTRY_ASSETS.find(x=>/stump/i.test(x.file));\n assert.ok(stump);\n assert.throws(()=>placeWorldAsset(state,stump.id),/natural forestry feature|not installable equipment/i);\n const forestryAsset=FORESTRY_ASSETS.find(x=>/frontloaderLogFork/i.test(x.file));
  assert.match(placeWorldAsset(state,forestryAsset.id),/added to Pine Ridge/);
  assert.ok(state.forestry.siteAssets['pine-ridge'].some(x=>x.assetId===forestryAsset.id));
  assert.match(removeWorldAsset(state,forestryAsset.id),/removed from pine-ridge/);
- const facility=INDUSTRIAL_BUSINESS_LISTINGS[0];
+ for(const file of ['store_arcadeGames.png','store_arcadepacmanGame.png','store_gasstationTank.png','store_shopBarberSet02.png']){\n  const asset=COMMERCIAL_LOCATION_ASSETS.find(x=>x.file===file);\n  assert.ok(asset);\n  assert.ok(COMMERCIAL_PROP_ASSETS.some(x=>x.id===asset.id),file+' must remain a fixture, not a business listing');\n  assert.equal(BUSINESS_ASSET_LISTINGS.some(x=>x.assetId===asset.id),false,file+' must not generate passive business income');\n }\n const facility=INDUSTRIAL_BUSINESS_LISTINGS[0];
  buyBusinessAsset(state,facility.id);
  const machine=INDUSTRIAL_ASSETS.find(x=>/cementMixer|craneSmall|debrisCrusher/i.test(x.file))||INDUSTRIAL_ASSETS[0];
  assert.match(placeWorldAsset(state,machine.id,facility.id),/installed/);
