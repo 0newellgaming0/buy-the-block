@@ -49,15 +49,19 @@ test('mission cargo requirements enforce suitable owned road vehicles and traile
 });
 
 test('high-level deliveries require an owned cargo van with sufficient capacity',()=>{
- const state=createInitialState();state.player.progression.level=41;
+ const state=createInitialState();state.player.progression.level=61;
  const mission=generateMission(state,{context:'delivery',random:()=>0,now:2000});
- assert.ok(mission.quantity>=7);
+ assert.ok(mission.quantity>=10);
  assert.equal(mission.requiredVehicle.class,'cargo-van');
+ assert.equal(mission.requiredVehicle.trailer,true);
  const van=ROAD_VEHICLE_ASSETS.find(x=>/cargoVan/i.test(x.file));
  assert.ok(van,'cargo van artwork is registered');
  state.missions.offers=[mission];
  assert.throws(()=>acceptMission(state,mission.id),/owned cargo van/);
- state.vehicles.owned.push({id:'test-delivery-cargo-van',assetId:van.id,capacity:mission.requiredVehicle.capacity});
+ state.vehicles.owned.push({id:'test-delivery-cargo-van',assetId:van.id,capacity:100});
+ assert.throws(()=>acceptMission(state,mission.id),/Steel Drop-Deck Utility Trailer/);
+ const trailer=TRAILER_CATALOG.find(x=>x.id==='steel-drop-deck-trailer');
+ state.vehicles.trailers=[{id:trailer.id,assetId:trailer.assetId,capacity:trailer.capacity}];
  for(const req of mission.requiredItems){const row=state.inventory.items.find(x=>x.id===req.id);if(row)row.qty=Math.max(row.qty,req.quantity);else state.inventory.items.push({id:req.id,qty:req.quantity});}
  assert.doesNotThrow(()=>acceptMission(state,mission.id));
 });
@@ -67,6 +71,10 @@ test('mission delivery quantities scale upward with player level',()=>{
  low.player.progression.level=1;high.player.progression.level=31;
  const a=generateMission(low,{context:'logistics_run',random:()=>0,now:1000});
  const b=generateMission(high,{context:'logistics_run',random:()=>0,now:1000});
+ const extreme=createInitialState();extreme.player.progression.level=51;
+ const c=generateMission(extreme,{context:'logistics_run',random:()=>0,now:1000});
  assert.ok(b.quantity>a.quantity);
  assert.equal(b.requiredVehicle.class,'dump-truck');
+ assert.ok(c.quantity>b.quantity);
+ assert.equal(c.requiredVehicle.trailer,true);
 });
