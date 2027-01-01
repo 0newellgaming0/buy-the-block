@@ -52,7 +52,9 @@ test('growhouse and forestry catalogs use qualifying source art or emoji fallbac
  assert.doesNotMatch(preview,/vehicle-preview-environment-fallback|assets\/environments\/(?:garage|industrial|showroom|street|track)\.webp/,'Forestry must not use unrelated vehicle-preview backgrounds');
  assert.doesNotMatch(appSource,/Adjust scene image/i,'Scene image adjustment UI must not return');
  assert.doesNotMatch(appSource,/data-forestry-adjust=/,'Scene adjustment controls must not remain in the app');
- assert.match(appSource,/FORESTRY_ASSETS\.filter\(asset=>/,'Forestry view filters business and loot assets before displaying the remaining uploaded forestry assets');
+ assert.match(appSource,/FORESTRY_AREAS\.map/,'Forestry view renders the timber stand destination catalog');
+ assert.match(appSource,/data-timber-stand/,'Timber stand destinations open dedicated chopping pages');
+ assert.doesNotMatch(appSource,/data-forestry-category|data-forestry-asset-profile/,'Forestry page does not contain machinery or site asset directories');
  assert.match(appSource,/CITY_PROP_ASSETS\.map/,'Uploaded neighborhood props are displayed in the neighborhood builder');
  assert.match(appSource,/COMMERCIAL_FIXTURE_ASSETS\.filter/,'Only the curated commercial fixture catalog is displayed in owned business profiles');
  assert.match(appSource,/canInstallCommercialFixture/,'Business fixture options are filtered by eligible location');
