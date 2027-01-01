@@ -9,6 +9,7 @@ const cityLocation=value=>CITY_NEIGHBORHOODS.find(x=>x.id===value||x.name.toLowe
 const ensureWorld=s=>{s.worldAssets??={placements:[],history:[]};s.worldAssets.placements??=[];s.worldAssets.history??=[];return s.worldAssets;};
 const ensureForestry=s=>{s.forestry??={selectedArea:FORESTRY_AREAS[0]?.id||'pine-ridge'};s.forestry.siteAssets??={};return s.forestry;};
 const industrialEquipmentRole=file=>/crane|steelDropDeck|excavator|fork|loader/i.test(file)?'handling':/cementMixer|debrisCrusher|stoneCrusher|stoneQuarry|cementFactory|ironFactory|refinery|oilPlant/i.test(file)?'processing':/powerDistributor|electricBox|electricConnection|electricalOutside|electricityHouse|waterPump|waterTank/i.test(file)?'utilities':/warehouse|container|coveredStorage|metalShelves|storageEarthworks|cageContainer|containerPallet|waterBarrelRack|scrapPallet|brickStack|concreteBlocksPile|constructionMaterial/i.test(file)?'storage':'site-fixture';
+const commercialFixtureProfile=file=>/sign/i.test(file)?{role:'signage',efficiency:1}:/atm|bank/i.test(file)?{role:'financial-service',efficiency:2}:/arcade/i.test(file)?{role:'entertainment',efficiency:3}:/gasstationTank/i.test(file)?{role:'fuel-storage',efficiency:2}:/foodPantry/i.test(file)?{role:'food-storage',efficiency:2}:/shopBarberSet/i.test(file)?{role:'service-equipment',efficiency:2}:/garage|sawMillGarage|opentwoslot/i.test(file)?{role:'workspace',efficiency:2}:{role:'site-fixture',efficiency:0};
 
 const placementCost=asset=>asset.folder==='commercial-property-business-locations'?350:asset.folder==='city-neighborhood-props'?(/playground|basketball|football|weightBench/i.test(asset.file)?650:/busStation|busStop|billboard|observationTower|watchtower|waterTower/i.test(asset.file)?900:250):asset.folder==='industrial-construction'?(/factory|quarry|refinery|crusher|crane|excavator/i.test(asset.file)?4500:850):asset.folder==='tools-furniture-auto-parts'?(/carJack|airPump|carpentryTable/i.test(asset.file)?180:65):0;
 
@@ -42,9 +43,10 @@ export function placeWorldAsset(s,assetId,targetId=null){
   if(!owned)throw new Error('Acquire a business before installing its storefront signage or fixtures.');
   owned.installedAssets??=[];if(owned.installedAssets.some(x=>x.assetId===assetId))throw new Error('This commercial fixture is already installed at that business.');
   const cost=placementCost(asset);spend(s,cost,`Business fixture: ${asset.name}`);
-  owned.installedAssets.push({assetId,installedAt:Date.now()});
-  const improvesEfficiency=/sign|atm/i.test(asset.file);if(improvesEfficiency)owned.efficiency=Math.min(100,(Number(owned.efficiency)||0)+1);
-  return improvesEfficiency?`${asset.name} installed. ${owned.efficiency}% operating efficiency.`:`${asset.name} installed at the business.`;
+  const profile=commercialFixtureProfile(asset.file),installed={assetId,installedAt:Date.now(),role:profile.role,efficiencyBonus:profile.efficiency};
+  owned.installedAssets.push(installed);
+  if(profile.efficiency){owned.fixtureStats??={};owned.fixtureStats[profile.role]=(Number(owned.fixtureStats[profile.role])||0)+1;owned.efficiency=Math.min(100,(Number(owned.efficiency)||0)+profile.efficiency);}
+  return profile.efficiency?`${asset.name} installed as ${profile.role}. ${owned.efficiency}% operating efficiency.`:`${asset.name} installed at the business.`;
  }
  if(asset.folder==='industrial-construction'){
   if(CONSTRUCTION_MATERIAL_ITEMS.some(item=>item.assetId===assetId))throw new Error('This is a construction supply bundle. Purchase it from the marketplace and use it as an inventory material, not fixed equipment.');
@@ -80,7 +82,7 @@ export function removeWorldAsset(s,placementId){
  for(const business of s.businessAssets||[]){
   if(targetId&&business.id!==targetId)continue;
   const rows=business.installedAssets||[],i=rows.findIndex(x=>x.id===placementId||x.assetId===assetId);
-  if(i>=0){const [row]=rows.splice(i,1),asset=getWorldAsset(row.assetId);if(asset?.folder==='industrial-construction'){const role=row.role||industrialEquipmentRole(asset.file),loss={processing:3,handling:2,utilities:2,storage:1}[role]||0;if(role!=='site-fixture'){business.equipmentStats??={};business.equipmentStats[role]=Math.max(0,(Number(business.equipmentStats[role])||1)-1);business.efficiency=Math.max(0,(Number(business.efficiency)||0)-loss);}}else if(asset?.folder==='commercial-property-business-locations'&&/sign|atm/i.test(asset.file))business.efficiency=Math.max(0,(Number(business.efficiency)||0)-1);return `${asset?.name||'Industrial asset'} removed from the facility.`;}
+  if(i>=0){const [row]=rows.splice(i,1),asset=getWorldAsset(row.assetId);if(asset?.folder==='industrial-construction'){const role=row.role||industrialEquipmentRole(asset.file),loss={processing:3,handling:2,utilities:2,storage:1}[role]||0;if(role!=='site-fixture'){business.equipmentStats??={};business.equipmentStats[role]=Math.max(0,(Number(business.equipmentStats[role])||1)-1);business.efficiency=Math.max(0,(Number(business.efficiency)||0)-loss);}}else if(asset?.folder==='commercial-property-business-locations'){const profile=commercialFixtureProfile(asset.file),loss=Number(row.efficiencyBonus??profile.efficiency)||0;if(loss){business.fixtureStats??={};business.fixtureStats[profile.role]=Math.max(0,(Number(business.fixtureStats[profile.role])||1)-1);business.efficiency=Math.max(0,(Number(business.efficiency)||0)-loss);}}return `${asset?.name||'Industrial asset'} removed from the facility.`;}
  }
  for(const home of s.housing?.properties||[]){
   if(targetId&&home.id!==targetId)continue;
