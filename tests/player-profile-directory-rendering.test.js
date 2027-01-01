@@ -24,7 +24,7 @@ test('Player Profile directory uses semantic system-atlas artwork instead of tex
 test('visible application version matches package version and forces a new PWA cache generation',async()=>{
  const pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
- const sw=await readFile(new URL('../sw.js',import.meta.url),'utf8');
+ const builder=await readFile(new URL('../scripts/build-pwa.mjs',import.meta.url),'utf8');
  assert.equal(pkg.version,'1.2.49');
  assert.match(html,new RegExp('BUY THE BLOCK '+pkg.version));
  assert.match(html,new RegExp('>'+pkg.version+'</a>'));
