@@ -1,4 +1,4 @@
-# BUY THE BLOCK 1.2.52
+# BUY THE BLOCK 1.2.53
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
@@ -20,6 +20,10 @@ Open the game in a modern browser. For the best mobile experience, use Safari on
 > **Important:** The launch link requires the GitHub Pages site to be published and configured. If it does not open, the deployment may not yet be active.
 
 ---
+
+## 1.2.53 uploaded asset registry, Library and Wiki documentation
+
+Version 1.2.53 completes registration of all 483 supplied PNG assets across the seven uploaded folders, including all 60 tools, furniture and auto-parts images. The supplied `store_toolBox.png` is registered as a workshop supply. The Newell Timber & Sawmill business uses the supplied `store_sawmillUS.png` building image, while `store_sawmill.png` is correctly used for harvested log artwork. The in-game Library now includes seeded asset-registry and Wiki publishing documentation, and the repository contains version-controlled Wiki pages with an automated publishing workflow.
 
 ## 1.2.52 gameplay persistence, property and forestry corrections
 
