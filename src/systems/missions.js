@@ -76,9 +76,10 @@ function assertMissionEquipment(s,m){
  for(const requirement of missionEquipmentRows(m)){if(requirement==='dump-truck'){const owned=ownedRows.some(row=>{const def=VEHICLES.find(x=>x.id===row.id)||row,asset=ROAD_VEHICLE_ASSETS.find(x=>x.id===def.assetId);return /dumpTruck/i.test(asset?.file||'');});if(!owned)throw new Error('This logistics mission requires an owned dump truck for heavy-material loading and delivery.');}}
  const requirement=m.requiredVehicle;
  if(requirement){
-  const eligible=ownedRows.some(row=>{const def=VEHICLES.find(x=>x.id===row.id)||row,asset=ROAD_VEHICLE_ASSETS.find(x=>x.id===def.assetId),file=asset?.file||'';const classMatch=requirement.class==='cargo-van'?/cargoVan/i.test(file):requirement.class==='dump-truck'?/dumpTruck/i.test(file):requirement.class==='heavy-truck'?/truck|kenworth|pete|peterbilt|fh16|3500|4500|5500|f250|f350|denali/i.test(file):false;return classMatch&&vehicleCargoCapacity(s,row)>=requirement.capacity;});
-  if(!eligible)throw new Error(`This mission requires an owned ${requirement.class.replaceAll('-',' ')} with at least ${requirement.capacity} cargo capacity${requirement.trailer?' and an owned utility trailer':''}. Purchase the required road vehicle and trailer from the Marketplace.`);
+  const eligible=ownedRows.find(row=>{const def=VEHICLES.find(x=>x.id===row.id)||VEHICLES.find(x=>x.assetId&&x.assetId===row.assetId)||row,asset=ROAD_VEHICLE_ASSETS.find(x=>x.id===def.assetId),file=asset?.file||'';return requirement.class==='cargo-van'?/cargoVan/i.test(file):requirement.class==='dump-truck'?/dumpTruck/i.test(file):requirement.class==='heavy-truck'?/truck|kenworth|pete|peterbilt|fh16|3500|4500|5500|f250|f350|denali/i.test(file):false;});
+  if(!eligible)throw new Error(`This mission requires an owned ${requirement.class.replaceAll('-',' ')}. Purchase the required road vehicle from the Marketplace.`);
   if(requirement.trailer&&!(s.vehicles?.trailers||[]).some(x=>x.id==='steel-drop-deck-trailer'))throw new Error('This high-volume delivery requires an owned Steel Drop-Deck Utility Trailer. Purchase it from Marketplace → Vehicles → Trailers.');
+  if(vehicleCargoCapacity(s,eligible)<requirement.capacity)throw new Error(`Your ${requirement.class.replaceAll('-',' ')} needs at least ${requirement.capacity} cargo capacity for this order. Add a trailer or acquire a higher-capacity vehicle.`);
  }
 }
 function assertMissionSupplies(s,m){
