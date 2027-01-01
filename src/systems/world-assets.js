@@ -28,6 +28,7 @@ export function placeWorldAsset(s,assetId,targetId=null){
   return `${asset.name} installed in ${location.name}.`;
  }
  if(asset.folder==='forestry-lumber'){
+  if(asset.placement==='non-placeable-natural-feature')throw new Error('This is a natural forestry feature or loose site prop. It is not installable equipment or a business function.');
   const f=ensureForestry(s),areaId=targetId||f.selectedArea||FORESTRY_AREAS[0]?.id;
   if(!FORESTRY_AREAS.some(x=>x.id===areaId))throw new Error('Choose a valid forestry site for this asset.');
   const rows=f.siteAssets[areaId]??(f.siteAssets[areaId]=[]);
