@@ -461,7 +461,7 @@ test('industrial factory production requires owned work machinery and creates co
  const culvert=CONSTRUCTION_MATERIAL_ITEMS.find(x=>x.name==='Concrete culvert ring');
  assert.ok(factory&&mixer&&culvert);
  buyBusinessAsset(state,factory.id);
- state.inventory.items.push({id:'scrap-metal',qty:10},{id:'packaging',qty:10});
+ state.inventory.items.push({id:'salvaged-steel-pallet',qty:10},{id:'packaging',qty:10});
  assert.throws(()=>startBusinessProduction(state,factory.id,'concrete-culvert',{now:1000}),/cement mixer/);
  buyIndustrialEquipment(state,mixer.id,factory.id);
  assert.match(startBusinessProduction(state,factory.id,'concrete-culvert',{now:1000}),/started/);
