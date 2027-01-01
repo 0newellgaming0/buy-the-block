@@ -16,7 +16,7 @@ const BUILDING_ARTWORK=Object.freeze(['/assets/property-housing/store_residentia
 const BUILDING_ICON_NAMES=new Set(['home','house','store','corner-store','building','city','city-skyline','neighborhood','neighborhoods','bank','hospital','rail-yard','flask','tag','coins-stack']);
 const ICON_ALIASES=Object.freeze({
  '📚':'book-open','🧭':'compass','💼':'briefcase','🛠️':'workshop','🔧':'wrench','💪':'fist','🏃':'route','🥊':'fist','🧩':'materials','📈':'chart-line','🛡️':'shield','👁️':'search','🏋️':'dumbbell','🧘':'heart','🧠':'brain',
- SHADE:'street-crew',SCOUT:'search',BRAWLER:'fist',GUARD:'shield',LOOKOUT:'search',STRIKE:'fist'
+ SHADE:'street-crew',SCOUT:'search',BRAWLER:'fist',GUARD:'shield',LOOKOUT:'search',STRIKE:'fist',USER:'user-round'
 });
 export function resolveIconId(name){return ICON_ALIASES[name]||name;}
 export function hasIcon(name){const id=resolveIconId(name);return Object.hasOwn(ICON_ASSET_MAP,id)&&Object.hasOwn(ICON_EMOJI_MAP,id);}
