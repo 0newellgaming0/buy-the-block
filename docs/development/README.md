@@ -33,7 +33,7 @@ This index describes the current source and development standards in the `develo
 - [workflow testing](workflow-testing.md)
 
 - [Home amenities and workshop stations](home-amenities-and-workshop-stations.md) — categorized home additions, craftable stations, production inventory, greenhouse equipment and mission supplies.
-- [Commercial investments and underground progression](../COMMERCIAL_INVESTMENT_FIXTURES_AND_LAB_MISSIONS_1.2.59.md) — passive commercial rental properties, eligible fixtures, buyer persistence and lab-product mission requirements.
+- [1.2.59 release notes](../releases/v1.2.59.md) — prior location and building artwork consistency update.
 ## Game design
 
 - [Game Design Document](../GAME_DESIGN_DOCUMENT.md) — product vision, design pillars, gameplay systems, asset rules and release requirements.
