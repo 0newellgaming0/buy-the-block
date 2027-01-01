@@ -62,7 +62,6 @@ test('original source sprite sheets remain byte-for-byte unchanged',async()=>{
   'assets/source/marketplace-items-spritesheet.png':'ae872f61299c7d7d222015716903bbfc78debbba',
   'assets/catalog/item-crafting-sprite-atlas.svg':'62f859e78e02b3338bc560d53940485375c1fa7e',
   'assets/catalog/vehicle-sprite-atlas.svg':'16c13d8906b0b5c83d2126c22f2aaabff03ae073',
-  'assets/system/system-icons.webp':'8f15bfea291d753dbe8e7366d7f47bcdde962ae4'
  };
  for(const [path,expected] of Object.entries(originals)){
   const bytes=await readFile(new URL(path,root));
@@ -85,6 +84,12 @@ test('original navigation artwork remains intact while system icons serve supple
  assert.ok(nav.includes('data-tab="assets">🏡 Home'));
  assert.ok(nav.includes('data-tab="inventory">🎒 Inventory'));
  assert.ok(nav.includes('data-tab="forestry">🌲 Forestry & Lumber'));
+ assert.ok(nav.includes('data-tab="player-profile">👤 Player Profile'));
+ assert.match(app,/\['overview','👤'/);
+ assert.match(app,/\['attributes','📊'/);
+ assert.match(app,/\['combat','⚔️'/);
+ assert.match(app,/\['health','❤️'/);
+ assert.doesNotMatch(app,/\['overview','USER'/);
  assert.match(app,/function pageSectionIcon\([^)]*\)\{[^}]*return sectionArtworkMarkup\(iconId,iconMarkup\(iconId,'ui-icon page-section-svg'\)\)/,'Section artwork must use the dedicated large-artwork renderer');
  assert.ok(app.includes("import {sectionArtworkMarkup} from './ui/section-artwork.js'"),'Dedicated section artwork renderer must be imported');
 });
@@ -132,4 +137,13 @@ test('release version is synchronized across package, app shell, README and serv
  assert.match(html,new RegExp('BUY THE BLOCK '+pkg.version));
  assert.match(readme,new RegExp('^# BUY THE BLOCK '+pkg.version+'\\s*$','m'));
  assert.match(worker,new RegExp("const CACHE_NAME='buy-the-block-"+pkg.version.replaceAll('.','\\.')+"-shell-"));
+});
+
+
+test('runtime icons use the restored emoji glyphs and never load the blurry system sprite',async()=>{
+ const icons=await read('src/ui/icons.js');const styles=await read('styles.css');const app=await read('src/app.js');
+ assert.match(icons,/export const ICON_GLYPHS=ICON_EMOJI_MAP/);
+ assert.match(icons,/return '<span class="'\+className\+' emoji-icon/);
+ assert.doesNotMatch(styles,/system-icons\.webp|system-image-icon/);
+ assert.doesNotMatch(app,/system-image-icon/);
 });
