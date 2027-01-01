@@ -176,7 +176,7 @@ export function generateMission(s,{random=Math.random,context=null,difficulty=nu
  mission.summary=missionSentence(mission);person.missionIds.push(mission.id);return mission;
 }
 export function refreshMission(s,options){if(s.missions.active)throw new Error('Finish or abandon your active mission before taking another.');const m=generateMission(s,options);s.missions.offers.unshift(m);s.missions.offers=s.missions.offers.slice(0,5);return `New lead: ${m.requester} needs help with ${m.item}.`}
-export function acceptMission(s,id){if(s.missions.active)throw new Error('You already have an active mission.');const m=s.missions.offers.find(x=>x.id===id);if(!m)throw new Error('That mission offer has expired. Refresh the board.');assertMissionSupplies(s,m);assertMissionEquipment(s,m);m.status='active';m.acceptedAt=Date.now();s.missions.active=m;s.missions.offers=s.missions.offers.filter(x=>x.id!==id);s.events.unshift({at:Date.now(),text:`Mission accepted: ${m.item} for ${m.requester}.`});return `Mission accepted: ${m.task}.`}
+export function acceptMission(s,id){if(s.missions.active)throw new Error('You already have an active mission.');const m=s.missions.offers.find(x=>x.id===id);if(!m)throw new Error('That mission offer has expired. Refresh the board.');assertMissionEquipment(s,m);consumeMissionSupplies(s,m);m.status='active';m.acceptedAt=Date.now();s.missions.active=m;s.missions.offers=s.missions.offers.filter(x=>x.id!==id);s.events.unshift({at:Date.now(),text:`Mission accepted: ${m.item} for ${m.requester}.`});return `Mission accepted: ${m.task}.`}
 export function advanceMissionStage(s,{now=Date.now()}={}){
  const m=s.missions.active;if(!m)throw new Error('You do not have an active mission.');
  if(!Array.isArray(m.stages)||!m.stages.length)throw new Error('This assignment has no staged objectives.');
@@ -231,7 +231,7 @@ export function completeMission(s){
  ensureMilestones(s);const m=s.missions.active;if(!m)throw new Error('You do not have an active mission.');
  if(Array.isArray(m.stages)&&m.stages.length&&(m.stageIndex||0)<m.stages.length)throw new Error('Complete every mission objective before claiming the reward.');
  if(s.player.stamina<8)throw new Error('You need at least 8 stamina to complete this mission.');
- assertMissionSupplies(s,m);assertMissionEquipment(s,m);consumeMissionSupplies(s,m);
+ assertMissionEquipment(s,m);
  s.player.stamina=Math.max(0,s.player.stamina-8);s.player.hunger=clamp(s.player.hunger-3);
  const mastery=s.missions.mastery||(s.missions.mastery={});const record=mastery[m.context]||(mastery[m.context]={level:0,completed:0});
  const oldLevel=Number(record.level)||0;record.completed=(Number(record.completed)||0)+1;record.level=masteryLevelForCompletions(record.completed);
