@@ -2,7 +2,7 @@
   "id": "./",
   "name": "BUY THE BLOCK",
   "short_name": "BUY THE BLOCK",
-  "description": "BUY THE BLOCK 1.2.41 \u2014 an offline-first urban life and crime RPG by Newell Gaming.",
+  "description": "BUY THE BLOCK 1.2.49 — an offline-first urban life and crime RPG by Newell Gaming.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -11,8 +11,8 @@
   "theme_color": "#101713",
   "icons": [
     {
-      "src": "assets/icons/buy-the-block-192.png",
-      "sizes": "192x192",
+      "src": "assets/icons/buy-the-block-256.png",
+      "sizes": "256x256",
       "type": "image/png",
       "purpose": "any"
     },
