@@ -141,7 +141,8 @@ test('forestry separates machinery and assets while the Lumber Mill is purchased
  assert.match(businesses,/store_sawmillUS\.png/,'the business keeps its supplied sawmill building artwork');
  assert.match(businessSystem,/id==='newell-sawmill'/);
  assert.match(businessSystem,/s\.forestry\.lumberMill=/,'business ownership activates commercial lumber processing');
- assert.doesNotMatch(forestry,/if\(!asset\|\|!\/\^\(\?:store_\(\?:sawmill/,'sawmills are no longer purchasable as forestry work equipment');
+ const forestryMachinePurchase=forestry.slice(forestry.indexOf('export function buyForestryEquipment'),forestry.indexOf('function siteEquipmentProfile'));
+ assert.doesNotMatch(forestryMachinePurchase,/sawmill/i,'sawmills are no longer purchasable as forestry work equipment');
 });
 
 test('the Home Wood Planer remains a dedicated home-improvement amenity',()=>{
