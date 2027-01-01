@@ -17,7 +17,7 @@ test('XP changes are saved even when the general autosave setting is disabled',(
  engine.state.player.characterClassChosen=true;
  engine.state.settings.autoSave=false;
  const before=Number(engine.state.player.progression.xp)||0;
- engine.act('rest');
+ engine.act('chopWood');
  assert.ok(Number(engine.state.player.progression.xp)>before);
  assert.ok(writes>0,'XP-changing action must persist a save');
 });
