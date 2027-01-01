@@ -21,7 +21,7 @@ import { buyVehicle } from '../../src/systems/vehicles.js';
 import { validateImportedAssetRegistry, getImportedAssetFolders, resolveImportedAssetPath } from '../../src/systems/imported-assets.js';
 
 const localAssetExists = imagePath => {
-  const relative = String(imagePath || '').replace(/^\\/+/, '');
+  const relative = String(imagePath || '').replace(/^\/+/, '');
   return !!relative && fs.existsSync(path.resolve(relative));
 };
 
