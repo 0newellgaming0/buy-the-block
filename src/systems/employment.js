@@ -35,7 +35,7 @@ export function accrueEmployment(s,now=Date.now()){
  const income=Math.floor(job.passiveIncomeRemainder);job.passiveIncomeRemainder-=income;if(income>0)earn(s,income,`${job.employer||job.title} passive employment income`);
  const progress=ensureJobProgress(s),rates={intelligence:1,manualLabor:1,endurance:1,...(job.passiveStatXpPerHour||{})};
  for(const key of STAT_KEYS){const amount=Math.max(0,Number(rates[key])||0)*hours*(1+buffs.passiveStatXpBonus/100);progress.passiveXp[key]=(Number(progress.passiveXp[key])||0)+amount;while(progress.passiveXp[key]>=100){progress.passiveXp[key]-=100;s.player.progression[key]=(Number(s.player.progression[key])||1)+1;}}
- const promotion=applyPromotion(s);if(promotion)s.events.unshift({at:now,text:promotion});
+ applyPromotion(s);
  return income;
 }
 export function workShift(s){
