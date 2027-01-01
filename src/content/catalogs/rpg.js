@@ -176,7 +176,7 @@ const PROGRESSION_ART={
 const progressionName=(kind,level,index)=>PROGRESSION_ART[kind][index%PROGRESSION_ART[kind].length].name;
 // Progression vehicle names are selected from the actual canonical image target.
 // This prevents the 49 unlock tiers from cycling bicycle/scooter/sedan labels over unrelated images.
-const PROGRESSION_VEHICLE_ART = Object.freeze({
+export const PROGRESSION_VEHICLE_ART = Object.freeze({
  'vehicle-07.webp':{name:'Road bicycle',category:'Bicycle',description:'A road bicycle for low-cost local travel.'},
  'vehicle-08.webp':{name:'Classic muscle car',category:'Muscle car',description:'A classic two-door muscle car.'},
  'vehicle-09.webp':{name:'Performance sedan',category:'Performance sedan',description:'A modern high-performance four-door sedan.'},
