@@ -28,7 +28,7 @@ test('sub-256 sprite atlases and vector assets are fully removed',async()=>{
  assert.deepEqual(files,[]);
  await assert.rejects(access(new URL('assets/system/system-icons.webp',root)));
  const styles=await read('styles.css');
- assert.doesNotMatch(styles,/system-icons\\.webp/);assert.match(styles,/system-image-icon--player-portrait::before\\{content:'👤'\\}/);
+ assert.doesNotMatch(styles,/system-icons\.webp/);assert.match(styles,/system-image-icon--player-portrait::before\{content:'👤'\}/);
 });
 test('all image references in primary catalog modules resolve to repository assets',async()=>{
  const paths=['src/content/catalogs/rpg.js','src/content/catalogs/businesses.js','src/content/catalogs/progression-assets.js','src/content/catalogs/forestry.js','src/content/catalogs/manifest-expansions.js'];
