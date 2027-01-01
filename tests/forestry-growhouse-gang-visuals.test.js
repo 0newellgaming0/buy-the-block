@@ -52,7 +52,7 @@ test('growhouse and forestry catalogs use qualifying source art or emoji fallbac
  assert.doesNotMatch(preview,/vehicle-preview-environment-fallback|assets\/environments\/(?:garage|industrial|showroom|street|track)\.webp/,'Forestry must not use unrelated vehicle-preview backgrounds');
  assert.doesNotMatch(appSource,/Adjust scene image/i,'Scene image adjustment UI must not return');
  assert.doesNotMatch(appSource,/data-forestry-adjust=/,'Scene adjustment controls must not remain in the app');
- assert.match(appSource,/FORESTRY_ASSETS\.map/,'Uploaded forestry assets are displayed in the forestry module');
+ assert.match(appSource,/FORESTRY_ASSETS\.filter\(asset=>!\/\^store_\(?:sawmill\|treeBroken\)\/i\.test\(asset\.file\)\)\.map/,'Forestry view filters business and loot assets before displaying the remaining uploaded forestry assets');
  assert.match(appSource,/CITY_PROP_ASSETS\.map/,'Uploaded neighborhood props are displayed in the neighborhood builder');
  assert.match(appSource,/COMMERCIAL_PROP_ASSETS\.map/,'Uploaded commercial fixtures are displayed in owned business profiles');
  assert.match(appSource,/INDUSTRIAL_ASSETS\.filter/,'Uploaded industrial equipment is displayed in owned facility profiles');
