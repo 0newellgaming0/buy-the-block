@@ -42,9 +42,9 @@ export function upgradeLumberMill(s){
 }
 export function buyForestryEquipment(s,assetId){
  const asset=FORESTRY_ASSETS.find(x=>x.id===assetId);
- if(!asset||!/^(?:store_(?:sawmill(?:AS|US)|tableSaw_PREFAB|circularSaw|sawhorsehandSaw02_PREFAB|albuttFrontloaderLogFork(?: \(2\))?|wheelLoaderLogFork)\.png)$/i.test(asset.file))throw new Error('Choose a forestry machine from the work-equipment catalog.');
+ if(!asset||!/^(?:store_(?:tableSaw_PREFAB|circularSaw|sawhorsehandSaw02_PREFAB|albuttFrontloaderLogFork(?: \(2\))?|wheelLoaderLogFork)\.png)$/i.test(asset.file))throw new Error('Choose a forestry machine from the work-equipment catalog.');
  const f=ensure(s);if(f.equipment.some(x=>x.assetId===assetId))throw new Error('You already own this forestry machine.');
- const price=/sawmill/i.test(asset.file)?4800:/frontloader|wheelLoader/i.test(asset.file)?3200:/tableSaw/i.test(asset.file)?1450:/circularSaw/i.test(asset.file)?950:180;
+ const price=/frontloader|wheelLoader/i.test(asset.file)?3200:/tableSaw/i.test(asset.file)?1450:/circularSaw/i.test(asset.file)?950:180;
  spend(s,price,`Forestry work equipment: ${asset.name}`);f.equipment.push({assetId,ownedAt:Date.now()});
  s.events?.unshift({at:Date.now(),text:`Purchased forestry work equipment: ${asset.name}. It is now available for timber work and lumber processing.`});
  return `${asset.name} purchased as forestry work equipment.`;
