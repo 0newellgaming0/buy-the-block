@@ -4,12 +4,7 @@ This `developer-workspace-1.2.57` branch is the complete persistent development 
 
 ## 1.2.57 workspace update
 
-The cumulative workspace includes the merged home-amenity redesign: categorized property cards, crafted carpentry and garage workbench stations, computer-desk artwork, gathering buffs, reusable greenhouse watering equipment, mission-container supplies, palletized racing-parts production and loot-cache visuals. The source and regression tests are in src/ and tests/home-amenities-catalog.test.js; the versioned design notes are in docs/development/home-amenities-and-workshop-stations.md.
-
-## 1.2.57 workspace update
-
-This complete editable workspace includes commercial storefront investment properties with passive rental income, restricted arcade/ATM/food-pantry fixtures, corrected Bank and Hospital storefront artwork, buyer-lead persistence, the Underground guide in the standard collapsible Help & instructions card, and lab-product inventory costs consumed by all street-network activities and progression missions. See docs/COMMERCIAL_INVESTMENT_FIXTURES_AND_LAB_MISSIONS_1.2.57.md and docs/releases/v1.2.57.md.
-
+The complete editable workspace includes the 1.2.56 home-amenity redesign and the 1.2.57 commercial investment and underground progression changes: categorized property cards, crafted carpentry and garage workbench stations, gathering buffs, reusable greenhouse watering equipment, mission-container supplies, palletized racing-parts production, passive commercial rental properties, restricted arcade/ATM/food-pantry fixtures, corrected Bank and Hospital artwork, buyer-lead persistence, the Underground guide inside the standard collapsible Help & instructions card, and lab-product inventory costs consumed by all street-network activities and progression missions. The full implementation and regression tests are in src/ and tests/; detailed design references are docs/COMMERCIAL_INVESTMENT_FIXTURES_AND_LAB_MISSIONS_1.2.57.md and docs/releases/v1.2.57.md.
 ## Workspace contents
 
 - **Playable standalone application:** `index.html`, `src/`, `styles.css`, `assets/`, `manifest.webmanifest`, and `sw.js`. The application is designed for local-first browser play and iOS Safari over HTTPS.
