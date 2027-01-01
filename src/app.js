@@ -613,6 +613,7 @@ function render(){
  document.body.classList.toggle('reduced-motion',!!s.settings.reducedMotion);
  document.body.classList.toggle('hide-tutorial-hints',!s.settings.tutorialHints);
  renderExpansion();
+ renderWorldAssetBuilder(s);
  renderResources();
  renderSettings();
  renderGangWarfare();
