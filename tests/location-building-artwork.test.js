@@ -21,6 +21,7 @@ test('Scope the Scene and Hit the Block use matching supplied location and build
   'assets/commercial-property-business-locations/store_smallGroceryStore.png',
   'assets/road-vehicles/store_charger.png',
   'assets/environments/street.webp',
+  'assets/environments/track.webp',
   'assets/property-housing/store_rentalProperty.png',
   'assets/tools-furniture-auto-parts/store_officeDesk01.png'
  ];
@@ -39,7 +40,7 @@ test('Scope the Scene and Hit the Block use matching supplied location and build
 test('location directory cards no longer use generic system glyphs where supplied building artwork exists',async()=>{
  const html=await read('index.html');
  const scope=html.slice(html.indexOf('id="panel-scope-scene"'),html.indexOf('</section>',html.indexOf('id="panel-scope-scene"')));
- for(const id of ['locations','car-racing','education','real-estate','home-upgrades']){
+ for(const id of ['locations','car-racing','horse-racing','education','real-estate','home-upgrades']){
   const at=scope.indexOf('data-open-tab="'+id+'"');
   assert.notEqual(at,-1,id+' directory card exists');
   assert.match(scope.slice(at,at+280),/<img src="assets\//,id+' must use supplied artwork');
