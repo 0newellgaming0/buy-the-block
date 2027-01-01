@@ -76,13 +76,14 @@ test('Grandmas House uses the supplied rental property artwork',async()=>{
  const property=await read('../src/systems/property.js');
  assert.match(property,/id:'grandmas-house'[^\n]*image:'\/assets\/property-housing\/store_rentalProperty01\.png'/);
 });
-test('forestry cards hide source filenames and open dedicated purchase or installation profiles',async()=>{
+test('timber stand cards open dedicated chopping locations with environment artwork',async()=>{
  const app=await read('../src/app.js');
  const start=app.indexOf('function renderForestry(s)');
- const end=app.indexOf('\nfunction ',start+20);
- const block=app.slice(start,end>start?end:app.length);
- assert.match(block,/data-forestry-asset-profile/);
- assert.doesNotMatch(block,/esc\(asset\.file\)/);
- assert.match(app,/data-forestry-asset-back/);
- assert.match(app,/activeForestryAssetProfileId\)\{const asset=FORESTRY_ASSETS/);
+ const end=app.indexOf('\\nfunction renderBusinessFixtures',start);
+ const block=app.slice(start,end);
+ assert.match(block,/data-timber-stand/);
+ assert.match(block,/timber-stand-location-hero/);
+ assert.match(block,/data-timber-stands-back/);
+ assert.doesNotMatch(block,/data-forestry-asset-profile|data-forestry-category/);
+ assert.match(app,/closest\\('\[data-timber-stand\\]'\\)/);
 });
