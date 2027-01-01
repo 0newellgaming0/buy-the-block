@@ -402,3 +402,19 @@ test('vehicle tire pressure depletes over elapsed time and reduces race readines
  advanceVehicleWear(state,1000+8*60*60*1000);
  assert.equal(state.vehicles.owned[0].tirePressure,98);
 });
+
+
+test('industrial factory production requires owned work machinery and creates construction outputs',()=>{
+ const state=createInitialState();state.player.cash=100000000;state.player.progression.level=99;
+ const factory=INDUSTRIAL_BUSINESS_LISTINGS.find(x=>x.productionType==='cement');
+ const mixer=INDUSTRIAL_ASSETS.find(x=>x.file==='store_cementMixer.png');
+ const culvert=CONSTRUCTION_MATERIAL_ITEMS.find(x=>x.name==='Concrete culvert ring');
+ assert.ok(factory&&mixer&&culvert);
+ buyBusinessAsset(state,factory.id);
+ state.inventory.items.push({id:'scrap-metal',qty:10},{id:'packaging',qty:10});
+ assert.throws(()=>startBusinessProduction(state,factory.id,'concrete-culvert',{now:1000}),/cement mixer/);
+ buyIndustrialEquipment(state,mixer.id,factory.id);
+ assert.match(startBusinessProduction(state,factory.id,'concrete-culvert',{now:1000}),/started/);
+ assert.match(collectBusinessProduction(state,factory.id,{now:1000+1801000}),/Concrete culvert ring/);
+ assert.ok(state.inventory.items.some(x=>x.id===culvert.id&&x.qty===2));
+});
