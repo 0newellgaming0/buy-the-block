@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {NAVIGATION_ICON_MAP,PAGE_SECTION_ICON_MAP,SYSTEM_ICON_MAP,ICON_ASSET_MAP,ICON_IDS,hasIcon,iconMarkup} from '../src/ui/icons.js';
 
@@ -28,8 +28,8 @@ test('all randomized building icon artwork files remain present',()=>{
 });
 
 test('authored gameplay guides are rendered only inside the shared collapsible help disclosure',()=>{
- const app=await import('node:fs').then(fs=>fs.readFileSync(new URL('../src/app.js',import.meta.url),'utf8'));
- const html=await import('node:fs').then(fs=>fs.readFileSync(new URL('../index.html',import.meta.url),'utf8'));
+ const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.match(app,/querySelectorAll\(':scope > \.gameplay-help-card'\)/);
  assert.match(app,/const authoredGuides=guideCards\.map/);
  assert.match(app,/guideCards\.forEach\(card=>card\.remove\(\)\)/);
