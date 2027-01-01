@@ -1,6 +1,14 @@
-# BUY THE BLOCK 1.2.57
+# BUY THE BLOCK 1.2.58
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
+
+## 1.2.58 salvaged-metal materials, page guides and icon integrity
+
+- Replaced the single multi-image salvaged-metal bundle with three separately named, independently inventoried pallet materials, each using its own supplied image.
+- Updated scavenging drops and crafting recipes to consume the correct distinct salvage material.
+- Migrated existing saved generic scrap-metal quantities into the three new materials without losing item count.
+- Moved authored Opportunities and Mission guides into the shared collapsible Help & instructions disclosure used by page workspaces.
+- Added strict icon registration, complete navigation/page/system icon coverage tests and checks that randomized building artwork remains present.
 
 ## 1.2.57 commercial investment properties, buyer leads and street-network progression
 
