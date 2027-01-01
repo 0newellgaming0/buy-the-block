@@ -1,3 +1,83 @@
-import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import {WORLD_ASSET_CATALOG,CITY_PROP_ASSETS,COMMERCIAL_PROP_ASSETS,FORESTRY_ASSETS,INDUSTRIAL_ASSETS,TOOL_FURNITURE_ASSETS} from '../../src/content/catalogs/uploaded-assets.js';import {validateImportedAssetRegistry,getImportedAssetFolders,resolveImportedAssetPath} from '../../src/systems/imported-assets.js';
-test('canonical uploaded asset registry has unique IDs, safe paths and existing original artwork',()=>{const result=validateImportedAssetRegistry();assert.equal(result.valid,true,result.errors.join(' | '));assert.equal(new Set(WORLD_ASSET_CATALOG.map(x=>x.id)).size,WORLD_ASSET_CATALOG.length);for(const asset of WORLD_ASSET_CATALOG){const relative=resolveImportedAssetPath(asset.id);assert.ok(relative,asset.id);assert.ok(fs.existsSync(path.resolve(relative)),relative);}});
-test('all imported gameplay asset groups are represented',()=>{for(const group of [CITY_PROP_ASSETS,COMMERCIAL_PROP_ASSETS,FORESTRY_ASSETS,INDUSTRIAL_ASSETS,TOOL_FURNITURE_ASSETS])assert.ok(group.length>0);assert.ok(getImportedAssetFolders().length>=5);});
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  WORLD_ASSET_CATALOG,
+  CITY_PROP_ASSETS,
+  COMMERCIAL_PROP_ASSETS,
+  FORESTRY_ASSETS,
+  INDUSTRIAL_ASSETS,
+  TOOL_FURNITURE_ASSETS,
+  ROAD_VEHICLE_CATALOG,
+  UPLOADED_INVENTORY_ITEMS,
+  CONSTRUCTION_MATERIAL_ITEMS
+} from '../../src/content/catalogs/uploaded-assets.js';
+import { VEHICLES, PROGRESSION_VEHICLE_ART } from '../../src/content/catalogs/rpg.js';
+import { validateImportedAssetRegistry, getImportedAssetFolders, resolveImportedAssetPath } from '../../src/systems/imported-assets.js';
+
+const localAssetExists = imagePath => {
+  const relative = String(imagePath || '').replace(/^\\/+/, '');
+  return !!relative && fs.existsSync(path.resolve(relative));
+};
+
+test('canonical uploaded asset registry has unique IDs, safe paths and existing original artwork', () => {
+  const result = validateImportedAssetRegistry();
+  assert.equal(result.valid, true, result.errors.join(' | '));
+  assert.equal(new Set(WORLD_ASSET_CATALOG.map(x => x.id)).size, WORLD_ASSET_CATALOG.length);
+  for (const asset of WORLD_ASSET_CATALOG) {
+    const relative = resolveImportedAssetPath(asset.id);
+    assert.ok(relative, asset.id);
+    assert.ok(fs.existsSync(path.resolve(relative)), relative);
+  }
+});
+
+test('all imported gameplay asset groups are represented', () => {
+  for (const group of [CITY_PROP_ASSETS, COMMERCIAL_PROP_ASSETS, FORESTRY_ASSETS, INDUSTRIAL_ASSETS, TOOL_FURNITURE_ASSETS, ROAD_VEHICLE_CATALOG, UPLOADED_INVENTORY_ITEMS, CONSTRUCTION_MATERIAL_ITEMS]) {
+    assert.ok(group.length > 0);
+    for (const asset of group) assert.ok(localAssetExists(asset.image || asset.path), asset.name || asset.id);
+  }
+  assert.ok(getImportedAssetFolders().length >= 5);
+});
+
+test('uploaded vehicle identity and image match the inspected source artwork', () => {
+  const suzuki = ROAD_VEHICLE_CATALOG.find(x => x.name === 'Suzuki compact sedan');
+  const suzukiClean = ROAD_VEHICLE_CATALOG.find(x => x.name === 'Suzuki compact sedan — clean trim');
+  const rx125 = ROAD_VEHICLE_CATALOG.find(x => x.name === 'RX125 dual-sport motorcycle');
+  assert.ok(suzuki && /store_suzuki\\.png$/i.test(suzuki.image));
+  assert.equal(suzuki.category, 'Passenger vehicle');
+  assert.ok(suzukiClean && /store_suzukiClean\\.png$/i.test(suzukiClean.image));
+  assert.equal(suzukiClean.category, 'Passenger vehicle');
+  assert.ok(rx125 && /store_rx125\\.png$/i.test(rx125.image));
+  assert.equal(rx125.category, 'Dual-sport motorcycle');
+  assert.match(rx125.description, /mixed paved and unpaved riding/i);
+});
+
+test('progression vehicle display names and categories follow their actual canonical artwork', () => {
+  const progressionVehicles = VEHICLES.filter(x => x.id.startsWith('vehicle-progression-'));
+  assert.equal(progressionVehicles.length, 49);
+  for (const vehicle of progressionVehicles) {
+    const artFile = path.basename(vehicle.image);
+    const art = PROGRESSION_VEHICLE_ART[artFile];
+    assert.ok(art, `Missing verified vehicle-art profile for ${artFile}`);
+    assert.equal(vehicle.name, art.name, vehicle.id);
+    assert.equal(vehicle.category, art.category, vehicle.id);
+    assert.ok(localAssetExists(vehicle.image), vehicle.image);
+  }
+});
+
+test('uploaded inventory labels match the inspected image subjects', () => {
+  const expected = [
+    ['Stationary tire air station', 'store_airPump01.png'],
+    ['Hydraulic floor jack', 'store_carJack.png'],
+    ['Plastic utility chair', 'store_chair04.png'],
+    ['Electrical utility cabinet', 'store_batteryBoxOld.png'],
+    ['Boxed automotive parts pallet', 'store_boltsPallet.png']
+  ];
+  for (const [name, file] of expected) {
+    const item = UPLOADED_INVENTORY_ITEMS.find(x => x.name === name);
+    assert.ok(item, name);
+    assert.ok(item.image.endsWith(file), item.image);
+    assert.ok(localAssetExists(item.image), item.image);
+  }
+});
