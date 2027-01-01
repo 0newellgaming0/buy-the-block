@@ -46,7 +46,7 @@ test('all 483 manually uploaded assets are registered with stable unique IDs and
   assert.ok(asset.system&&asset.category,asset.id);
  }
  for(const folder of Object.keys(ASSET_REGISTRY_SUMMARY.byFolder)){
-  const disk=readdirSync(resolve(process.cwd(),'assets',folder)).filter(file=>/\\.png$/i.test(file)).sort();
+  const disk=readdirSync(resolve(process.cwd(),'assets',folder)).filter(file=>/\.png$/i.test(file)).sort();
   const registered=UPLOADED_GAMEPLAY_ASSETS.filter(asset=>asset.folder===folder).map(asset=>asset.file).sort();
   assert.deepEqual(registered,disk,folder+' registry must include every supplied PNG exactly once');
  }
@@ -92,7 +92,7 @@ test('in-game Library seeds the complete asset registry and Wiki publishing refe
  const registry=SEED_DOCUMENTS.find(doc=>doc.id==='uploaded-asset-registry');
  const wiki=SEED_DOCUMENTS.find(doc=>doc.id==='wiki-publishing-process');
  assert.match(registry?.content||'',/483/);
- assert.match(registry?.content||'',/store_sawmill\\.png/);
+ assert.match(registry?.content||'',/store_sawmill\.png/);
  assert.match(wiki?.content||'',/WIKI_PUBLISH_TOKEN/);
 });
 
