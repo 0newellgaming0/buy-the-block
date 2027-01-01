@@ -1,4 +1,4 @@
-# BUY THE BLOCK 1.2.64
+# BUY THE BLOCK 1.2.65
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
@@ -616,6 +616,17 @@ Release history is kept here so the README introduction and player instructions 
 
 <details>
 <summary><strong>Version history</strong></summary>
+
+<details>
+<summary><strong>1.2.65 Machinery marketplace and timber stand navigation</strong></summary>
+
+- Restored the complete supplied machinery PNG directory to Items Market → Machinery & Work Equipment, including tractors, harvesters, implements, trailers, loaders and forestry equipment. Machinery cards now display the actual uploaded machine artwork at full card scale.
+- Corrected the Machinery & Work Equipment category-card image and added the forest environment hero to the dedicated marketplace page.
+- Removed machinery and forestry site-asset directories from Forestry & Lumber. The page now presents separate stacked Timber Stand destination cards; selecting an unlocked stand opens its dedicated woodland environment page with the Chop Wood action.
+- Assigned distinct supplied forest environment images to each timber stand and preserved the existing level, Forestry rank, stamina, harvest and lumber progression rules.
+- Added regression tests for image paths, the full machinery directory, equipment purchases and timber stand navigation.
+
+</details>
 
 <details>
 <summary><strong>1.2.64 City search, coherent missions & branded factories</strong></summary>
