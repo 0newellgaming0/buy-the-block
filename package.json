@@ -23,7 +23,8 @@
     "test:content-integrity": "node --test tests/qa/content-integrity.test.js",
     "test:security-privacy": "node --test tests/qa/security-privacy.test.js",
     "test:deployment-recovery": "node --test tests/qa/deployment-recovery.test.js",
-    "test:progressive-qa": "npm run test:economy-progression && npm run test:accessibility-usability && npm run test:performance-soak && npm run test:content-integrity && npm run test:security-privacy && npm run test:deployment-recovery"
+    "test:progressive-qa": "npm run test:economy-progression && npm run test:accessibility-usability && npm run test:performance-soak && npm run test:content-integrity && npm run test:security-privacy && npm run test:deployment-recovery",
+    "audit:images": "node scripts/audit-image-assets.mjs"
   },
   "devDependencies": {
     "playwright": "^1.57.0"
