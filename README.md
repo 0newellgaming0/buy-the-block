@@ -622,6 +622,7 @@ Release history is kept here so the README introduction and player instructions 
 
 - Rebuilt Home Upgrades as vertically stacked linked category cards. Each category opens its own item-and-upgrade page, with the existing item profiles, installation actions, tier requirements and property-specific ownership preserved.
 - Mapped the supplied `store_tableSaw_PREFAB.png` woodworking-machine artwork to the Home Wood Planer and `store_carpentry.png` commercial storefront artwork to Newell Lumber Mill.
+- Registered the remaining eight commercial-property images and 72 road-vehicle images, bringing the complete gameplay asset registry to 619 images across eight directories. New storefront/building assets are passive commercial investment properties; all 170 road vehicles are connected to the purchasable vehicle catalog.
 - Made Recent harvests, Forestry help and Lumber processing help collapsible and collapsed by default.
 - Corrected bulk-order lab product requirements so every bulk order requests two Sealed Cases **and** one Night Dust. Night Dust remains a sellable underground-market product.
 - Added regression coverage for home category navigation, supplied artwork, collapsed forestry disclosures, bulk-order requirements and Night Dust sales.
