@@ -44,6 +44,15 @@ export function getWorldAssetCost(assetId){const asset=getWorldAsset(assetId);re
 
 export function placeWorldAsset(s,assetId,targetId=null){
  const asset=getWorldAsset(assetId);if(!asset)throw new Error('World asset not found.');
+ if(homeAddon(asset)&&targetId&&propertyFor(s,targetId)){
+  const home=propertyFor(s,targetId);home.installedAssets??=[];
+  if(home.installedAssets.some(row=>row.assetId===assetId))throw new Error('This home addition is already installed.');
+  if(/carJack/i.test(asset.file)&&!home.installedAssets.some(row=>isHomeGarageAsset(getWorldAsset(row.assetId))))throw new Error('Purchase and install a small or large garage at this residence before installing a floor jack.');
+  const cost=placementCost(asset);spend(s,cost,`Home addition: ${asset.name}`);
+  const role=isHomeGarageAsset(asset)?'home-garage':'home-storage',installed={assetId,installedAt:Date.now(),role};
+  home.installedAssets.push(installed);
+  return isHomeGarageAsset(asset)?`${asset.name} added to ${home.name}. Vehicle repairs and race upgrades can now be performed here with a floor jack.`:`${asset.name} added to ${home.name} as ${role}. Storage capacity increased.`;
+ }
  if(asset.folder==='city-neighborhood-props'){
   const location=cityLocation(targetId||s.player?.district);if(!location)throw new Error('Choose a valid city neighborhood before placing this prop.');
   const state=ensureWorld(s);if(state.placements.some(x=>x.assetId===assetId&&x.locationId===location.name))throw new Error('This prop is already installed in that neighborhood.');
@@ -53,15 +62,6 @@ export function placeWorldAsset(s,assetId,targetId=null){
   if(s.community)s.community.condition=Math.min(100,(Number(s.community.condition)||0)+1);
   if(Array.isArray(s.events))s.events.unshift({at:row.installedAt,text:`${asset.name} installed in ${location.name}.`});
   return `${asset.name} installed in ${location.name}.`;
- }
- if(homeAddon(asset)&&targetId&&propertyFor(s,targetId)){
-  const home=propertyFor(s,targetId);home.installedAssets??=[];
-  if(home.installedAssets.some(row=>row.assetId===assetId))throw new Error('This home addition is already installed.');
-  if(/carJack/i.test(asset.file)&&!home.installedAssets.some(row=>isHomeGarageAsset(getWorldAsset(row.assetId))))throw new Error('Purchase and install a small or large garage at this residence before installing a floor jack.');
-  const cost=placementCost(asset);spend(s,cost,`Home addition: ${asset.name}`);
-  const role=isHomeGarageAsset(asset)?'home-garage':'home-storage',installed={assetId,installedAt:Date.now(),role};
-  home.installedAssets.push(installed);
-  return isHomeGarageAsset(asset)?`${asset.name} added to ${home.name}. Vehicle repairs and race upgrades can now be performed here with a floor jack.`:`${asset.name} added to ${home.name} as ${role}. Storage capacity increased.`;
  }
  if(asset.folder==='forestry-lumber'){
   if(asset.placement==='forestry-work-equipment')throw new Error('Forestry machinery is purchased as owned work equipment and used for production; it is not installed as a site prop.');
