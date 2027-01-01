@@ -41,7 +41,7 @@ import {getBusinessOwnerRelationship} from './systems/relationships.js';
 import {CRAFT_RECIPES,inventoryCapacity,inventoryLoad} from './systems/inventory.js';
 import {ownsCellphone,formatUniversalGameTime} from './systems/game-time.js';
 import {BUSINESS_LISTINGS} from './content/catalogs/businesses.js';
-import {CITY_PROP_ASSETS,COMMERCIAL_PROP_ASSETS,FORESTRY_ASSETS,TOOL_FURNITURE_ASSETS} from './content/catalogs/uploaded-assets.js';
+import {CITY_PROP_ASSETS,COMMERCIAL_PROP_ASSETS,FORESTRY_ASSETS,INDUSTRIAL_ASSETS,TOOL_FURNITURE_ASSETS,CONSTRUCTION_MATERIAL_ITEMS} from './content/catalogs/uploaded-assets.js';
 import {getWorldAssetPlacements,getWorldAssetCost} from './systems/world-assets.js';
 import {BUSINESS_PORTFOLIO_UPGRADES} from './systems/businesses.js';
 import {TRADE_GOODS,DRUG_LABS,LAB_RECIPES} from './content/catalogs/underground-market.js';
@@ -308,7 +308,12 @@ drawForestryPreview($('forestry-preview-canvas'),area.id,{...(FORESTRY_SCENES[ar
 
 function renderBusinessFixtures(def,own){
  if(!own)return '';
- return `<h3>Storefront assets & fixtures</h3><p class="muted">Install uploaded signage and commercial fixtures at this owned business.</p><div class="opportunity-list">${COMMERCIAL_PROP_ASSETS.map(asset=>{const installed=(own.installedAssets||[]).find(x=>x.assetId===asset.id);return `<div class="owned-asset"><span class="owned-asset-visual">${catalogIcon({name:asset.name,image:asset.path})}<span><b>${esc(asset.name)}</b><small>${esc(asset.file)}</small></span></span>${installed?`<button class="secondary" data-action="removeWorldAsset" data-value="${asset.id}">Remove</button>`:`<button class="secondary" data-action="placeWorldAssetAtBusiness" data-value="${asset.id}:${def.id}">Install · ${money(getWorldAssetCost(asset.id))}</button>`}</div>`;}).join('')}</div>`;
+ const commercial=`<h3>Storefront assets & fixtures</h3><p class="muted">Install uploaded signage and commercial fixtures at this owned business.</p><div class="opportunity-list">${COMMERCIAL_PROP_ASSETS.map(asset=>{const installed=(own.installedAssets||[]).find(x=>x.assetId===asset.id);return `<div class="owned-asset"><span class="owned-asset-visual">${catalogIcon({name:asset.name,image:asset.path})}<span><b>${esc(asset.name)}</b><small>${esc(asset.file)}</small></span></span>${installed?`<button class="secondary" data-action="removeWorldAsset" data-value="${asset.id}">Remove</button>`:`<button class="secondary" data-action="placeWorldAssetAtBusiness" data-value="${asset.id}:${def.id}">Install · ${money(getWorldAssetCost(asset.id))}</button>`}</div>`}).join('')}</div>`;
+ if(def.category!=='Industrial & logistics')return commercial;
+ const equipment=INDUSTRIAL_ASSETS.filter(asset=>!CONSTRUCTION_MATERIAL_ITEMS.some(item=>item.assetId===asset.id));
+ const installedCount=equipment.filter(asset=>(own.installedAssets||[]).some(row=>row.assetId===asset.id)).length;
+ const industrial=`<section class="card"><h3>Uploaded industrial equipment & site assets</h3><p class="muted">Install the supplied machinery, cranes, excavators, utilities, containers and storage assets at this owned facility. Installed equipment changes the facility's operating efficiency according to its role.</p><details class="world-asset-directory"><summary>Browse ${equipment.length} uploaded industrial assets · ${installedCount} installed</summary><div class="opportunity-list">${equipment.map(asset=>{const installed=(own.installedAssets||[]).find(row=>row.assetId===asset.id);return `<div class="owned-asset"><span class="owned-asset-visual">${catalogIcon({name:asset.name,image:asset.path})}<span><b>${esc(asset.name)}</b><small>${esc(asset.file)}</small></span></span>${installed?`<span class="tag legitimate">INSTALLED · ${esc(installed.role||'SITE ASSET')}</span><button class="secondary" data-action="removeWorldAsset" data-value="${asset.id}">Remove</button>`:`<button class="secondary" data-action="placeWorldAssetAtBusiness" data-value="${asset.id}:${def.id}">Install · ${money(getWorldAssetCost(asset.id))}</button>`}</div>`}).join('')}</div></details></section>`;
+ return commercial+industrial;
 }
 function renderWorldAssetBuilder(s){
  const host=$('city-world-assets');if(!host)return;
