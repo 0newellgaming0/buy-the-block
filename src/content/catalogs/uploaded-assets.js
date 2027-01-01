@@ -247,51 +247,6 @@ const RAW_ASSETS = [
     "file": "store_woodFence01.png"
   },
   {
-    "path": "assets/commercial-property-business-locations/store_7eleven.png",
-    "folder": "commercial-property-business-locations",
-    "file": "store_7eleven.png"
-  },
-  {
-    "path": "assets/commercial-property-business-locations/store_carpentry.png",
-    "folder": "commercial-property-business-locations",
-    "file": "store_carpentry.png"
-  },
-  {
-    "path": "assets/commercial-property-business-locations/store_churchsChicken.png",
-    "folder": "commercial-property-business-locations",
-    "file": "store_churchsChicken.png"
-  },
-  {
-    "path": "assets/commercial-property-business-locations/store_generalStore01.png",
-    "folder": "commercial-property-business-locations",
-    "file": "store_generalStore01.png"
-  },
-  {
-    "path": "assets/commercial-property-business-locations/store_house01.png",
-    "folder": "commercial-property-business-locations",
-    "file": "store_house01.png"
-  },
-  {
-    "path": "assets/commercial-property-business-locations/store_kfc01.png",
-    "folder": "commercial-property-business-locations",
-    "file": "store_kfc01.png"
-  },
-  {
-    "path": "assets/commercial-property-business-locations/store_officeBuilding.png",
-    "folder": "commercial-property-business-locations",
-    "file": "store_officeBuilding.png"
-  },
-  {
-    "path": "assets/commercial-property-business-locations/store_sawmill.png",
-    "folder": "commercial-property-business-locations",
-    "file": "store_sawmill.png"
-  },
-  {
-    "path": "assets/commercial-property-business-locations/store_sawmillPlaceable.png",
-    "folder": "commercial-property-business-locations",
-    "file": "store_sawmillPlaceable.png"
-  },
-  {
     "path": "assets/commercial-property-business-locations/store_4bayGarage.png",
     "folder": "commercial-property-business-locations",
     "file": "store_4bayGarage.png"
