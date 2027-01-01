@@ -15,8 +15,8 @@ test('named business careers use supplied building artwork and job-specific perk
  const dairy=JOBS.find(x=>x.id==='dairy_hand'),mill=JOBS.find(x=>x.id==='sawmill_operator');
  assert.equal(dairy?.employer,'Market Row Dairy');
  assert.equal(dairy?.image,'/assets/commercial-property-business-locations/store_milkBar.png');
- assert.equal(mill?.employer,'Newell Timber & Sawmill');
- assert.equal(mill?.image,'/assets/forestry-lumber/store_sawmillUS.png');
+ assert.equal(mill?.employer,'Newell Lumber Mill');
+ assert.equal(mill?.image,'/assets/commercial-property-business-locations/store_carpentry.png');
  for(const job of JOBS){assert.ok(job.image,job.id+' must have business-building artwork');await access(new URL('../'+job.image.replace(/^\//,''),import.meta.url));const employer=BUSINESS_LISTINGS.find(x=>x.id===job.businessId);assert.ok(employer,job.id+' must be attached to a named business listing');assert.equal(employer.image,job.image,job.id+' must use the same supplied building image as its business');assert.equal(job.perks?.length,3,job.id+' must have three job-specific buffs');assert.equal(new Set(job.perks.map(x=>x.id)).size,3,job.id+' perk IDs must be unique');}
 });
 
