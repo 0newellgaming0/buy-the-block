@@ -2203,20 +2203,39 @@ export const HOUSING_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x
 export const ROAD_VEHICLE_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='road-vehicles'));
 export const TOOL_FURNITURE_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='tools-furniture-auto-parts'));
 
-const vehicleClass = file => /bicycle/i.test(file)?'Bicycle':/boat/i.test(file)?'Watercraft':/rx125|suzuki/i.test(file)?'Motorcycle':/truck|pickup|van|kenworth|peterbilt|pete|pinnacle|superliner|k100|k519|titan|ram|chevy.?1500|chevy.?3500|3500hd|4500|f150|f250|f350|fh16|cvseries|denali|sierra|silverado|raptor|cement|dump|wrecker|garbage|flareside/i.test(file)?'Truck':/excavator|firetruck|train|tractor|rubicon/i.test(file)?'Utility vehicle':/mustang|charger|challenger|chevelle|impala|fury|barracuda|cougar|cutlass|gnx|supersnake|foxbody|raptor|lightning|caprice|sierra|silverado|denali|tacoma|civic|toyota|coupe|sedan/i.test(file)?'Performance / passenger car':'Passenger vehicle';
+// Keep vehicle type inference tied to the actual asset, not broad brand-name matches.
+const vehicleClass = file =>
+ /bicycle/i.test(file)?'Bicycle':
+ /boat/i.test(file)?'Watercraft':
+ /rx125/i.test(file)?'Dual-sport motorcycle':
+ /charger\.png$/i.test(file)?'Police pursuit sedan':
+ /truck|pickup|van|kenworth|peterbilt|pete|pinnacle|superliner|k100|k519|titan|ram|chevy.?1500|chevy.?3500|3500hd|4500|f150|f250|f350|fh16|cvseries|denali|sierra|silverado|raptor|cement|dump|wrecker|garbage|flareside/i.test(file)?'Truck':
+ /excavator|firetruck|train|tractor|rubicon/i.test(file)?'Utility vehicle':
+ /mustang|charger|challenger|chevelle|impala|fury|barracuda|cougar|cutlass|gnx|supersnake|foxbody|lightning|caprice|civic|toyota|coupe|sedan|crown/i.test(file)?'Performance / passenger car':'Passenger vehicle';
 const vehicleTier = file => /supersnake|super.?sport|racing|limited|hellcat|raptor|lightning|gnx|performance|sport/i.test(file)?4:/denali|platinum|titan|3500|4500|5500|heavy.?duty|pinnacle|superliner|fh16/i.test(file)?3:/classic|vintage|198[0-9]|199[0-9]|old.?school/i.test(file)?1:2;
 const vehicleStats = (kind,file) => {
  const tier=vehicleTier(file);
  if(kind==='Bicycle')return {price:180,level:1,speed:2,attack:1,defense:1,capacity:12};
  if(kind==='Watercraft')return {price:18500,level:12,speed:5,attack:3,defense:8,capacity:120};
- if(kind==='Motorcycle')return {price:6200,level:4,speed:7,attack:3,defense:3,capacity:15};
+ if(kind==='Dual-sport motorcycle')return {price:7200,level:5,speed:7,attack:3,defense:4,capacity:15};
+ if(kind==='Police pursuit sedan')return {price:28500,level:12,speed:7,attack:5,defense:9,capacity:35};
  if(kind==='Truck')return {price:14500+tier*9500,level:7+tier*2,speed:2+Math.min(2,tier-1),attack:6,defense:9+tier*2,capacity:100+tier*35};
  if(kind==='Utility vehicle')return {price:28000+tier*12000,level:12+tier*2,speed:2,attack:5,defense:12+tier,capacity:180+tier*25};
  return {price:6500+tier*5200,level:4+tier*2,speed:4+tier,attack:4+tier,defense:4+tier,capacity:30+tier*10};
 };
-export const ROAD_VEHICLE_CATALOG = Object.freeze(ROAD_VEHICLE_ASSETS.map((asset,index)=>{
- const kind=vehicleClass(asset.file),stats=vehicleStats(kind,asset.file);
- return Object.freeze({id:asset.id,name:asset.name,image:asset.path,category:kind,vehicleClass:kind,assetId:asset.id,price:stats.price,level:stats.level,speed:stats.speed,attack:stats.attack,defense:stats.defense,capacity:stats.capacity,description:`A ${kind.toLowerCase()} available through the vehicle marketplace. Its image and base specifications are tied to the uploaded model asset.`});
+const VEHICLE_PROFILE_OVERRIDES = Object.freeze({
+ 'store_CrownNic.png': {name:'Classic full-size sedan',category:'Performance / passenger car'},
+ 'store_FordCrownVic01.png': {name:'Reinforced Crown Victoria sedan',category:'Performance / passenger car'},
+ 'store_charger.png': {name:'Police pursuit sedan',category:'Police pursuit sedan'},
+ 'store_suzuki.png': {name:'Suzuki compact sedan',category:'Passenger vehicle'},
+ 'store_suzukiClean.png': {name:'Suzuki compact sedan — clean trim',category:'Passenger vehicle'},
+ 'store_rx125.png': {name:'RX125 dual-sport motorcycle',category:'Dual-sport motorcycle'}
+});
+export const ROAD_VEHICLE_CATALOG = Object.freeze(ROAD_VEHICLE_ASSETS.map(asset=>{
+ const profile=VEHICLE_PROFILE_OVERRIDES[asset.file]||{};
+ const kind=profile.category||vehicleClass(asset.file),stats=vehicleStats(kind,asset.file);
+ const description=kind==='Dual-sport motorcycle'?'A dual-sport motorcycle built for mixed paved and unpaved riding.':kind==='Police pursuit sedan'?'A police-spec pursuit sedan with a reinforced front push bar.':'A '+kind.toLowerCase()+' available through the vehicle marketplace. Its image and base specifications are tied to the uploaded model asset.';
+ return Object.freeze({id:asset.id,name:profile.name||asset.name,image:asset.path,category:kind,vehicleClass:kind,assetId:asset.id,price:stats.price,level:stats.level,speed:stats.speed,attack:stats.attack,defense:stats.defense,capacity:stats.capacity,description});
 }));
 
 const homeKind = file => /apartment|building|town|duplex/i.test(file)?'Apartment / multi-unit':/trailer|mobile|container/i.test(file)?'Manufactured home':'House';
