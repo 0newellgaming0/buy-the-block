@@ -1,4 +1,4 @@
-# BUY THE BLOCK 1.2.62
+# BUY THE BLOCK 1.2.63
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
@@ -616,6 +616,16 @@ Release history is kept here so the README introduction and player instructions 
 
 <details>
 <summary><strong>Version history</strong></summary>
+
+<details>
+<summary><strong>1.2.63 Centralized machinery marketplace</strong></summary>
+
+- Moved all industrial machinery purchase controls out of individual business profiles and into Items Market → Machinery & Work Equipment.
+- Industrial business profiles now show owned machine counts and storage/site-fixture controls only, with a direct link to the centralized machinery marketplace.
+- Expanded the machinery catalog to include industrial utility and work-machine families, while keeping trailers in the Vehicles → Trailers section.
+- Added regression tests ensuring business profiles cannot expose duplicate machinery purchase controls.
+
+</details>
 
 <details>
 <summary><strong>1.2.62 Forestry machinery, scalable deliveries & mission navigation</strong></summary>
