@@ -113,7 +113,7 @@ test('crafting categories preserve deterministic category and recipe ordering',a
  assert.match(app,/const recipeGroups=new Map\(\)/);
  assert.match(app,/String\(a\.category\|\|'Other'\)\.localeCompare\(String\(b\.category\|\|'Other'\)\)/);
  assert.match(app,/crafting-category-directory/);
- assert.match(app,/recipes\.map\(r=>/);
+ assert.match(app,/recipes\\.map\\(recipeCard\\)/);
 });
 
 
