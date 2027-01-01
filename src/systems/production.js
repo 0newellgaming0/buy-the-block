@@ -21,7 +21,11 @@ const RECIPES=Object.freeze({
   {id:'racing-tire-pallet',name:'Racing tire pallet',output:'asset-item-tirespallet',quantity:1,seconds:1500,inputs:{'repair-parts':2,'fastener-kit':2,'salvaged-mixed-metal-pallet':2}},
   {id:'spark-plug-pallet',name:'Spark plug parts pallet',output:'asset-item-sparkplugspallet',quantity:2,seconds:1200,inputs:{'repair-parts':1,'fastener-kit':2,'salvaged-mixed-metal-pallet':1}},
   {id:'automotive-fastener-pallet',name:'Bolts and fasteners pallet',output:'asset-item-boltspallet',quantity:2,seconds:900,inputs:{'salvaged-metal-offcuts-pallet':2,'fastener-kit':1}}
- ]
+ ],
+ smuckers:[{id:'smuckers-fruit-jam',name:'Smucker’s fruit jam production',output:'smuckers-jam-jar',quantity:6,seconds:1500,inputs:{'raw-fruit-preserves':3,packaging:2}}],
+ 'jif-peanut-butter':[{id:'jif-peanut-butter-run',name:'Jif peanut butter production',output:'jif-peanut-butter-jar',quantity:6,seconds:1800,inputs:{'raw-peanuts':4,packaging:2}}],
+ 'smart-glass':[{id:'smart-glass-panel-run',name:'Smart glass panel fabrication',output:'smart-glass-panel',quantity:3,seconds:2400,inputs:{'raw-glass-sheets':3,packaging:1}}],
+ 'folgers-coffee':[{id:'folgers-coffee-roast',name:'Folgers coffee roasting and packaging',output:'folgers-ground-coffee',quantity:6,seconds:1800,inputs:{'raw-coffee-beans':4,packaging:2}}]
 });
 const ensureInventory=s=>{s.inventory??={items:[],equipped:{}};s.inventory.items??=[];return s.inventory.items;};
 const itemById=id=>ITEMS.find(x=>x.id===id);
