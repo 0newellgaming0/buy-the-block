@@ -1,4 +1,4 @@
-# Forestry and Lumber · Version 1.2.54
+# Forestry and Lumber · Version 1.2.47
 
 ## Player navigation
 
@@ -19,20 +19,20 @@ Every successful chop costs exactly **1 stamina**, regardless of stand. The play
 
 Forestry XP advances at a threshold of current level × 50. Each Forestry level grants one Forestry skill point. Ranks advance with each three-level band, up to rank 10.
 
-One log is processed into rank-scaled planks and boards plus one firewood stack. The firewood output is fixed at one stack per processed log. Output scales with Forestry rank:
+One log is processed into both planks and boards. Output scales with Forestry rank:
 
-| Forestry rank | Planks per log | Boards per log | Firewood stacks per log | Total outputs |
+| Forestry rank | Planks per log | Boards per log | Total pieces |
 |---:|---:|---:|---:|
-| 1 | 3 | 2 | 1 | 6 |
-| 2 | 4 | 3 | 1 | 8 |
-| 3 | 5 | 4 | 1 | 10 |
-| 4 | 6 | 5 | 1 | 12 |
-| 5 | 7 | 6 | 1 | 14 |
-| 6 | 8 | 7 | 1 | 16 |
-| 7 | 9 | 8 | 1 | 18 |
-| 8 | 10 | 9 | 1 | 20 |
-| 9 | 11 | 10 | 1 | 22 |
-| 10 | 12 | 11 | 1 | 24 |
+| 1 | 3 | 2 | 5 |
+| 2 | 4 | 3 | 7 |
+| 3 | 5 | 4 | 9 |
+| 4 | 6 | 5 | 11 |
+| 5 | 7 | 6 | 13 |
+| 6 | 8 | 7 | 15 |
+| 7 | 9 | 8 | 17 |
+| 8 | 10 | 9 | 19 |
+| 9 | 11 | 10 | 21 |
+| 10 | 12 | 11 | 23 |
 
 ## Automated processing facilities
 
@@ -41,7 +41,7 @@ The previous three manual milling choices have been removed. Players can use eit
 - **Commercial Lumber Mill:** purchase for $12,000 after reaching player level 8 and Forestry rank 2. It starts at Tier 1 and processes one stored log every 10 minutes. Four paid upgrades improve speed and add one extra plank and board per tier.
 - **Home Wood Planer:** install the $4,800 Home wood planer improvement at a residence you own. It processes one stored log every 30 minutes while that residence is the player's current home.
 
-The commercial mill takes priority if both facilities are available. It has five tiers. Tier 1 costs $12,000 and processes one log every 10 minutes; tiers 2–5 cost $24,000, $48,000, $96,000 and $192,000, respectively, and process one log every 9, 8, 7 and 6 minutes. Tier upgrades require player levels 15, 22, 30 and 40 and Forestry ranks 4, 6, 8 and 10. Each tier above Tier 1 adds one additional plank and one additional board per log. Processing consumes stored logs automatically and adds the rank-scaled planks and boards plus one firewood stack to inventory. Progress is retained between visits and accounts for elapsed time, capped to a 24-hour catch-up window per processing update. If inventory has no room for a new output type, the mill pauses with its progress retained until capacity is available. Processing awards 3 player XP per log.
+The commercial mill takes priority if both facilities are available. It has five tiers. Tier 1 costs $12,000 and processes one log every 10 minutes; tiers 2–5 cost $24,000, $48,000, $96,000 and $192,000, respectively, and process one log every 9, 8, 7 and 6 minutes. Tier upgrades require player levels 15, 22, 30 and 40 and Forestry ranks 4, 6, 8 and 10. Each tier above Tier 1 adds one additional plank and one additional board per log. Processing consumes stored logs automatically and adds the rank-scaled planks and boards to inventory. Progress is retained between visits and accounts for elapsed time, capped to a 24-hour catch-up window per processing update. If inventory has no room for a new output type, the mill pauses with its progress retained until capacity is available. Processing awards 3 player XP per log.
 
 The mill only processes logs that are in inventory. It does not create logs or purchase them automatically. Uploaded forestry storage props (wood barrels, boxes, crates, deposits, containers and firewood sheds) add 20 unique-item inventory slots each while their timber stand is selected. Storage installed at another stand does not increase the active stand's carrying capacity.
 
@@ -51,7 +51,7 @@ Inventory capacity is measured in unique item types, not units. A stack of 100 l
 
 ## Crafting integration
 
-Finished planks and boards remain the inputs for supported furniture, camping and tool recipes. Firewood is tracked as a separate sawmill product and uses the supplied `store_firewoodStack01.png` image. The board-stack and firewood-stack product images are not installable site assets. Raw logs are not substituted for refined lumber in those recipes.
+Finished planks and boards remain the inputs for supported furniture, camping and tool recipes. Raw logs are not substituted for refined lumber in those recipes.
 
 ## Source of truth and validation
 
