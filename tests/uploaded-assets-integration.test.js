@@ -127,6 +127,10 @@ test('neighborhood props can be installed and recreation props can be used in ga
 });
 
 test('forestry props and industrial equipment install only in their supported gameplay sites',()=>{
+ const barrelItem=UPLOADED_INVENTORY_ITEMS.find(x=>x.id==='asset-item-barrel01');
+ assert.ok(barrelItem,'uploaded barrel must remain available as an inventory item');
+ assert.equal(barrelItem.image,'/assets/tools-furniture-auto-parts/store_barrel01.png');
+ assert.ok(CRAFT_RECIPES.some(x=>x.output==='asset-item-barrel01'),'uploaded barrel must remain connected to crafting');
  const state=createInitialState();state.player.cash=100000000;state.player.progression.level=99;
  const stump=FORESTRY_ASSETS.find(x=>/stump/i.test(x.file));
  assert.ok(stump);
