@@ -16,7 +16,7 @@ test('named business careers use supplied building artwork and job-specific perk
 });
 
 test('employment accrues passive income and working-stat XP while the player is away',()=>{
- const s=createInitialState();s.player.progression.level=20;
+ const s=createInitialState();s.player.progression.level=20;s.player.progression.manualLabor=4;s.player.progression.endurance=4;
  getHired(s,'dairy_hand');
  const beforeCash=s.player.cash;
  s.job.passiveStatXpPerHour={intelligence:100,manualLabor:50,endurance:25};
@@ -29,13 +29,13 @@ test('employment accrues passive income and working-stat XP while the player is 
 });
 
 test('shift consumes energy, stat milestones promote the player and job points unlock employer-specific buffs',()=>{
- const s=createInitialState();s.player.progression.level=20;s.player.progression.manualLabor=3;
+ const s=createInitialState();s.player.progression.level=20;s.player.progression.manualLabor=6;s.player.progression.endurance=5;
  getHired(s,'sawmill_operator');
  const energy=s.player.energy;
  const message=workShift(s);
  assert.ok(s.player.energy<energy,'working a shift must consume energy');
- assert.equal(s.job.rankName,'Associate','manual-labor milestone must trigger promotion');
- assert.match(message,/Promotion: Associate/);
+ assert.equal(s.job.rankName,'Senior Associate','manual-labor milestone must trigger promotion');
+ assert.match(message,/Promotion: Senior Associate/);
  s.jobProgress.points=5;
  const result=spendJobPoints(s,'mill-yield');
  assert.match(result,/Mill Yield Planning/);
