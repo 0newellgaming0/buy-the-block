@@ -38,6 +38,24 @@ The seven manually uploaded folders on `main` contain 437 files. The canonical s
 - The player-profile directory and shared system/page icons render from the original 4×4 `assets/system/system-icons.webp` atlas. Catalog image errors fall back to a category-appropriate atlas tile rather than a blank text placeholder.
 - Mission offers carry explicit material/supply requirements. Acceptance checks the player's inventory and mission completion consumes the required supplies.
 
+
+## Version 1.2.47 implementation notes
+
+The following additions are implemented on the `feature/asset-profile-gameplay-1.2.47` development branch and covered by regression tests:
+
+- Dedicated player-profile section headers render their assigned system-atlas WebP artwork inside the image tile; they do not expose the internal icon key as visible text.
+- Residential garage, forestry shed, utility hut and warehouse additions are routed through home placement and contribute their configured carrying capacity. Removing a storage addition removes its capacity contribution.
+- Commercial garage source assets have one canonical world-catalog entry. Their home-addition behavior is resolved from the source asset identity, avoiding duplicate catalog IDs.
+- Street Market trade-good cards and dedicated trade-good profiles expose quantity selectors for both buying and selling. The selected quantity is passed to the corresponding trade action.
+- Direct gas-station air-pump interactions first advance elapsed vehicle wear, then restore tire pressure. This keeps the gameplay-system interaction consistent with the UI action path.
+- Service-worker precache entries that referenced files absent from the repository were removed. The current tree has no SVG asset files; do not recreate the removed SVG paths or add replacements.
+
+Relevant regression coverage:
+- `tests/player-profile-artwork.test.js`
+- `tests/market-quantity-controls.test.js`
+- `tests/uploaded-assets-integration.test.js`
+- Service-worker path integrity checks in the deployment/recovery QA suite.
+
 ## Regression protection
 
 - `tests/uploaded-assets-integration.test.js` checks all 437 paths, unique IDs, catalog membership, purchase/ownership flows, crafting recipe membership and world placement/interactions.
