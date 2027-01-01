@@ -18,7 +18,7 @@ test('home building and furniture catalogs contain only purpose-built installabl
  assert.ok(HOME_FURNITURE_ASSETS.some(x=>/carpentryTable/i.test(x.file)));
  assert.ok(HOME_FURNITURE_ASSETS.some(x=>/officeDesk/i.test(x.file)));
  assert.ok(HOME_FURNITURE_ASSETS.some(x=>/toolBox/i.test(x.file)));
- for(const file of ['store_wateringCan.png','store_enginePallet.png','store_tiresPallet.png','store_woodenCrate03.png','store_cageContainer.png']){
+ for(const file of ['store_wateringCan.png','store_enginePallet.png','store_tiresPallet.png','store_woodenCrate03.png','store_cageContainer.png','store_lockedContainer01.png']){
   const asset=UPLOADED_GAMEPLAY_ASSETS.find(x=>x.file===file);
   assert.ok(asset,file+' must remain registered');
   assert.ok(UPLOADED_INVENTORY_ITEMS.some(x=>x.assetId===asset.id),file+' must be inventory, not an amenity');
