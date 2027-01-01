@@ -37,4 +37,4 @@
 
 The workspace packaging workflow runs `npm run verify`, browser/offline-shell smoke tests, and uploads the complete source, standalone app and GitHub Pages payload as one versioned artifact. The generated `DELIVERY-MANIFEST.json` records the source commit, file counts and SHA-256 parity of the standalone and deployed HTML.
 
-The package workflow is triggered by pushes to `developer-workspace-1.2.60`. The developer workspace is a cumulative parallel branch and must never be merged into `main`.
+The package workflow is triggered by pushes to `developer-workspace-1.2.60` using the version-derived workflow on `main`. It runs the complete verification and browser smoke-test suite, then uploads `BUY_THE_BLOCK_1.2.60_DEVELOPMENT_WORKSPACE`. The developer workspace is a cumulative parallel branch and must never be merged into `main`.
