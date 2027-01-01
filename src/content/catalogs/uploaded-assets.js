@@ -2305,7 +2305,7 @@ export const WORLD_ASSET_CATALOG = Object.freeze([
  ...COMMERCIAL_PROP_ASSETS.map(x=>Object.freeze({...x,worldType:'commercial-fixture',placement:'owned-business'})),
  ...FORESTRY_ASSETS.map(x=>{
   const natural=/stump|treeBroken|decoTree/i.test(x.file);
-  const machine=/^store_(?:sawmill(?:AS|US)?|tableSaw_PREFAB|circularSaw|sawhorsehandSaw02_PREFAB|albuttFrontloaderLogFork|wheelLoaderLogFork)/i.test(x.file);
+  const machine=/^store_(?:sawmill(?:AS|US)?|tableSaw_PREFAB|circularSaw|sawhorsehandSaw02_PREFAB|albuttFrontloaderLogFork(?: \(2\))?|wheelLoaderLogFork)\.png$/i.test(x.file);
   const storageProp=/woodBarrel|woodBox|woodenCrate|smallWoodDeposit|sawmillContainer|firewoodShed/i.test(x.file);
   const facility=/firewoodShed/i.test(x.file);
   return Object.freeze({...x,worldType:natural?'forestry-natural-feature':storageProp?'forestry-storage-prop':facility?'forestry-facility':machine?'forestry-work-equipment':'forestry-site-prop',placement:natural?'non-placeable-natural-feature':machine?'forestry-work-equipment':'forestry-site'});
