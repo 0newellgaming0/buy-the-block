@@ -7,6 +7,8 @@ import {placeWorldAsset} from '../src/systems/world-assets.js';
 import {activeHomeBuffs} from '../src/systems/property.js';
 import {CRAFT_RECIPES,craftItem} from '../src/systems/inventory.js';
 import {businessProductionRecipes} from '../src/systems/production.js';
+import {LAB_RECIPES} from '../src/content/catalogs/underground-market.js';
+import {resolveMarketLoot} from '../src/systems/underground-market.js';
 import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
 import {readFile} from 'node:fs/promises';
 
@@ -91,4 +93,18 @@ test('home amenity UI uses categorized cards and does not expose every uploaded 
  assert.doesNotMatch(app,/TOOL_FURNITURE_ASSETS\.filter\(asset=>!\/airPump/);
  assert.match(css,/\.home-amenity-grid/);
  assert.match(css,/\.home-amenity-actions button/);
+});
+
+test('greenhouse batches require reusable watering-can equipment',()=>{
+ const recipes=LAB_RECIPES.filter(x=>x.facility==='growhouse');
+ assert.ok(recipes.length>0);
+ for(const recipe of recipes)assert.equal(recipe.requiredEquipment?.['asset-item-wateringcan'],1,recipe.id);
+});
+
+test('random market loot events use locked-container artwork without making it installable',()=>{
+ const state=createInitialState();
+ state.player.progression.level=99;
+ resolveMarketLoot(state,{random:()=>0});
+ assert.ok(state.events[0]?.image);
+ assert.match(state.events[0]?.image||'',/lockedContainer01\.png$/i);
 });
