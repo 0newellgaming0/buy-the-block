@@ -15,13 +15,13 @@ test('home upgrade directory uses stacked category links and opens categorized u
  assert.match(app,/data-home-upgrade-category-page=/);
  assert.match(app,/data-home-upgrade-categories-back/);
  const planer=HOUSING_UPGRADES.find(x=>x.id==='wood-planer');
- assert.equal(planer?.image,'/assets/commercial-property-business-locations/store_carpentry.png');
+ assert.equal(planer?.image,'/assets/forestry-lumber/store_tableSaw_PREFAB.png');
  assert.ok(UPLOADED_GAMEPLAY_ASSETS.some(x=>x.path===planer.image),'wood planer artwork must exist in the supplied asset registry');
 });
 
 test('commercial lumber mill uses carpentry artwork and forestry history/help disclosures start collapsed',async()=>{
  const app=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
- assert.match(app,/Commercial Lumber Mill.*store_carpentry\.png/s);
+ assert.match(app,/Commercial Lumber Mill.*store_carpentry\.png/s);\n assert.match(app,/Home Wood Planer.*store_tableSaw_PREFAB\.png/s);
  assert.match(app,/<details class="card forestry-history-disclosure"><summary>Recent harvests<\/summary>/);
  assert.match(app,/<details class="help-disclosure"><summary>Forestry help<\/summary>/);
  assert.match(app,/<details class="help-disclosure"><summary>Lumber processing help<\/summary>/);
