@@ -34,7 +34,7 @@ test('non-installable watering cans and pallet goods cannot be placed as home am
  const state=createInitialState();
  for(const file of ['store_wateringCan.png','store_enginePallet.png','store_tiresPallet.png','store_lockedContainer01.png']){
   const asset=UPLOADED_GAMEPLAY_ASSETS.find(x=>x.file===file);
-  assert.throws(()=>placeWorldAsset(state,asset.id,'grandmas-house'),/inventory supply|cannot be placed|not an installable/i);
+  assert.throws(()=>placeWorldAsset(state,asset.id,'grandmas-house'),/inventory supply|cannot be placed|not an installable|loot-cache artwork/i);
  }
 });
 
