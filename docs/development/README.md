@@ -7,8 +7,8 @@ This index describes the complete editable source and development standards in t
 - [1.2.62 release notes](../releases/v1.2.62.md) — dedicated mission destinations, centralized machinery marketplace, forestry harvest bonuses and level-scaled vehicle/trailer requirements.
 - [1.2.62 workspace snapshot](WORKSPACE_SNAPSHOT_1.2.62.md) — cumulative source, standalone app, Pages payload and validation record.
 
-- [1.2.62 release notes](../releases/v1.2.62.md) — README changelog placement and collapsed version-history disclosures.
-- [1.2.62 workspace snapshot](WORKSPACE_SNAPSHOT_1.2.62.md) — complete source, standalone app, Pages payload and validation record.
+- [1.2.61 release notes](../releases/v1.2.61.md) — README changelog placement and collapsed version-history disclosures.
+- [1.2.61 workspace snapshot](WORKSPACE_SNAPSHOT_1.2.61.md) — complete source, standalone app, Pages payload and validation record.
 - [1.2.60 release notes](../releases/v1.2.60.md) — dedicated crafting category and recipe pages, separate forestry directories, Lumber Mill business integration and Home Wood Planer classification.
 - [1.2.60 catalog design notes](../BUY_THE_BLOCK_1.2.60_CRAFTING_FORESTRY_CATALOG_PAGES.md)
 - [1.2.60 workspace snapshot](WORKSPACE_SNAPSHOT_1.2.60.md) — previous cumulative workspace baseline.
