@@ -6,7 +6,7 @@ This index describes the current source and development standards in the `develo
 
 - [Asset standard](asset-standard.md) — source-file integrity, image dimensions, mappings and rendering rules.
 - [System and section artwork](system-and-section-artwork.md)
-- [Store image request list 1.2.56](STORE_IMAGE_REQUEST_LIST_1.2.56.md) — catalog items that still need matching supplied store artwork. — profile-atlas regression history and the corrected location/gang scene implementation.
+- [Store image request list 1.2.51 (historical)](STORE_IMAGE_REQUEST_LIST_1.2.51.md) — catalog items that still need matching supplied store artwork. — profile-atlas regression history and the corrected location/gang scene implementation.
 - [Uploaded asset gameplay mapping](uploaded-asset-gameplay-mapping.md) — how supplied assets connect to catalog definitions and gameplay systems.
 - [System image assets](system-image-assets.md) — compact interface glyph and system-image rules.
 - [Image asset policy](image-asset-policy.md) — image source and validation policy.
