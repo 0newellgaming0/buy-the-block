@@ -3,6 +3,7 @@ import {CITY_NEIGHBORHOODS} from '../content/catalogs/locations.js';
 import {FORESTRY_AREAS} from '../content/catalogs/forestry.js';
 import {BUSINESS_LISTINGS} from '../content/catalogs/businesses.js';
 import {spend} from './economy.js';
+import {advanceVehicleWear} from './vehicles.js';
 
 const byId=new Map(WORLD_ASSET_CATALOG.map(asset=>[asset.id,asset]));
 const cityLocation=value=>CITY_NEIGHBORHOODS.find(x=>x.id===value||x.name.toLowerCase()===String(value||'').toLowerCase()||x.districtId===value);
@@ -171,6 +172,7 @@ export function interactWorldAsset(s,placementId){
   const asset=getWorldAsset(installed.assetId),definition=BUSINESS_LISTINGS.find(x=>x.id===business.id);
   if(/airPump/i.test(asset?.file||'')){
    if(definition?.category!=='Fuel & convenience')throw new Error('This air pump is not installed at a gas station.');
+   advanceVehicleWear(s);
    const vehicle=(s.vehicles?.owned||[]).find(row=>row.id===s.vehicles?.active);
    if(!vehicle)throw new Error('Select an owned vehicle before using the gas-station tire pump.');
    const current=Number(vehicle.tirePressure??100),restored=Math.min(35,100-current);
