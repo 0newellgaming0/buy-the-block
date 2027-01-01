@@ -6,7 +6,7 @@ import {iconMarkup} from '../src/ui/icons.js';
 test('Player Profile directory uses semantic system-atlas artwork instead of text labels',async()=>{
  const app=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
  const css=await readFile(new URL('../styles.css',import.meta.url),'utf8');
- const sectionStart=app.indexOf(' const sections=[',app.indexOf('function renderPlayerProfile'));
+ const sectionStart=app.indexOf(' const sections=[',app.indexOf('function renderPlayerProfileAndHospital'));
  const sectionEnd=app.indexOf(' ];',sectionStart);
  assert.ok(sectionStart>=0&&sectionEnd>sectionStart,'player profile directory section definitions must exist');
  const definitions=app.slice(sectionStart,sectionEnd);
