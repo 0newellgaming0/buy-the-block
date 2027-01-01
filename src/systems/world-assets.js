@@ -63,7 +63,7 @@ export function placeWorldAsset(s,assetId,targetId=null){
   const cost=placementCost(asset);spend(s,cost,`Home addition: ${asset.name}`);
   const role=isHomeGarageAsset(asset)?'home-garage':isHomeStorageAsset(asset)?'home-storage':'home-furniture',installed={assetId,installedAt:Date.now(),role};
   home.installedAssets.push(installed);
-  return isHomeGarageAsset(asset)?`${asset.name} added to ${home.name}. Vehicle repairs and race upgrades can now be performed here with a floor jack.`:`${asset.name} added to ${home.name} as ${role}. Storage capacity increased.`;
+  return isHomeGarageAsset(asset)?`${asset.name} added to ${home.name}. Vehicle repairs and race upgrades can now be performed here with a floor jack.`:`${asset.name} installed at ${home.name} as ${role}. Storage capacity increased.`;
  }
  if(asset.folder==='city-neighborhood-props'){
   const location=cityLocation(targetId||s.player?.district);if(!location)throw new Error('Choose a valid city neighborhood before placing this prop.');
