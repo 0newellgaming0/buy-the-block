@@ -1,21 +1,25 @@
-name: BUY THE BLOCK — Developer Workspace 1.2.60 Package
+name: BUY THE BLOCK — Developer Workspace Package
 
 on:
   push:
-    branches: ["developer-workspace-1.2.60"]
+    branches: ["developer-workspace-*"]
 
 permissions:
   contents: read
 
 jobs:
   package:
-    name: Validate and package the complete 1.2.60 workspace
+    name: Validate and package the complete developer workspace
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Resolve workspace version
+        id: workspace
+        run: |
+          node -e 'const p=require("./package.json"); console.log("version="+p.version)' >> "$GITHUB_OUTPUT"
       - name: Install dependencies
         run: npm install --no-audit --no-fund
       - name: Full regression, content, simulation, PWA, Pages and workspace packaging
@@ -27,8 +31,8 @@ jobs:
       - name: Upload the complete editable source, standalone app and Pages payload
         uses: actions/upload-artifact@v4
         with:
-          name: BUY_THE_BLOCK_1.2.60_DEVELOPMENT_WORKSPACE
-          path: artifacts/BUY_THE_BLOCK_1.2.60_DEVELOPMENT_WORKSPACE/
+          name: BUY_THE_BLOCK_${{ steps.workspace.outputs.version }}_DEVELOPMENT_WORKSPACE
+          path: artifacts/BUY_THE_BLOCK_${{ steps.workspace.outputs.version }}_DEVELOPMENT_WORKSPACE/
           if-no-files-found: error
           include-hidden-files: true
           retention-days: 14
