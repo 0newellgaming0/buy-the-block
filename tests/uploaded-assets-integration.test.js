@@ -163,7 +163,8 @@ test('forestry props and industrial equipment install only in their supported ga
   assert.ok(asset);
   assert.ok(COMMERCIAL_PROP_ASSETS.some(x=>x.id===asset.id),file+' must remain a fixture, not a business listing');
   assert.equal(BUSINESS_ASSET_LISTINGS.some(x=>x.assetId===asset.id),false,file+' must not generate passive business income');
- }\n const facility=INDUSTRIAL_BUSINESS_LISTINGS[0];
+ }
+ const facility=INDUSTRIAL_BUSINESS_LISTINGS[0];
  buyBusinessAsset(state,facility.id);
  const machine=INDUSTRIAL_ASSETS.find(x=>/cementMixer|craneSmall|debrisCrusher/i.test(x.file))||INDUSTRIAL_ASSETS[0];
  assert.match(placeWorldAsset(state,machine.id,facility.id),/installed/);
