@@ -22,7 +22,7 @@ The seven manually uploaded folders on `main` contain 437 files. The canonical s
 - `BUSINESS_ASSET_LISTINGS` and `INDUSTRIAL_BUSINESS_LISTINGS` are appended to `BUSINESS_LISTINGS`. Existing business definitions retain their original identity and economy values; artwork is attached only where a matching building asset exists.
 - `UPLOADED_INVENTORY_ITEMS` and `CONSTRUCTION_MATERIAL_ITEMS` are appended to `MANIFEST_ITEMS`. Five new equipment outputs have crafting recipes using existing material IDs. Construction supplies are marketplace products and only appear in the material inventory once owned.
 - `WORLD_ASSET_CATALOG` exposes city, forestry, industrial and workshop props. The world-asset system persists placement, removal and supported interactions.
-- Forestry site assets are drawn into the selected forestry scene. The five forestry environment slots use existing WebP vehicle-preview environments as temporary backgrounds; replace the paths in `FORESTRY_ENVIRONMENT_IMAGES` when dedicated forest WebPs are ready.
+- Forestry site assets are drawn into the selected timber-stand scene. Each scene is composed from the uploaded forestry trees, stumps, timber stacks, sheds and installed equipment; unrelated vehicle-preview backgrounds are not reused.
 
 ## Gameplay systems
 
