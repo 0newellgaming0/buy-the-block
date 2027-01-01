@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {NAVIGATION_ICON_MAP,PAGE_SECTION_ICON_MAP,SYSTEM_ICON_MAP,ICON_ASSET_MAP,ICON_IDS,hasIcon,iconMarkup} from '../src/ui/icons.js';
+import {STARTING_TRAITS} from '../src/systems/player-creation.js';
+import {CHARACTER_CLASSES,TRAINING_PROGRAMS} from '../src/systems/resources.js';
+import {FIGHTER_ROLES} from '../src/systems/gang-warfare.js';
 
 test('every navigation, page-section and system icon resolves to a registered visual',()=>{
  for(const [group,mapping] of Object.entries({navigation:NAVIGATION_ICON_MAP,pageSections:PAGE_SECTION_ICON_MAP,systems:SYSTEM_ICON_MAP})){
@@ -17,6 +20,11 @@ test('every navigation, page-section and system icon resolves to a registered vi
   assert.ok(ICON_IDS.includes(id),`Icon ${id} is absent from the registered ID list`);
  }
  assert.throws(()=>iconMarkup('missing-icon-id'),/Missing registered icon/,'unknown icons must fail visibly instead of silently displaying an unrelated city-map icon');
+});
+
+test('character traits, character classes, gang roles and training programs have explicit icon aliases',()=>{
+ const ids=[...STARTING_TRAITS.map(x=>x.icon),...Object.values(CHARACTER_CLASSES).map(x=>x.icon),...FIGHTER_ROLES.map(x=>x.icon),...TRAINING_PROGRAMS.map(x=>x.icon)];
+ for(const id of ids){assert.ok(hasIcon(id),`Missing visual alias for gameplay icon ${id}`);assert.doesNotThrow(()=>iconMarkup(id),`Gameplay icon ${id} cannot render`);}
 });
 
 test('all randomized building icon artwork files remain present',()=>{
