@@ -58,7 +58,7 @@ const BASE_ITEMS = [
  {id:'smuckers-jam-jar',name:'Smucker’s fruit jam jar',type:'consumable',category:'Food',price:16,level:4,description:'A sealed retail jar of fruit jam from the Smucker’s production facility.',effect:{hunger:12}},
  {id:'jif-peanut-butter-jar',name:'Jif peanut butter jar',type:'consumable',category:'Food',price:18,level:4,description:'A retail jar of creamy peanut butter from the Jif factory.',effect:{hunger:14}},
  {id:'smart-glass-panel',name:'Smart glass panel',type:'material',category:'Construction Materials',price:145,level:8,description:'A finished switchable smart-glass panel for commercial building projects.'},
- {id:'folgers-ground-coffee',name:'Folgers ground coffee bag',type:'consumable',category:'Drink',price:17,level:5,description:'A sealed retail bag of roasted and ground coffee.',effect:{energy:8}}
+ {id:'folgers-ground-coffee',name:'Folgers ground coffee bag',type:'consumable',category:'Drink',price:17,level:5,description:'A sealed retail bag of roasted and ground coffee.',effect:{energy:8}},
  {id:'first-aid-refill',image:'/assets/catalog/first-aid-refill.webp',name:'First-aid refill pack',type:'supply',price:85,level:2,description:'Replacement supplies for first-aid kits and medical pouches.'},
  {id:'training-gloves',name:'Training gloves',type:'equipment',slot:'hands',price:90,level:1,description:'Protective sports gloves for supervised training.',buff:'Training readiness +2',bonus:{combat:2},iconEmoji:'🥊'},
  {id:'practice-baton',name:'Practice baton',type:'equipment',slot:'training',price:180,level:2,description:'A non-lethal training prop for controlled combat drills.',buff:'Training readiness +3',bonus:{combat:3},image:'/assets/items/street-baton.webp'},
