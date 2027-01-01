@@ -621,7 +621,7 @@ Release history is kept here so the README introduction and player instructions 
 <summary><strong>1.2.66 Home upgrade navigation, forestry artwork & underground bulk products</strong></summary>
 
 - Rebuilt Home Upgrades as vertically stacked linked category cards. Each category opens its own item-and-upgrade page, with the existing item profiles, installation actions, tier requirements and property-specific ownership preserved.
-- Mapped the supplied `store_carpentry.png` artwork to the Home Wood Planer and Commercial Lumber Mill presentation.
+- Mapped the supplied `store_tableSaw_PREFAB.png` woodworking-machine artwork to the Home Wood Planer and `store_carpentry.png` commercial storefront artwork to Newell Lumber Mill.
 - Made Recent harvests, Forestry help and Lumber processing help collapsible and collapsed by default.
 - Corrected bulk-order lab product requirements so every bulk order requests two Sealed Cases **and** one Night Dust. Night Dust remains a sellable underground-market product.
 - Added regression coverage for home category navigation, supplied artwork, collapsed forestry disclosures, bulk-order requirements and Night Dust sales.
