@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {iconMarkup} from '../src/ui/icons.js';
 
-test('Player Profile directory uses semantic system-atlas artwork instead of text labels',async()=>{
+test('Player Profile directory uses semantic emoji artwork instead of text labels',async()=>{
  const app=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
  const css=await readFile(new URL('../styles.css',import.meta.url),'utf8');
  const sectionStart=app.indexOf(' const sections=[',app.indexOf('function renderPlayerProfileAndHospital'));
@@ -17,8 +17,10 @@ test('Player Profile directory uses semantic system-atlas artwork instead of tex
   assert.doesNotMatch(markup,/>[^<]+</,'icon markup must not render text labels');
  }
  const profileRule=css.match(/\.profile-directory-icon \.profile-section-artwork\{([^}]*)\}/)?.[1]||'';
- assert.match(profileRule,/background-image:url\('\.\/assets\/system\/system-icons\.webp'\)/);
- assert.doesNotMatch(profileRule,/background-position\s*:/,'profile-specific styles must not override the atlas cell position');
+ assert.doesNotMatch(profileRule,/background-image\s*:/,'profile icons must not depend on a raster sprite atlas');
+ assert.match(css,/\.system-image-icon--player-portrait::before\{content:'👤'\}/,'profile portrait uses the approved emoji glyph');
+ assert.match(css,/\.system-image-icon--people-group::before\{content:'👥'\}/,'profile contacts icon uses the approved emoji glyph');
+ assert.doesNotMatch(css,/system-icons\.webp/,'removed sprite atlas must have no remaining CSS references');
 });
 
 test('visible application version matches package version and forces a new PWA cache generation',async()=>{
