@@ -4,6 +4,7 @@ import {access,readFile} from 'node:fs/promises';
 import {createInitialState} from '../src/core/state.js';
 import {JOBS} from '../src/content/catalogs/jobs.js';
 import {OPPORTUNITIES} from '../src/content/catalogs/opportunities.js';
+import {PAGE_SECTION_ICON_MAP} from '../src/ui/icons.js';
 import {performOpportunity} from '../src/systems/hustle.js';
 import {runUndergroundActivity} from '../src/systems/underground.js';
 import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
@@ -104,7 +105,7 @@ test('mission and opportunity resource indicators retain their emoji labels and 
  const app=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
  for(const emoji of ['💵','⭐','🔥','⏱️'])assert.ok(app.includes(emoji),'mission resource emoji '+emoji+' must remain');
- for(const heading of ['How opportunities work','Mission guide · your next steps','Underground guide'])assert.ok(html.includes(heading),heading+' help card must be present');
+ for(const heading of ['How opportunities work','Mission guide · your next steps','Street network & progression','Buyer leads & sales','Underground guide']){assert.ok(html.includes(heading),heading+' help card must be present');assert.ok(PAGE_SECTION_ICON_MAP[heading],heading+' must have a graphical section icon');}
  assert.match(app,/mission-briefing/);
  assert.match(app,/opportunity-icon-emoji/);
 });
