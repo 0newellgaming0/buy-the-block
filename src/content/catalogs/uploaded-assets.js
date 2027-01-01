@@ -2331,7 +2331,7 @@ const inventoryItems = [
  ['store_bucketPlasticBlue.png','Blue utility bucket','supply',null,'Site supplies',18,1,'A reusable bucket for carrying water and cleaning supplies.'],
  ['store_bucketRusty.png','Steel utility bucket','supply',null,'Site supplies',24,1,'A durable metal bucket for workshop and site tasks.'],
  ['store_carpentryTable_PREFAB01.png','Carpentry workbench','equipment','furniture','Furniture',625,4,'A second carpentry workbench configuration for furniture fabrication and workshop jobs.'],
- ['store_toolBox.png','Workshop toolbox','equipment','tool','Workshop tools',320,2,'A portable toolbox for organizing and carrying workshop tools.']
+ ['store_toolBox.png','Workshop toolbox','supply',null,'Workshop tools',320,2,'A portable toolbox for organizing and carrying workshop tools.']
 ];
 export const UPLOADED_INVENTORY_ITEMS = Object.freeze(inventoryItems.map(([file,name,type,slot,category,price,level,description])=>{
  const asset=TOOL_FURNITURE_ASSETS.find(x=>x.file===file);
