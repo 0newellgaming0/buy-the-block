@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {iconMarkup} from '../src/ui/icons.js';
 
-test('Player Profile directory uses semantic emoji artwork instead of text labels',async()=>{
+test('Player Profile directory uses semantic icons or supplied building artwork instead of text labels',async()=>{
  const app=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
  const css=await readFile(new URL('../styles.css',import.meta.url),'utf8');
  const sectionStart=app.indexOf(' const sections=[',app.indexOf('function renderPlayerProfileAndHospital'));
@@ -13,7 +13,7 @@ test('Player Profile directory uses semantic emoji artwork instead of text label
  for(const icon of ['player-portrait','people-group','city-skyline','street-crew','hospital','bank','materials','neighborhood','city-map']){
   assert.ok(definitions.includes("'"+icon+"'"),'missing semantic profile icon '+icon);
   const markup=iconMarkup(icon,'ui-icon profile-section-artwork');
-  assert.match(markup,new RegExp('system-image-icon--'+icon));
+  assert.ok(markup.includes('system-image-icon--'+icon)||markup.includes('building-store-art'));
   assert.doesNotMatch(markup,/>[^<]+</,'icon markup must not render text labels');
  }
  const profileRule=css.match(/\.profile-directory-icon \.profile-section-artwork\{([^}]*)\}/)?.[1]||'';
