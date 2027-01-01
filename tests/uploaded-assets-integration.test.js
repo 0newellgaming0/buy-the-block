@@ -49,7 +49,7 @@ test('every uploaded category is connected to its gameplay catalog or world asse
  assert.equal(HOUSING_ASSETS.length,97);
  assert.equal(ROAD_VEHICLE_ASSETS.length,98);
  assert.equal(TOOL_FURNITURE_ASSETS.length,14);
- assert.equal(ROAD_VEHICLE_CATALOG.length,98);
+ assert.equal(ROAD_VEHICLE_CATALOG.length,99,'98 road vehicles plus the drop-deck trailer');
  assert.equal(HOUSING_ASSET_LISTINGS.length,97);
  assert.ok(BUSINESS_ASSET_LISTINGS.length>30);
  assert.ok(INDUSTRIAL_BUSINESS_LISTINGS.length>=8);
