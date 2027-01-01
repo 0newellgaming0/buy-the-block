@@ -152,7 +152,7 @@ test('forestry props and industrial equipment install only in their supported ga
  assert.throws(()=>placeWorldAsset(state,stump.id),/natural forestry feature|not installable equipment/i);
  const barrel=FORESTRY_ASSETS.find(x=>/woodBarrel/i.test(x.file));
  assert.ok(barrel);
- assert.equal(barrel.worldType,'forestry-storage-prop');
+ assert.equal(WORLD_ASSET_CATALOG.find(x=>x.id===barrel.id)?.worldType,'forestry-storage-prop');
  assert.equal(BUSINESS_ASSET_LISTINGS.some(x=>x.assetId===barrel.id),false,'barrels never become businesses');
  const forestryAsset=FORESTRY_ASSETS.find(x=>/frontloaderLogFork/i.test(x.file));
  assert.match(placeWorldAsset(state,forestryAsset.id),/added to Pine Ridge/);
