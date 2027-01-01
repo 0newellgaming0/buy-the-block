@@ -1,4 +1,4 @@
-# BUY THE BLOCK 1.2.50
+# BUY THE BLOCK 1.2.51
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
@@ -20,6 +20,12 @@ Open the game in a modern browser. For the best mobile experience, use Safari on
 > **Important:** The launch link requires the GitHub Pages site to be published and configured. If it does not open, the deployment may not yet be active.
 
 ---
+
+## 1.2.51 marketplace and inventory artwork consistency
+
+Version 1.2.51 unifies the item, inventory, weapon, vehicle and specialty-market card structure. Specialty & Limited Inventory is now a separate Marketplace category instead of appearing under every category. Item artwork frames use square aspect ratios. Emoji-backed item artwork temporarily displays the supplied `store_woodenCrate04.png`; Packaging Supplies is mapped directly to that crate. Vehicle profile links now resolve standard and specialty vehicle definitions correctly.
+
+The complete list of current catalog entries without a `store_` image mapping is in [the 1.2.51 store-image request list](docs/development/STORE_IMAGE_REQUEST_LIST_1.2.51.md). Existing non-store raster images are identified separately from entries that currently have no dedicated image. Send the replacement artwork using its item ID so the mapping can be updated without changing item identity or gameplay data.
 
 ## 1.2.50 image and location artwork correction
 
