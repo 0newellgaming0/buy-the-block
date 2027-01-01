@@ -58,5 +58,5 @@ test('growhouse and forestry catalogs use their existing original artwork',()=>{
  assert.match(appSource,/TOOL_FURNITURE_ASSETS\.map/,'Uploaded workshop and auto-service assets are displayed in owned property profiles');
  assert.match(appSource,/placeWorldAssetAtBusiness','placeWorldAssetAtProperty','removeWorldAsset','interactWorldAsset/,'Uploaded asset actions preserve string IDs through gameplay dispatch');
  assert.ok(FORESTRY_ASSETS.length>=25,'Uploaded forestry asset pack remains connected');
- assert.doesNotMatch(preview,/forestry-clearing\.svg/);
+ assert.doesNotMatch(preview,/\.svg/i,'Forestry preview must not reference SVG artwork');
 });
