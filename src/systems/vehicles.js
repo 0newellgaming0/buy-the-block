@@ -17,9 +17,15 @@ export function advanceVehicleWear(s,now=Date.now()){
 }
 export function serviceVehicleAtBusiness(s,businessId){
  const owned=(s.businessAssets||[]).find(x=>x.id===businessId),definition=BUSINESS_LISTINGS.find(x=>x.id===businessId);
- if(!owned||!definition)throw new Error('Acquire or visit a listed automotive service business first.');
+ if(!definition)throw new Error('Automotive service location not found.');
  const vehicle=(s.vehicles?.owned||[]).find(x=>x.id===s.vehicles?.active);
  if(!vehicle)throw new Error('Select an owned vehicle before booking service.');
+ if(definition.serviceType==='fuel-and-tire-air'){
+  advanceVehicleWear(s);const restored=Math.min(20,100-(Number(vehicle.tirePressure??100)));
+  if(restored<=0)throw new Error('The selected vehicle tire pressure is already full.');
+  spend(s,5,'Community gas-station tire air service');vehicle.tirePressure=(Number(vehicle.tirePressure??100))+restored;
+  return `${definition.name} restored ${restored}% tire pressure at the community gas station.`;
+ }
  if(definition.serviceType==='vehicle-repair'){
   const restored=Math.min(60,100-(Number(vehicle.condition)||0));if(restored<=0)throw new Error('The selected vehicle does not need a mechanical repair.');
   const cost=650;spend(s,cost,'Forge shop vehicle repair');vehicle.condition=(Number(vehicle.condition)||0)+restored;
