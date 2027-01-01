@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {existsSync,readdirSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createInitialState} from '../src/core/state.js';
+import {SYSTEMS,SEED_DOCUMENTS} from '../src/systems/document-library.js';
 import {
  UPLOADED_GAMEPLAY_ASSETS,ASSET_REGISTRY_SUMMARY,CITY_PROP_ASSETS,COMMERCIAL_LOCATION_ASSETS,COMMERCIAL_PROP_ASSETS,
  FORESTRY_ASSETS,INDUSTRIAL_ASSETS,HOUSING_ASSETS,ROAD_VEHICLE_ASSETS,TOOL_FURNITURE_ASSETS,
@@ -81,6 +82,18 @@ test('every uploaded category is connected to its gameplay catalog or world asse
  assert.ok(BUSINESS_ASSET_LISTINGS.length>30);
  assert.ok(INDUSTRIAL_BUSINESS_LISTINGS.length>=8);
  assert.ok(WORLD_ASSET_CATALOG.length>=144);
+});
+
+test('in-game Library seeds the complete asset registry and Wiki publishing references',()=>{
+ const assets=SYSTEMS.find(system=>system.id==='assets');
+ assert.ok(assets);
+ assert.ok(assets.docs.some(([id])=>id==='uploaded-asset-registry'));
+ assert.ok(assets.docs.some(([id])=>id==='wiki-publishing-process'));
+ const registry=SEED_DOCUMENTS.find(doc=>doc.id==='uploaded-asset-registry');
+ const wiki=SEED_DOCUMENTS.find(doc=>doc.id==='wiki-publishing-process');
+ assert.match(registry?.content||'',/483/);
+ assert.match(registry?.content||'',/store_sawmill\\.png/);
+ assert.match(wiki?.content||'',/WIKI_PUBLISH_TOKEN/);
 });
 
 test('sawmill building and log-stack artwork retain separate roles',()=>{
