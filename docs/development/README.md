@@ -3,6 +3,7 @@
 This directory contains implementation-level design notes and the development workflow.
 
 - [Branch and delivery workflow](branch-and-delivery-workflow.md) — required branch isolation, validation gates and delivery artifacts.
+- [Employment, Underground and Mission Engagement](employment-underground-mission-engagement-1.2.55.md) — business careers, passive income and stat XP, buyer sales, mission briefings and navigation.
 - [Forestry and Lumber](forestry-and-lumber.md) — harvesting, progression, automated mills, lumber yield and crafting integration.
 - [Uploaded asset gameplay mapping](uploaded-asset-gameplay-mapping.md) — source artwork roles, registry paths and gameplay routing.
 - [System and Section Artwork](system-and-section-artwork.md) — separation of navigation glyphs, compact system icons and large original section artwork.
