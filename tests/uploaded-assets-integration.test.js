@@ -244,7 +244,7 @@ test('uploaded home air pump and floor jack assets perform vehicle service inter
  ];
  assert.match(interactWorldAsset(state,airPump.id+':grandmas-house'),/refueled the selected vehicle by 50%/);
  assert.equal(state.vehicles.owned[0].fuel,70);
- assert.match(interactWorldAsset(state,jack.id),/repaired the selected vehicle by 35%/);
+ assert.match(interactWorldAsset(state,jack.id+':grandmas-house'),/repaired the selected vehicle by 35%/);
  assert.equal(state.vehicles.owned[0].condition,85);
 });
 
