@@ -2,6 +2,7 @@ import {MISSION_TEMPLATES,EVENT_HOOKS,ITEMS_FOR_REQUESTS,NAMES,REQUESTER_TITLES,
 import {ITEMS,VEHICLES} from '../content/catalogs/rpg.js';
 import {TRADE_GOODS} from '../content/catalogs/underground-market.js';
 import {ROAD_VEHICLE_ASSETS} from '../content/catalogs/uploaded-assets.js';
+import {vehicleCargoCapacity} from './vehicles.js';
 import {earn} from './economy.js';
 import {awardXp,addReputation,addHeat} from './progression.js';
 import {recordMilestoneProgress,ensureMilestones} from './milestones.js';
@@ -70,7 +71,16 @@ export const MISSION_LAB_PRODUCT_REQUIREMENTS=Object.freeze({delivery:{'street-s
 const missionSupplyRows=m=>(m.requiredItems||[]).map(x=>({id:x.id,quantity:x.quantity}));
 const missionSupplyName=id=>ITEMS.find(x=>x.id===id)?.name||TRADE_GOODS.find(x=>x.id===id)?.name||id;
 const missionEquipmentRows=m=>m.requiredEquipment||[];
-function assertMissionEquipment(s,m){for(const requirement of missionEquipmentRows(m)){if(requirement==='dump-truck'){const owned=(s.vehicles?.owned||[]).some(row=>{const def=VEHICLES.find(x=>x.id===row.id)||row,asset=ROAD_VEHICLE_ASSETS.find(x=>x.id===def.assetId);return /dumpTruck/i.test(asset?.file||'');});if(!owned)throw new Error('This logistics mission requires an owned dump truck for heavy-material loading and delivery.');}}}
+function assertMissionEquipment(s,m){
+ const ownedRows=s.vehicles?.owned||[];
+ for(const requirement of missionEquipmentRows(m)){if(requirement==='dump-truck'){const owned=ownedRows.some(row=>{const def=VEHICLES.find(x=>x.id===row.id)||row,asset=ROAD_VEHICLE_ASSETS.find(x=>x.id===def.assetId);return /dumpTruck/i.test(asset?.file||'');});if(!owned)throw new Error('This logistics mission requires an owned dump truck for heavy-material loading and delivery.');}}
+ const requirement=m.requiredVehicle;
+ if(requirement){
+  const eligible=ownedRows.some(row=>{const def=VEHICLES.find(x=>x.id===row.id)||row,asset=ROAD_VEHICLE_ASSETS.find(x=>x.id===def.assetId),file=asset?.file||'';const classMatch=requirement.class==='cargo-van'?/cargoVan/i.test(file):requirement.class==='dump-truck'?/dumpTruck/i.test(file):requirement.class==='heavy-truck'?/truck|kenworth|pete|peterbilt|fh16|3500|4500|5500|f250|f350|denali/i.test(file):false;return classMatch&&vehicleCargoCapacity(s,row)>=requirement.capacity;});
+  if(!eligible)throw new Error(`This mission requires an owned ${requirement.class.replaceAll('-',' ')} with at least ${requirement.capacity} cargo capacity${requirement.trailer?' and an owned utility trailer':''}. Purchase the required road vehicle and trailer from the Marketplace.`);
+  if(requirement.trailer&&!(s.vehicles?.trailers||[]).some(x=>x.id==='steel-drop-deck-trailer'))throw new Error('This high-volume delivery requires an owned Steel Drop-Deck Utility Trailer. Purchase it from Marketplace → Vehicles → Trailers.');
+ }
+}
 function assertMissionSupplies(s,m){
  const missing=missionSupplyRows(m).filter(req=>(Number(s.inventory?.items?.find(row=>row.id===req.id)?.qty)||0)<req.quantity);
  if(missing.length){const detail=missing.map(req=>{return `${req.quantity} × ${missionSupplyName(req.id)}`;}).join(', ');throw new Error(`Mission supplies missing: ${detail}. Purchase or craft the required items before accepting or completing this mission.`);}
@@ -87,7 +97,7 @@ export function missionSentence(m){
  const quantity=Math.max(1,Number(m.quantity)||1);
  const itemCount=`${quantity} ${m.item}${quantity>1?'(s)':''}`;
  const type=m.context||'quick_gig';
- const base=(TYPE_SENTENCES[type]||TYPE_SENTENCES.quick_gig)(m,itemCount),supplies=missionSupplyRows(m);const equipment=missionEquipmentRows(m);return (supplies.length?base+` Required supplies: ${supplies.map(req=>`${req.quantity} × ${missionSupplyName(req.id)}`).join(', ')}.`:base)+(equipment.length?` Required work equipment: ${equipment.map(x=>x.replaceAll('-',' ')).join(', ')}.`:'');
+ const base=(TYPE_SENTENCES[type]||TYPE_SENTENCES.quick_gig)(m,itemCount),supplies=missionSupplyRows(m);const equipment=missionEquipmentRows(m);const vehicle=m.requiredVehicle?` Required road vehicle: ${m.requiredVehicle.class.replaceAll('-',' ')} with ${m.requiredVehicle.capacity} cargo capacity${m.requiredVehicle.trailer?' plus a Steel Drop-Deck Utility Trailer':''}.`:'';return (supplies.length?base+` Required supplies: ${supplies.map(req=>`${req.quantity} × ${missionSupplyName(req.id)}`).join(', ')}.`:base)+(equipment.length?` Required work equipment: ${equipment.map(x=>x.replaceAll('-',' ')).join(', ')}.`:'')+vehicle;
 }
 export const MISSION_CATEGORIES=Object.keys(TYPE_SENTENCES);
 export function masteryPerk(context){return MASTERY_PERKS[context]||{cash:10,xp:10,label:'Master Operator'}};
@@ -151,7 +161,9 @@ export function generateMission(s,{random=Math.random,context=null,difficulty=nu
  const masteryLevel=Number(record.level)||0;
  const repeatDifficulty=Math.max(1,Number(difficulty)||Math.min(10,1+Math.floor((record.completed||0)/2)));
  const min=Math.max(1,Number(template.min_quantity)||1),max=Math.max(min,Number(template.max_quantity)||min);
- const quantity=Math.max(min,Math.min(max,Math.floor(min+random()*(max-min+1))));
+ const baseQuantity=Math.max(min,Math.min(max,Math.floor(min+random()*(max-min+1))));
+ const volumeContext=['delivery','bulk_order','restock_request','logistics_run'].includes(selectedContext),levelScale=volumeContext?1+Math.floor(Math.max(0,(Number(p.level)||1)-1)/10)*.25:1;
+ const quantity=Math.max(1,Math.ceil(baseQuantity*levelScale));
  const base=40+Math.floor(random()*65)+p.level*5;
  const difficultyMultiplier=1+(repeatDifficulty-1)*.14;
  const chainMultiplier=chain?.step?1+(chain.step-1)*.18:1;
@@ -163,7 +175,7 @@ export function generateMission(s,{random=Math.random,context=null,difficulty=nu
  const missionKey=[template.id,selectedContext,masteryLevel,categoryItem,categoryTask,location.id,person.id].join('|');
  if(w.usedMissionKeys.includes(missionKey))throw new Error('A duplicate mission was blocked by the career content registry. Refresh the board for a new lead.');
  w.usedMissionKeys.push(missionKey);
- const mission={id:`mission-${Date.now()}-${person.id}-${Math.floor(random()*1e9).toString(36)}`,templateId:template.id,hookId:hook.id,hookTrigger:hook.trigger,context:selectedContext,archetype:s.player.characterClass||'hustler',masteryLevel,requesterId:person.id,requester:person.display_name,requesterTitle:title.name,item:categoryItem,quantity,task:categoryTask,location:location.name,locationId:location.id,district:location.district,duration:duration.label,durationMinutes:Math.max(1,Math.min(5,Number(duration.duration_minutes)||1)),time:time.clock,risk:risk.severity,riskType:risk.type,riskDescription:risk.description,mitigation:risk.mitigations,reward:Math.max(25,Math.round(base*(cashReward.amount||1)*difficultyMultiplier*chainMultiplier*weatherModifier*characterMultiplier(s,'missionReward'))),xp:Math.round((12+Math.floor(p.level*2))*difficultyMultiplier*characterMultiplier(s,'missionXp')),rep:2+(p.level>=3?1:0)+(repeatDifficulty>=5?1:0),heat:risk.severity==='high'?8:risk.severity==='moderate'?4:1,weather:weather.condition,weatherEffect:weather.effect,weatherModifier,supply:supply.name,complicationId:complication.id,complication:complication.scenario,complicationMitigation:complication.mitigation,complicationSeverity:complication.severity,secondaryReward:{id:secondaryReward.id,type:secondaryReward.type,amount:secondaryReward.amount,condition:secondaryReward.condition},requiredItems:[...Object.entries(MISSION_SUPPLY_REQUIREMENTS[selectedContext]||{'packaging':1}),...Object.entries(MISSION_LAB_PRODUCT_REQUIREMENTS[selectedContext]||{'street-supply':1})].map(([id,quantity])=>({id,quantity})),requiredEquipment:selectedContext==='logistics_run'?['dump-truck']:[],status:'offered',createdAt:Date.now(),acceptedAt:null,difficulty:repeatDifficulty,difficultyLabel:repeatDifficulty>=8?'Elite':repeatDifficulty>=5?'Hard':repeatDifficulty>=3?'Moderate':'Standard',stages:missionStages(selectedContext,repeatDifficulty),stageIndex:0,chain:chain?{...chain}:null};
+ const mission={id:`mission-${Date.now()}-${person.id}-${Math.floor(random()*1e9).toString(36)}`,templateId:template.id,hookId:hook.id,hookTrigger:hook.trigger,context:selectedContext,archetype:s.player.characterClass||'hustler',masteryLevel,requesterId:person.id,requester:person.display_name,requesterTitle:title.name,item:categoryItem,quantity,task:categoryTask,location:location.name,locationId:location.id,district:location.district,duration:duration.label,durationMinutes:Math.max(1,Math.min(5,Number(duration.duration_minutes)||1)),time:time.clock,risk:risk.severity,riskType:risk.type,riskDescription:risk.description,mitigation:risk.mitigations,reward:Math.max(25,Math.round(base*(cashReward.amount||1)*difficultyMultiplier*chainMultiplier*weatherModifier*characterMultiplier(s,'missionReward'))),xp:Math.round((12+Math.floor(p.level*2))*difficultyMultiplier*characterMultiplier(s,'missionXp')),rep:2+(p.level>=3?1:0)+(repeatDifficulty>=5?1:0),heat:risk.severity==='high'?8:risk.severity==='moderate'?4:1,weather:weather.condition,weatherEffect:weather.effect,weatherModifier,supply:supply.name,complicationId:complication.id,complication:complication.scenario,complicationMitigation:complication.mitigation,complicationSeverity:complication.severity,secondaryReward:{id:secondaryReward.id,type:secondaryReward.type,amount:secondaryReward.amount,condition:secondaryReward.condition},requiredItems:[...Object.entries(MISSION_SUPPLY_REQUIREMENTS[selectedContext]||{'packaging':1}),...Object.entries(MISSION_LAB_PRODUCT_REQUIREMENTS[selectedContext]||{'street-supply':1})].map(([id,quantity])=>({id,quantity})),requiredEquipment:selectedContext==='logistics_run'?['dump-truck']:[],requiredVehicle:(()=>{const load=quantity*(selectedContext==='logistics_run'?18:12);if(selectedContext==='logistics_run')return {class:'dump-truck',capacity:load,trailer:load>180};if(selectedContext==='bulk_order'&&quantity>=8)return {class:'heavy-truck',capacity:load,trailer:load>220};if((selectedContext==='delivery'||selectedContext==='restock_request')&&quantity>=7)return {class:'cargo-van',capacity:quantity*10,trailer:quantity*10>160};return null;})(),status:'offered',createdAt:Date.now(),acceptedAt:null,difficulty:repeatDifficulty,difficultyLabel:repeatDifficulty>=8?'Elite':repeatDifficulty>=5?'Hard':repeatDifficulty>=3?'Moderate':'Standard',stages:missionStages(selectedContext,repeatDifficulty),stageIndex:0,chain:chain?{...chain}:null};
  // A portion of the living mission board carries faction consequences. These are content records, not hard-coded UI branches.
  let available=null;
  const gangRoll=random();
