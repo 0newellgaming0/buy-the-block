@@ -8,6 +8,8 @@ const byId=new Map(WORLD_ASSET_CATALOG.map(asset=>[asset.id,asset]));
 const cityLocation=value=>CITY_NEIGHBORHOODS.find(x=>x.id===value||x.name.toLowerCase()===String(value||'').toLowerCase()||x.districtId===value);
 const ensureWorld=s=>{s.worldAssets??={placements:[],history:[]};s.worldAssets.placements??=[];s.worldAssets.history??=[];return s.worldAssets;};
 const ensureForestry=s=>{s.forestry??={selectedArea:FORESTRY_AREAS[0]?.id||'pine-ridge'};s.forestry.siteAssets??={};return s.forestry;};
+const industrialEquipmentRole=file=>/cementMixer|debrisCrusher|stoneCrusher|excavator|cementFactory|ironFactory|refinery|oilPlant/i.test(file)?'processing':/crane|steelDropDeck|excavator|fork|loader/i.test(file)?'handling':/powerDistributor|electricBox|electricConnection|electricityHouse|waterPump|waterTank/i.test(file)?'utilities':/warehouse|container|coveredStorage|metalShelves|storageEarthworks/i.test(file)?'storage':'site-fixture';
+
 const placementCost=asset=>asset.folder==='commercial-property-business-locations'?350:asset.folder==='city-neighborhood-props'?(/playground|basketball|football|weightBench/i.test(asset.file)?650:/busStation|busStop|billboard|observationTower|watchtower|waterTower/i.test(asset.file)?900:250):asset.folder==='industrial-construction'?(/factory|quarry|refinery|crusher|crane|excavator/i.test(asset.file)?4500:850):asset.folder==='tools-furniture-auto-parts'?(/carJack|airPump|carpentryTable/i.test(asset.file)?180:65):0;
 
 export {WORLD_ASSET_CATALOG,CITY_PROP_ASSETS,COMMERCIAL_PROP_ASSETS,FORESTRY_ASSETS,INDUSTRIAL_ASSETS,TOOL_FURNITURE_ASSETS};
@@ -50,8 +52,14 @@ export function placeWorldAsset(s,assetId,targetId=null){
   if(!owned)throw new Error('Acquire an industrial facility before installing industrial equipment.');
   owned.installedAssets??=[];if(owned.installedAssets.some(x=>x.assetId===assetId))throw new Error('This asset is already installed at that facility.');
   const cost=placementCost(asset);spend(s,cost,`Industrial equipment: ${asset.name}`);
-  owned.installedAssets.push({assetId,installedAt:Date.now()});const improvesEfficiency=/cementMixer|craneSmall|debrisCrusher|excavator|stoneCrusher|powerDistributor|waterPump/i.test(asset.file);if(improvesEfficiency)owned.efficiency=Math.min(100,(Number(owned.efficiency)||0)+1);
-  return improvesEfficiency?`${asset.name} installed. ${owned.efficiency}% operating efficiency.`:`${asset.name} installed at the industrial facility.`;
+  const installed={assetId,installedAt:Date.now(),role:industrialEquipmentRole(asset.file)};
+  owned.installedAssets.push(installed);
+  if(installed.role!=='site-fixture'){
+   owned.equipmentStats??={};
+   owned.equipmentStats[installed.role]=(Number(owned.equipmentStats[installed.role])||0)+1;
+   owned.efficiency=Math.min(100,(Number(owned.efficiency)||0)+({processing:3,handling:2,utilities:2,storage:1}[installed.role]||1));
+  }
+  return installed.role==='site-fixture'?`${asset.name} installed at the industrial facility.`:`${asset.name} installed as ${installed.role} equipment. ${owned.efficiency}% operating efficiency.`;
  }
  if(asset.folder==='tools-furniture-auto-parts'){
   const home=(s.housing?.properties||[]).find(x=>x.id===(targetId||s.housing?.currentHomeId)&&x.owner==='player');
