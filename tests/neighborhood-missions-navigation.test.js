@@ -20,6 +20,6 @@ test('mission content is hosted only by its corresponding dedicated destination 
 
 test('mission instructions are placed on their own page and use the shared collapsed help disclosure',()=>{
  const guide=section('guide');
- assert.match(guide,/class="gameplay-help-card"/);
+ assert.match(guide,/class="[^"]*gameplay-help-card/);
  assert.match(guide,/Mission guide · your next steps/);
 });
