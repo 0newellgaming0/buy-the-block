@@ -1,4 +1,4 @@
-# Uploaded Asset Gameplay Mapping — 1.2.62
+# Uploaded Asset Gameplay Mapping — 1.2.63
 
 ## Source of truth
 
