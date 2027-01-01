@@ -128,6 +128,24 @@ export function interactWorldAsset(s,placementId){
  const placement=getWorldAssetPlacements(s).find(x=>x.id===placementId);
  if(placement){
   const asset=getWorldAsset(placement.assetId);if(!asset)throw new Error('The installed asset definition is unavailable.');
+  if(/bench/i.test(asset.file)){
+   const energy=Math.min(10,(Number(s.player.maxEnergy)||100)-(Number(s.player.energy)||0)),stamina=Math.min(5,(Number(s.player.maxStamina)||100)-(Number(s.player.stamina)||0));
+   if(energy<=0&&stamina<=0)throw new Error('You are already fully rested.');
+   s.player.energy=(Number(s.player.energy)||0)+energy;s.player.stamina=(Number(s.player.stamina)||0)+stamina;
+   return `Rested at the neighborhood bench. Energy +${energy}, stamina +${stamina}.`;
+  }
+  if(/busStop|busStation/i.test(asset.file)){
+   ensureWorld(s).transitPassUntil=Date.now()+24*60*60*1000;
+   return 'A 24-hour local transit pass is active. District travel fares are reduced by 25%.';
+  }
+  if(/garbageCart|garbageContainer/i.test(asset.file)){
+   if(s.community)s.community.condition=Math.min(100,(Number(s.community.condition)||0)+3);
+   return 'Neighborhood waste service completed. Community condition +3.';
+  }
+  if(/watchtower|observationTower/i.test(asset.file)){
+   s.community??={};s.community.security=Math.min(100,(Number(s.community.security)||0)+2);
+   return 'Neighborhood watch post improved local security by 2 points.';
+  }
   if(/basketball|football|weightBench|playground/i.test(asset.file)){
    if((Number(s.player?.energy)||0)<5)throw new Error('You need 5 energy to use this recreation equipment.');
    s.player.energy=Math.max(0,s.player.energy-5);s.player.gymExperience=(Number(s.player.gymExperience)||0)+2;
@@ -159,6 +177,12 @@ export function interactWorldAsset(s,placementId){
   const asset=getWorldAsset(installed.assetId);if(!asset)throw new Error('The installed property asset definition is unavailable.');
   const vehicle=(s.vehicles?.owned||[]).find(row=>row.id===s.vehicles?.active);
   if(/airPump/i.test(asset.file))throw new Error('Air pumps are gas-station tire-service equipment, not home fuel pumps.');
+  if(/chair/i.test(asset.file)){
+   const restored=Math.min(8,(Number(s.player.maxEnergy)||100)-(Number(s.player.energy)||0));
+   if(restored<=0)throw new Error('Your energy is already full.');
+   s.player.energy=(Number(s.player.energy)||0)+restored;return `You rested in the ${asset.name}. Energy +${restored}.`;
+  }
+  if(/carpentryTable/i.test(asset.file))return `${asset.name} is ready. Its installed workshop bonus reduces home crafting material requirements.`;
   if(/carJack/i.test(asset.file)){
    if(!hasHomeGarageAndJack(s,home.id))throw new Error('A floor jack can only be used at a residence with an installed small or large garage.');
    if(!vehicle)throw new Error('Own and select a vehicle before using the installed floor jack.');
