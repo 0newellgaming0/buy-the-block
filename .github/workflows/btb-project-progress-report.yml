@@ -13,28 +13,25 @@ env:
   BTB_PROJECTS_TOKEN: ${{ secrets.BTB_PROJECTS_TOKEN }}
   BTB_PROJECT_NUMBER: ${{ vars.BTB_PROJECT_NUMBER }}
 
-concurrency:
-  group: btb-project-progress-report-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  qa:
-    name: Project Progress Report
+  report:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Generate paginated Project progress report
-        env:
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          BTB_PROJECTS_TOKEN: ${{ secrets.BTB_PROJECTS_TOKEN }}
-          BTB_PROJECT_NUMBER: ${{ vars.BTB_PROJECT_NUMBER }}
+      - name: Generate paginated Project report
+        if: env.BTB_PROJECTS_TOKEN != '' && env.BTB_PROJECT_NUMBER != ''
         run: node scripts/project/project-progress-report.mjs
-      - uses: actions/upload-artifact@v4
+      - name: Upload Project progress evidence
+        if: env.BTB_PROJECTS_TOKEN != '' && env.BTB_PROJECT_NUMBER != ''
+        uses: actions/upload-artifact@v4
         with:
           name: btb-project-progress-${{ github.run_number }}
           path: artifacts/reports/project-progress-*
           if-no-files-found: error
+      - name: Explain skipped report
+        if: env.BTB_PROJECTS_TOKEN == '' || env.BTB_PROJECT_NUMBER == ''
+        run: echo 'Configure BTB_PROJECTS_TOKEN and BTB_PROJECT_NUMBER; see docs/development/GITHUB_PROJECT_SETUP.md.'

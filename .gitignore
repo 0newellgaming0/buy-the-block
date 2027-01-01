@@ -1,0 +1,14 @@
+# Generated QA reports and browser test output
+artifacts/reports/
+playwright-report/
+test-results/
+
+# Local dependencies and logs
+node_modules/
+*.log
+npm-debug.log*
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
