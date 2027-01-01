@@ -2249,6 +2249,10 @@ export const HOUSING_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x
 export const ROAD_VEHICLE_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='road-vehicles'));
 export const TOOL_FURNITURE_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='tools-furniture-auto-parts'));
 
+// Machinery directory source: only actual powered/heavy work machines, not loose materials, props or storage.
+const MACHINERY_FILE = /^(?:store_(?:albuttFrontloaderLogFork(?: \(2\))?|wheelLoaderLogFork|circularSaw|tableSaw_PREFAB|sawmill(?:AS|US)?|excavator|cementMixer|craneSmall0[12]|debrisCrusher|stoneCrusher|stoneQuarry|cementFactory(?:Placeable|US)?|ironFactory|refinery|oilPlant(?:AS|US)?|waterPump(?:Medium|Old|Small|TowerOld)?|waterTankLevel01|powerDistributor01|generator|compressor|forklift|tractor|harvester|bulldozer).*\.png)$/i;
+export const MACHINERY_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(asset=>MACHINERY_FILE.test(asset.file)));
+
 // Keep vehicle type inference tied to the actual asset, not broad brand-name matches.
 const vehicleClass = file =>
  /bicycle/i.test(file)?'Bicycle':
