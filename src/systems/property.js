@@ -4,7 +4,7 @@ import {spend,earn} from './economy.js';
 import {recordMilestoneProgress,ensureMilestones} from './milestones.js';
 import {WORLD_ASSET_CATALOG} from '../content/catalogs/uploaded-assets.js';import {clamp} from '../core/constants.js';
 const BASE_HOUSING_CATALOG = [
- {id:'grandmas-house',amenityTier:3,name:"Grandma's House",kind:'Family home',price:0,level:1,description:'Your protected starting residence in The Bottom. Restore it, improve it and make it your own.',starter:true},
+ {id:'grandmas-house',amenityTier:3,name:"Grandma's House",kind:'Family home',price:0,level:1,image:'/assets/property-housing/store_rentalProperty01.png',description:'Your protected starting residence in The Bottom. Restore it, improve it and make it your own.',starter:true},
  {id:'mobile-home',amenityTier:1,name:'Parkside Mobile Home',kind:'Mobile home',price:4200,level:2,description:'Affordable independent living with room for practical upgrades.'},
  {id:'studio-apartment',amenityTier:1,name:'Southside Studio',kind:'Apartment',price:6800,level:3,description:'A compact apartment close to work and neighborhood services.'},
  {id:'one-bedroom-apartment',amenityTier:2,name:'Canal View One-Bedroom',kind:'Apartment',price:11500,level:5,description:'A comfortable apartment with better privacy and recovery space.'},
