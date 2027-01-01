@@ -5,7 +5,7 @@
 ## 1.2.66
 
 - Rebuilt Home Upgrades as stacked linked category cards that open dedicated item-and-upgrade views while preserving item profiles, tier gating and installation actions.
-- Registered the supplied `store_carpentry.png` asset in the commercial-property-business-locations directory and assigned it to the Home Wood Planer and Newell Lumber Mill.
+- Registered `store_carpentry.png` in the commercial-property-business-locations directory for Newell Lumber Mill and mapped `store_tableSaw_PREFAB.png` to the Home Wood Planer.
 - Made Recent harvests, Forestry help and Lumber processing help collapsed disclosures.
 - Corrected Underground bulk-order missions to require two Sealed Cases plus one Night Dust. Night Dust remains a sellable product.
 - Added regression coverage and updated the in-game Library, release notes and Wiki asset registry.
