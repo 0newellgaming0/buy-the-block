@@ -26,6 +26,12 @@ The 1.2.66 work includes:
 - commercial storefront/building investment properties with passive income and separate installable fixtures;
 - underground bulk orders requiring sealed cases plus sellable Night Dust.
 
+## Wiki and Library sources
+
+The standalone player Wiki is maintained in `wiki/content.js` and the supporting `wiki/guides/` pages. Version 1.2.66 includes dedicated Home Upgrades, Forestry & Lumber, and Underground Market bulk-order guidance. The tracked GitHub Wiki Markdown lives in `docs/wiki/`, while the in-game Library seed content is maintained in `src/systems/document-library.js`.
+
+The automated external GitHub Wiki publish workflow requires the repository Actions secret `WIKI_PUBLISH_TOKEN`. If that secret is not configured, the tracked Wiki source remains in the repository and the player-facing Pages Wiki still builds, but the separate GitHub Wiki synchronization cannot authenticate.
+
 ## Build and validate
 
 Use Node.js and npm versions supported by `package.json`.
