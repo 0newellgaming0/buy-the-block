@@ -84,5 +84,5 @@ test('forestry cards hide source filenames and open dedicated purchase or instal
  assert.match(block,/data-forestry-asset-profile/);
  assert.doesNotMatch(block,/esc\(asset\.file\)/);
  assert.match(app,/data-forestry-asset-back/);
- assert.match(app,/renderForestryAssetProfile/);
+ assert.match(app,/activeForestryAssetProfileId\)\{const asset=FORESTRY_ASSETS/);
 });
