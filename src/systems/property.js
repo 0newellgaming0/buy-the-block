@@ -118,7 +118,8 @@ export function activeHomeBuffs(s){
  const add=(key,value)=>result[key]=(Number(result[key])||0)+value;
  for(const row of home?.installedAssets||[]){
   const file=WORLD_ASSET_CATALOG.find(x=>x.id===row.assetId)?.file||'';
-  if(/carpentryTable/i.test(file)){add('craftingDiscount',5);add('carpentrySkill',1);}
+  if(/carpentryTable_PREFAB01/i.test(file)){add('vehicleMaintenance',8);add('racingSkill',1);}
+  else if(/carpentryTable/i.test(file)){add('craftingDiscount',5);add('carpentrySkill',1);}
   if(/officeDesk/i.test(file)){add('intelligence',1);add('studyXp',5);}
   if(/toolBox/i.test(file)){add('vehicleMaintenance',8);add('racingSkill',1);}
   if(/tableChairs/i.test(file)){add('teamBuilding',5);add('gangMorale',3);add('gangMeetingBonus',5);}
