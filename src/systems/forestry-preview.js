@@ -33,7 +33,13 @@ function imageFor(asset,onReady){
  if(!key||typeof key!=='string')return null;
  const source=key.startsWith('/')?'./'+key.slice(1):key;
  let img=images.get(source);
- if(img)return img;
+ if(img){
+  if(onReady&&!img.complete){
+   img.addEventListener('load',onReady,{once:true});
+   img.addEventListener('error',onReady,{once:true});
+  }
+  return img;
+ }
  img=new Image();images.set(source,img);
  img.onload=()=>onReady?.();img.onerror=()=>onReady?.();img.src=source;
  return img;
