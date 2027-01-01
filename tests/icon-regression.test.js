@@ -20,7 +20,7 @@ test('section icon headings have mappings and render through WebP atlas artwork'
  const app=await read('src/app.js');const module=await read('src/ui/section-artwork.js');
  assert.ok(Object.keys(PAGE_SECTION_ICON_MAP).length>=40);
  assert.match(app,/function pageSectionIcon/);
- assert.match(module,/section-artwork-fallback/);assert.match(app,/system-image-icon/);
+ assert.match(module,/section-artwork-fallback/);assert.match(app,/iconMarkup\(icon/);
  assert.doesNotMatch(module,/\\.svg|spritesheet/);
 });
 test('removed vector sprite assets and blurry icon sprite are not present',async()=>{
