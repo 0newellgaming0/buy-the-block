@@ -31,7 +31,8 @@ The seven manually uploaded folders on `main` contain 437 files. The canonical s
 - Commercial and industrial ownership use `businesses.js`; industrial equipment installation is gated on owning an industrial facility.
 - Inventory and crafting use `inventory.js`. Crafting outputs are opt-in through `CRAFTABLE_OUTPUT_IDS`; marketplace-only material products are not silently made craftable.
 - Neighborhood prop placement uses `world-assets.js`. Sports and recreation props consume energy and grant Gym XP when used.
-- Forestry props are assigned to the selected forestry area and rendered by `forestry-preview.js`.
+- Forestry props are assigned to the selected forestry area and rendered by `forestry-preview.js`. Installed forestry storage props (barrels, crates, wood deposits, containers and firewood sheds) add 20 unique-item inventory slots per installed asset while that timber stand is selected.
+- All 14 tools, furniture and auto-parts assets are available as owned-property fixtures, including assets that also have marketplace inventory definitions. The uploaded air pump services the active owned vehicle by restoring up to 50 fuel for $15; the uploaded floor jack restores up to 35 vehicle-condition points for $35. These are actions on the actual installed assets, not placeholder icons.
 
 ## Regression protection
 
