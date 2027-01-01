@@ -64,6 +64,10 @@ const CATEGORY_TASKS={
 const CATEGORY_ITEMS={
  sourcing_run:'requested supplies',logistics_run:'order crates',property_check:'property checklist',neighborhood_support:'community supply kits',cleanup:'cleanup bags',setup_breakdown:'event equipment',customer_recovery:'replacement items',security_watch:'site check reports'
 };
+const BULK_ORDER_ITEMS=['fresh produce crates','packaged grocery cases','bakery ingredient cartons','retail supply boxes','classroom supply kits','coffee and pantry stock cases'];
+const BULK_ORDER_TASKS=['prepare and pack a wholesale stock order','restock a market vendor’s inventory','assemble a bulk customer order','stage packaged goods for store replenishment','prepare classroom and office supply cartons'];
+const BULK_ORDER_LOCATION_IDS=['location-016','location-029','location-033','location-034','location-035','location-049','location-058','location-071','location-072','location-073','location-098','location-099','location-101','location-103','location-104','location-112','location-113'];
+const BULK_ORDER_REQUESTER_TITLES=REQUESTER_TITLES.filter(x=>['Owner','Shopkeeper','Vendor','Organizer','Manager','Coordinator','Market'].includes(x.name));
 const MISSION_SUPPLY_REQUIREMENTS=Object.freeze({
  delivery:{packaging:1,'asset-item-woodencrate03':1},quick_gig:{'repair-parts':1},repeat_customer:{'food-stock':1},small_sale:{packaging:1},bulk_order:{packaging:2,'asset-item-woodbarrelclosed':1},event_opportunity:{'food-stock':2,'asset-item-woodbox01':1},referral:{'fastener-kit':1},restock_request:{packaging:2,'asset-item-woodbarrelclosed':1},creative_booking:{'heavy-fabric':1},service_booking:{'repair-parts':1},community_contract:{'fastener-kit':1,'asset-item-woodbox01':1},sourcing_run:{'scrap-metal':1,'asset-item-bucketplasticblue':1},logistics_run:{packaging:2,'asset-item-cagecontainer':1,'asset-item-woodencrate04':1},property_check:{'repair-parts':1,'asset-item-bucketrusty':1},neighborhood_support:{'food-stock':1,'asset-item-woodbox01':1},cleanup:{packaging:2,'asset-item-bucketplasticblack':1},setup_breakdown:{'fastener-kit':1,'asset-item-woodencrate03':1},customer_recovery:{'repair-parts':1},security_watch:{'repair-parts':1}
 });
@@ -96,7 +100,7 @@ const MASTERY_PERKS={
 };
 export function missionSentence(m){
  const quantity=Math.max(1,Number(m.quantity)||1);
- const itemCount=`${quantity} ${m.item}${quantity>1?'(s)':''}`;
+ const itemCount=m.context==='bulk_order'?`${quantity} ${m.item}`:`${quantity} ${m.item}${quantity>1?'(s)':''}`;
  const type=m.context||'quick_gig';
  const base=(TYPE_SENTENCES[type]||TYPE_SENTENCES.quick_gig)(m,itemCount),supplies=missionSupplyRows(m);const equipment=missionEquipmentRows(m);const vehicle=m.requiredVehicle?` Required road vehicle: ${m.requiredVehicle.class.replaceAll('-',' ')} with ${m.requiredVehicle.capacity} cargo capacity${m.requiredVehicle.trailer?' plus a Steel Drop-Deck Utility Trailer':''}.`:'';return (supplies.length?base+` Required supplies: ${supplies.map(req=>`${req.quantity} × ${missionSupplyName(req.id)}`).join(', ')}.`:base)+(equipment.length?` Required work equipment: ${equipment.map(x=>x.replaceAll('-',' ')).join(', ')}.`:'')+vehicle;
 }
@@ -115,16 +119,15 @@ function careerWorld(s){
  const w=s.careerWorld||(s.careerWorld={usedMissionKeys:[],usedLocations:[],usedPeople:[],people:{},generatedLocations:[],nextPersonId:1,nextLocationId:1});
  w.usedMissionKeys||=[];w.usedLocations||=[];w.usedPeople||=[];w.people||={};w.generatedLocations||=[];w.nextPersonId=Math.max(1,Number(w.nextPersonId)||1);w.nextLocationId=Math.max(1,Number(w.nextLocationId)||1);return w;
 }
-function uniqueMissionLocation(s,random,nearby=false){
- const w=careerWorld(s),used=new Set(w.usedLocations);
- const local=LOCATIONS.filter(x=>x.district===s.player.district&&!used.has(x.id));
- const available=nearby?local:LOCATIONS.filter(x=>!used.has(x.id));
+function uniqueMissionLocation(s,random,nearby=false,preferredIds=null){
+ const w=careerWorld(s),used=new Set(w.usedLocations),preferred=Array.isArray(preferredIds)&&preferredIds.length?LOCATIONS.filter(x=>preferredIds.includes(x.id)):LOCATIONS;
+ const local=preferred.filter(x=>x.district===s.player.district&&!used.has(x.id));
+ const available=nearby&&local.length?local:preferred.filter(x=>!used.has(x.id));
  let location;
  if(available.length)location=pick(available,random);
  else{
-  const localPool=LOCATIONS.filter(x=>x.district===s.player.district);const base=pick(nearby&&localPool.length?localPool:LOCATIONS,random),serial=w.nextLocationId++;
-  location={id:`career-location-${serial}`,name:`${base.name} · ${base.district} ${serial}`,type:base.type,district:nearby?s.player.district:base.district,access:base.access,generated:true};
-  w.generatedLocations.push(location);
+  const localPool=preferred.filter(x=>x.district===s.player.district),base=pick(localPool.length?localPool:preferred,random),serial=w.nextLocationId++;
+  location={id:`career-location-${serial}`,name:`${base.name} · ${base.district} ${serial}`,type:base.type,district:base.district,access:base.access,generated:true};
  }
  w.usedLocations.push(location.id);return location;
 }
@@ -147,8 +150,8 @@ export function generateMission(s,{random=Math.random,context=null,difficulty=nu
  let eligibleHooks=allHooks.filter(x=>(Number(cooldowns[x.id])||0)<=now);
  if(!eligibleHooks.length)eligibleHooks=allHooks;
  const hook=weighted(eligibleHooks,random);
- const location=uniqueMissionLocation(s,random,hook.requires_player_nearby===true),person=uniqueMissionPerson(s,random);
- const item=pick(ITEMS_FOR_REQUESTS,random),task=pick(TASKS,random),title=pick(REQUESTER_TITLES,random);
+ const location=uniqueMissionLocation(s,random,hook.requires_player_nearby===true,selectedContext==='bulk_order'?BULK_ORDER_LOCATION_IDS:null),person=uniqueMissionPerson(s,random);
+ const item=selectedContext==='bulk_order'?{name:pick(BULK_ORDER_ITEMS,random)}:pick(ITEMS_FOR_REQUESTS,random),task=selectedContext==='bulk_order'?{name:pick(BULK_ORDER_TASKS,random)}:pick(TASKS,random),title=pick(selectedContext==='bulk_order'&&BULK_ORDER_REQUESTER_TITLES.length?BULK_ORDER_REQUESTER_TITLES:REQUESTER_TITLES,random);
  const duration=pick(ACTION_DURATIONS,random);
  const riskReduction=characterReduction(s,'missionRisk');
  const riskPool=RISK_CATALOG.filter(x=>x.severity==='low'||(p.level>=3&&x.severity==='moderate')||(p.level>=6&&x.severity==='high')).map(x=>({...x,weight:(x.severity==='low'?3:x.severity==='moderate'?2:1)*(x.severity==='low'?1+riskReduction*2:1-riskReduction)}));
