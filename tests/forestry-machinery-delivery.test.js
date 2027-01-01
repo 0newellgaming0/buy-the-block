@@ -3,20 +3,29 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createInitialState} from '../src/core/state.js';
 import {MACHINERY_ASSETS,ROAD_VEHICLE_ASSETS} from '../src/content/catalogs/uploaded-assets.js';
-import {chopWood} from '../src/systems/forestry.js';
+import {chopWood,buyForestryEquipment} from '../src/systems/forestry.js';
 import {generateMission,acceptMission} from '../src/systems/missions.js';
 import {TRAILER_CATALOG,vehicleCargoCapacity,buyTrailer} from '../src/systems/vehicles.js';
 
 test('owned forestry machinery increases logs gained from each tree harvest',()=>{
  const base=createInitialState();base.player.stamina=100;
- const equipped=createInitialState();equipped.player.stamina=100;
+ const equipped=createInitialState();equipped.player.stamina=100;equipped.player.cash=20000;
  const saw=MACHINERY_ASSETS.find(x=>x.folder==='forestry-lumber'&&/frontloader/i.test(x.file));
  assert.ok(saw,'uploaded forestry loader machine asset is cataloged');
- equipped.forestry={equipment:[{assetId:saw.id}],selectedArea:'pine-ridge'};
+ buyForestryEquipment(equipped,saw.id);
  const ordinary=Number(chopWood(base,'pine-ridge',()=>0).match(/\+(\d+) logs/)?.[1]);
  const mechanized=Number(chopWood(equipped,'pine-ridge',()=>0).match(/\+(\d+) logs/)?.[1]);
  assert.ok(mechanized>ordinary);
  assert.equal(mechanized-ordinary,2);
+});
+
+test('utility trailer can be purchased and persists its added capacity',()=>{
+ const state=createInitialState();state.player.progression.level=12;state.player.cash=20000;
+ const trailer=TRAILER_CATALOG.find(x=>x.id==='steel-drop-deck-trailer');
+ assert.ok(trailer?.assetId);
+ assert.match(buyTrailer(state,trailer.id),/purchased/);
+ assert.equal(state.vehicles.trailers[0].capacity,240);
+ assert.equal(vehicleCargoCapacity(state,{id:'test-truck',capacity:120}),360);
 });
 
 test('machinery marketplace is a dedicated Items Market destination',()=>{
