@@ -2335,7 +2335,7 @@ const inventoryItems = [
 ];
 export const UPLOADED_INVENTORY_ITEMS = Object.freeze(inventoryItems.map(([file,name,type,slot,category,price,level,description])=>{
  const asset=UPLOADED_GAMEPLAY_ASSETS.find(x=>x.file===file);
- const capacity=category==='Storage'?(/barrel/i.test(file)?8:/container|crate/i.test(file)?16:6):0;return Object.freeze({id:'asset-item-'+slug(file),name,type,slot,category,price,level,description,image:asset?.path,assetId:asset?.id,...(capacity?{capacity}: {})});
+ const capacity=category==='Storage'?(/barrel/i.test(file)?8:/container|crate/i.test(file)?16:6):0;return Object.freeze({id:'asset-item-'+slug(file),name,type,slot,category,price,level,description,image:asset?.path,assetId:asset?.id,...(/carpentryTable_PREFAB\.png$/i.test(file)?{craftOnly:true}:{}),...(capacity?{capacity}: {})});
 }).filter(x=>x.image));
 export const CONSTRUCTION_MATERIAL_ITEMS = Object.freeze([
  ['store_brickStack01.png','Concrete masonry block pallet',24],['store_constructionMaterial04.png','Concrete culvert ring',35],['store_constructionMaterial05.png','Construction pipe bundle',42],['store_constructionMaterial06.png','Concrete drainage pipe',38],['store_scrapPallet.png','Caged equipment pallet',28]
