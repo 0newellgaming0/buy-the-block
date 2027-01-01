@@ -138,7 +138,7 @@ test('forestry separates machinery and assets while the Lumber Mill is purchased
  assert.doesNotMatch(app,/data-forestry-category|data-forestry-asset-profile/,'forestry machinery and site assets are not listed on Forestry & Lumber');
  assert.match(app,/data-business-profile="newell-sawmill"/,'Forestry links to the business purchase profile');
  assert.match(businesses,/id:'newell-sawmill',name:'Newell Lumber Mill'/);
- assert.match(businesses,/store_sawmillUS\.png/,'the business keeps its supplied sawmill building artwork');
+ assert.match(businesses,/store_carpentry\.png/,'the business keeps its supplied commercial carpentry artwork');
  assert.match(businessSystem,/id==='newell-sawmill'/);
  assert.match(businessSystem,/s\.forestry\.lumberMill=/,'business ownership activates commercial lumber processing');
  const forestryMachinePurchase=forestry.slice(forestry.indexOf('export function buyForestryEquipment'),forestry.indexOf('function siteEquipmentProfile'));
