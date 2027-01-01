@@ -1,4 +1,4 @@
-import {BUSINESS_ASSET_LISTINGS,INDUSTRIAL_BUSINESS_LISTINGS,COMMERCIAL_LOCATION_ASSETS} from './uploaded-assets.js';
+import {BUSINESS_ASSET_LISTINGS,INDUSTRIAL_BUSINESS_LISTINGS,COMMERCIAL_LOCATION_ASSETS,INDUSTRIAL_ASSETS} from './uploaded-assets.js';
 const BASE_BUSINESS_LISTINGS = [
  {id:'corner-store',name:'Neighborhood Corner Store',owner:'Darius Cole',icon:'corner-store',category:'Neighborhood retail',price:12000,level:1,description:'A neighborhood storefront with steady everyday demand and a simple stock-based side business.',incomePerHour:1450,costPerHour:45,efficiency:0,raidRisk:0.025,energy:0},
  {id:'auto-detailing',name:'Neighborhood Auto Detail',owner:'Marcus Bell',icon:'sports-car',category:'Legitimate business',price:82000,level:3,description:'A compact detailing bay with a steady neighborhood customer base.',incomePerHour:1850,costPerHour:35,efficiency:0,raidRisk:0.03,energy:0},
@@ -20,7 +20,7 @@ const BASE_BUSINESS_IMAGE_FILES = Object.freeze({
 });
 const baseWithArtwork = BASE_BUSINESS_LISTINGS.map(item=>{
  const file=BASE_BUSINESS_IMAGE_FILES[item.id];
- const asset=file?COMMERCIAL_LOCATION_ASSETS.find(x=>x.file===file)||null:item.id==='night-distribution'?null:null;
+ const asset=file?(COMMERCIAL_LOCATION_ASSETS.find(x=>x.file===file)||INDUSTRIAL_ASSETS.find(x=>x.file===file)||null):null;
  if(!asset)return item;
  return {...item,image:asset.path,assetId:asset.id};
 });
