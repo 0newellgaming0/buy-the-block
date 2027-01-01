@@ -1,4 +1,4 @@
-import {WORLD_ASSET_CATALOG,CITY_PROP_ASSETS,COMMERCIAL_PROP_ASSETS,FORESTRY_ASSETS,INDUSTRIAL_ASSETS,TOOL_FURNITURE_ASSETS,CONSTRUCTION_MATERIAL_ITEMS} from '../content/catalogs/uploaded-assets.js';
+import {WORLD_ASSET_CATALOG,CITY_PROP_ASSETS,COMMERCIAL_PROP_ASSETS,FORESTRY_ASSETS,INDUSTRIAL_ASSETS,TOOL_FURNITURE_ASSETS,CONSTRUCTION_MATERIAL_ITEMS,UPLOADED_INVENTORY_ITEMS} from '../content/catalogs/uploaded-assets.js';
 import {CITY_NEIGHBORHOODS} from '../content/catalogs/locations.js';
 import {FORESTRY_AREAS} from '../content/catalogs/forestry.js';
 import {BUSINESS_LISTINGS} from '../content/catalogs/businesses.js';
@@ -51,6 +51,11 @@ export function placeWorldAsset(s,assetId,targetId=null){
   const home=propertyFor(s,targetId);home.installedAssets??=[];
   if(home.installedAssets.some(row=>row.assetId===assetId))throw new Error('This home addition is already installed.');
   if(/carJack/i.test(asset.file)&&!home.installedAssets.some(row=>isHomeGarageAsset(getWorldAsset(row.assetId))))throw new Error('Purchase and install a small or large garage at this residence before installing a floor jack.');
+  if(isHomeFurnitureAsset(asset)){
+   const item=UPLOADED_INVENTORY_ITEMS.find(x=>x.assetId===assetId),row=(s.inventory?.items||[]).find(x=>x.id===item?.id&&Number(x.qty)>0);
+   if(!item||!row)throw new Error(`Purchase or craft ${asset.name} and keep it in inventory before installing it at home.`);
+   row.qty=Math.max(0,Number(row.qty)-1);s.inventory.items=s.inventory.items.filter(x=>Number(x.qty)>0);
+  }
   const cost=placementCost(asset);spend(s,cost,`Home addition: ${asset.name}`);
   const role=isHomeGarageAsset(asset)?'home-garage':isHomeStorageAsset(asset)?'home-storage':'home-furniture',installed={assetId,installedAt:Date.now(),role};
   home.installedAssets.push(installed);
