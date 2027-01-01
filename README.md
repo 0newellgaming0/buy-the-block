@@ -1,4 +1,4 @@
-# BUY THE BLOCK 1.2.53
+# BUY THE BLOCK 1.2.54
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
@@ -20,6 +20,10 @@ Open the game in a modern browser. For the best mobile experience, use Safari on
 > **Important:** The launch link requires the GitHub Pages site to be published and configured. If it does not open, the deployment may not yet be active.
 
 ---
+
+## 1.2.54 forestry products, profile artwork and navigation
+
+The sawmill now produces a firewood stack alongside finished planks and boards, using the supplied `store_firewoodStack01.png` for firewood and retaining `store_sawmill.png` for harvested logs. Board-stack and firewood-stack product artwork is explicitly non-installable. Player Profile sections now show supplied business, pharmacy, bank and business/residence imagery. Locations, City and Hit the Block use consistent page-level back navigation with a separately aligned arrow and label.
 
 ## 1.2.53 uploaded asset registry, Library and Wiki documentation
 

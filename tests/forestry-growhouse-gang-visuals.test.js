@@ -22,7 +22,7 @@ test('growhouse and forestry catalogs use qualifying source art or emoji fallbac
  const strains=TRADE_GOODS.filter(x=>x.category==='Cultivated strain');
  assert.deepEqual(strains.map(x=>x.id),['pine-kush','river-haze','midnight-og','citrus-diesel']);
  for(const strain of strains){assert.equal(strain.iconEmoji,'🌿');assert.equal(strain.image,undefined);}
- for(const id of ['grow-medium','strain-seeds','nutrient-kit','wood-logs','wood-boards']){
+ for(const id of ['grow-medium','strain-seeds','nutrient-kit','wood-logs','wood-boards','firewood']){
   const item=MANIFEST_ITEMS.find(x=>x.id===id);
   assert.ok(item,id+' must remain in the material catalog');
   assert.ok(item.image||item.iconEmoji,id+' must use a valid raster image or crisp emoji fallback');
@@ -60,4 +60,17 @@ test('growhouse and forestry catalogs use qualifying source art or emoji fallbac
  assert.match(appSource,/placeWorldAssetAtBusiness','placeWorldAssetAtProperty','removeWorldAsset','interactWorldAsset/,'Uploaded asset actions preserve string IDs through gameplay dispatch');
  assert.ok(FORESTRY_ASSETS.length>=25,'Uploaded forestry asset pack remains connected');
  assert.doesNotMatch(preview,/\.svg/i,'Forestry preview must not reference SVG artwork');
+});
+
+test('each processed sawmill log produces planks, boards and a firewood stack using supplied product artwork',()=>{
+ const state=createInitialState();
+ state.inventory.items=[{id:'wood-logs',qty:1}];
+ state.forestry={rank:1,selectedArea:'pine-ridge',equipment:[],siteAssets:{},lumberMill:{owned:true,tier:1,progressSeconds:600,lastProcessedAt:600000}};
+ const result=processLumber(state,600000);
+ assert.equal(result.processed,1);
+ assert.equal(state.inventory.items.find(x=>x.id==='wood-logs')?.qty,undefined);
+ assert.equal(state.inventory.items.find(x=>x.id==='wood-planks')?.qty,3);
+ assert.equal(state.inventory.items.find(x=>x.id==='wood-boards')?.qty,2);
+ assert.equal(state.inventory.items.find(x=>x.id==='firewood')?.qty,1);
+ assert.equal(MANIFEST_ITEMS.find(x=>x.id==='firewood')?.image,'/assets/forestry-lumber/store_firewoodStack01.png');
 });

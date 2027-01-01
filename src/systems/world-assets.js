@@ -45,6 +45,7 @@ export function getWorldAssetCost(assetId){const asset=getWorldAsset(assetId);re
 
 export function placeWorldAsset(s,assetId,targetId=null){
  const asset=getWorldAsset(assetId);if(!asset)throw new Error('World asset not found.');
+ if(asset.placement==='forestry-product-artwork')throw new Error('This is inventory product artwork for logs, firewood or milled boards, not an installable world asset.');
  if(homeAddon(asset)&&targetId&&propertyFor(s,targetId)){
   const home=propertyFor(s,targetId);home.installedAssets??=[];
   if(home.installedAssets.some(row=>row.assetId===assetId))throw new Error('This home addition is already installed.');

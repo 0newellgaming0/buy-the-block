@@ -72,12 +72,12 @@ export function processLumber(s,now=Date.now()){
  f.lumberMill.progressSeconds=Math.max(0,Number(f.lumberMill.progressSeconds)||0)+elapsed/1000;
  let processed=0;const rate=secondsPerLog;
  while(row.qty>0&&f.lumberMill.progressSeconds>=rate){
-  const baseOutput=yieldForRank(f.rank),output={planks:baseOutput.planks+millBonus,boards:baseOutput.boards+millBonus+equipment.handlingBonus},newTypes=['wood-planks','wood-boards'].filter(id=>!s.inventory.items.some(x=>x.id===id&&x.qty>0));
+  const baseOutput=yieldForRank(f.rank),output={planks:baseOutput.planks+millBonus,boards:baseOutput.boards+millBonus+equipment.handlingBonus,firewood:1},newTypes=['wood-planks','wood-boards','firewood'].filter(id=>!s.inventory.items.some(x=>x.id===id&&x.qty>0));
   if(inventoryLoad(s)+newTypes.length>inventoryCapacity(s)){f.lumberMill.progressSeconds=rate;break;}
-  row.qty--;add(s,'wood-planks',output.planks);add(s,'wood-boards',output.boards);
+  row.qty--;add(s,'wood-planks',output.planks);add(s,'wood-boards',output.boards);add(s,'firewood',output.firewood);
   f.lumberMill.progressSeconds-=rate;processed++;
  }
  s.inventory.items=s.inventory.items.filter(x=>Number(x.qty)>0);
- if(processed){awardXp(s,processed*3);f.logsMilled=(Number(f.logsMilled)||0)+processed;const baseOutput=yieldForRank(f.rank);f.planksProduced=(Number(f.planksProduced)||0)+processed*(baseOutput.planks+millBonus);f.boardsProduced=(Number(f.boardsProduced)||0)+processed*(baseOutput.boards+millBonus+equipment.handlingBonus);}
+ if(processed){awardXp(s,processed*3);f.logsMilled=(Number(f.logsMilled)||0)+processed;const baseOutput=yieldForRank(f.rank);f.planksProduced=(Number(f.planksProduced)||0)+processed*(baseOutput.planks+millBonus);f.boardsProduced=(Number(f.boardsProduced)||0)+processed*(baseOutput.boards+millBonus+equipment.handlingBonus);f.firewoodProduced=(Number(f.firewoodProduced)||0)+processed;}
  return {processed,progressSeconds:f.lumberMill.progressSeconds,secondsPerLog,equipment};
 }
