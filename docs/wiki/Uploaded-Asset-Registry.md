@@ -1,6 +1,6 @@
 # Uploaded Asset Registry
 
-**Game version: 1.2.62**
+**Game version: 1.2.63**
 
 The canonical registry is `src/content/catalogs/uploaded-assets.js`. It records exact supplied PNG paths and filenames. The seven tracked folders contain 483 source assets: road vehicles 98, property and housing 97, commercial property and business locations 86, industrial and construction 63, tools/furniture/auto parts 60, city and neighborhood props 49, and forestry/lumber 30.
 
