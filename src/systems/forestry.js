@@ -42,7 +42,7 @@ export function upgradeLumberMill(s){
 }
 export function buyForestryEquipment(s,assetId){
  const asset=FORESTRY_ASSETS.find(x=>x.id===assetId);
- if(!asset||!/^(?:store_(?:sawmill(?:AS|US)?|tableSaw_PREFAB|circularSaw|sawhorsehandSaw02_PREFAB|albuttFrontloaderLogFork|wheelLoaderLogFork))/i.test(asset.file))throw new Error('Choose a forestry machine from the work-equipment catalog.');
+ if(!asset||!/^(?:store_(?:sawmill(?:AS|US)?|tableSaw_PREFAB|circularSaw|sawhorsehandSaw02_PREFAB|albuttFrontloaderLogFork(?: \(2\))?|wheelLoaderLogFork)\.png)$/i.test(asset.file))throw new Error('Choose a forestry machine from the work-equipment catalog.');
  const f=ensure(s);if(f.equipment.some(x=>x.assetId===assetId))throw new Error('You already own this forestry machine.');
  const price=/sawmill/i.test(asset.file)?4800:/frontloader|wheelLoader/i.test(asset.file)?3200:/tableSaw/i.test(asset.file)?1450:/circularSaw/i.test(asset.file)?950:180;
  spend(s,price,`Forestry work equipment: ${asset.name}`);f.equipment.push({assetId,ownedAt:Date.now()});
@@ -53,7 +53,7 @@ function siteEquipmentProfile(s,areaId){
  const rows=ensure(s).equipment||[];
  const owned=rows.map(row=>FORESTRY_ASSETS.find(asset=>asset.id===row.assetId)).filter(Boolean);
  const has=pattern=>owned.some(asset=>pattern.test(asset.file));
- const sawmill=has(/^store_sawmill(?:AS|US)?\\.png$/i),tableSaw=has(/tableSaw|circularSaw/i),handSaw=has(/handSaw/i),loader=has(/frontloader|wheelLoader|logFork/i),storage=(ensure(s).siteAssets?.[areaId]||[]).some(row=>/woodBarrel|woodBox|woodenCrate|smallWoodDeposit|sawmillContainer|firewoodShed/i.test(FORESTRY_ASSETS.find(asset=>asset.id===row.assetId)?.file||''));
+ const sawmill=has(/^store_sawmill(?:AS|US)?\.png$/i),tableSaw=has(/tableSaw|circularSaw/i),handSaw=has(/handSaw/i),loader=has(/frontloader|wheelLoader|logFork/i),storage=(ensure(s).siteAssets?.[areaId]||[]).some(row=>/woodBarrel|woodBox|woodenCrate|smallWoodDeposit|sawmillContainer|firewoodShed/i.test(FORESTRY_ASSETS.find(asset=>asset.id===row.assetId)?.file||''));
  return {sawmill,tableSaw,handSaw,loader,storage,rateMultiplier:(sawmill?1.35:1)*(tableSaw?1.2:1)*(handSaw?1.08:1),outputBonus:(tableSaw?1:0)+(sawmill?1:0),storageBonus:storage?20:0,handlingBonus:loader?1:0};
 }
 export function processLumber(s,now=Date.now()){
