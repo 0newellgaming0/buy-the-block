@@ -57,8 +57,8 @@ check(UPLOADED_GAMEPLAY_ASSETS.length===437&&ASSET_REGISTRY_SUMMARY.total===437,
 const uploadedIds=UPLOADED_GAMEPLAY_ASSETS.map(asset=>asset.id);
 check(new Set(uploadedIds).size===uploadedIds.length,'Uploaded gameplay asset IDs are unique');
 for(const asset of UPLOADED_GAMEPLAY_ASSETS)check(asset.path.startsWith('/assets/')&&existsSync(resolve(root,asset.path.slice(1))),`Uploaded asset exists: ${asset.path}`);
-check(ROAD_VEHICLE_ASSETS.length===98&&ROAD_VEHICLE_ASSETS.every(asset=>ROAD_VEHICLE_CATALOG.some(x=>x.id===asset.id&&x.image===asset.path&&VEHICLES.some(v=>v.id===x.id&&v.image===x.image))),'All 98 road-vehicle assets are connected to purchasable vehicle definitions');
-check(ROAD_VEHICLE_CATALOG.some(x=>x.name==='Lowboy drop-deck equipment trailer'&&VEHICLES.some(v=>v.id===x.id&&v.image===x.image)),'The drop-deck trailer is connected to the purchasable vehicle catalog');
+check(ROAD_VEHICLE_ASSETS.length===98&&ROAD_VEHICLE_CATALOG.length===98&&ROAD_VEHICLE_ASSETS.every(asset=>ROAD_VEHICLE_CATALOG.some(x=>x.id===asset.id&&x.image===asset.path&&VEHICLES.some(v=>v.id===x.id&&v.image===x.image))),'All 98 road-vehicle assets are connected to purchasable vehicle definitions');
+check(WORLD_ASSET_CATALOG.some(x=>x.file==='store_steelDropDeck.png'&&x.worldType==='industrial-transport-prop'),'The drop-deck trailer remains an industrial world-placement asset');
 check(HOUSING_ASSET_LISTINGS.length===97&&HOUSING_ASSET_LISTINGS.every(x=>HOUSING_CATALOG.some(h=>h.id===x.id&&h.image===x.image)),'All residential assets are connected to purchasable housing definitions');
 check(COMMERCIAL_PROP_ASSETS.length===9&&COMMERCIAL_PROP_ASSETS.every(x=>existsSync(resolve(root,x.path.slice(1)))),'Commercial signage and fixture assets have gameplay placement mappings');
 check(BUSINESS_ASSET_LISTINGS.every(x=>BUSINESS_LISTINGS.some(b=>b.id===x.id&&b.image===x.image))&&INDUSTRIAL_BUSINESS_LISTINGS.every(x=>BUSINESS_LISTINGS.some(b=>b.id===x.id&&b.image===x.image)),'Commercial and industrial property assets are connected to business listings');
