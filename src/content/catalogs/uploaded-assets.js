@@ -1,6 +1,6 @@
 // Canonical registry for the manually uploaded gameplay asset packs.
 // Paths are preserved exactly as committed. The registry does not rename, replace or delete source artwork.
-const RAW_ASSETS = const RAW_ASSETS = [
+const RAW_ASSETS = [
   {
     "path": "assets/city-neighborhood-props/store_basketballHoopStand.png",
     "folder": "city-neighborhood-props",
