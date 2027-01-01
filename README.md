@@ -1,4 +1,11 @@
-# BUY THE BLOCK 1.2.58
+# BUY THE BLOCK 1.2.59
+
+## 1.2.59 location and building artwork consistency
+
+- Reused the supplied bank and pharmacy storefront assets in their full destination pages, not only in Scope the Scene and business listings.
+- Replaced generic system glyphs across Hit the Block destination cards with matching supplied business, industrial, forestry, environment and vehicle artwork.
+- Updated remaining location-directory cards to use the appropriate supplied city, vehicle, education, housing and home-improvement images.
+- Added regression coverage for image presence and cross-directory artwork consistency; original asset files remain unchanged.
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 

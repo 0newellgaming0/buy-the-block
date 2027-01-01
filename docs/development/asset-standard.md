@@ -34,3 +34,11 @@ The current directory scene mappings are centralized in `src/content/catalogs/lo
 4. Verify large image placements never use the former 16-pixel atlas cells.
 5. Verify location, neighborhood and gang scene mappings against their exact source files.
 6. Run image audit, unit/regression tests, browser rendering checks and deployment validation.
+
+## Destination directory artwork consistency
+
+- Scope the Scene, Hit the Block and each dedicated city destination must use a consistent, source-backed image for the same named location.
+- Bank and Hospital must display `store_bank.png` and `store_pharmacy.png` respectively in their directory and destination surfaces.
+- Use matching supplied business/building art for employment, commerce, industry and services; use environment artwork for gang territory and city scenes, and vehicle artwork for the race track.
+- A generic UI glyph is acceptable only when no relevant supplied image exists. Do not substitute a nearby but semantically unrelated asset (the horse-track destination currently has no dedicated horse/stable building image).
+- Reuse original assets at their existing paths; artwork mapping changes must not modify the underlying image files.
