@@ -174,13 +174,35 @@ const PROGRESSION_ART={
  ]
 };
 const progressionName=(kind,level,index)=>PROGRESSION_ART[kind][index%PROGRESSION_ART[kind].length].name;
+// Progression vehicle names are selected from the actual canonical image target.
+// This prevents the 49 unlock tiers from cycling bicycle/scooter/sedan labels over unrelated images.
+const PROGRESSION_VEHICLE_ART = Object.freeze({
+ 'vehicle-07.webp':{name:'Road bicycle',category:'Bicycle',description:'A road bicycle for low-cost local travel.'},
+ 'vehicle-08.webp':{name:'Classic muscle car',category:'Muscle car',description:'A classic two-door muscle car.'},
+ 'vehicle-09.webp':{name:'Performance sedan',category:'Performance sedan',description:'A modern high-performance four-door sedan.'},
+ 'vehicle-10.webp':{name:'Full-size pickup',category:'Pickup truck',description:'A full-size pickup truck for road and utility work.'},
+ 'vehicle-11.webp':{name:'Classic full-size sedan',category:'Sedan',description:'A classic full-size four-door sedan.'},
+ 'vehicle-12.webp':{name:'Armored off-road SUV',category:'Armored SUV',description:'A heavily reinforced off-road utility vehicle.'},
+ 'vehicle-13.webp':{name:'Luxury utility SUV',category:'Luxury SUV',description:'A premium full-size utility SUV.'},
+ 'vehicle-14.webp':{name:'City scooter',category:'Scooter',description:'A compact motor scooter for city travel.'},
+ 'vehicle-15.webp':{name:'Compact hatchback',category:'Hatchback',description:'A compact hatchback for everyday city travel.'},
+ 'vehicle-16.webp':{name:'Older four-door sedan',category:'Sedan',description:'A practical older four-door sedan.'},
+ 'vehicle-17.webp':{name:'Luxury executive sedan',category:'Luxury sedan',description:'A premium executive sedan. This artwork does not depict an armored vehicle.'},
+ 'vehicle-18.webp':{name:'Cargo van',category:'Commercial vehicle',description:'A cargo van with useful carrying capacity.'},
+ 'vehicle-19.webp':{name:'Sports coupe',category:'Sports car',description:'A modern two-door sports coupe.'},
+ 'vehicle-20.webp':{name:'Heavy armored off-road SUV',category:'Armored SUV',description:'A heavily armored off-road utility vehicle.'},
+ 'vehicle-21.webp':{name:'Rally performance SUV',category:'Performance SUV',description:'A rally-inspired performance utility vehicle.'},
+ 'vehicle-22.webp':{name:'Exotic supercar',category:'Supercar',description:'A high-performance exotic supercar.'}
+});
 const progressiveEquipment=(kind)=>PROGRESSION_UNLOCK_LEVELS.map((level,index)=>{
  const scale=index+1,weapon=kind==='weapon',protection=kind==='protection';
  const atk=weapon?Math.round(5+scale*3.4):protection?Math.max(1,Math.round(scale*.35)):Math.round(1+scale*1.15);
  const def=protection?Math.round(4+scale*3.1):weapon?Math.max(1,Math.round(scale*.18)):Math.round(2+scale*1.45);
  const id=`${kind}-progression-${level}`;
- const art=PROGRESSION_ART[kind][index%PROGRESSION_ART[kind].length];
- return {id,name:progressionName(kind,level,index),image:resolveProgressionAsset(`${kind}-${level}.webp`),type:'equipment',slot:weapon?'weapon':protection?art.slot:'vehicle',category:art.category,price:Math.round((kind==='vehicle'?180:kind==='protection'?95:120)*Math.pow(level,1.42)),level,description:`${art.description} Progression level ${level}; item bonuses scale with its unlock tier.`,buff:`ATK +${atk} · DEF +${def}`,attack:atk,defense:def,bonus:{attack:atk,defense:def,combat:weapon?Math.round(atk*.35):0},speed:kind==='vehicle'?Math.round(2+scale*.8):0,capacity:kind==='vehicle'?Math.max(10,Math.round(2+scale*.45)):0};
+ const image=resolveProgressionAsset(`${kind}-${level}.webp`);
+ const art=kind==='vehicle'?(PROGRESSION_VEHICLE_ART[image.split('/').pop()]||PROGRESSION_ART.vehicle[index%PROGRESSION_ART.vehicle.length]):PROGRESSION_ART[kind][index%PROGRESSION_ART[kind].length];
+ const name=kind==='vehicle'?art.name:progressionName(kind,level,index);
+ return {id,name,image,type:'equipment',slot:weapon?'weapon':protection?art.slot:'vehicle',category:art.category,price:Math.round((kind==='vehicle'?180:kind==='protection'?95:120)*Math.pow(level,1.42)),level,description:`${art.description} Progression level ${level}; item bonuses scale with its unlock tier.`,buff:`ATK +${atk} · DEF +${def}`,attack:atk,defense:def,bonus:{attack:atk,defense:def,combat:weapon?Math.round(atk*.35):0},speed:kind==='vehicle'?Math.round(2+scale*.8):0,capacity:kind==='vehicle'?Math.max(10,Math.round(2+scale*.45)):0};
 });
 WEAPONS.push(...progressiveEquipment('weapon'),...progressiveEquipment('protection'));
 VEHICLES.push(...progressiveEquipment('vehicle'));
