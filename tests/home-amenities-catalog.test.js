@@ -1,0 +1,91 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createInitialState} from '../src/core/state.js';
+import {UPLOADED_GAMEPLAY_ASSETS,UPLOADED_INVENTORY_ITEMS,HOME_ADDITION_ASSETS,HOME_FURNITURE_ASSETS} from '../src/content/catalogs/uploaded-assets.js';
+import {ITEMS} from '../src/content/catalogs/rpg.js';
+import {placeWorldAsset} from '../src/systems/world-assets.js';
+import {activeHomeBuffs} from '../src/systems/property.js';
+import {CRAFT_RECIPES,craftItem} from '../src/systems/inventory.js';
+import {businessProductionRecipes} from '../src/systems/production.js';
+import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
+import {readFile} from 'node:fs/promises';
+
+test('home building and furniture catalogs contain only purpose-built installable assets',()=>{
+ assert.ok(HOME_ADDITION_ASSETS.some(x=>x.homeCategory==='Garages'));
+ assert.ok(HOME_ADDITION_ASSETS.some(x=>x.homeCategory==='Utility huts'));
+ assert.ok(HOME_ADDITION_ASSETS.some(x=>x.homeCategory==='Storage buildings'));
+ assert.ok(HOME_FURNITURE_ASSETS.some(x=>/tableChairs/i.test(x.file)));
+ assert.ok(HOME_FURNITURE_ASSETS.some(x=>/carpentryTable/i.test(x.file)));
+ assert.ok(HOME_FURNITURE_ASSETS.some(x=>/officeDesk/i.test(x.file)));
+ assert.ok(HOME_FURNITURE_ASSETS.some(x=>/toolBox/i.test(x.file)));
+ for(const file of ['store_wateringCan.png','store_enginePallet.png','store_tiresPallet.png','store_woodenCrate03.png','store_cageContainer.png']){
+  const asset=UPLOADED_GAMEPLAY_ASSETS.find(x=>x.file===file);
+  assert.ok(asset,file+' must remain registered');
+  assert.ok(UPLOADED_INVENTORY_ITEMS.some(x=>x.assetId===asset.id),file+' must be inventory, not an amenity');
+  assert.ok(!HOME_FURNITURE_ASSETS.some(x=>x.id===asset.id));
+  assert.ok(!HOME_ADDITION_ASSETS.some(x=>x.id===asset.id));
+ }
+});
+
+test('non-installable watering cans and pallet goods cannot be placed as home amenities',()=>{
+ const state=createInitialState();
+ for(const file of ['store_wateringCan.png','store_enginePallet.png','store_tiresPallet.png']){
+  const asset=UPLOADED_GAMEPLAY_ASSETS.find(x=>x.file===file);
+  assert.throws(()=>placeWorldAsset(state,asset.id,'grandmas-house'),/inventory supply|cannot be placed|not an installable/i);
+ }
+});
+
+test('home gathering furniture and workstations contribute their intended active-home buffs',()=>{
+ const state=createInitialState();
+ const home=state.housing.properties.find(x=>x.id==='grandmas-house');
+ const assetId=file=>UPLOADED_GAMEPLAY_ASSETS.find(x=>x.file===file).id;
+ home.installedAssets=[
+  {assetId:assetId('store_tableChairs04_PREFAB.png')},
+  {assetId:assetId('store_carpentryTable_PREFAB.png')},
+  {assetId:assetId('store_officeDesk01.png')},
+  {assetId:assetId('store_toolBox.png')}
+ ];
+ const buffs=activeHomeBuffs(state);
+ assert.equal(buffs.teamBuilding,5);
+ assert.equal(buffs.gangMorale,3);
+ assert.equal(buffs.gangMeetingBonus,5);
+ assert.equal(buffs.craftingDiscount,5);
+ assert.equal(buffs.intelligence,1);
+ assert.equal(buffs.studyXp,5);
+ assert.equal(buffs.vehicleMaintenance,8);
+});
+
+test('carpentry recipes stay locked until the player crafts and installs a carpentry station',()=>{
+ const state=createInitialState();
+ state.player.progression.level=50;
+ const recipe=CRAFT_RECIPES.find(x=>x.output==='folding-chair');
+ assert.ok(recipe);
+ assert.equal(recipe.station,'Carpentry bench');
+ assert.throws(()=>craftItem(state,recipe.id),/Craft and install a carpentry workbench/);
+ const station=CRAFT_RECIPES.find(x=>x.output==='asset-item-carpentrytable-prefab');
+ assert.ok(station,'the carpentry station itself must be craftable without an existing carpentry bench');
+ assert.notEqual(station.station,'Carpentry bench');
+});
+
+test('automotive production exposes palletized racing parts as inventory outputs',()=>{
+ const business=BUSINESS_LISTINGS.find(x=>x.productionType==='parts');
+ assert.ok(business,'an automotive workshop must expose parts production');
+ const recipes=businessProductionRecipes(business);
+ assert.ok(recipes.some(x=>x.output==='asset-item-enginepallet'));
+ assert.ok(recipes.some(x=>x.output==='asset-item-tirespallet'));
+ assert.ok(recipes.some(x=>x.output==='asset-item-boltspallet'));
+ for(const recipe of recipes)assert.ok(ITEMS.some(x=>x.id===recipe.output),recipe.output+' must be a real inventory item');
+});
+
+test('home amenity UI uses categorized cards and does not expose every uploaded tool as an installable item',async()=>{
+ const app=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
+ const css=await readFile(new URL('../styles.css',import.meta.url),'utf8');
+ assert.match(app,/HOME_ADDITION_ASSETS,HOME_FURNITURE_ASSETS,UPLOADED_INVENTORY_ITEMS/);
+ assert.match(app,/home-amenity-category/);
+ assert.match(app,/Gang gathering table & chairs/);
+ assert.match(app,/Computer station/);
+ assert.match(app,/Carpentry crafting station/);
+ assert.doesNotMatch(app,/TOOL_FURNITURE_ASSETS\.filter\(asset=>!\/airPump/);
+ assert.match(css,/\.home-amenity-grid/);
+ assert.match(css,/\.home-amenity-actions button/);
+});
