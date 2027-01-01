@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import {access,readFile} from 'node:fs/promises';
 import {createInitialState} from '../src/core/state.js';
 import {JOBS} from '../src/content/catalogs/jobs.js';
+import {OPPORTUNITIES} from '../src/content/catalogs/opportunities.js';
+import {performOpportunity} from '../src/systems/hustle.js';
+import {runUndergroundActivity} from '../src/systems/underground.js';
 import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
 import {getHired,workShift,accrueEmployment,spendJobPoints} from '../src/systems/employment.js';
 import {refreshUndergroundBuyers,acceptUndergroundBuyer,completeUndergroundSale,cancelUndergroundSale} from '../src/systems/underground-market.js';
@@ -41,6 +44,26 @@ test('shift consumes energy, stat milestones promote the player and job points u
  const result=spendJobPoints(s,'mill-yield');
  assert.match(result,/Mill Yield Planning/);
  assert.equal(s.job.activeBuffs[0].effect.passiveIncomeBonus,14);
+});
+
+test('Take Opportunity resolves an actual opportunity and advances mastery',()=>{
+ const s=createInitialState();s.player.progression.level=20;s.player.stamina=100;s.player.hunger=100;
+ assert.ok(OPPORTUNITIES.every(x=>x.iconEmoji),'every opportunity must have a visible icon');
+ const before=s.player.cash,stamina=s.player.stamina;
+ const result=performOpportunity(s,'underground_delivery',{random:()=>0});
+ assert.match(result,/paid/);
+ assert.ok(s.player.cash>before);
+ assert.ok(s.player.stamina<stamina);
+ assert.equal(s.missions.mastery['opportunity:underground_delivery'].completed,1);
+});
+
+test('underground progression activities honor reputation gates and resolve successfully',()=>{
+ const s=createInitialState();s.player.progression.level=20;s.player.progression.streetRep=30;s.player.stamina=100;s.player.hunger=100;
+ const before=s.player.cash,stamina=s.player.stamina;
+ const result=runUndergroundActivity(s,'favor',{random:()=>0});
+ assert.match(result,/paid/);
+ assert.ok(s.player.cash>before);
+ assert.equal(s.player.stamina,stamina-8);
 });
 
 test('underground buyer leads can be accepted and completed as player-initiated sales',()=>{
