@@ -461,7 +461,7 @@ const PAGE_SECTION_TITLE_BY_PANEL_INDEX={
  'panel-settings':['Game & saving','Interface & accessibility','Simulation','Manual save']
 };
 const PAGE_SECTION_ICON_BY_PANEL_INDEX={
- 'city-neighborhoods':['neighborhoods'],'city-gangspots':['flag'],'panel-streetmarket':['tag']
+ 'city-neighborhoods':['neighborhoods'],'city-neighborhood':['wrench'],'city-gangspots':['flag'],'panel-streetmarket':['tag']
 };
 function pageSectionTitle(panel,card,index,heading){
  if(card.id==='player-character-card'||card.classList.contains('character-card'))return 'Your character';
