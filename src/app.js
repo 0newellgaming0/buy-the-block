@@ -372,7 +372,7 @@ function renderFighterProfile(s){
  const member=(s.gangs?.roster||[]).find(x=>x.id===activeFighterProfileId);
  if(!member){activeFighterProfileId=null;activeFighterProfilePage='overview';host.classList.add('hidden');panel.classList.remove('gang-profile-active');return;}
  const role=FIGHTER_ROLES.find(x=>x.id===member.role)||{name:member.role||'Crew fighter',icon:'USER',description:'Crew combat specialist.'};
- const pages=[['overview','USER','Overview','Identity, current condition and combat ratings.'],['training','TRAIN️','Training','Focused training sessions and temporary performance buffs.'],['loadout','GEAR️','Loadout','Gear assigned to this fighter, with independent inventory-copy management.'],['skills','ENERGY','Skills','Spend this fighter’s own skill points on combat attributes.'],['history','LOG','Combat History','Recorded service details and available fighter history.'],['progression','PROGRESS','Progression','Level, XP, rank and next advancement threshold.']];
+ const pages=[['overview','👤','Overview','Identity, current condition and combat ratings.'],['training','TRAIN️','Training','Focused training sessions and temporary performance buffs.'],['loadout','GEAR️','Loadout','Gear assigned to this fighter, with independent inventory-copy management.'],['skills','ENERGY','Skills','Spend this fighter’s own skill points on combat attributes.'],['history','LOG','Combat History','Recorded service details and available fighter history.'],['progression','PROGRESS','Progression','Level, XP, rank and next advancement threshold.']];
  const trainingHistory=Array.isArray(member.trainingHistory)?member.trainingHistory:[];const items=[...ITEMS,...WEAPONS];const equipped=Object.entries(member.equipment||{});const available=sortOwnedRowsLowestFirst(s.inventory.items||[],items).filter(row=>items.some(x=>x.id===row.id&&x.type==='equipment'));
  const level=Math.max(1,Number(member.level)||1),xp=Math.max(0,Number(member.xp)||0),nextXp=level*100,memberMaxHealth=Math.max(1,Number(member.maxHealth)||Number(member.health)||100),memberCurrentHealth=Math.max(0,Math.min(memberMaxHealth,Number(member.currentHealth??member.health??memberMaxHealth))),memberHealthStatus=member.hospitalized||member.status==='hospitalized'?'Hospitalized':memberCurrentHealth<memberMaxHealth?'Recovering':'Ready';
  const assignedVehicle=member.vehicleId?{...(VEHICLE_CATALOG.find(v=>v.id===member.vehicleId)||{}),...(member.vehicleRecord||{}),name:member.vehicleRecord?.name||VEHICLE_CATALOG.find(v=>v.id===member.vehicleId)?.name||member.vehicleId}:null;
@@ -523,15 +523,15 @@ function renderPlayerProfileAndHospital(s){
  const gangHistory=(s.gangs?.campaign?.history||[]).slice(0,20).map(x=>`<li>${esc(x.gang||'Rival')} · ${esc(x.type||'Encounter')} · ${esc(x.name||'')}</li>`).join('')||'<li>No rival encounters recorded.</li>';
  const sections=[
   ['overview','USER','Identity & overview','Character identity, archetype, trait, difficulty, current condition and location.'],
-  ['attributes','STATS','Attributes, skills & traits','Spend earned skill points on physical stats, professional skills or unlockable traits.'],
-  ['progression','XP','Career progression','Level, experience, mastery, job progression and lifetime accomplishments.'],
-  ['combat','COMBAT️','Combat record','Combat ratings, encounter history, rival victories and damage records.'],
-  ['health','HEALTH️','Health & medical','Health history, hospital status, medical treatment and healing inventory.'],
-  ['finances','CASH','Financial profile','Cash, bank balance, lifetime income and spending totals.'],
-  ['inventory','BAG','Inventory & equipment','Carried items, equipped loadout, vehicles and carrying capacity.'],
-  ['people','CONTACT','People & relationships','Contacts, crew membership, organizations and relationship records.'],
-  ['assets','HOME','Assets & businesses','Owned property, business portfolio and active vehicle assets.'],
-  ['statistics','PROGRESS','Lifetime statistics','Action totals, resource use, mission totals, playtime and recent activity.']
+  ['attributes','📊','Attributes, skills & traits','Spend earned skill points on physical stats, professional skills or unlockable traits.'],
+  ['progression','⭐','Career progression','Level, experience, mastery, job progression and lifetime accomplishments.'],
+  ['combat','⚔️','Combat record','Combat ratings, encounter history, rival victories and damage records.'],
+  ['health','❤️','Health & medical','Health history, hospital status, medical treatment and healing inventory.'],
+  ['finances','💰','Financial profile','Cash, bank balance, lifetime income and spending totals.'],
+  ['inventory','🎒','Inventory & equipment','Carried items, equipped loadout, vehicles and carrying capacity.'],
+  ['people','🤝','People & relationships','Contacts, crew membership, organizations and relationship records.'],
+  ['assets','🏡','Assets & businesses','Owned property, business portfolio and active vehicle assets.'],
+  ['statistics','📈','Lifetime statistics','Action totals, resource use, mission totals, playtime and recent activity.']
  ];
  const directory=$('player-profile-directory'),detail=$('player-profile-detail');if(directory&&detail){
   const selected=$('panel-player-profile')?.dataset.profilePage||'';
