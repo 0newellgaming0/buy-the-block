@@ -85,5 +85,5 @@ test('timber stand cards open dedicated chopping locations with environment artw
  assert.match(block,/timber-stand-location-hero/);
  assert.match(block,/data-timber-stands-back/);
  assert.doesNotMatch(block,/data-forestry-asset-profile|data-forestry-category/);
- assert.match(app,/closest\\('\[data-timber-stand\\]'\\)/);
+ assert.match(app,/closest\('\[data-timber-stand\]'\)/);
 });
