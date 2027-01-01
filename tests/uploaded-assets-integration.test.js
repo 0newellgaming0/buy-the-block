@@ -134,11 +134,17 @@ test('forestry props and industrial equipment install only in their supported ga
  const barrel=FORESTRY_ASSETS.find(x=>/woodBarrel/i.test(x.file));
  assert.ok(barrel);
  assert.equal(barrel.worldType,'forestry-storage-prop');
- assert.equal(BUSINESS_ASSET_LISTINGS.some(x=>x.assetId===barrel.id),false,'barrels never become businesses');\n const forestryAsset=FORESTRY_ASSETS.find(x=>/frontloaderLogFork/i.test(x.file));
+ assert.equal(BUSINESS_ASSET_LISTINGS.some(x=>x.assetId===barrel.id),false,'barrels never become businesses');
+ const forestryAsset=FORESTRY_ASSETS.find(x=>/frontloaderLogFork/i.test(x.file));
  assert.match(placeWorldAsset(state,forestryAsset.id),/added to Pine Ridge/);
  assert.ok(state.forestry.siteAssets['pine-ridge'].some(x=>x.assetId===forestryAsset.id));
  assert.match(removeWorldAsset(state,forestryAsset.id),/removed from pine-ridge/);
- for(const file of ['store_arcadeGames.png','store_arcadepacmanGame.png','store_gasstationTank.png','store_shopBarberSet02.png']){\n  const asset=COMMERCIAL_LOCATION_ASSETS.find(x=>x.file===file);\n  assert.ok(asset);\n  assert.ok(COMMERCIAL_PROP_ASSETS.some(x=>x.id===asset.id),file+' must remain a fixture, not a business listing');\n  assert.equal(BUSINESS_ASSET_LISTINGS.some(x=>x.assetId===asset.id),false,file+' must not generate passive business income');\n }\n const facility=INDUSTRIAL_BUSINESS_LISTINGS[0];
+ for(const file of ['store_arcadeGames.png','store_arcadepacmanGame.png','store_gasstationTank.png','store_shopBarberSet02.png']){
+  const asset=COMMERCIAL_LOCATION_ASSETS.find(x=>x.file===file);
+  assert.ok(asset);
+  assert.ok(COMMERCIAL_PROP_ASSETS.some(x=>x.id===asset.id),file+' must remain a fixture, not a business listing');
+  assert.equal(BUSINESS_ASSET_LISTINGS.some(x=>x.assetId===asset.id),false,file+' must not generate passive business income');
+ }\n const facility=INDUSTRIAL_BUSINESS_LISTINGS[0];
  buyBusinessAsset(state,facility.id);
  const machine=INDUSTRIAL_ASSETS.find(x=>/cementMixer|craneSmall|debrisCrusher/i.test(x.file))||INDUSTRIAL_ASSETS[0];
  assert.match(placeWorldAsset(state,machine.id,facility.id),/installed/);
