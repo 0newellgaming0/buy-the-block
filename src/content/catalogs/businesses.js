@@ -33,7 +33,10 @@ const BASE_BUSINESS_IMAGE_FILES = Object.freeze({
  'auto-detailing':'store_carRepair.png',
  'community-cafe':'store_bakery.png',
  'delivery-depot':'store_warehouseShop.png',
- 'afterhours-market':'store_smallKiosk.png',
+ 'afterhours-market':'store_storageShop.png',
+ 'underground-lounge':'store_milkBar.png',
+ 'private-lab':'store_investmentProperty16.png',
+ 'laundromat':'store_convenStore.png',
  'night-distribution':'store_warehouse01.png'
 });
 const baseWithArtwork = BASE_BUSINESS_LISTINGS.map(item=>{
