@@ -27,13 +27,14 @@ import {placeWorldAsset,placeWorldAssetAtBusiness,placeWorldAssetAtProperty,remo
 
 const assetPath=path=>{const value=String(path).split('#')[0];return resolve(process.cwd(),value.startsWith('/')?value.slice(1):value.startsWith('./')?value.slice(2):value);};
 
-test('all 483 manually uploaded assets are registered with stable unique IDs and exact existing paths',()=>{
- assert.equal(ASSET_REGISTRY_SUMMARY.total,483);
+test('all 538 manually uploaded assets are registered with stable unique IDs and exact existing paths',()=>{
+ assert.equal(ASSET_REGISTRY_SUMMARY.total,538);
  assert.deepEqual(ASSET_REGISTRY_SUMMARY.byFolder,{
   'city-neighborhood-props':49,
   'commercial-property-business-locations':86,
   'forestry-lumber':30,
   'industrial-construction':63,
+  'machinery':55,
   'property-housing':97,
   'road-vehicles':98,
   'tools-furniture-auto-parts':60
