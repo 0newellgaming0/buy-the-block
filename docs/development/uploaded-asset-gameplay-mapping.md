@@ -1,4 +1,4 @@
-# Uploaded Asset Gameplay Mapping — 1.2.43
+# Uploaded Asset Gameplay Mapping — 1.2.47
 
 ## Source of truth
 
@@ -22,16 +22,39 @@ The seven manually uploaded folders on `main` contain 437 files. The canonical s
 - `BUSINESS_ASSET_LISTINGS` and `INDUSTRIAL_BUSINESS_LISTINGS` are appended to `BUSINESS_LISTINGS`. Existing business definitions retain their original identity and economy values; artwork is attached only where a matching building asset exists.
 - `UPLOADED_INVENTORY_ITEMS` and `CONSTRUCTION_MATERIAL_ITEMS` are appended to `MANIFEST_ITEMS`. Five new equipment outputs have crafting recipes using existing material IDs. Construction supplies are marketplace products and only appear in the material inventory once owned.
 - `WORLD_ASSET_CATALOG` exposes city, forestry, industrial and workshop props. The world-asset system persists placement, removal and supported interactions.
-- Forestry site assets are drawn into the selected forestry scene. The five forestry environment slots use existing WebP vehicle-preview environments as temporary backgrounds; replace the paths in `FORESTRY_ENVIRONMENT_IMAGES` when dedicated forest WebPs are ready.
+- Forestry site assets are drawn into the selected timber-stand scene. Each scene is composed from the uploaded forestry trees, stumps, timber stacks, sheds and installed equipment; unrelated vehicle-preview backgrounds are not reused.
 
 ## Gameplay systems
 
-- Vehicle purchase and ownership use the existing `vehicles.js` system; vehicle IDs remain stable and unique.
-- Home acquisition uses `property.js`, including player-level requirements and persistent image/asset references.
-- Commercial and industrial ownership use `businesses.js`; industrial equipment installation is gated on owning an industrial facility.
-- Inventory and crafting use `inventory.js`. Crafting outputs are opt-in through `CRAFTABLE_OUTPUT_IDS`; marketplace-only material products are not silently made craftable.
-- Neighborhood prop placement uses `world-assets.js`. Sports and recreation props consume energy and grant Gym XP when used.
-- Forestry props are assigned to the selected forestry area and rendered by `forestry-preview.js`.
+- Vehicle purchase and ownership use the existing `vehicles.js` system; vehicle IDs remain stable and unique. Vehicle tire pressure depletes over elapsed time and during races, and low pressure reduces race readiness and performance.
+- Home acquisition uses `property.js`, including player-level requirements and persistent image/asset references. Uploaded small and large garages, huts, sheds, containers and warehouses are additional assets on owned homes; they provide explicit storage capacity. A floor jack can only be installed after a garage and is required for home vehicle repairs and race-part installation.
+- Commercial and industrial ownership use `businesses.js`; complete business premises are purchasable listings. Gas stations are purchasable Fuel & convenience businesses and register tire-air service across every neighborhood. Forge shops are mechanical vehicle-repair businesses; car-repair premises are tire and wheel service businesses.
+- Bakery and milk-bar businesses are production points. Their recipes consume real inventory inputs, run on elapsed-time batches and produce catalog goods that can be collected into inventory. Production outputs and ingredient IDs are defined in `systems/production.js`.
+- Commercial fixtures are tracked per owned business. Signage, ATMs, arcade equipment and service fixtures have explicit operational roles; fixture benefits are reversed when removed. Air pumps are gas-station equipment and restore tire pressure, never fuel.
+- Industrial machinery is owned work equipment, not a decorative installable item. Excavators, crushers, cranes, mixers, pumps and utilities are purchased for an owned facility and used by its work systems. Quarry material orders require an owned quarry, extraction machinery, installed storage capacity and an owned dump truck for delivery. Logistics mission contracts also require the dump truck before acceptance. Containers, warehouses, racks and stockpiles are storage fixtures with explicit capacity.
+- Inventory and crafting use `inventory.js`. Portable barrels and other storage items have explicit capacity; installed home, forestry and facility storage contributes capacity to its corresponding storage system. A home carpentry table reduces recipe material requirements.
+- Neighborhood quality-of-life props have direct effects: benches restore energy and stamina, bus stops grant a temporary fare discount, waste fixtures improve community condition, and watch posts improve neighborhood security. Sports equipment retains its workout and Gym XP behavior.
+- Forestry sawmills, table saws, circular saws, hand saws and loaders are purchased as owned work machinery. Lumber processing requires appropriate machinery; only storage, sheds and scene props are installed at a timber stand. Original uploaded PNG artwork is retained for the supplied catalog/world assets; Vehicle Studio environment imagery continues to use its dedicated WebP backgrounds.
+- The player-profile directory and shared system/page icons render from the original 4×4 `assets/system/system-icons.webp` atlas. Catalog image errors fall back to a category-appropriate atlas tile rather than a blank text placeholder.
+- Mission offers carry explicit material/supply requirements. Acceptance checks the player's inventory and mission completion consumes the required supplies.
+
+
+## Version 1.2.47 implementation notes
+
+The following additions are implemented on the `feature/asset-profile-gameplay-1.2.47` development branch and covered by regression tests:
+
+- Dedicated player-profile section headers render their assigned system-atlas WebP artwork inside the image tile; they do not expose the internal icon key as visible text.
+- Residential garage, forestry shed, utility hut and warehouse additions are routed through home placement and contribute their configured carrying capacity. Removing a storage addition removes its capacity contribution.
+- Commercial garage source assets have one canonical world-catalog entry. Their home-addition behavior is resolved from the source asset identity, avoiding duplicate catalog IDs.
+- Street Market trade-good cards and dedicated trade-good profiles expose quantity selectors for both buying and selling. The selected quantity is passed to the corresponding trade action.
+- Direct gas-station air-pump interactions first advance elapsed vehicle wear, then restore tire pressure. This keeps the gameplay-system interaction consistent with the UI action path.
+- Service-worker precache entries that referenced files absent from the repository were removed. The current tree has no SVG asset files; do not recreate the removed SVG paths or add replacements.
+
+Relevant regression coverage:
+- `tests/player-profile-artwork.test.js`
+- `tests/market-quantity-controls.test.js`
+- `tests/uploaded-assets-integration.test.js`
+- Service-worker path integrity checks in the deployment/recovery QA suite.
 
 ## Regression protection
 

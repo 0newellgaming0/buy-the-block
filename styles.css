@@ -375,3 +375,26 @@ input,select,textarea{font-size:16px}
 .page-section-card{grid-template-columns:88px minmax(0,1fr) 14px;min-height:108px;gap:13px;padding:10px}
 @media(max-width:600px){.page-section-icon{width:72px;height:72px;min-width:72px}.page-section-card{grid-template-columns:72px minmax(0,1fr) 12px;min-height:88px;gap:10px;padding:8px}}
 @media(min-resolution:2dppx){.section-artwork-image{image-rendering:auto}}
+
+
+/* Original 4x4 WebP system icon atlas — no text or emoji substitutes. */
+.ui-icon{display:inline-block;min-width:1em;min-height:1em;vertical-align:-.22em;flex:none;line-height:1;font-style:normal;overflow:hidden}.system-image-icon{width:1.4em;height:1.4em;background-image:url('./assets/system/system-icons.webp');background-repeat:no-repeat;background-size:400% 400%;background-position:0 0;image-rendering:auto}.system-image-icon--player-portrait{background-position:0 0}.system-image-icon--people-group{background-position:33.333% 0}.system-image-icon--city-skyline{background-position:66.667% 0}.system-image-icon--neighborhood{background-position:100% 0}.system-image-icon--corner-store{background-position:0 33.333%}.system-image-icon--bank{background-position:33.333% 33.333%}.system-image-icon--hospital{background-position:66.667% 33.333%}.system-image-icon--rail-yard{background-position:100% 33.333%}.system-image-icon--street-crew{background-position:0 66.667%}.system-image-icon--workshop{background-position:33.333% 66.667%}.system-image-icon--city-map{background-position:66.667% 66.667%}.system-image-icon--sports-car{background-position:100% 66.667%}.system-image-icon--horse-stable{background-position:0 100%}.system-image-icon--forestry{background-position:33.333% 100%}.system-image-icon--education{background-position:66.667% 100%}.system-image-icon--materials{background-position:100% 100%}.profile-directory-icon .ui-icon{width:28px;height:28px;font-size:28px}.profile-directory-icon{font-size:0}.profile-detail-image{display:grid;place-items:center;width:56px;height:56px;padding:4px;border-radius:12px;background:#2c4032}.profile-detail-artwork{display:block;width:48px;height:48px;min-width:48px;min-height:48px;}
+
+
+/* Uploaded-art profile presentation: preserve source aspect ratio and show the complete object. */
+.asset-profile-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(180px,34%) minmax(0,1fr);align-items:center;gap:clamp(14px,3vw,28px);min-height:220px;margin:14px 0 18px;padding:clamp(14px,3vw,24px);overflow:hidden;border:1px solid var(--line);border-radius:18px;background:linear-gradient(90deg,rgba(8,14,11,.35),rgba(8,14,11,.9)),url('./assets/environments/industrial.webp') center/cover no-repeat}
+.asset-profile-viewpoint{display:grid;place-items:center;min-width:0;min-height:176px;border-radius:13px;background:radial-gradient(ellipse,rgba(0,0,0,.22),rgba(0,0,0,.04) 68%,transparent 72%)}
+.asset-profile-artwork{display:block;width:100%;height:190px;object-fit:contain;object-position:center center;image-rendering:auto;filter:drop-shadow(0 12px 12px rgba(0,0,0,.5))}
+.asset-profile-copy{min-width:0;text-shadow:0 2px 12px #000}
+.asset-profile-copy h2{margin:6px 0;font-size:clamp(22px,4vw,32px);line-height:1.1}
+.asset-profile-copy p{max-width:62ch;margin:8px 0 0}
+.asset-quantity-control{display:flex;align-items:center;gap:8px;margin:8px 0}
+.asset-quantity-control label{font-size:11px;color:var(--muted);font-weight:700}
+.asset-quantity-control input{width:82px;min-height:38px;padding:7px 9px;border:1px solid var(--line);border-radius:9px;background:#101713;color:var(--text);font:inherit;font-variant-numeric:tabular-nums}
+.catalog-icon-wrap{display:grid;place-items:center;width:100%;height:100%;min-width:0;min-height:0}
+.catalog-item-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center;image-rendering:auto}
+.catalog-icon-placeholder{display:grid;place-items:center;width:100%;height:100%}
+.market-card-icon:has(.catalog-icon-wrap){width:100%;height:156px;padding:8px;background:rgba(8,14,11,.32);overflow:hidden}
+.market-card-icon .catalog-item-image{max-width:100%;max-height:100%}
+.profile-directory-icon .profile-section-artwork{display:inline-block;flex:none;width:30px;height:30px;min-width:30px;min-height:30px;background-image:url('./assets/system/system-icons.webp');background-repeat:no-repeat;background-size:400% 400%;background-position:center;vertical-align:middle}
+@media(max-width:620px){.asset-profile-hero{grid-template-columns:1fr;gap:8px;min-height:0}.asset-profile-viewpoint{min-height:150px}.asset-profile-artwork{height:160px}.asset-profile-copy{text-align:left}.market-card-icon:has(.catalog-icon-wrap){height:136px}}

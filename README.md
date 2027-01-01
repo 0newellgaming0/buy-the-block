@@ -25,7 +25,7 @@ Open the game in a modern browser. For the best mobile experience, use Safari on
 
 The current development branch connects the 437 manually uploaded gameplay assets to the game's existing catalogs and systems. Road vehicles are purchasable vehicle definitions; residential and commercial assets feed the property and business portfolios; uploaded tools and construction supplies enter inventory and crafting; forestry assets can be installed as visible site props; industrial assets can be installed at owned industrial businesses; and neighborhood props can be placed and interacted with in the city.
 
-All source artwork is referenced in place. The asset registry and regression suite validate the exact repository paths, catalog membership, ownership actions, and world-placement behavior. The five forestry environment slots currently reuse the live vehicle-preview WebP environments as temporary fallbacks and are replaceable with dedicated forest imagery later.
+All source artwork is referenced in place. The asset registry and regression suite validate the exact repository paths, catalog membership, ownership actions, and world-placement behavior. Forestry timber-stand previews are composed from the supplied forestry PNG assets; Vehicle Studio continues to use its separate, dedicated WebP environment backgrounds. The two image systems are not interchangeable.
 
 ## Getting Started
 

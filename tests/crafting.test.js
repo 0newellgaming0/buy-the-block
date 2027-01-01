@@ -53,7 +53,7 @@ test('only explicitly approved manufactured goods are craftable; purchase-only p
  assert.deepEqual(catalog.filter(item=>Object.hasOwn(item,'icon')).map(item=>item.id),[],'marketplace item and weapon catalogs must not supply emoji artwork');
  for(const vehicle of VEHICLES.filter(row=>row.id.startsWith('asset-road-vehicle-'))) {
   assert.ok(vehicle.image&&!vehicle.image.includes('.svg'),`vehicle ${vehicle.id} must use supplied raster artwork`);
-  assert.equal(existsSync(resolve(process.cwd(),vehicle.image.replace(/^\\//,''))),true,`missing vehicle artwork for ${vehicle.id}`);
+  assert.equal(existsSync(resolve(process.cwd(),vehicle.image.replace(/^\//,''))),true,`missing vehicle artwork for ${vehicle.id}`);
  }
 });
 

@@ -2245,14 +2245,17 @@ export const HOUSING_ASSET_LISTINGS = Object.freeze(HOUSING_ASSETS.map(asset=>{
  return Object.freeze({id:asset.id,name:asset.name,kind,price:base,level:1+tier*3,amenityTier:tier,description:`A residence listing using the uploaded ${asset.name.toLowerCase()} property asset. Purchase, occupy, maintain, improve or rent this property through the existing housing system.`,image:asset.path,assetId:asset.id});
 }));
 
-const businessKind = file => /bakery|cafe|food|market|grocery|convenstore|dollarGeneral|milkBar/i.test(file)?'Food & retail':/garage|carRepair|napaAuto|dealership|vehicleDealer|boatShop/i.test(file)?'Automotive & transport':/bank|atm|office|postOffice/i.test(file)?'Professional services':/gasStation|fuel/i.test(file)?'Fuel & convenience':/warehouse|storage|distribution|sawMill|sawmill|factory/i.test(file)?'Industrial & logistics':/barber|arcade|shoppingMall/i.test(file)?'Personal & entertainment':'Commercial property';
+const businessKind = file => /forgeShop/i.test(file)?'Automotive repair':/carRepair/i.test(file)?'Tire & wheel service':/bakery|milkBar/i.test(file)?'Food production':/cafe|food|market|grocery|convenstore|dollarGeneral/i.test(file)?'Food & retail':/garage|napaAuto|dealership|vehicleDealer|boatShop/i.test(file)?'Automotive & transport':/bank|atm|office|postOffice/i.test(file)?'Professional services':/gasStation|fuel/i.test(file)?'Fuel & convenience':/warehouse|storage|distribution|sawMill|sawmill|factory/i.test(file)?'Industrial & logistics':/barber|arcade|shoppingMall/i.test(file)?'Personal & entertainment':'Commercial property';
 // Only recognizable, complete business premises are installable business listings.
  // Generic investment-property shells, arcade machines, signs, ATMs, place markers and
  // other fixtures remain commercial/world assets until they have a real gameplay role.
 const BUSINESS_PREMISE_FILE = /^store_(?:4bayGarage|bakery(?:AS|US)?|boatShop|bubbaMarket|carRepair|convenStore|dealership\d*|dollarGeneral|farmersmarket|foodCart(?:Big|Medium|Small0[12])|forgeShop|garage(?:01|02|Big(?:Service|StorageService)?|Contractor|Small|WoodMid|WoodRoof)|gasStation(?:01(?:AS|EU)?|02(?:AS)?)?|generalStore|groceryStore|milkBar|napaAuto|ngOffice|officeBuilding01|pharmacy|postOffice|sawmillGarage|sellbuyWarehouse|shoppingMall|smallGroceryStore|smallKiosk|storageShop|twoslotGarage|vehicleDealer|vehicleFactory\d*|warehouseShop|xlGarageOpen)\.png$/i;
-const businessCandidates=COMMERCIAL_LOCATION_ASSETS.filter(a=>BUSINESS_PREMISE_FILE.test(a.file));
+const businessCandidates=COMMERCIAL_LOCATION_ASSETS.filter(a=>BUSINESS_PREMISE_FILE.test(a.file)&&!/garage/i.test(a.file));
 const businessEconomy = category => ({
  'Food & retail':{price:42000,level:2,incomePerHour:1450,costPerHour:90},
+ 'Food production':{price:72000,level:4,incomePerHour:1850,costPerHour:260},
+ 'Automotive repair':{price:98000,level:6,incomePerHour:2300,costPerHour:180},
+ 'Tire & wheel service':{price:76000,level:5,incomePerHour:1950,costPerHour:150},
  'Automotive & transport':{price:85000,level:5,incomePerHour:2100,costPerHour:140},
  'Professional services':{price:110000,level:7,incomePerHour:1900,costPerHour:160},
  'Fuel & convenience':{price:65000,level:4,incomePerHour:1700,costPerHour:120},
@@ -2262,7 +2265,7 @@ const businessEconomy = category => ({
 })[category]||{price:28000,level:2,incomePerHour:1100,costPerHour:90};
 export const BUSINESS_ASSET_LISTINGS = Object.freeze(businessCandidates.map(asset=>{
  const category=businessKind(asset.file),economy=businessEconomy(category);
- return Object.freeze({id:asset.id,name:asset.name,owner:'Independent seller',category,...economy,description:`A purchasable ${category.toLowerCase()} location represented by the uploaded ${asset.name.toLowerCase()} property asset. Acquire it to add an independently managed business to your portfolio.`,efficiency:0,raidRisk:.025,image:asset.path,assetId:asset.id});
+ const productionType=/bakery/i.test(asset.file)?'bakery':/milkBar/i.test(asset.file)?'dairy':null,serviceType=/forgeShop/i.test(asset.file)?'vehicle-repair':/carRepair/i.test(asset.file)?'tire-service':/gasStation/i.test(asset.file)?'fuel-and-tire-air':null;return Object.freeze({id:asset.id,name:asset.name,owner:'Independent seller',category,...economy,...(productionType?{productionType}:{}),...(serviceType?{serviceType}:{}),description:`A purchasable ${category.toLowerCase()} location represented by the uploaded ${asset.name.toLowerCase()} property asset. Acquire it to add an independently managed business to your portfolio.`,efficiency:0,raidRisk:.025,image:asset.path,assetId:asset.id});
 }));
 
 export const COMMERCIAL_PROP_ASSETS = Object.freeze(COMMERCIAL_LOCATION_ASSETS.filter(asset=>!BUSINESS_ASSET_LISTINGS.some(listing=>listing.assetId===asset.id)));
@@ -2285,7 +2288,7 @@ const inventoryItems = [
 ];
 export const UPLOADED_INVENTORY_ITEMS = Object.freeze(inventoryItems.map(([file,name,type,slot,category,price,level,description])=>{
  const asset=TOOL_FURNITURE_ASSETS.find(x=>x.file===file);
- return Object.freeze({id:'asset-item-'+slug(file),name,type,slot,category,price,level,description,image:asset?.path,assetId:asset?.id});
+ const capacity=category==='Storage'?(/barrel/i.test(file)?8:/container|crate/i.test(file)?16:6):0;return Object.freeze({id:'asset-item-'+slug(file),name,type,slot,category,price,level,description,image:asset?.path,assetId:asset?.id,...(capacity?{capacity}: {})});
 }).filter(x=>x.image));
 export const CONSTRUCTION_MATERIAL_ITEMS = Object.freeze([
  ['store_brickStack01.png','Concrete masonry block pallet',24],['store_constructionMaterial04.png','Concrete culvert ring',35],['store_constructionMaterial05.png','Construction pipe bundle',42],['store_constructionMaterial06.png','Concrete drainage pipe',38],['store_scrapPallet.png','Caged equipment pallet',28]
@@ -2294,19 +2297,21 @@ export const CONSTRUCTION_MATERIAL_ITEMS = Object.freeze([
 export const INDUSTRIAL_BUSINESS_LISTINGS = Object.freeze(INDUSTRIAL_ASSETS.filter(asset=>/cementFactory(US)?|ironFactory|oilPlant(US)?|refinery|stoneQuarry|debrisCrusher|warehouse0[12]|storageEarthworks/i.test(asset.file)).map(asset=>{
  const heavy=/cementFactory|ironFactory|oilPlant|refinery/i.test(asset.file),quarry=/stoneQuarry|debrisCrusher/i.test(asset.file);
  const price=heavy?245000:quarry?185000:135000,incomePerHour=heavy?5200:quarry?4100:3300,costPerHour=heavy?850:quarry?650:480;
- return Object.freeze({id:'asset-industrial-business-'+slug(asset.file),name:asset.name,owner:'Independent operator',category:'Industrial & logistics',price,level:heavy?16:quarry?13:10,description:`An industrial operation represented by the uploaded ${asset.name.toLowerCase()} facility asset. Acquire and manage the location through the business portfolio.`,incomePerHour,costPerHour,efficiency:0,raidRisk:.02,image:asset.path,assetId:asset.id});
+ const productionType=/cementFactory/i.test(asset.file)?'cement':/ironFactory/i.test(asset.file)?'metal':null;return Object.freeze({id:'asset-industrial-business-'+slug(asset.file),name:asset.name,owner:'Independent operator',category:'Industrial & logistics',price,level:heavy?16:quarry?13:10,...(productionType?{productionType}:{}),description:`An industrial operation represented by the uploaded ${asset.name.toLowerCase()} facility asset. Acquire and manage the location through the business portfolio.`,incomePerHour,costPerHour,efficiency:0,raidRisk:.02,image:asset.path,assetId:asset.id});
 }));
 
 export const WORLD_ASSET_CATALOG = Object.freeze([
  ...CITY_PROP_ASSETS.map(x=>Object.freeze({...x,worldType:'neighborhood-prop',placement:'district'})),
- ...COMMERCIAL_PROP_ASSETS.map(x=>Object.freeze({...x,worldType:'commercial-fixture',placement:'owned-business'})),
+ ...COMMERCIAL_PROP_ASSETS.map(x=>Object.freeze({...x,worldType:/garage/i.test(x.file)?'home-garage-addition':'commercial-fixture',placement:'owned-business'})),
  ...FORESTRY_ASSETS.map(x=>{
   const natural=/stump|treeBroken|decoTree/i.test(x.file);
-  const storageProp=/woodBarrel|woodBox|woodenCrate|smallWoodDeposit/i.test(x.file);
-  const facility=/sawmill|firewoodShed/i.test(x.file);
-  return Object.freeze({...x,worldType:natural?'forestry-natural-feature':storageProp?'forestry-storage-prop':facility?'forestry-facility':'forestry-equipment',placement:natural?'non-placeable-natural-feature':'forestry-site'});
+  const machine=/^store_(?:sawmill(?:AS|US)?|tableSaw_PREFAB|circularSaw|sawhorsehandSaw02_PREFAB|albuttFrontloaderLogFork(?: \(2\))?|wheelLoaderLogFork)\.png$/i.test(x.file);
+  const storageProp=/woodBarrel|woodBox|woodenCrate|smallWoodDeposit|sawmillContainer|firewoodShed/i.test(x.file);
+  const facility=/firewoodShed/i.test(x.file);
+  return Object.freeze({...x,worldType:natural?'forestry-natural-feature':storageProp?'forestry-storage-prop':facility?'forestry-facility':machine?'forestry-work-equipment':'forestry-site-prop',placement:natural?'non-placeable-natural-feature':machine?'forestry-work-equipment':'forestry-site'});
  }),
  ...INDUSTRIAL_ASSETS.map(x=>Object.freeze({...x,worldType:x.file==='store_steelDropDeck.png'?'industrial-transport-prop':'industrial-prop',placement:x.file==='store_steelDropDeck.png'?'industrial-yard':'industrial-site',name:x.file==='store_steelDropDeck.png'?'Drop-deck equipment trailer':x.name})),
- ...TOOL_FURNITURE_ASSETS.filter(x=>!UPLOADED_INVENTORY_ITEMS.some(i=>i.assetId===x.id)).map(x=>Object.freeze({...x,worldType:'workshop-prop',placement:'owned-property-or-workshop'}))
+ ...TOOL_FURNITURE_ASSETS.map(x=>Object.freeze({...x,worldType:UPLOADED_INVENTORY_ITEMS.some(item=>item.assetId===x.id)?'owned-tool-or-workshop-fixture':'workshop-prop',placement:'owned-property-or-workshop'}))
 ]);
 export const ASSET_REGISTRY_SUMMARY = Object.freeze({total:UPLOADED_GAMEPLAY_ASSETS.length,byFolder:Object.freeze(Object.fromEntries(['city-neighborhood-props','commercial-property-business-locations','forestry-lumber','industrial-construction','property-housing','road-vehicles','tools-furniture-auto-parts'].map(folder=>[folder,UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder===folder).length])))});
+export const HOME_ADDITION_ASSETS = Object.freeze(WORLD_ASSET_CATALOG.filter(asset=>(asset.folder==='commercial-property-business-locations'&&/garage/i.test(asset.file))||(asset.folder==='forestry-lumber'&&/firewoodShed|sawmillContainer|woodBarrel|woodBox|woodenCrate|smallWoodDeposit/i.test(asset.file))||(asset.folder==='industrial-construction'&&/warehouse|container|coveredStorage|metalShelves|storageEarthworks|cageContainer|waterBarrelRack/i.test(asset.file))||(asset.folder==='city-neighborhood-props'&&/firePlugHut|garbageContainer/i.test(asset.file))));
