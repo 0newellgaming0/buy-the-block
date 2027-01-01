@@ -38,7 +38,9 @@ test('sawmill is a business and not a forestry site machine',()=>{
  const sawmill=BUSINESS_LISTINGS.find(x=>x.id==='newell-sawmill');
  assert.ok(sawmill);
  assert.equal(sawmill.image,'/assets/forestry-lumber/store_sawmill.png');
- assert.ok(!FORESTRY_ASSETS.some(x=>x.file==='store_sawmill.png'));
+ assert.ok(FORESTRY_ASSETS.some(x=>x.file==='store_sawmill.png'));
+ assert.ok(!WORLD_ASSET_CATALOG.some(x=>x.file==='store_sawmill.png'));
+ assert.ok(sawmill.assetId);
 });
 
 test('broken trees are loot materials used by carpentry recipes, not placeable site props',()=>{
