@@ -599,7 +599,7 @@ function renderMarketPage(kind,items,hostId,card){
  const host=$(hostId);if(!host)return;const page=Math.max(0,Math.min(marketPage[kind]||0,Math.max(0,Math.ceil(items.length/MARKET_PAGE_SIZE)-1)));marketPage[kind]=page;
  const total=Math.ceil(items.length/MARKET_PAGE_SIZE),slice=items.slice(page*MARKET_PAGE_SIZE,(page+1)*MARKET_PAGE_SIZE);
  host.innerHTML=slice.map(card).join('')||'<p class="muted">No unlocked listings are available yet.</p>';
- if(total>1)host.innerHTML+=`<nav class="market-pagination" aria-label="${kind} pages"><div class="subpage-back-row"><button class="secondary subpage-back-button" data-market-page="${kind}" data-page="${page-1}" ${page===0?'disabled':''}><span class="back-arrow" aria-hidden="true">←</span><span>Previous</span></button></div><span>Page ${page+1} of ${total} · ${items.length} unlocked listings</span><button class="secondary" data-market-page="${kind}" data-page="${page+1}" ${page>=total-1?'disabled':''}>Next →</button></nav>`;
+ if(total>1)host.innerHTML+=`<nav class="market-pagination" aria-label="${kind} pages"><button class="secondary page-pagination-button" data-market-page="${kind}" data-page="${page-1}" ${page===0?'disabled':'' }><span class="back-arrow" aria-hidden="true">←</span><span>Previous</span></button><span>Page ${page+1} of ${total} · ${items.length} unlocked listings</span><button class="secondary" data-market-page="${kind}" data-page="${page+1}" ${page>=total-1?'disabled':''}>Next →</button></nav>`;
 }
 function collapseActionHistories(){
  const ids=['order-history','item-market-history','car-racing-history','horse-racing-history','gang-history','ledger','events','completed-missions','mission-reward-ledger','neighborhood-activity'];
