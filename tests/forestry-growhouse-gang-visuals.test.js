@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createInitialState} from '../src/core/state.js';
 import {FORESTRY_AREAS} from '../src/content/catalogs/forestry.js';
-import {FORESTRY_SCENES,FORESTRY_ENVIRONMENT_IMAGES} from '../src/systems/forestry-preview.js';
+import {FORESTRY_SCENES} from '../src/systems/forestry-preview.js';
 import {FORESTRY_ASSETS} from '../src/content/catalogs/uploaded-assets.js';
 import {MANIFEST_ITEMS} from '../src/content/catalogs/manifest-expansions.js';
 import {DRUG_LABS,LAB_RECIPES,TRADE_GOODS} from '../src/content/catalogs/underground-market.js';
@@ -33,22 +33,22 @@ test('growhouse and forestry catalogs use their existing original artwork',()=>{
  const appSource=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
  assert.match(css,/forestry-preview-canvas/);
  assert.doesNotMatch(css,/forestry-scene::before/);
- assert.equal(FORESTRY_ENVIRONMENT_IMAGES.length,5,'Forestry uses exactly five replaceable WebP environment slots');
- assert.equal(Object.keys(FORESTRY_SCENES).length,5,'All five environment slots have scene definitions');
- assert.deepEqual(Object.keys(FORESTRY_SCENES),FORESTRY_AREAS.map(area=>area.id),'Every forestry stand uses one of the five configured environments');
- for(const path of FORESTRY_ENVIRONMENT_IMAGES){
-  assert.match(path,/\.webp$/,'Every forestry environment uses WebP');
-  assert.doesNotThrow(()=>readFileSync(new URL('../'+path.replace(/^\.\//,''),import.meta.url)),'Forestry fallback image must exist');
- }
+ assert.equal(Object.keys(FORESTRY_SCENES).length,5,'All five timber stands have scene definitions');
+ assert.deepEqual(Object.keys(FORESTRY_SCENES),FORESTRY_AREAS.map(area=>area.id),'Every timber stand has its own uploaded-asset scene');
  for(const scene of Object.values(FORESTRY_SCENES)){
-  assert.equal(scene.source,'vehicle-preview-environment-fallback');
-  assert.equal(scene.replaceable,true);
-  assert.match(scene.image,/\.webp$/);
+  assert.equal(scene.source,'uploaded-forestry-assets');
+  assert.ok(scene.environmentAssets.length>=3,'Each scene uses multiple uploaded forestry assets');
+  for(const placement of scene.environmentAssets){
+   const asset=FORESTRY_ASSETS.find(item=>item.file===placement.file);
+   assert.ok(asset,'Scene asset '+placement.file+' must be part of the supplied forestry pack');
+   assert.doesNotThrow(()=>readFileSync(new URL('../'+asset.path.replace(/^\//,''),import.meta.url)),'Uploaded forestry scene asset must exist');
+  }
  }
  assert.match(preview,/devicePixelRatio/);
  assert.match(preview,/forestryAssetsById/);
  assert.match(preview,/scene\.siteAssets/);
- assert.match(preview,/ctx\.drawImage\(prop/);
+ assert.match(preview,/drawAsset\(ctx,asset/);
+ assert.doesNotMatch(preview,/vehicle-preview-environment-fallback|assets\/environments\/(?:garage|industrial|showroom|street|track)\.webp/,'Forestry must not use unrelated vehicle-preview backgrounds');
  assert.doesNotMatch(appSource,/Adjust scene image/i,'Scene image adjustment UI must not return');
  assert.doesNotMatch(appSource,/data-forestry-adjust=/,'Scene adjustment controls must not remain in the app');
  assert.match(appSource,/FORESTRY_ASSETS\.map/,'Uploaded forestry assets are displayed in the forestry module');
