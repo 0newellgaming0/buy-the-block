@@ -100,7 +100,8 @@ const MASTERY_PERKS={
 };
 export function missionSentence(m){
  const quantity=Math.max(1,Number(m.quantity)||1);
- const itemCount=m.context==='bulk_order'?`${quantity} ${m.item}`:`${quantity} ${m.item}${quantity>1?'(s)':''}`;
+ const bulkItem=quantity===1?m.item.replace(/boxes$/,'box').replace(/s$/,''):m.item;
+ const itemCount=m.context==='bulk_order'?`${quantity} ${bulkItem}`:`${quantity} ${m.item}${quantity>1?'(s)':''}`;
  const type=m.context||'quick_gig';
  const base=(TYPE_SENTENCES[type]||TYPE_SENTENCES.quick_gig)(m,itemCount),supplies=missionSupplyRows(m);const equipment=missionEquipmentRows(m);const vehicle=m.requiredVehicle?` Required road vehicle: ${m.requiredVehicle.class.replaceAll('-',' ')} with ${m.requiredVehicle.capacity} cargo capacity${m.requiredVehicle.trailer?' plus a Steel Drop-Deck Utility Trailer':''}.`:'';return (supplies.length?base+` Required supplies: ${supplies.map(req=>`${req.quantity} × ${missionSupplyName(req.id)}`).join(', ')}.`:base)+(equipment.length?` Required work equipment: ${equipment.map(x=>x.replaceAll('-',' ')).join(', ')}.`:'')+vehicle;
 }
