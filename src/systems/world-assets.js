@@ -128,7 +128,7 @@ export function interactWorldAsset(s,placementId){
  const placement=getWorldAssetPlacements(s).find(x=>x.id===placementId);
  if(placement){
   const asset=getWorldAsset(placement.assetId);if(!asset)throw new Error('The installed asset definition is unavailable.');
-  if(/bench/i.test(asset.file)){
+  if(/bench/i.test(asset.file)&&!/weightBench/i.test(asset.file)){
    const energy=Math.min(10,(Number(s.player.maxEnergy)||100)-(Number(s.player.energy)||0)),stamina=Math.min(5,(Number(s.player.maxStamina)||100)-(Number(s.player.stamina)||0));
    if(energy<=0&&stamina<=0)throw new Error('You are already fully rested.');
    s.player.energy=(Number(s.player.energy)||0)+energy;s.player.stamina=(Number(s.player.stamina)||0)+stamina;
