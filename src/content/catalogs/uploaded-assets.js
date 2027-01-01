@@ -2204,33 +2204,42 @@ export const ROAD_VEHICLE_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter
 export const TOOL_FURNITURE_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='tools-furniture-auto-parts'));
 
 const vehicleClass = file => /bicycle/i.test(file)?'Bicycle':/boat/i.test(file)?'Watercraft':/rx125|suzuki/i.test(file)?'Motorcycle':/truck|kenworth|peterbilt|pete|pinnacle|superliner|k100|k519|titan|ram.?5500|chevy.?3500|3500hd|4500|f150|f250|fh16|cement|dump|wrecker|garbage/i.test(file)?'Truck':/excavator|firetruck|train|tractor/i.test(file)?'Utility vehicle':/mustang|charger|challenger|chevelle|impala|fury|barracuda|cougar|cutlass|gnx|supersnake|foxbody|raptor|lightning|caprice|sierra|silverado|denali|tacoma|civic|toyota|coupe|sedan/i.test(file)?'Performance / passenger car':'Passenger vehicle';
-const vehicleStats = (kind,index) => {
- const tier=Math.min(5,1+Math.floor(index/20));
- if(kind==='Bicycle')return {price:180+index*12,level:1,speed:1+Math.floor(index/35),attack:1,defense:1,capacity:12};
- if(kind==='Watercraft')return {price:18500+index*900,level:12,speed:5,attack:3,defense:8,capacity:120};
- if(kind==='Motorcycle')return {price:4200+index*250,level:4,speed:7,attack:3,defense:3,capacity:15};
- if(kind==='Truck')return {price:14500+index*850,level:7+Math.floor(index/18),speed:2+Math.min(2,tier-1),attack:6,defense:9+Math.min(6,tier),capacity:100+Math.min(160,tier*30)};
- if(kind==='Utility vehicle')return {price:28000+index*1200,level:12+Math.floor(index/20),speed:2,attack:5,defense:12,capacity:180};
- return {price:6500+index*550,level:4+Math.floor(index/15),speed:4+Math.min(4,tier-1),attack:4+Math.min(4,tier-1),defense:4+Math.min(4,tier-1),capacity:30+Math.min(45,tier*9)};
+const vehicleTier = file => /supersnake|super.?sport|racing|limited|hellcat|raptor|lightning|gnx|performance|sport/i.test(file)?4:/denali|platinum|titan|3500|4500|5500|heavy.?duty|pinnacle|superliner|fh16/i.test(file)?3:/classic|vintage|198[0-9]|199[0-9]|old.?school/i.test(file)?1:2;
+const vehicleStats = (kind,file) => {
+ const tier=vehicleTier(file);
+ if(kind==='Bicycle')return {price:180,level:1,speed:2,attack:1,defense:1,capacity:12};
+ if(kind==='Watercraft')return {price:18500,level:12,speed:5,attack:3,defense:8,capacity:120};
+ if(kind==='Motorcycle')return {price:6200,level:4,speed:7,attack:3,defense:3,capacity:15};
+ if(kind==='Truck')return {price:14500+tier*9500,level:7+tier*2,speed:2+Math.min(2,tier-1),attack:6,defense:9+tier*2,capacity:100+tier*35};
+ if(kind==='Utility vehicle')return {price:28000+tier*12000,level:12+tier*2,speed:2,attack:5,defense:12+tier,capacity:180+tier*25};
+ return {price:6500+tier*5200,level:4+tier*2,speed:4+tier,attack:4+tier,defense:4+tier,capacity:30+tier*10};
 };
 export const ROAD_VEHICLE_CATALOG = Object.freeze(ROAD_VEHICLE_ASSETS.map((asset,index)=>{
- const kind=vehicleClass(asset.file),stats=vehicleStats(kind,index);
+ const kind=vehicleClass(asset.file),stats=vehicleStats(kind,asset.file);
  return Object.freeze({id:asset.id,name:asset.name,image:asset.path,category:kind,vehicleClass:kind,assetId:asset.id,price:stats.price,level:stats.level,speed:stats.speed,attack:stats.attack,defense:stats.defense,capacity:stats.capacity,description:`A ${kind.toLowerCase()} available through the vehicle marketplace. Its image and base specifications are tied to the uploaded model asset.`});
 }));
 
 const homeKind = file => /apartment|building|town|duplex/i.test(file)?'Apartment / multi-unit':/trailer|mobile|container/i.test(file)?'Manufactured home':'House';
-export const HOUSING_ASSET_LISTINGS = Object.freeze(HOUSING_ASSETS.map((asset,index)=>{
- const kind=homeKind(asset.file),tier=kind==='Apartment / multi-unit'?2:kind==='Manufactured home'?1:Math.min(5,2+Math.floor(index/24));
- const base=kind==='Manufactured home'?5200:kind==='Apartment / multi-unit'?12500:18500;
- return Object.freeze({id:asset.id,name:asset.name,kind,price:base+index*1250,level:Math.max(1,Math.min(25,1+Math.floor(index/7))),amenityTier:tier,description:`A residence listing using the uploaded ${asset.name.toLowerCase()} property asset. Purchase, occupy, maintain, improve or rent this property through the existing housing system.`,image:asset.path,assetId:asset.id});
+const homeTier = file => /luxury|executive|estate|mansion|penthouse|premium|large/i.test(file)?4:/town|duplex|apartment|multi|block/i.test(file)?3:/trailer|mobile|container|small|cabin/i.test(file)?1:2;
+export const HOUSING_ASSET_LISTINGS = Object.freeze(HOUSING_ASSETS.map(asset=>{
+ const kind=homeKind(asset.file),tier=homeTier(asset.file),base=[0,5200,18500,42000,78000][tier];
+ return Object.freeze({id:asset.id,name:asset.name,kind,price:base,level:1+tier*3,amenityTier:tier,description:`A residence listing using the uploaded ${asset.name.toLowerCase()} property asset. Purchase, occupy, maintain, improve or rent this property through the existing housing system.`,image:asset.path,assetId:asset.id});
 }));
 
 const businessKind = file => /bakery|cafe|food|market|grocery|convenstore|dollarGeneral|milkBar/i.test(file)?'Food & retail':/garage|carRepair|napaAuto|dealership|vehicleDealer|boatShop/i.test(file)?'Automotive & transport':/bank|atm|office|postOffice/i.test(file)?'Professional services':/gasStation|fuel/i.test(file)?'Fuel & convenience':/warehouse|storage|distribution|sawMill|sawmill|factory/i.test(file)?'Industrial & logistics':/barber|arcade|shoppingMall/i.test(file)?'Personal & entertainment':'Commercial property';
-const businessCandidates=COMMERCIAL_LOCATION_ASSETS.filter(a=>!/(sign|atm|PLACE|_AS\.|_EU\.|_PREFAB|blank)/i.test(a.file));
-export const BUSINESS_ASSET_LISTINGS = Object.freeze(businessCandidates.map((asset,index)=>{
- const category=businessKind(asset.file),scale=category==='Industrial & logistics'?3:category==='Automotive & transport'?2:1;
- const price=(category==='Industrial & logistics'?145000:category==='Automotive & transport'?85000:category==='Professional services'?110000:category==='Food & retail'?42000:28000)+index*1750;
- return Object.freeze({id:asset.id,name:asset.name,owner:'Independent seller',category,price,level:Math.min(25,2+Math.floor(index/5)),description:`A purchasable ${category.toLowerCase()} location represented by the uploaded property asset. Acquire it to add an independently managed business to your portfolio.`,incomePerHour:Math.round((category==='Industrial & logistics'?2800:category==='Automotive & transport'?2100:category==='Professional services'?1900:category==='Food & retail'?1450:1100)+index*35),costPerHour:Math.round(90+index*7),efficiency:0,raidRisk:.025,image:asset.path,assetId:asset.id});
+const businessCandidates=COMMERCIAL_LOCATION_ASSETS.filter(a=>!/(sign|atm|PLACE|_AS\\.|_EU\\.|_PREFAB|blank)/i.test(a.file));
+const businessEconomy = category => ({
+ 'Food & retail':{price:42000,level:2,incomePerHour:1450,costPerHour:90},
+ 'Automotive & transport':{price:85000,level:5,incomePerHour:2100,costPerHour:140},
+ 'Professional services':{price:110000,level:7,incomePerHour:1900,costPerHour:160},
+ 'Fuel & convenience':{price:65000,level:4,incomePerHour:1700,costPerHour:120},
+ 'Industrial & logistics':{price:145000,level:10,incomePerHour:2800,costPerHour:350},
+ 'Personal & entertainment':{price:55000,level:4,incomePerHour:1600,costPerHour:120},
+ 'Commercial property':{price:28000,level:2,incomePerHour:1100,costPerHour:90}
+})[category]||{price:28000,level:2,incomePerHour:1100,costPerHour:90};
+export const BUSINESS_ASSET_LISTINGS = Object.freeze(businessCandidates.map(asset=>{
+ const category=businessKind(asset.file),economy=businessEconomy(category);
+ return Object.freeze({id:asset.id,name:asset.name,owner:'Independent seller',category,...economy,description:`A purchasable ${category.toLowerCase()} location represented by the uploaded ${asset.name.toLowerCase()} property asset. Acquire it to add an independently managed business to your portfolio.`,efficiency:0,raidRisk:.025,image:asset.path,assetId:asset.id});
 }));
 
 const inventoryItems = [
@@ -2252,7 +2261,11 @@ export const CONSTRUCTION_MATERIAL_ITEMS = Object.freeze([
  ['store_brickStack01.png','Brick bundle',24],['store_constructionMaterial04.png','Construction supply bundle',35],['store_constructionMaterial05.png','Reinforcement materials',42],['store_constructionMaterial06.png','Masonry supply bundle',38],['store_scrapPallet.png','Sorted scrap pallet',28],['store_steelDropDeck.png','Steel stock pallet',65]
 ].map(([file,name,price])=>{const asset=INDUSTRIAL_ASSETS.find(x=>x.file===file);return Object.freeze({id:'asset-material-'+slug(file),name,type:'material',category:'Construction Materials',price,level:2,description:`A construction material bundle represented by the uploaded ${name.toLowerCase()} asset.`,image:asset?.path,assetId:asset?.id,foundOnly:false});}).filter(x=>x.image));
 
-export const INDUSTRIAL_BUSINESS_LISTINGS = Object.freeze(INDUSTRIAL_ASSETS.filter(asset=>/cementFactory(US)?|ironFactory|oilPlant(US)?|refinery|stoneQuarry|debrisCrusher|warehouse0[12]|storageEarthworks/i.test(asset.file)).map((asset,index)=>Object.freeze({id:'asset-industrial-business-'+slug(asset.file),name:asset.name,owner:'Independent operator',category:'Industrial & logistics',price:165000+index*18000,level:12+index,description:`An industrial operation represented by the uploaded ${asset.name.toLowerCase()} facility asset. Acquire and manage the location through the business portfolio.`,incomePerHour:3600+index*550,costPerHour:520+index*65,efficiency:0,raidRisk:.02,image:asset.path,assetId:asset.id})));
+export const INDUSTRIAL_BUSINESS_LISTINGS = Object.freeze(INDUSTRIAL_ASSETS.filter(asset=>/cementFactory(US)?|ironFactory|oilPlant(US)?|refinery|stoneQuarry|debrisCrusher|warehouse0[12]|storageEarthworks/i.test(asset.file)).map(asset=>{
+ const heavy=/cementFactory|ironFactory|oilPlant|refinery/i.test(asset.file),quarry=/stoneQuarry|debrisCrusher/i.test(asset.file);
+ const price=heavy?245000:quarry?185000:135000,incomePerHour=heavy?5200:quarry?4100:3300,costPerHour=heavy?850:quarry?650:480;
+ return Object.freeze({id:'asset-industrial-business-'+slug(asset.file),name:asset.name,owner:'Independent operator',category:'Industrial & logistics',price,level:heavy?16:quarry?13:10,description:`An industrial operation represented by the uploaded ${asset.name.toLowerCase()} facility asset. Acquire and manage the location through the business portfolio.`,incomePerHour,costPerHour,efficiency:0,raidRisk:.02,image:asset.path,assetId:asset.id});
+}));
 
 export const WORLD_ASSET_CATALOG = Object.freeze([
  ...CITY_PROP_ASSETS.map(x=>Object.freeze({...x,worldType:'neighborhood-prop',placement:'district'})),
