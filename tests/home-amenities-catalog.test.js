@@ -18,18 +18,21 @@ test('home building and furniture catalogs contain only purpose-built installabl
  assert.ok(HOME_FURNITURE_ASSETS.some(x=>/carpentryTable/i.test(x.file)));
  assert.ok(HOME_FURNITURE_ASSETS.some(x=>/officeDesk/i.test(x.file)));
  assert.ok(HOME_FURNITURE_ASSETS.some(x=>/toolBox/i.test(x.file)));
- for(const file of ['store_wateringCan.png','store_enginePallet.png','store_tiresPallet.png','store_woodenCrate03.png','store_cageContainer.png','store_lockedContainer01.png']){
+ for(const file of ['store_wateringCan.png','store_enginePallet.png','store_tiresPallet.png','store_woodenCrate03.png','store_cageContainer.png']){
   const asset=UPLOADED_GAMEPLAY_ASSETS.find(x=>x.file===file);
   assert.ok(asset,file+' must remain registered');
   assert.ok(UPLOADED_INVENTORY_ITEMS.some(x=>x.assetId===asset.id),file+' must be inventory, not an amenity');
   assert.ok(!HOME_FURNITURE_ASSETS.some(x=>x.id===asset.id));
   assert.ok(!HOME_ADDITION_ASSETS.some(x=>x.id===asset.id));
  }
+ const locked=UPLOADED_GAMEPLAY_ASSETS.find(x=>x.file==='store_lockedContainer01.png');
+ assert.ok(locked);
+ assert.ok(!HOME_ADDITION_ASSETS.some(x=>x.id===locked.id));
 });
 
 test('non-installable watering cans and pallet goods cannot be placed as home amenities',()=>{
  const state=createInitialState();
- for(const file of ['store_wateringCan.png','store_enginePallet.png','store_tiresPallet.png']){
+ for(const file of ['store_wateringCan.png','store_enginePallet.png','store_tiresPallet.png','store_lockedContainer01.png']){
   const asset=UPLOADED_GAMEPLAY_ASSETS.find(x=>x.file===file);
   assert.throws(()=>placeWorldAsset(state,asset.id,'grandmas-house'),/inventory supply|cannot be placed|not an installable/i);
  }
