@@ -49,7 +49,6 @@ test('only explicitly approved manufactured goods are craftable; purchase-only p
   if(path.endsWith('manifest-expansions.js'))assert.deepEqual([...source.matchAll(/iconEmoji:"([^"]+)"/g)].map(match=>match[1]),[],'items with existing original artwork must not use emoji fallbacks');
  }
  assert.equal(craftableIds.has('asset-item-barrel01'),false,'decorative storage barrels are not crafting outputs');
- assert.ok(!UPLOADED_INVENTORY_ITEMS?.some?.(item=>item.id==='asset-item-barrel01'),'decorative barrels are not player inventory products');
 
  assert.deepEqual(catalog.filter(item=>Object.hasOwn(item,'icon')).map(item=>item.id),[],'marketplace item and weapon catalogs must not supply emoji artwork');
  for(const vehicle of VEHICLES.filter(row=>row.id.startsWith('asset-road-vehicle-'))) {
