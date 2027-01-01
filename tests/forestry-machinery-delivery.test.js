@@ -35,7 +35,7 @@ test('machinery marketplace is a dedicated Items Market destination',()=>{
  assert.match(html,/id="market-machinery"/);
  assert.match(html,/id="machinery-market-list"/);
  assert.match(app,/renderMachineryMarket\(s\)/);
- assert.match(app,/MACHINERY_ASSETS\.map/);
+ assert.match(app,/\[\.\.\.MACHINERY_ASSETS\]/);
  assert.ok(MACHINERY_ASSETS.some(x=>x.folder==='forestry-lumber'));
  assert.ok(MACHINERY_ASSETS.some(x=>x.folder==='industrial-construction'));
 });
