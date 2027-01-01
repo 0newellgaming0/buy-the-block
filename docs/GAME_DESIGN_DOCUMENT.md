@@ -49,7 +49,7 @@ Commercial storefront assets are classified as passive commercial investment pro
 
 Buyer leads are persistent save-state data and must survive state normalization. The Underground guide is part of the common collapsible Help & instructions disclosure. All street-network activities and all 19 progression mission contexts require tiered lab products; the inventory is consumed when the activity starts or the mission is accepted.
 
-See [Commercial Investment Properties, Business Fixtures and Underground Progression](COMMERCIAL_INVESTMENT_FIXTURES_AND_LAB_MISSIONS_1.2.59.md).
+See [1.2.59 release notes](../releases/v1.2.59.md).
 
 ## Home amenities, workshops and property gatherings
 
