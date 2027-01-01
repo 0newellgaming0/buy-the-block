@@ -75,9 +75,9 @@ test('uploaded vehicle identity and image match the inspected source artwork', (
     assert.ok(catalog, file);
     assert.equal(catalog.category, category, file);
   }
-  const trailer = ROAD_VEHICLE_CATALOG.find(x => x.name === 'Lowboy drop-deck equipment trailer');
-  assert.ok(trailer && trailer.image.endsWith('/store_steelDropDeck.png'));
-  assert.equal(trailer.category, 'Commercial trailer');
+  const trailer = WORLD_ASSET_CATALOG.find(x => x.file === 'store_steelDropDeck.png');
+  assert.ok(trailer && trailer.path.endsWith('/store_steelDropDeck.png'));
+  assert.equal(trailer.worldType, 'industrial-transport-prop');
 });
 
 test('progression vehicle display names and categories follow their actual canonical artwork', () => {
