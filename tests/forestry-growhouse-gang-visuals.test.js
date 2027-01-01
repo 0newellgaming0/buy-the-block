@@ -45,6 +45,9 @@ test('growhouse and forestry catalogs use their existing original artwork',()=>{
   assert.match(scene.image,/\.webp$/);
  }
  assert.match(preview,/devicePixelRatio/);
+ assert.match(preview,/forestryAssetsById/);
+ assert.match(preview,/scene\.siteAssets/);
+ assert.match(preview,/ctx\.drawImage\(prop/);
  assert.doesNotMatch(appSource,/Adjust scene image/i,'Scene image adjustment UI must not return');
  assert.doesNotMatch(appSource,/data-forestry-adjust=/,'Scene adjustment controls must not remain in the app');
  assert.match(appSource,/FORESTRY_ASSETS\.map/,'Uploaded forestry assets are displayed in the forestry module');
