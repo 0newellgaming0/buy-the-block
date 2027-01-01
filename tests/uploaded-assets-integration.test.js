@@ -278,6 +278,7 @@ test('industrial excavators, quarries and storage assets receive operational fac
  buyBusinessAsset(state,quarryDef.id);buyVehicle(state,dump.id);
  assert.throws(()=>orderQuarryMaterials(state,CONSTRUCTION_MATERIAL_ITEMS[0].id,1),/excavator or stone crusher/);
  buyIndustrialEquipment(state,excavator.id,quarryDef.id);
+ assert.throws(()=>orderQuarryMaterials(state,CONSTRUCTION_MATERIAL_ITEMS[0].id,1),/Install enough containers/);
  placeWorldAsset(state,container.id,quarryDef.id);
  const owned=state.businessAssets.find(x=>x.id===quarryDef.id);
  assert.equal(owned.equipment.find(x=>x.assetId===excavator.id).role,'handling');
