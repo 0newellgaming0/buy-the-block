@@ -56,7 +56,8 @@ test('every uploaded category is connected to its gameplay catalog or world asse
   ...HOUSING_ASSET_LISTINGS.map(x=>x.assetId),
   ...ROAD_VEHICLE_CATALOG.map(x=>x.assetId),
   ...UPLOADED_INVENTORY_ITEMS.map(x=>x.assetId),
-  ...CONSTRUCTION_MATERIAL_ITEMS.map(x=>x.assetId)
+  ...CONSTRUCTION_MATERIAL_ITEMS.map(x=>x.assetId),
+  ...WORLD_ASSET_CATALOG.map(x=>x.id)
  ]);
  for(const asset of UPLOADED_GAMEPLAY_ASSETS)assert.ok(routed.has(asset.id),'uploaded asset has no gameplay-system route: '+asset.path);
  assert.equal(CITY_PROP_ASSETS.length,49);
