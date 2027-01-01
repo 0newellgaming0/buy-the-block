@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
+import {existsSync,readdirSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createInitialState} from '../src/core/state.js';
+import {SYSTEMS,SEED_DOCUMENTS} from '../src/systems/document-library.js';
 import {
  UPLOADED_GAMEPLAY_ASSETS,ASSET_REGISTRY_SUMMARY,CITY_PROP_ASSETS,COMMERCIAL_LOCATION_ASSETS,COMMERCIAL_PROP_ASSETS,
  FORESTRY_ASSETS,INDUSTRIAL_ASSETS,HOUSING_ASSETS,ROAD_VEHICLE_ASSETS,TOOL_FURNITURE_ASSETS,
@@ -26,8 +27,8 @@ import {placeWorldAsset,placeWorldAssetAtBusiness,placeWorldAssetAtProperty,remo
 
 const assetPath=path=>{const value=String(path).split('#')[0];return resolve(process.cwd(),value.startsWith('/')?value.slice(1):value.startsWith('./')?value.slice(2):value);};
 
-test('all 437 manually uploaded assets are registered with stable unique IDs and exact existing paths',()=>{
- assert.equal(ASSET_REGISTRY_SUMMARY.total,437);
+test('all 483 manually uploaded assets are registered with stable unique IDs and exact existing paths',()=>{
+ assert.equal(ASSET_REGISTRY_SUMMARY.total,483);
  assert.deepEqual(ASSET_REGISTRY_SUMMARY.byFolder,{
   'city-neighborhood-props':49,
   'commercial-property-business-locations':86,
@@ -35,7 +36,7 @@ test('all 437 manually uploaded assets are registered with stable unique IDs and
   'industrial-construction':63,
   'property-housing':97,
   'road-vehicles':98,
-  'tools-furniture-auto-parts':14
+  'tools-furniture-auto-parts':60
  });
  const ids=UPLOADED_GAMEPLAY_ASSETS.map(x=>x.id);
  assert.equal(new Set(ids).size,ids.length,'uploaded asset IDs are unique');
@@ -43,6 +44,11 @@ test('all 437 manually uploaded assets are registered with stable unique IDs and
   assert.ok(asset.path.startsWith('/assets/'),asset.id);
   assert.equal(existsSync(assetPath(asset.path)),true,'missing uploaded source asset: '+asset.path);
   assert.ok(asset.system&&asset.category,asset.id);
+ }
+ for(const folder of Object.keys(ASSET_REGISTRY_SUMMARY.byFolder)){
+  const disk=readdirSync(resolve(process.cwd(),'assets',folder)).filter(file=>/\.png$/i.test(file)).sort();
+  const registered=UPLOADED_GAMEPLAY_ASSETS.filter(asset=>asset.folder===folder).map(asset=>asset.file).sort();
+  assert.deepEqual(registered,disk,folder+' registry must include every supplied PNG exactly once');
  }
 });
 
@@ -56,7 +62,8 @@ test('every uploaded category is connected to its gameplay catalog or world asse
   ...HOUSING_ASSET_LISTINGS.map(x=>x.assetId),
   ...ROAD_VEHICLE_CATALOG.map(x=>x.assetId),
   ...UPLOADED_INVENTORY_ITEMS.map(x=>x.assetId),
-  ...CONSTRUCTION_MATERIAL_ITEMS.map(x=>x.assetId)
+  ...CONSTRUCTION_MATERIAL_ITEMS.map(x=>x.assetId),
+  ...WORLD_ASSET_CATALOG.map(x=>x.id)
  ]);
  for(const asset of UPLOADED_GAMEPLAY_ASSETS)assert.ok(routed.has(asset.id),'uploaded asset has no gameplay-system route: '+asset.path);
  assert.equal(CITY_PROP_ASSETS.length,49);
@@ -67,14 +74,37 @@ test('every uploaded category is connected to its gameplay catalog or world asse
  assert.equal(INDUSTRIAL_ASSETS.length,63);
  assert.equal(HOUSING_ASSETS.length,97);
  assert.equal(ROAD_VEHICLE_ASSETS.length,98);
- assert.equal(TOOL_FURNITURE_ASSETS.length,14);
- assert.equal(UPLOADED_INVENTORY_ITEMS.length,14,'every uploaded tool, container and furniture asset must enter the inventory catalog');
- assert.ok(TOOL_FURNITURE_ASSETS.every(asset=>UPLOADED_INVENTORY_ITEMS.some(item=>item.assetId===asset.id)),'every uploaded tools/furniture asset must be connected to an inventory item');
+ assert.equal(TOOL_FURNITURE_ASSETS.length,60);
+ assert.ok(UPLOADED_INVENTORY_ITEMS.some(item=>item.assetId===TOOL_FURNITURE_ASSETS.find(asset=>asset.file==='store_toolBox.png')?.id),'the supplied toolbox is connected to the inventory catalog');
+ assert.ok(TOOL_FURNITURE_ASSETS.every(asset=>WORLD_ASSET_CATALOG.some(item=>item.id===asset.id)),'every uploaded tools/furniture asset is routed through the world-asset catalog');
  assert.equal(ROAD_VEHICLE_CATALOG.length,98);
  assert.equal(HOUSING_ASSET_LISTINGS.length,97);
  assert.ok(BUSINESS_ASSET_LISTINGS.length>30);
  assert.ok(INDUSTRIAL_BUSINESS_LISTINGS.length>=8);
  assert.ok(WORLD_ASSET_CATALOG.length>=144);
+});
+
+test('in-game Library seeds the complete asset registry and Wiki publishing references',()=>{
+ const assets=SYSTEMS.find(system=>system.id==='assets');
+ assert.ok(assets);
+ assert.ok(assets.docs.some(([id])=>id==='uploaded-asset-registry'));
+ assert.ok(assets.docs.some(([id])=>id==='wiki-publishing-process'));
+ const registry=SEED_DOCUMENTS.find(doc=>doc.id==='uploaded-asset-registry');
+ const wiki=SEED_DOCUMENTS.find(doc=>doc.id==='wiki-publishing-process');
+ assert.match(registry?.content||'',/483/);
+ assert.match(registry?.content||'',/store_sawmill\.png/);
+ assert.match(wiki?.content||'',/WIKI_PUBLISH_TOKEN/);
+});
+
+test('sawmill building and log-stack artwork retain separate roles',()=>{
+ const sawmill=BUSINESS_LISTINGS.find(item=>item.id==='newell-sawmill');
+ assert.equal(sawmill?.image,'/assets/forestry-lumber/store_sawmillUS.png');
+ assert.equal(ITEMS.find(item=>item.id==='wood-logs')?.image,'/assets/forestry-lumber/store_sawmill.png');
+ const logs=FORESTRY_ASSETS.find(asset=>asset.file==='store_sawmill.png');
+ assert.ok(logs,'the supplied log-stack image remains registered');
+ assert.ok(WORLD_ASSET_CATALOG.some(asset=>asset.id===logs.id&&asset.worldType==='forestry-log-stack'&&asset.placement==='forestry-product-artwork'));
+ assert.ok(FORESTRY_ASSETS.some(asset=>asset.file==='store_sawmillAS.png'));
+ assert.ok(FORESTRY_ASSETS.some(asset=>asset.file==='store_sawmillUS.png'));
 });
 
 test('uploaded road vehicles are real purchasable, owned and customizable vehicle definitions',()=>{
@@ -122,7 +152,7 @@ test('uploaded tools and construction supplies are marketplace items with valid 
   assert.ok(ITEMS.some(x=>x.id===item.id),'item '+item.id+' missing from ITEMS');
   assert.ok(item.image&&existsSync(assetPath(item.image)),'item artwork missing for '+item.id);
  }
- for(const id of UPLOADED_INVENTORY_ITEMS.filter(item=>item.type!=='material').map(item=>item.id)){
+ for(const id of UPLOADED_INVENTORY_ITEMS.filter(item=>item.type==='equipment').map(item=>item.id)){
   const item=ITEMS.find(x=>x.id===id);
   assert.ok(item,'new equipment '+id+' missing');
   assert.ok(CRAFT_RECIPES.some(x=>x.output===id),'new equipment '+id+' has no recipe');

@@ -53,12 +53,16 @@ for (const [relative, symbol] of imports) {
     }
   } catch (error) { check(false, `Unable to import ${symbol}: ${error.message}`); }
 }
-check(UPLOADED_GAMEPLAY_ASSETS.length===437&&ASSET_REGISTRY_SUMMARY.total===437,'All 437 manually uploaded gameplay assets are registered');
+check(UPLOADED_GAMEPLAY_ASSETS.length===483&&ASSET_REGISTRY_SUMMARY.total===483,'All 483 manually uploaded gameplay assets are registered');
 const uploadedIds=UPLOADED_GAMEPLAY_ASSETS.map(asset=>asset.id);
 check(new Set(uploadedIds).size===uploadedIds.length,'Uploaded gameplay asset IDs are unique');
 for(const asset of UPLOADED_GAMEPLAY_ASSETS)check(asset.path.startsWith('/assets/')&&existsSync(resolve(root,asset.path.slice(1))),`Uploaded asset exists: ${asset.path}`);
 check(ROAD_VEHICLE_ASSETS.length===98&&ROAD_VEHICLE_CATALOG.length===98&&ROAD_VEHICLE_ASSETS.every(asset=>ROAD_VEHICLE_CATALOG.some(x=>x.id===asset.id&&x.image===asset.path&&VEHICLES.some(v=>v.id===x.id&&v.image===x.image))),'All 98 road-vehicle assets are connected to purchasable vehicle definitions');
 check(WORLD_ASSET_CATALOG.some(x=>x.file==='store_steelDropDeck.png'&&x.worldType==='industrial-transport-prop'),'The drop-deck trailer remains an industrial world-placement asset');
+const sawmill=BUSINESS_LISTINGS.find(x=>x.id==='newell-sawmill');
+check(sawmill?.image==='/assets/forestry-lumber/store_sawmillUS.png','Newell Timber & Sawmill uses the supplied sawmill building artwork');
+check(WORLD_ASSET_CATALOG.some(x=>x.file==='store_sawmill.png'&&x.worldType==='forestry-log-stack'),'The supplied store_sawmill.png is routed as log-stack artwork, not a building');
+check(ITEMS.find(x=>x.id==='wood-logs')?.image==='/assets/forestry-lumber/store_sawmill.png','The wood-logs item uses the supplied stack-of-logs image');
 check(HOUSING_ASSET_LISTINGS.length===97&&HOUSING_ASSET_LISTINGS.every(x=>HOUSING_CATALOG.some(h=>h.id===x.id&&h.assetId===x.assetId&&typeof h.image==='string'&&h.image.startsWith('/assets/')&&existsSync(resolve(root,h.image.slice(1))))),'All residential assets retain their catalog identity and resolve to purchasable housing with valid building artwork');
 check(COMMERCIAL_PROP_ASSETS.length>13&&COMMERCIAL_PROP_ASSETS.every(x=>WORLD_ASSET_CATALOG.some(world=>world.id===x.id&&world.placement==='owned-business')&&existsSync(resolve(root,x.path.slice(1)))),'All non-premise commercial signage and fixture assets have owned-business placement mappings');
 check(BUSINESS_ASSET_LISTINGS.every(x=>BUSINESS_LISTINGS.some(b=>b.id===x.id&&b.image===x.image))&&INDUSTRIAL_BUSINESS_LISTINGS.every(x=>BUSINESS_LISTINGS.some(b=>b.id===x.id&&b.image===x.image)),'Commercial and industrial property assets are connected to business listings');
