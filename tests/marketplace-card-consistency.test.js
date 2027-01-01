@@ -64,13 +64,13 @@ test('PNG grid cards have explicit square image frames and eagerly load the same
  assert.match(css,/\.market-grid \.market-card-icon:has\(> \.catalog-icon-wrap\)\{[^}]*aspect-ratio:1\/1/);
  assert.match(css,/\.market-grid \.market-card-icon > \.catalog-icon-wrap > \.catalog-item-image\{[^}]*object-fit:contain/);
 });
-test('salvaged metal uses the three supplied scrap pallet images in grid and dedicated profiles',async()=>{
+test('salvaged metal consists of three separately named single-image inventory items',async()=>{
  const catalog=await read('../src/content/catalogs/rpg.js');
  const app=await read('../src/app.js');
- for(const file of ['store_scrapPallet.png','store_scrapPallet1.png','store_scrapPallet2.png'])assert.ok(catalog.includes(file),file+' is mapped');
- assert.match(catalog,/id:'scrap-metal'[^\n]*images:\[/);
- assert.match(app,/catalog-icon-wrap-multi/);
- assert.match(app,/assetProfileHero\(item/);
+ const items=[['salvaged-steel-pallet','Sorted steel scrap pallet','store_scrapPallet.png'],['salvaged-mixed-metal-pallet','Mixed-metal salvage pallet','store_scrapPallet1.png'],['salvaged-metal-offcuts-pallet','Heavy metal offcuts pallet','store_scrapPallet2.png']];
+ for(const [id,name,file] of items){const line=catalog.split('\\n').find(row=>row.includes("id:'"+id+"'"));assert.ok(line,id+' is mapped');assert.ok(line.includes("name:'"+name+"'"));assert.ok(line.includes("image:'/assets/industrial-construction/"+file+"'"));assert.doesNotMatch(line,/images:\[/,'each salvage item has exactly one image');}
+ assert.doesNotMatch(catalog,/id:'scrap-metal'/,'the legacy generic item is not in the current catalog');
+ assert.match(app,/assetProfileHero\\(item/);
 });
 test('Grandmas House uses the supplied rental property artwork',async()=>{
  const property=await read('../src/systems/property.js');
