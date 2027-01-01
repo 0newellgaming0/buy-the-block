@@ -71,3 +71,12 @@ The drop-deck trailer is not a material bundle or a self-propelled vehicle. It r
 - the reviewed item/construction image-to-name mappings.
 
 This audit does not claim that every vehicle has a unique 3D model. PNG catalog artwork and the optional GLB vehicle-preview registry are separate asset layers.
+
+
+## Full asset-role and crafting follow-up
+
+The uploaded asset registry is not a universal business catalog. Commercial candidates now exclude arcade cabinets, standalone fuel tanks, and barber-shop fixture sets; these remain commercial fixtures/props and do not create passive-income businesses. A building or premises must represent an actual operating location before it can become a business listing.
+
+Forestry assets now distinguish equipment from natural/site-detail artwork. Stumps, broken/decorative trees, wood barrels, wood boxes, and loose crates are non-placeable natural/site features. The world-placement action rejects these entries instead of treating every forestry image as installable equipment. Front loaders, sawmills, saws, and other actual forestry equipment remain eligible for forestry-site placement.
+
+The uploaded reusable storage barrel is a storage supply rather than a generic raw material. It is included in the carpentry crafting outputs and uses the existing wood-plank, wood-board, and fastener material economy. Existing uploaded equipment recipes remain covered by the integration tests. Original artwork paths are preserved; no source images are replaced or renamed.
