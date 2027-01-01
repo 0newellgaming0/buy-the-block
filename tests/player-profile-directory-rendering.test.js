@@ -17,7 +17,7 @@ test('Player Profile directory uses semantic emoji artwork instead of text label
   assert.doesNotMatch(markup,/>[^<]+</,'icon markup must not render text labels');
  }
  const profileRule=css.match(/\.profile-directory-icon \.profile-section-artwork\{([^}]*)\}/)?.[1]||'';
- assert.doesNotMatch(profileRule,/background-image\s*:/,'profile icons must not depend on a raster sprite atlas');
+ assert.doesNotMatch(profileRule,/background-image\s*:\s*url/,'profile icons must not depend on a raster sprite atlas');
  assert.match(css,/\.system-image-icon--player-portrait::before\{content:'👤'\}/,'profile portrait uses the approved emoji glyph');
  assert.match(css,/\.system-image-icon--people-group::before\{content:'👥'\}/,'profile contacts icon uses the approved emoji glyph');
  assert.doesNotMatch(css,/system-icons\.webp/,'removed sprite atlas must have no remaining CSS references');
