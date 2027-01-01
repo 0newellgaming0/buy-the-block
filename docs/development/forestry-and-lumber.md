@@ -71,7 +71,7 @@ Run `npm test`, `npm run validate:content`, `npm run simulate -- --seed 20261231
 
 ## Artwork and page presentation · 1.2.66
 
-The Commercial Lumber Mill card uses the supplied `assets/commercial-property-business-locations/store_carpentry.png` business artwork. The Home Wood Planer uses the same supplied carpentry artwork on its home-upgrade category and item presentation; it remains a home improvement, not a forestry machine listing.
+The Commercial Lumber Mill card uses `assets/commercial-property-business-locations/store_carpentry.png`. The Home Wood Planer uses `assets/forestry-lumber/store_tableSaw_PREFAB.png` on its home-upgrade category and item presentation; it remains a home improvement, not a forestry machine listing.
 
 The Forestry workspace presents Recent harvests in a collapsed disclosure. Forestry help and Lumber processing help are separate collapsed disclosures. Timber stand destination cards continue to use the dedicated woodland environment images and open the corresponding Chop Wood page.
 
