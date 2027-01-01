@@ -429,3 +429,13 @@ test('logistics missions require an owned dump truck before acceptance',()=>{
  state.vehicles.owned.push({id:dump.id,condition:100,fuel:100,tirePressure:100});
  assert.match(acceptMission(state,'dump-truck-contract'),/Mission accepted/);
 });
+
+
+test('every portable uploaded storage item has a usable capacity value',()=>{
+ const storage=UPLOADED_INVENTORY_ITEMS.filter(item=>item.category==='Storage');
+ assert.ok(storage.length>0);
+ for(const item of storage)assert.ok(Number(item.capacity)>0,item.name+' must provide storage capacity');
+ const state=createInitialState(),base=inventoryCapacity(state);
+ state.inventory.items.push({id:storage[0].id,qty:2});
+ assert.equal(inventoryCapacity(state),base+Number(storage[0].capacity)*2);
+});
