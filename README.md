@@ -618,6 +618,16 @@ Release history is kept here so the README introduction and player instructions 
 <summary><strong>Version history</strong></summary>
 
 <details>
+<summary><strong>1.2.61 README changelog presentation</strong></summary>
+
+- Removed version-by-version change notes from the README opening so the introduction, launch link and getting-started guidance come first.
+- Consolidated the version history into a dedicated Changelog section near the end of the README.
+- Made the version history and individual release entries collapsible and collapsed by default.
+- Preserved existing release-note wording and links, with regression coverage for placement and disclosure structure.
+
+</details>
+
+<details>
 <summary><strong>1.2.60 crafting recipe pages, forestry directory and lumber-mill business</strong></summary>
 
 - Replaced the flat crafting recipe grid with vertically stacked category cards, dedicated category pages, and an individual detail page for every available recipe. Recipe pages show the output, crafting station, level requirement and consumed materials.
