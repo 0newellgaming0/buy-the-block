@@ -19,6 +19,8 @@ test('every navigation, page-section and system icon resolves to a registered vi
   assert.ok(asset,`Icon ${id} has no visual asset mapping`);
   assert.ok(ICON_IDS.includes(id),`Icon ${id} is absent from the registered ID list`);
  }
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ for(const asset of new Set(Object.values(ICON_ASSET_MAP)))assert.ok(css.includes('system-image-icon--'+asset),`Missing CSS visual for registered icon asset ${asset}`);
  assert.throws(()=>iconMarkup('missing-icon-id'),/Missing registered icon/,'unknown icons must fail visibly instead of silently displaying an unrelated city-map icon');
 });
 
