@@ -11,7 +11,7 @@
     "test": "node --test tests/*.test.js",
     "validate:content": "node scripts/validate-content.mjs",
     "simulate": "node scripts/run-simulations.mjs",
-    "verify": "npm run validate:content && npm test && npm run simulate -- --seed 20261231 --days 30 && npm run build:pages && npm run build:workspace",
+    "verify": "npm run validate:content && npm test && npm run simulate -- --seed 20261231 --days 30 && npm run build:pages && npm run build:workspace && npm run test:progressive-qa",
     "test:browser": "node scripts/browser-smoke.mjs",
     "build:pages": "npm run build:pwa && node scripts/prepare-pages.mjs",
     "build:pwa": "node scripts/build-pwa.mjs",
@@ -22,7 +22,8 @@
     "test:performance-soak": "node --test tests/qa/performance-soak.test.js",
     "test:content-integrity": "node --test tests/qa/content-integrity.test.js",
     "test:security-privacy": "node --test tests/qa/security-privacy.test.js",
-    "test:deployment-recovery": "node --test tests/qa/deployment-recovery.test.js"
+    "test:deployment-recovery": "node --test tests/qa/deployment-recovery.test.js",
+    "test:progressive-qa": "npm run test:economy-progression && npm run test:accessibility-usability && npm run test:performance-soak && npm run test:content-integrity && npm run test:security-privacy && npm run test:deployment-recovery"
   },
   "devDependencies": {
     "playwright": "^1.57.0"

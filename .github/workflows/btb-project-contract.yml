@@ -19,6 +19,8 @@ jobs:
         run: npm install --package-lock-only --no-audit --no-fund
       - name: Validate repository, workflow and Project contracts
         run: node scripts/qa/check-project-contract.mjs && node scripts/qa/validate-workflow-catalog.mjs && node scripts/project/validate-project-schema.mjs
+      - name: Check Project automation JavaScript syntax
+        run: find scripts/project scripts/qa -name '*.mjs' -print0 | xargs -0 -n1 node --check
       - name: Run module, Project and workflow contract tests
         run: node --test tests/module-projects.test.js tests/project-automation.test.js tests/workflow-contract.test.js
       - name: Upload resolved npm workspace lockfile
