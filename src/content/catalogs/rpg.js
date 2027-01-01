@@ -62,7 +62,8 @@ const BASE_ITEMS = [
  {id:'specialist-toolkit',image:'/assets/catalog/specialist-toolkit.webp',name:'Specialist tool kit',type:'equipment',slot:'tool',price:3400,level:10,description:'A professional kit that improves technical work.',bonus:{technical:7,mission:3}} 
 ];
 
-export const ITEMS = [...BASE_ITEMS,...MANIFEST_ITEMS,...UPLOADED_INVENTORY_ITEMS];
+const itemIndex=new Map();for(const item of [...BASE_ITEMS,...MANIFEST_ITEMS,...UPLOADED_INVENTORY_ITEMS])if(!itemIndex.has(item.id))itemIndex.set(item.id,item);
+export const ITEMS = [...itemIndex.values()];
 export const DISTRICTS = [
  {id:'the-bottom',name:'The Bottom',unlockLevel:1,unlockRep:0,travel:0,risk:1,description:'Your starting neighborhood: familiar faces, small gigs, corner stores and family connections.',tags:['home','services','community']},
  {id:'market-row',name:'Market Row',unlockLevel:1,unlockRep:5,travel:15,risk:1,description:'Busy storefronts, resale opportunities, food spots and customer traffic.',tags:['commerce','resale','food']},
