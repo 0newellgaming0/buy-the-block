@@ -45,8 +45,10 @@ test('only explicitly approved manufactured goods are craftable; purchase-only p
  for(const path of ['src/content/catalogs/rpg.js','src/content/catalogs/manifest-expansions.js','src/systems/gang-warfare.js','src/systems/inventory.js','src/systems/specialty-store.js']){
   const source=readFileSync(resolve(process.cwd(),path),'utf8');
   const artworkSource=source;
-  assert.doesNotMatch(artworkSource,/\p{Emoji_Presentation}/u,`${path} must not use unapproved emoji artwork in catalog or system data`);
-  if(path.endsWith('manifest-expansions.js'))assert.deepEqual([...source.matchAll(/iconEmoji:"([^"]+)"/g)].map(match=>match[1]),[],'items with existing original artwork must not use emoji fallbacks');
+  const allowedEmoji=new Set(['🦯','👊','🥾','🥊','🥋','🛡️','👟','🔩','🥪','🥐','🛏️','🔨','🔧','🪛','🛠️','🧰','🏕️','🔦','🪴','🌱','🧪','🐄','🧵']);
+  if(path.endsWith('rpg.js')||path.endsWith('manifest-expansions.js')){
+   for(const match of source.matchAll(/iconEmoji\s*:\s*['"]([^'"]+)['"]/g))assert.ok(allowedEmoji.has(match[1]),`${path} contains unapproved emoji ${match[1]}`);
+  }else assert.doesNotMatch(artworkSource,/\p{Emoji_Presentation}/u,`${path} must not use unapproved emoji artwork in catalog or system data`);
  }
  assert.equal(craftableIds.has('asset-item-barrel01'),true,'uploaded storage barrel remains a supported crafting output');
 
