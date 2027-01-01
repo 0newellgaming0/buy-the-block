@@ -529,21 +529,21 @@ function renderPlayerProfileAndHospital(s){
  const equipped=Object.entries(s.inventory?.equipped||{}).map(([slot,id])=>`<li>${esc(slot)}: ${esc([...ITEMS,...WEAPONS].find(x=>x.id===id)?.name||id)}</li>`).join('')||'<li>No equipped items.</li>';
  const gangHistory=(s.gangs?.campaign?.history||[]).slice(0,20).map(x=>`<li>${esc(x.gang||'Rival')} · ${esc(x.type||'Encounter')} · ${esc(x.name||'')}</li>`).join('')||'<li>No rival encounters recorded.</li>';
  const sections=[
-  ['overview','USER','Identity & overview','Character identity, archetype, trait, difficulty, current condition and location.'],
-  ['attributes','📊','Attributes, skills & traits','Spend earned skill points on physical stats, professional skills or unlockable traits.'],
-  ['progression','⭐','Career progression','Level, experience, mastery, job progression and lifetime accomplishments.'],
-  ['combat','⚔️','Combat record','Combat ratings, encounter history, rival victories and damage records.'],
-  ['health','❤️','Health & medical','Health history, hospital status, medical treatment and healing inventory.'],
-  ['finances','💰','Financial profile','Cash, bank balance, lifetime income and spending totals.'],
-  ['inventory','🎒','Inventory & equipment','Carried items, equipped loadout, vehicles and carrying capacity.'],
-  ['people','🤝','People & relationships','Contacts, crew membership, organizations and relationship records.'],
-  ['assets','🏡','Assets & businesses','Owned property, business portfolio and active vehicle assets.'],
-  ['statistics','📈','Lifetime statistics','Action totals, resource use, mission totals, playtime and recent activity.']
- ];
+  ['overview','player-portrait','Identity & overview','Character identity, archetype, trait, difficulty, current condition and location.'],
+  ['attributes','people-group','Attributes, skills & traits','Spend earned skill points on physical stats, professional skills or unlockable traits.'],
+  ['progression','city-skyline','Career progression','Level, experience, mastery, job progression and lifetime accomplishments.'],
+  ['combat','street-crew','Combat record','Combat ratings, encounter history, rival victories and damage records.'],
+  ['health','hospital','Health & medical','Health history, hospital status, medical treatment and healing inventory.'],
+  ['finances','bank','Financial profile','Cash, bank balance, lifetime income and spending totals.'],
+  ['inventory','materials','Inventory & equipment','Carried items, equipped loadout, vehicles and carrying capacity.'],
+  ['people','people-group','People & relationships','Contacts, crew membership, organizations and relationship records.'],
+  ['assets','neighborhood','Assets & businesses','Owned property, business portfolio and active vehicle assets.'],
+  ['statistics','city-map','Lifetime statistics','Action totals, resource use, mission totals, playtime and recent activity.']
+ ];;
  const directory=$('player-profile-directory'),detail=$('player-profile-detail');if(directory&&detail){
   const selected=$('panel-player-profile')?.dataset.profilePage||'';
   directory.classList.toggle('hidden',!!selected);detail.classList.toggle('hidden',!selected);detail.classList.toggle('dedicated-profile-page',!!selected);
-  directory.innerHTML=sections.map(([id,icon,title,desc])=>`<button class="profile-directory-card" data-profile-open="${id}"><span class="profile-directory-icon">${icon}</span><span><strong>${title}</strong><small>${desc}</small></span><span aria-hidden="true">↗</span></button>`).join('');
+  directory.innerHTML=sections.map(([id,icon,title,desc])=>`<button class="profile-directory-card" data-profile-open="${id}"><span class="profile-directory-icon">${iconMarkup(icon,'ui-icon profile-section-artwork')}</span><span><strong>${title}</strong><small>${desc}</small></span><span aria-hidden="true">↗</span></button>`).join('');
   const pages={
    overview:`<div class="profile-metric-grid"><span><small>Player</small><b>${esc(p.name)}</b></span><span><small>Archetype</small><b>${CHARACTER_CLASSES[p.characterClass]?.name||p.characterClass}</b></span><span><small>Level</small><b>${p.progression.level}</b></span><span><small>Difficulty</small><b>${DIFFICULTY_PRESETS[p.difficulty]?.name||'Medium'}</b></span><span><small>District</small><b>${esc(p.district)}</b></span><span><small>Health</small><b>${p.health}/${p.maxHealth||100}</b></span>${cellphoneOwned?`<span><small>Universal Game Time</small><b id="profile-universal-game-time">${formatUniversalGameTime()}</b></span>`:''}</div><p class="muted">${esc(p.background||'No background recorded.')}</p><p class="muted">Traits: ${(p.traits||[]).map(id=>STARTING_TRAITS.find(t=>t.id===id)?.name||id).join(', ')||'None'}</p><button class="secondary" id="edit-player-name">Edit character name</button>`,
    attributes:`<h3>Spendable skill points · ${p.progression.skillPoints||0}</h3><p class="muted">Every level awards 2 skill points. Choose exactly where each point goes. Physical attributes affect combat; professional skills affect career checks and opportunities. Each additional trait costs 1 skill point.</p><div class="profile-stat-list">${skillRows}</div><h3>Traits</h3><div class="profile-stat-list">${traitCards}</div>`,
