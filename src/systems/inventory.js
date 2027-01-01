@@ -167,7 +167,8 @@ export function craftItem(s,recipeId){
  if(!recipe)throw new Error('Crafting recipe not found.');
  if((Number(s.player?.progression?.level)||1)<recipe.level)throw new Error(`Reach level ${recipe.level} to craft this item.`);
  const inventory=s.inventory?.items||[];
- const requirements=Object.entries(recipe.materials||{});
+ const craftingDiscount=Math.max(0,Math.min(25,Number(activeHomeBuffs(s).craftingDiscount)||0));
+ const requirements=Object.entries(recipe.materials||{}).map(([id,required])=>[id,Math.max(1,Math.ceil(required*(1-craftingDiscount/100)))]);
  if(!requirements.length)throw new Error('This recipe has no valid material requirements.');
  for(const [id,required] of requirements){
   const material=ITEMS.find(x=>x.id===id&&x.type==='material');
