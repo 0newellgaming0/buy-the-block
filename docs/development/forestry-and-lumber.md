@@ -63,15 +63,6 @@ Finished planks and boards remain the inputs for supported furniture, camping an
 
 Run `npm test`, `npm run validate:content`, `npm run simulate -- --seed 20261231 --days 30`, and `npm run build:pages` after changes to inventory or forestry.
 
-## Forestry scene artwork and image adjustment
+## Forestry scene artwork
 
-Forestry uses a dedicated live canvas preview with the same responsive, high-DPI rendering approach as the Vehicle Studio. It is not tied to a generated or bundled scene illustration. Scene definitions live in `src/systems/forestry-preview.js`; each timber stand has an editable local image path plus `focalX`, `focalY`, `zoom`, and overlay settings. Add your own high-resolution WebP image at the configured path (or change the path to an existing local asset). The renderer uses cover cropping and the focal/zoom values to frame the image without stretching it, and renders at up to 2× the device pixel ratio. Missing images show a neutral scene fallback rather than a misleading emoji or low-resolution substitute. The selected timber stand is saved with the career and changes the preview background.
-
-Recommended image drop locations (add your files, then paste the matching path into Adjust scene image):
-
-- `assets/environments/forestry/pine-ridge.webp`
-- `assets/environments/forestry/hardwood-grove.webp`
-- `assets/environments/forestry/old-growth-basin.webp`
-- `assets/environments/forestry/cedar-highlands.webp`
-
-Supported scene artwork: WebP, preferably 1600×900 or larger. Keep the source image at full resolution; the renderer performs responsive cropping.
+The five timber-stand previews are composed from the supplied `assets/forestry-lumber/` PNG artwork. Each stand uses its own uploaded tree, stump, timber-stack, shed or sawmill composition, and installed site assets are drawn into the same live scene. The renderer does not substitute vehicle garages, showrooms, streets or racing environments for forest artwork. Source PNGs remain unchanged and are loaded at their committed paths; the canvas scales them responsively at up to 2× device pixel ratio.
