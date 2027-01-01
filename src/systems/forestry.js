@@ -1,4 +1,5 @@
 import {FORESTRY_AREAS,LUMBER_MILL,LUMBER_MILL_TIERS,LUMBER_YIELD_BY_RANK} from '../content/catalogs/forestry.js';
+import {FORESTRY_ASSETS} from '../content/catalogs/uploaded-assets.js';
 import {awardXp} from './progression.js';
 import {inventoryCapacity,inventoryLoad} from './inventory.js';
 import {spend} from './economy.js';
@@ -41,9 +42,8 @@ export function upgradeLumberMill(s){
 }
 function siteEquipmentProfile(s,areaId){
  const rows=ensure(s).siteAssets?.[areaId]||[];
- const files=rows.map(row=>row.assetId).map(id=>s._forestryAssetLookup?.[id]).filter(Boolean);
- const installed=rows.map(row=>row.assetId);
- const has=pattern=>installed.some(id=>{const asset=s._forestryAssetLookup?.[id];return asset&&pattern.test(asset.file);});
+ const installed=rows.map(row=>FORESTRY_ASSETS.find(asset=>asset.id===row.assetId)).filter(Boolean);
+ const has=pattern=>installed.some(asset=>pattern.test(asset.file));
  const sawmill=has(/sawmill/i),tableSaw=has(/tableSaw/i),handSaw=has(/handSaw/i),loader=has(/frontloader|wheelLoader|logFork/i),storage=has(/woodBarrel|woodBox|woodenCrate|smallWoodDeposit|sawmillContainer|firewoodShed/i);
  return {sawmill,tableSaw,handSaw,loader,storage,rateMultiplier:(sawmill?1.35:1)*(tableSaw?1.2:1)*(handSaw?1.08:1),outputBonus:(tableSaw?1:0)+(sawmill?1:0),storageBonus:storage?20:0,handlingBonus:loader?1:0};
 }
