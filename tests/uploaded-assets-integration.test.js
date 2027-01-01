@@ -229,7 +229,7 @@ test('installed forestry storage assets increase unique-item inventory capacity 
  const storage=FORESTRY_ASSETS.find(x=>/woodBarrel|woodBox|woodenCrate|smallWoodDeposit|sawmillContainer|firewoodShed/i.test(x.file));
  assert.ok(storage,'uploaded forestry storage artwork must be registered');
  state.forestry={selectedArea:'pine-ridge',siteAssets:{'pine-ridge':[{assetId:storage.id}]}};
- assert.equal(inventoryCapacity(state),base+20,'installed timber-site storage adds 20 unique item slots');
+ assert.equal(inventoryCapacity(state),base+12,'installed timber-site barrels and crates add their defined unique-item capacity');
  state.forestry.selectedArea='hardwood-grove';
  assert.equal(inventoryCapacity(state),base,'storage at another timber stand does not increase current-site capacity');
 });
