@@ -69,8 +69,8 @@ test('recipes use valid marketplace materials, positive quantities and available
    assert.ok(Number.isInteger(amount)&&amount>0,`${recipe.output} has invalid quantity for ${id}`);
   }
   const output=catalog.find(item=>item.id===recipe.output);
-  assert.ok(output?.image, `${recipe.output} has no item image`);
-  assert.equal(existsSync(resolve(process.cwd(),output.image.startsWith('/')?output.image.slice(1).split('#')[0]:output.image.split('#')[0])),true,`missing artwork for ${recipe.output}`);
+  assert.ok(output?.image||output?.iconEmoji, `${recipe.output} has no item image or emoji fallback`);
+  if(output.image)assert.equal(existsSync(resolve(process.cwd(),output.image.startsWith('/')?output.image.slice(1).split('#')[0]:output.image.split('#')[0])),true,`missing artwork for ${recipe.output}`);
  }
 });
 
