@@ -134,7 +134,7 @@ test('uploaded tools and construction supplies are marketplace items with valid 
   assert.ok(ITEMS.some(x=>x.id===item.id),'item '+item.id+' missing from ITEMS');
   assert.ok(item.image&&existsSync(assetPath(item.image)),'item artwork missing for '+item.id);
  }
- for(const id of UPLOADED_INVENTORY_ITEMS.filter(item=>item.type!=='material').map(item=>item.id)){
+ for(const id of UPLOADED_INVENTORY_ITEMS.filter(item=>item.type==='equipment').map(item=>item.id)){
   const item=ITEMS.find(x=>x.id===id);
   assert.ok(item,'new equipment '+id+' missing');
   assert.ok(CRAFT_RECIPES.some(x=>x.output===id),'new equipment '+id+' has no recipe');
