@@ -470,3 +470,11 @@ test('home garages, forestry sheds, utility huts and warehouses add real carryin
  removeWorldAsset(state,warehouse.id+':grandmas-house');
  assert.equal(inventoryCapacity(state),base+90,'removing a storage building removes only its own capacity');
 });
+
+test('Grandmas House keeps the supplied rental-property image in the residence catalog and saved home records',()=>{
+ const home=HOUSING_CATALOG.find(x=>x.id==='grandmas-house');
+ assert.equal(home.image,'/assets/property-housing/store_rentalProperty01.png');
+ const state=createInitialState();
+ ensureHousing(state);
+ assert.equal(state.housing.properties.find(x=>x.id==='grandmas-house').image,home.image);
+});
