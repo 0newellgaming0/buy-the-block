@@ -53,6 +53,7 @@ export function placeWorldAsset(s,assetId,targetId=null){
   return isHomeGarageAsset(asset)?`${asset.name} added to ${home.name}. Vehicle repairs and race upgrades can now be performed here with a floor jack.`:`${asset.name} added to ${home.name} as ${role}. Storage capacity increased.`;
  }
  if(asset.folder==='forestry-lumber'){
+  if(asset.placement==='forestry-work-equipment')throw new Error('Forestry machinery is purchased as owned work equipment and used for production; it is not installed as a site prop.');
   if(asset.placement==='non-placeable-natural-feature')throw new Error('This is a natural forestry feature or loose site prop. It is not installable equipment or a business function.');
   const f=ensureForestry(s),areaId=targetId||f.selectedArea||FORESTRY_AREAS[0]?.id;
   if(!FORESTRY_AREAS.some(x=>x.id===areaId))throw new Error('Choose a valid forestry site for this asset.');
