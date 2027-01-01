@@ -29,6 +29,7 @@ The seven manually uploaded folders on `main` contain 437 files. The canonical s
 - Vehicle purchase and ownership use the existing `vehicles.js` system; vehicle IDs remain stable and unique.
 - Home acquisition uses `property.js`, including player-level requirements and persistent image/asset references.
 - Commercial and industrial ownership use `businesses.js`; industrial equipment installation is gated on owning an industrial facility.
+- Installed commercial fixtures are tracked per owned business. Uploaded signage adds 1 operating-efficiency point; bank/ATM fixtures add 2; arcade equipment adds 3; fuel, food-storage, barber-service and garage-workspace fixtures add 2. Removing a fixture reverses its recorded benefit. Other uploaded site props remain installable visual fixtures without an invented business bonus.
 - Inventory and crafting use `inventory.js`. Crafting outputs are opt-in through `CRAFTABLE_OUTPUT_IDS`; marketplace-only material products are not silently made craftable.
 - Neighborhood prop placement uses `world-assets.js`. Sports and recreation props consume energy and grant Gym XP when used.
 - Forestry props are assigned to the selected forestry area and rendered by `forestry-preview.js`. Installed forestry storage props (barrels, crates, wood deposits, containers and firewood sheds) add 20 unique-item inventory slots per installed asset while that timber stand is selected.
