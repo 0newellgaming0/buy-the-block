@@ -6,7 +6,10 @@ import {HOUSING_UPGRADES} from '../src/systems/property.js';
 import {UPLOADED_GAMEPLAY_ASSETS} from '../src/content/catalogs/uploaded-assets.js';
 import {TRADE_GOODS} from '../src/content/catalogs/underground-market.js';
 import {sellTradeGood} from '../src/systems/underground-market.js';
+import {hasIcon} from '../src/ui/icons.js';
 import {generateMission,MISSION_LAB_PRODUCT_REQUIREMENTS} from '../src/systems/missions.js';
+
+test('home upgrade directory uses registered category and fallback icons',()=>{assert.ok(['dumbbell','shield','house','hammer'].every(hasIcon));});
 
 test('home upgrade directory uses stacked category links and opens categorized upgrade pages',async()=>{
  const app=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
