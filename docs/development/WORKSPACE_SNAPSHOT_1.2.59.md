@@ -37,3 +37,8 @@
 ## Validation and packaging
 
 The workspace packaging workflow runs `npm run verify`, the browser/offline-shell smoke tests, and uploads the complete source, standalone app and GitHub Pages payload as one artifact. The generated `DELIVERY-MANIFEST.json` records the source commit, file counts and SHA-256 parity of the standalone and deployed HTML.
+
+
+## 1.2.59 package validation
+
+The versioned developer-workspace package workflow is enabled on the default branch and targets this branch. It validates the complete source, standalone app, PWA/Pages payload, browser smoke tests and artifact contents before publishing the workspace archive.
