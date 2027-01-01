@@ -1,4 +1,4 @@
-# BUY THE BLOCK 1.2.61
+# BUY THE BLOCK 1.2.62
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
@@ -616,6 +616,17 @@ Release history is kept here so the README introduction and player instructions 
 
 <details>
 <summary><strong>Version history</strong></summary>
+
+<details>
+<summary><strong>1.2.62 Forestry machinery, scalable deliveries & mission navigation</strong></summary>
+
+- Made Neighborhood Missions a navigation-only hub with seven stacked links to dedicated mission pages; mission content and the guide remain inside their own destinations.
+- Added a dedicated Machinery & Work Equipment page inside Items Market, grouping Forestry and industrial work machinery. The Forestry machinery shortcut now opens this marketplace page.
+- Owned forestry loaders and saws increase logs harvested per chop while preserving the separate Newell Lumber Mill business purchase and existing production flow.
+- Added the Steel Drop-Deck Utility Trailer to the vehicle marketplace. Delivery, bulk-order, restock and logistics missions scale cargo quantities with player level and enforce suitable owned road vehicles, capacity and trailer requirements as loads grow.
+- Added regression coverage for the navigation hub, machinery yield bonuses, level-scaled delivery quantities, and vehicle/trailer eligibility.
+
+</details>
 
 <details>
 <summary><strong>1.2.61 README changelog presentation</strong></summary>
