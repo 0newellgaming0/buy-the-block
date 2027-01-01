@@ -1,5 +1,6 @@
 import {MISSION_TEMPLATES,EVENT_HOOKS,ITEMS_FOR_REQUESTS,NAMES,REQUESTER_TITLES,LOCATIONS,TASKS,ACTION_DURATIONS,SUPPLIES,REWARD_CATALOG,RISK_CATALOG,WEATHER_EVENTS,TIME_SLOTS,COMPLICATIONS} from '../content/catalogs/mission-pack.js';
-import {ITEMS} from '../content/catalogs/rpg.js';
+import {ITEMS,VEHICLES} from '../content/catalogs/rpg.js';
+import {ROAD_VEHICLE_ASSETS} from '../content/catalogs/uploaded-assets.js';
 import {earn} from './economy.js';
 import {awardXp,addReputation,addHeat} from './progression.js';
 import {recordMilestoneProgress,ensureMilestones} from './milestones.js';
@@ -65,6 +66,8 @@ const MISSION_SUPPLY_REQUIREMENTS=Object.freeze({
  delivery:{packaging:1},quick_gig:{'repair-parts':1},repeat_customer:{'food-stock':1},small_sale:{packaging:1},bulk_order:{packaging:2},event_opportunity:{'food-stock':2},referral:{'fastener-kit':1},restock_request:{packaging:2},creative_booking:{'heavy-fabric':1},service_booking:{'repair-parts':1},community_contract:{'fastener-kit':1},sourcing_run:{'scrap-metal':1},logistics_run:{packaging:2},property_check:{'repair-parts':1},neighborhood_support:{'food-stock':1},cleanup:{packaging:2},setup_breakdown:{'fastener-kit':1},customer_recovery:{'repair-parts':1},security_watch:{'repair-parts':1}
 });
 const missionSupplyRows=m=>(m.requiredItems||[]).map(x=>({id:x.id,quantity:x.quantity}));
+const missionEquipmentRows=m=>m.requiredEquipment||[];
+function assertMissionEquipment(s,m){for(const requirement of missionEquipmentRows(m)){if(requirement==='dump-truck'){const owned=(s.vehicles?.owned||[]).some(row=>{const def=VEHICLES.find(x=>x.id===row.id)||row,asset=ROAD_VEHICLE_ASSETS.find(x=>x.id===def.assetId);return /dumpTruck/i.test(asset?.file||'');});if(!owned)throw new Error('This logistics mission requires an owned dump truck for heavy-material loading and delivery.');}}}
 function assertMissionSupplies(s,m){
  const missing=missionSupplyRows(m).filter(req=>(Number(s.inventory?.items?.find(row=>row.id===req.id)?.qty)||0)<req.quantity);
  if(missing.length){const detail=missing.map(req=>{const item=ITEMS.find(x=>x.id===req.id);return `${req.quantity} × ${item?.name||req.id}`;}).join(', ');throw new Error(`Mission supplies missing: ${detail}. Purchase or craft the required items before accepting or completing this mission.`);}
@@ -81,7 +84,7 @@ export function missionSentence(m){
  const quantity=Math.max(1,Number(m.quantity)||1);
  const itemCount=`${quantity} ${m.item}${quantity>1?'(s)':''}`;
  const type=m.context||'quick_gig';
- const base=(TYPE_SENTENCES[type]||TYPE_SENTENCES.quick_gig)(m,itemCount),supplies=missionSupplyRows(m);return supplies.length?base+` Required supplies: ${supplies.map(req=>`${req.quantity} × ${ITEMS.find(x=>x.id===req.id)?.name||req.id}`).join(', ')}.`:base;
+ const base=(TYPE_SENTENCES[type]||TYPE_SENTENCES.quick_gig)(m,itemCount),supplies=missionSupplyRows(m);const equipment=missionEquipmentRows(m);return (supplies.length?base+` Required supplies: ${supplies.map(req=>`${req.quantity} × ${ITEMS.find(x=>x.id===req.id)?.name||req.id}`).join(', ')}.`:base)+(equipment.length?` Required work equipment: ${equipment.map(x=>x.replaceAll('-',' ')).join(', ')}.`:'');
 }
 export const MISSION_CATEGORIES=Object.keys(TYPE_SENTENCES);
 export function masteryPerk(context){return MASTERY_PERKS[context]||{cash:10,xp:10,label:'Master Operator'}};
@@ -157,7 +160,7 @@ export function generateMission(s,{random=Math.random,context=null,difficulty=nu
  const missionKey=[template.id,selectedContext,masteryLevel,categoryItem,categoryTask,location.id,person.id].join('|');
  if(w.usedMissionKeys.includes(missionKey))throw new Error('A duplicate mission was blocked by the career content registry. Refresh the board for a new lead.');
  w.usedMissionKeys.push(missionKey);
- const mission={id:`mission-${Date.now()}-${person.id}-${Math.floor(random()*1e9).toString(36)}`,templateId:template.id,hookId:hook.id,hookTrigger:hook.trigger,context:selectedContext,archetype:s.player.characterClass||'hustler',masteryLevel,requesterId:person.id,requester:person.display_name,requesterTitle:title.name,item:categoryItem,quantity,task:categoryTask,location:location.name,locationId:location.id,district:location.district,duration:duration.label,durationMinutes:Math.max(1,Math.min(5,Number(duration.duration_minutes)||1)),time:time.clock,risk:risk.severity,riskType:risk.type,riskDescription:risk.description,mitigation:risk.mitigations,reward:Math.max(25,Math.round(base*(cashReward.amount||1)*difficultyMultiplier*chainMultiplier*weatherModifier*characterMultiplier(s,'missionReward'))),xp:Math.round((12+Math.floor(p.level*2))*difficultyMultiplier*characterMultiplier(s,'missionXp')),rep:2+(p.level>=3?1:0)+(repeatDifficulty>=5?1:0),heat:risk.severity==='high'?8:risk.severity==='moderate'?4:1,weather:weather.condition,weatherEffect:weather.effect,weatherModifier,supply:supply.name,complicationId:complication.id,complication:complication.scenario,complicationMitigation:complication.mitigation,complicationSeverity:complication.severity,secondaryReward:{id:secondaryReward.id,type:secondaryReward.type,amount:secondaryReward.amount,condition:secondaryReward.condition},requiredItems:Object.entries(MISSION_SUPPLY_REQUIREMENTS[selectedContext]||{'packaging':1}).map(([id,quantity])=>({id,quantity})),status:'offered',createdAt:Date.now(),acceptedAt:null,difficulty:repeatDifficulty,difficultyLabel:repeatDifficulty>=8?'Elite':repeatDifficulty>=5?'Hard':repeatDifficulty>=3?'Moderate':'Standard',stages:missionStages(selectedContext,repeatDifficulty),stageIndex:0,chain:chain?{...chain}:null};
+ const mission={id:`mission-${Date.now()}-${person.id}-${Math.floor(random()*1e9).toString(36)}`,templateId:template.id,hookId:hook.id,hookTrigger:hook.trigger,context:selectedContext,archetype:s.player.characterClass||'hustler',masteryLevel,requesterId:person.id,requester:person.display_name,requesterTitle:title.name,item:categoryItem,quantity,task:categoryTask,location:location.name,locationId:location.id,district:location.district,duration:duration.label,durationMinutes:Math.max(1,Math.min(5,Number(duration.duration_minutes)||1)),time:time.clock,risk:risk.severity,riskType:risk.type,riskDescription:risk.description,mitigation:risk.mitigations,reward:Math.max(25,Math.round(base*(cashReward.amount||1)*difficultyMultiplier*chainMultiplier*weatherModifier*characterMultiplier(s,'missionReward'))),xp:Math.round((12+Math.floor(p.level*2))*difficultyMultiplier*characterMultiplier(s,'missionXp')),rep:2+(p.level>=3?1:0)+(repeatDifficulty>=5?1:0),heat:risk.severity==='high'?8:risk.severity==='moderate'?4:1,weather:weather.condition,weatherEffect:weather.effect,weatherModifier,supply:supply.name,complicationId:complication.id,complication:complication.scenario,complicationMitigation:complication.mitigation,complicationSeverity:complication.severity,secondaryReward:{id:secondaryReward.id,type:secondaryReward.type,amount:secondaryReward.amount,condition:secondaryReward.condition},requiredItems:Object.entries(MISSION_SUPPLY_REQUIREMENTS[selectedContext]||{'packaging':1}).map(([id,quantity])=>({id,quantity})),requiredEquipment:selectedContext==='logistics_run'?['dump-truck']:[],status:'offered',createdAt:Date.now(),acceptedAt:null,difficulty:repeatDifficulty,difficultyLabel:repeatDifficulty>=8?'Elite':repeatDifficulty>=5?'Hard':repeatDifficulty>=3?'Moderate':'Standard',stages:missionStages(selectedContext,repeatDifficulty),stageIndex:0,chain:chain?{...chain}:null};
  // A portion of the living mission board carries faction consequences. These are content records, not hard-coded UI branches.
  let available=null;
  const gangRoll=random();
@@ -170,7 +173,7 @@ export function generateMission(s,{random=Math.random,context=null,difficulty=nu
  mission.summary=missionSentence(mission);person.missionIds.push(mission.id);return mission;
 }
 export function refreshMission(s,options){if(s.missions.active)throw new Error('Finish or abandon your active mission before taking another.');const m=generateMission(s,options);s.missions.offers.unshift(m);s.missions.offers=s.missions.offers.slice(0,5);return `New lead: ${m.requester} needs help with ${m.item}.`}
-export function acceptMission(s,id){if(s.missions.active)throw new Error('You already have an active mission.');const m=s.missions.offers.find(x=>x.id===id);if(!m)throw new Error('That mission offer has expired. Refresh the board.');assertMissionSupplies(s,m);m.status='active';m.acceptedAt=Date.now();s.missions.active=m;s.missions.offers=s.missions.offers.filter(x=>x.id!==id);s.events.unshift({at:Date.now(),text:`Mission accepted: ${m.item} for ${m.requester}.`});return `Mission accepted: ${m.task}.`}
+export function acceptMission(s,id){if(s.missions.active)throw new Error('You already have an active mission.');const m=s.missions.offers.find(x=>x.id===id);if(!m)throw new Error('That mission offer has expired. Refresh the board.');assertMissionSupplies(s,m);assertMissionEquipment(s,m);m.status='active';m.acceptedAt=Date.now();s.missions.active=m;s.missions.offers=s.missions.offers.filter(x=>x.id!==id);s.events.unshift({at:Date.now(),text:`Mission accepted: ${m.item} for ${m.requester}.`});return `Mission accepted: ${m.task}.`}
 export function advanceMissionStage(s,{now=Date.now()}={}){
  const m=s.missions.active;if(!m)throw new Error('You do not have an active mission.');
  if(!Array.isArray(m.stages)||!m.stages.length)throw new Error('This assignment has no staged objectives.');
@@ -225,7 +228,7 @@ export function completeMission(s){
  ensureMilestones(s);const m=s.missions.active;if(!m)throw new Error('You do not have an active mission.');
  if(Array.isArray(m.stages)&&m.stages.length&&(m.stageIndex||0)<m.stages.length)throw new Error('Complete every mission objective before claiming the reward.');
  if(s.player.stamina<8)throw new Error('You need at least 8 stamina to complete this mission.');
- assertMissionSupplies(s,m);consumeMissionSupplies(s,m);
+ assertMissionSupplies(s,m);assertMissionEquipment(s,m);consumeMissionSupplies(s,m);
  s.player.stamina=Math.max(0,s.player.stamina-8);s.player.hunger=clamp(s.player.hunger-3);
  const mastery=s.missions.mastery||(s.missions.mastery={});const record=mastery[m.context]||(mastery[m.context]={level:0,completed:0});
  const oldLevel=Number(record.level)||0;record.completed=(Number(record.completed)||0)+1;record.level=masteryLevelForCompletions(record.completed);
