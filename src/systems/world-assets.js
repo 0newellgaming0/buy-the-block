@@ -19,7 +19,7 @@ const isHomeStorageAsset=asset=>!!asset&&(
  asset.folder==='city-neighborhood-props'&&/firePlugHut|garbageContainer/i.test(asset.file)||
  asset.folder==='tools-furniture-auto-parts'&&/barrel/i.test(asset.file)
 );
-const isHomeFurnitureAsset=asset=>!!asset&&asset.folder==='tools-furniture-auto-parts'&&/^(?:store_chair04|store_table04|store_tableChairs(?:04|Empty01|Empty02)_PREFAB|store_carpentryTable_PREFAB01?|store_officeDesk01|store_toolBox|store_carJack)\.png$/i.test(asset.file);
+const isHomeFurnitureAsset=asset=>!!asset&&asset.folder==='tools-furniture-auto-parts'&&/^(?:store_chair04|store_table04|store_tableChairs(?:04|Empty01|Empty02)_PREFAB|store_carpentryTable_PREFAB01?|store_officeDesk01|store_carJack)\.png$/i.test(asset.file);
 const homeAddon=asset=>isHomeGarageAsset(asset)||isHomeStorageAsset(asset)||isHomeFurnitureAsset(asset);
 const propertyFor=(s,id)=> (s.housing?.properties||[]).find(x=>x.id===(id||s.housing?.currentHomeId)&&x.owner==='player');
 export function hasHomeGarageAndJack(s,homeId=s.housing?.currentHomeId){
