@@ -36,3 +36,10 @@ jobs:
           name: image-asset-audit-${{ github.sha }}
           path: docs/development/image-asset-audit.json
           if-no-files-found: error
+      - name: Preserve all original game image assets for visual audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: complete-game-image-assets-${{ github.sha }}
+          path: assets/
+          if-no-files-found: error
