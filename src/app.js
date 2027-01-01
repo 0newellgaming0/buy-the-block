@@ -1,6 +1,7 @@
 import {GameEngine,restoreTemporaryLevelOverride} from './core/game.js';
 import {NAVIGATION_ICON_MAP,PAGE_SECTION_ICON_MAP,iconMarkup} from './ui/icons.js';
 import {sectionArtworkMarkup} from './ui/section-artwork.js';
+import {resolveAssetPath} from './ui/asset-path.js';
 import {sortLowestFirst,sortOwnedRowsLowestFirst} from './core/catalog-sort.js';
 import {money} from './core/constants.js';
 import {canAfford} from './systems/economy.js';
@@ -89,11 +90,11 @@ function showCityDestination(name='home'){
 }
 document.addEventListener('error',event=>{const image=event.target;if(!(image instanceof HTMLImageElement)||!image.classList.contains('catalog-item-image'))return;image.hidden=true;const fallback=image.nextElementSibling;if(fallback?.classList.contains('catalog-icon-placeholder'))fallback.hidden=false;},true);
 function assetProfileHero(item,{eyebrow='DEDICATED ASSET PROFILE',description=item?.description||''}={}){
- const title=esc(item?.name||'Asset'),image=String(item?.image||'');
- const artwork=image?'<img class="asset-profile-artwork" src="'+esc(image)+'" alt="'+title+'" loading="eager" decoding="async">':'';
+ const title=esc(item?.name||'Asset'),image=String(item?.image||''),source=image?resolveAssetPath(image,document.baseURI):'';
+ const artwork=source?'<img class="asset-profile-artwork" src="'+esc(source)+'" alt="'+title+'" loading="eager" decoding="async">':'';
  return '<section class="asset-profile-hero"><div class="asset-profile-viewpoint">'+artwork+'</div><div class="asset-profile-copy"><span class="eyebrow">'+esc(eyebrow)+'</span><h2>'+title+'</h2><p class="muted">'+esc(description)+'</p></div></section>';
 }
-function catalogIcon(item){const label=esc(item?.name||'Item'),category=String(item?.category||'').toLowerCase(),fallback=item?.iconEmoji?`<span class="catalog-icon-emoji">${esc(item.iconEmoji)}</span>`:iconMarkup(/vehicle|car|racing/i.test(category)?'sports-car':/food|drink|retail|bakery|dairy/i.test(category)?'corner-store':/medical|health/i.test(category)?'hospital':/forestry|lumber|wood/i.test(category)?'forestry':/education|course/i.test(category)?'education':/material|storage|construction/i.test(category)?'materials':/people|community/i.test(category)?'people-group':'workshop','ui-icon catalog-image-fallback');if(!item?.image)return `<span class="catalog-icon-placeholder" role="img" aria-label="${label} artwork">${fallback}</span>`;const path=new URL(String(item.image).replace(/^(?:\.\/|\/)+/,''),document.baseURI).href;return `<span class="catalog-icon-wrap" role="img" aria-label="${label}"><img class="catalog-item-image" src="${path}" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="catalog-icon-placeholder" hidden aria-hidden="true">${fallback}</span></span>`;}
+function catalogIcon(item){const label=esc(item?.name||'Item'),category=String(item?.category||'').toLowerCase(),fallback=item?.iconEmoji?`<span class="catalog-icon-emoji">${esc(item.iconEmoji)}</span>`:iconMarkup(/vehicle|car|racing/i.test(category)?'sports-car':/food|drink|retail|bakery|dairy/i.test(category)?'corner-store':/medical|health/i.test(category)?'hospital':/forestry|lumber|wood/i.test(category)?'forestry':/education|course/i.test(category)?'education':/material|storage|construction/i.test(category)?'materials':/people|community/i.test(category)?'people-group':'workshop','ui-icon catalog-image-fallback');if(!item?.image)return `<span class="catalog-icon-placeholder" role="img" aria-label="${label} artwork">${fallback}</span>`;const path=resolveAssetPath(item.image,document.baseURI);return `<span class="catalog-icon-wrap" role="img" aria-label="${label}"><img class="catalog-item-image" src="${path}" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="catalog-icon-placeholder" hidden aria-hidden="true">${fallback}</span></span>`;}
 function syncMarketplaceView(){
  const grid=$('market-category-grid'),profile=$('item-profile-page');
  if(!grid||!profile)return;
