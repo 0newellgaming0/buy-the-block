@@ -1,6 +1,11 @@
 import { readFile, readdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import {UPLOADED_GAMEPLAY_ASSETS,ASSET_REGISTRY_SUMMARY,ROAD_VEHICLE_CATALOG,HOUSING_ASSET_LISTINGS,BUSINESS_ASSET_LISTINGS,INDUSTRIAL_BUSINESS_LISTINGS,UPLOADED_INVENTORY_ITEMS,CONSTRUCTION_MATERIAL_ITEMS,WORLD_ASSET_CATALOG} from '../src/content/catalogs/uploaded-assets.js';
+import {ITEMS,VEHICLES} from '../src/content/catalogs/rpg.js';
+import {HOUSING_CATALOG} from '../src/systems/property.js';
+import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
 const root = process.cwd();
 const failures = [], warnings = [], checks = [];
 const check = (ok, message) => { checks.push({ ok: !!ok, message }); if (!ok) failures.push(message); };
@@ -48,6 +53,16 @@ for (const [relative, symbol] of imports) {
     }
   } catch (error) { check(false, `Unable to import ${symbol}: ${error.message}`); }
 }
+check(UPLOADED_GAMEPLAY_ASSETS.length===437&&ASSET_REGISTRY_SUMMARY.total===437,'All 437 manually uploaded gameplay assets are registered');
+const uploadedIds=UPLOADED_GAMEPLAY_ASSETS.map(asset=>asset.id);
+check(new Set(uploadedIds).size===uploadedIds.length,'Uploaded gameplay asset IDs are unique');
+for(const asset of UPLOADED_GAMEPLAY_ASSETS)check(asset.path.startsWith('/assets/')&&existsSync(resolve(root,asset.path.slice(1))),`Uploaded asset exists: ${asset.path}`);
+check(ROAD_VEHICLE_CATALOG.length===98&&ROAD_VEHICLE_CATALOG.every(x=>VEHICLES.some(v=>v.id===x.id&&v.image===x.image)),'All road-vehicle assets are connected to purchasable vehicle definitions');
+check(HOUSING_ASSET_LISTINGS.length===97&&HOUSING_ASSET_LISTINGS.every(x=>HOUSING_CATALOG.some(h=>h.id===x.id&&h.image===x.image)),'All residential assets are connected to purchasable housing definitions');
+check(BUSINESS_ASSET_LISTINGS.every(x=>BUSINESS_LISTINGS.some(b=>b.id===x.id&&b.image===x.image))&&INDUSTRIAL_BUSINESS_LISTINGS.every(x=>BUSINESS_LISTINGS.some(b=>b.id===x.id&&b.image===x.image)),'Commercial and industrial property assets are connected to business listings');
+check([...UPLOADED_INVENTORY_ITEMS,...CONSTRUCTION_MATERIAL_ITEMS].every(x=>ITEMS.some(i=>i.id===x.id&&i.image===x.image)),'Uploaded tools and construction supplies are connected to inventory items');
+check(WORLD_ASSET_CATALOG.length>=140&&WORLD_ASSET_CATALOG.every(x=>existsSync(resolve(root,x.path.slice(1)))),'City, forestry, industrial and workshop assets resolve to existing world assets');
+
 const summary = { files: jsonFiles.length, checks: checks.length, passed: checks.filter(x => x.ok).length, failed: failures.length, warnings };
 console.log(JSON.stringify(summary, null, 2));
 if (failures.length) { for (const failure of failures) console.error('FAIL:', failure); process.exitCode = 1; }
