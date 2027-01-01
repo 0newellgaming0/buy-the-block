@@ -70,7 +70,8 @@ export class GameEngine {
     const visibleMessage=actionXp?`${message} +${actionXp} XP.`:message;
     updatePlayerStatistics(before,draft,name,visibleMessage,resourceBaseline);
     const next=normalizeState(draft);
-    if(next.settings.autoSave||['advanceMissionStage','selectCharacterClass','startTraining','updateCharacterDraft','createCharacter','trainGangMember','renameGang','purchaseSpecialtyItem','redeemMonthlyPromoCode'].includes(name))saveGame(next,this.storage);
+    const xpChanged=Number(next.player.progression.xp)!==Number(before.player.progression.xp);
+    if(next.settings.autoSave||xpChanged||['advanceMissionStage','selectCharacterClass','startTraining','updateCharacterDraft','createCharacter','trainGangMember','renameGang','purchaseSpecialtyItem','redeemMonthlyPromoCode'].includes(name))saveGame(next,this.storage);
     this.state=next; return visibleMessage;
   }
   setSetting(key,value) {

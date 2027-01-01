@@ -38,7 +38,7 @@ const BASE_HOUSING_IMAGE_FILES = Object.freeze({
 });
 const baseHousingWithArtwork=BASE_HOUSING_CATALOG.map(home=>{
  const file=BASE_HOUSING_IMAGE_FILES[home.id],asset=file?HOUSING_ASSETS.find(x=>x.file===file):null;
- return asset?{...home,image:asset.path,assetId:asset.id}:home;
+ return {...home,address:residentialAddress(home.id),...(asset?{image:asset.path,assetId:asset.id}:{})};
 });
 export const HOUSING_CATALOG = [...baseHousingWithArtwork,...HOUSING_ASSET_LISTINGS];
 export const HOUSING_UPGRADES = [

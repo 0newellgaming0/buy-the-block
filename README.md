@@ -21,6 +21,10 @@ Open the game in a modern browser. For the best mobile experience, use Safari on
 
 ---
 
+## 1.2.52 gameplay persistence, property and forestry corrections
+
+Version 1.2.52 adds an immediate save when player XP changes and saves again when the app is hidden or exits, reducing progress loss after accidental browser or phone navigation. Building and property navigation artwork uses the supplied building PNG assets, Home Operations displays the active residence artwork, and residential properties receive generated street addresses using the game's street-name content. The sawmill is treated as a business rather than a forestry site machine; broken-tree assets are removed from placeable forestry props for conversion into loot and crafting materials. Crafting card artwork is sized to its available image frame.
+
 ## 1.2.51 marketplace and inventory artwork consistency
 
 Version 1.2.51 unifies the item, inventory, weapon, vehicle and specialty-market card structure. Specialty & Limited Inventory is now a separate Marketplace category instead of appearing under every category. Item artwork frames use square aspect ratios. Emoji-backed item artwork temporarily displays the supplied `store_woodenCrate04.png`; Packaging Supplies is mapped directly to that crate. Vehicle profile links now resolve standard and specialty vehicle definitions correctly.

@@ -2197,7 +2197,7 @@ export const UPLOADED_GAMEPLAY_ASSETS = Object.freeze(RAW_ASSETS.map((asset,inde
 })));
 export const CITY_PROP_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='city-neighborhood-props'));
 export const COMMERCIAL_LOCATION_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='commercial-property-business-locations'));
-export const FORESTRY_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='forestry-lumber'));
+export const FORESTRY_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='forestry-lumber'&&!/^store_(?:sawmill|treeBroken)/i.test(x.file)));
 export const INDUSTRIAL_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='industrial-construction'));
 export const HOUSING_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='property-housing'));
 export const ROAD_VEHICLE_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='road-vehicles'));
