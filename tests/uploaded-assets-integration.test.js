@@ -96,13 +96,21 @@ test('in-game Library seeds the complete asset registry and Wiki publishing refe
  assert.match(wiki?.content||'',/WIKI_PUBLISH_TOKEN/);
 });
 
-test('sawmill building and log-stack artwork retain separate roles',()=>{
+test('sawmill, logs, firewood and board-stack artwork have distinct product and building roles',()=>{
  const sawmill=BUSINESS_LISTINGS.find(item=>item.id==='newell-sawmill');
  assert.equal(sawmill?.image,'/assets/forestry-lumber/store_sawmillUS.png');
  assert.equal(ITEMS.find(item=>item.id==='wood-logs')?.image,'/assets/forestry-lumber/store_sawmill.png');
+ assert.equal(ITEMS.find(item=>item.id==='firewood')?.image,'/assets/forestry-lumber/store_firewoodStack01.png');
  const logs=FORESTRY_ASSETS.find(asset=>asset.file==='store_sawmill.png');
  assert.ok(logs,'the supplied log-stack image remains registered');
  assert.ok(WORLD_ASSET_CATALOG.some(asset=>asset.id===logs.id&&asset.worldType==='forestry-log-stack'&&asset.placement==='forestry-product-artwork'));
+ for(const file of ['store_boardStack01.png','store_boardStack02.png','store_boardStack03.png','store_boardStackOld_ARRAY.png','store_firewoodStack01.png']){
+  const source=FORESTRY_ASSETS.find(asset=>asset.file===file);
+  const world=WORLD_ASSET_CATALOG.find(asset=>asset.id===source?.id);
+  assert.ok(source,'supplied product image '+file+' remains registered');
+  assert.equal(world?.placement,'forestry-product-artwork',file+' is product artwork, not an installable prop');
+  assert.throws(()=>placeWorldAsset(createInitialState(),source.id),/not an installable world asset/,file+' must not be installable');
+ }
  assert.ok(FORESTRY_ASSETS.some(asset=>asset.file==='store_sawmillAS.png'));
  assert.ok(FORESTRY_ASSETS.some(asset=>asset.file==='store_sawmillUS.png'));
 });
