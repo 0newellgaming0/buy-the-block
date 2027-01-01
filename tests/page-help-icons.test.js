@@ -25,7 +25,7 @@ test('every navigation, page-section and system icon resolves to a registered vi
 });
 
 test('character traits, character classes, gang roles and training programs have explicit icon aliases',()=>{
- const ids=[...STARTING_TRAITS.map(x=>x.icon),...Object.values(CHARACTER_CLASSES).map(x=>x.icon),...FIGHTER_ROLES.map(x=>x.icon),...TRAINING_PROGRAMS.map(x=>x.icon)];
+ const ids=['USER',...STARTING_TRAITS.map(x=>x.icon),...Object.values(CHARACTER_CLASSES).map(x=>x.icon),...FIGHTER_ROLES.map(x=>x.icon),...TRAINING_PROGRAMS.map(x=>x.icon)];
  for(const id of ids){assert.ok(hasIcon(id),`Missing visual alias for gameplay icon ${id}`);assert.doesNotThrow(()=>iconMarkup(id),`Gameplay icon ${id} cannot render`);}
 });
 
