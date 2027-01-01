@@ -46,3 +46,5 @@ The versioned developer-workspace package workflow is enabled on the default bra
 Package workflow trigger commit: source and documentation snapshot are synchronized with main 1.2.59.
 
 The generated service-worker precache is synchronized with the main 1.2.59 release and includes the release notes.
+
+Final source snapshot: location/building artwork and generated service-worker release-note precache are synchronized with main 1.2.59.
