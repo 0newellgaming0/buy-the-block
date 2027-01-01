@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {createInitialState} from '../src/core/state.js';
 import {MACHINERY_ASSETS,ROAD_VEHICLE_ASSETS} from '../src/content/catalogs/uploaded-assets.js';
 import {chopWood} from '../src/systems/forestry.js';
@@ -42,6 +43,7 @@ test('mission cargo requirements enforce suitable owned road vehicles and traile
  const trailer=TRAILER_CATALOG.find(x=>x.id==='steel-drop-deck-trailer');
  assert.ok(trailer?.assetId);
  state.vehicles.trailers=[{id:trailer.id,assetId:trailer.assetId,capacity:trailer.capacity}];
+ for(const req of mission.requiredItems){const row=state.inventory.items.find(x=>x.id===req.id);if(row)row.qty=Math.max(row.qty,req.quantity);else state.inventory.items.push({id:req.id,qty:req.quantity});}
  assert.ok(vehicleCargoCapacity(state,state.vehicles.owned[0])>=mission.requiredVehicle.capacity);
  assert.doesNotThrow(()=>acceptMission(state,mission.id));
 });
