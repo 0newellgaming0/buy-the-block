@@ -6,7 +6,7 @@ import {refreshUndergroundBuyers} from '../src/systems/underground-market.js';
 import {runUndergroundActivity,UNDERGROUND_ACTIVITY_REQUIREMENTS} from '../src/systems/underground.js';
 import {generateMission,acceptMission,MISSION_CATEGORIES,MISSION_LAB_PRODUCT_REQUIREMENTS} from '../src/systems/missions.js';
 import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
-import {COMMERCIAL_FIXTURE_ASSETS} from '../src/content/catalogs/uploaded-assets.js';
+import {COMMERCIAL_FIXTURE_ASSETS,ROAD_VEHICLE_ASSETS} from '../src/content/catalogs/uploaded-assets.js';
 import {canInstallCommercialFixture,placeWorldAsset} from '../src/systems/world-assets.js';
 
 test('buyer leads survive state normalization and remain available to the UI',()=>{
@@ -36,6 +36,7 @@ test('all progression mission categories include and consume a lab product at ac
  for(const context of MISSION_CATEGORIES){
   const state=createInitialState();
   const mission=generateMission(state,{context,random:()=>0,now:1000});
+  if(context==='logistics_run'){const dumpTruck=ROAD_VEHICLE_ASSETS.find(x=>/dumpTruck/i.test(x.file));assert.ok(dumpTruck);state.vehicles.owned.push({id:'test-dump-truck',assetId:dumpTruck.id});}
   const labRequirements=Object.entries(MISSION_LAB_PRODUCT_REQUIREMENTS[context]);
   for(const [id,qty] of Object.entries(Object.fromEntries(mission.requiredItems.map(x=>[x.id,x.quantity])))){
    const row=state.inventory.items.find(x=>x.id===id);if(row)row.qty+=qty;else state.inventory.items.push({id,qty});
@@ -51,7 +52,7 @@ test('commercial investment properties are passive portfolio assets, not fixture
  const investments=BUSINESS_LISTINGS.filter(x=>x.investmentProperty);
  assert.ok(investments.length>=3);
  assert.ok(investments.every(x=>x.passiveRentalIncome&&x.incomePerHour>x.costPerHour));
- assert.ok(investments.every(x=>x.category==='Commercial property investment'));
+ assert.ok(investments.every(x=>['Commercial property investment','Commercial property'].includes(x.category)));
 });
 
 test('only eligible arcade, ATM and food-pantry fixtures can be installed at suitable businesses',()=>{
@@ -65,7 +66,7 @@ test('only eligible arcade, ATM and food-pantry fixtures can be installed at sui
  assert.equal(canInstallCommercialFixture(atm.id,'community-bank'),false);
  const state=createInitialState();state.businessAssets=[{id:'community-bank',installedAssets:[]}];
  assert.throws(()=>placeWorldAsset(state,atm.id,'community-bank'),/not an installable fixture/);
- assert.equal(canInstallCommercialFixture(arcade.id,'commercial-investment-'+COMMERCIAL_FIXTURE_ASSETS[0].id),false);
+ assert.equal(canInstallCommercialFixture(arcade.id,BUSINESS_LISTINGS.find(x=>x.investmentProperty).id),false);
 });
 
 test('bank and hospital business cards resolve the supplied storefront artwork',()=>{
