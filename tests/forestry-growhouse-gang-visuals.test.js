@@ -47,6 +47,7 @@ test('growhouse and forestry catalogs use their existing original artwork',()=>{
  assert.match(preview,/devicePixelRatio/);
  assert.match(preview,/forestryAssetsById/);
  assert.match(preview,/scene\.siteAssets/);
+ assert.match(preview,/scene\.workEquipment/,'Owned forestry machines are rendered at the timber stand without being installed as props.');
  assert.match(preview,/drawAsset\(ctx,asset/);
  assert.doesNotMatch(preview,/vehicle-preview-environment-fallback|assets\/environments\/(?:garage|industrial|showroom|street|track)\.webp/,'Forestry must not use unrelated vehicle-preview backgrounds');
  assert.doesNotMatch(appSource,/Adjust scene image/i,'Scene image adjustment UI must not return');
