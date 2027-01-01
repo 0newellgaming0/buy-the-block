@@ -14,7 +14,9 @@ import {HOUSING_CATALOG,buyHome,ensureHousing} from '../src/systems/property.js'
 import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
 import {buyBusinessAsset,accrueBusinessIncome} from '../src/systems/businesses.js';
 import {buyVehicle} from '../src/systems/vehicles.js';
-import {processLumber} from '../src/systems/forestry.js';
+import {processLumber,buyForestryEquipment} from '../src/systems/forestry.js';
+import {buyIndustrialEquipment} from '../src/systems/world-assets.js';
+import {orderQuarryMaterials,startBusinessProduction,collectBusinessProduction} from '../src/systems/production.js';
 import {buyItem,CRAFT_RECIPES,inventoryCapacity} from '../src/systems/inventory.js';
 import {placeWorldAsset,placeWorldAssetAtBusiness,placeWorldAssetAtProperty,removeWorldAsset,interactWorldAsset,getWorldAssetPlacements} from '../src/systems/world-assets.js';
 
@@ -155,9 +157,9 @@ test('forestry props and industrial equipment install only in their supported ga
  assert.equal(WORLD_ASSET_CATALOG.find(x=>x.id===barrel.id)?.worldType,'forestry-storage-prop');
  assert.equal(BUSINESS_ASSET_LISTINGS.some(x=>x.assetId===barrel.id),false,'barrels never become businesses');
  const forestryAsset=FORESTRY_ASSETS.find(x=>/frontloaderLogFork/i.test(x.file));
- assert.match(placeWorldAsset(state,forestryAsset.id),/added to Pine Ridge/);
- assert.ok(state.forestry.siteAssets['pine-ridge'].some(x=>x.assetId===forestryAsset.id));
- assert.match(removeWorldAsset(state,forestryAsset.id),/removed from pine-ridge/);
+ assert.throws(()=>placeWorldAsset(state,forestryAsset.id),/purchased as owned work equipment/);
+ assert.match(buyForestryEquipment(state,forestryAsset.id),/purchased as forestry work equipment/);
+ assert.ok(state.forestry.equipment.some(x=>x.assetId===forestryAsset.id));
  for(const file of ['store_arcadeGames.png','store_arcadepacmanGame.png','store_gasstationTank.png','store_shopBarberSet02.png']){
   const asset=COMMERCIAL_LOCATION_ASSETS.find(x=>x.file===file);
   assert.ok(asset);
@@ -166,15 +168,14 @@ test('forestry props and industrial equipment install only in their supported ga
  }
  const facility=INDUSTRIAL_BUSINESS_LISTINGS[0];
  buyBusinessAsset(state,facility.id);
- const machine=INDUSTRIAL_ASSETS.find(x=>/cementMixer|craneSmall|debrisCrusher/i.test(x.file))||INDUSTRIAL_ASSETS[0];
- assert.match(placeWorldAsset(state,machine.id,facility.id),/installed/);
+ const machine=INDUSTRIAL_ASSETS.find(x=>x.file==='store_excavator.png');
+ assert.ok(machine);
+ assert.throws(()=>placeWorldAsset(state,machine.id,facility.id),/purchased as owned work equipment/);
+ assert.match(buyIndustrialEquipment(state,machine.id,facility.id),/purchased as handling work equipment/);
  const industrialOwner=state.businessAssets.find(x=>x.id===facility.id);
- assert.ok(industrialOwner.installedAssets.some(x=>x.assetId===machine.id));
- assert.ok(industrialOwner.equipmentStats?.processing||industrialOwner.equipmentStats?.handling,'installed machinery is assigned an operational role');
- assert.ok(industrialOwner.efficiency>0,'installed machinery changes the facility operating efficiency');
- const machineEfficiency=industrialOwner.efficiency;
- assert.match(removeWorldAsset(state,machine.id),/removed from the facility/);
- assert.ok(industrialOwner.efficiency<machineEfficiency,'removing machinery reverses its operating benefit');
+ assert.ok(industrialOwner.equipment.some(x=>x.assetId===machine.id),'machinery is owned as work equipment, not an installed prop');
+ assert.equal(industrialOwner.equipmentStats.handling,1);
+ assert.equal(industrialOwner.efficiency,0,'machinery does not create arbitrary passive efficiency bonuses');
  const fixture=COMMERCIAL_PROP_ASSETS[0];
  assert.match(placeWorldAssetAtBusiness(state,fixture.id+':'+facility.id),/installed at the business|operating efficiency/);
  assert.ok(state.businessAssets.find(x=>x.id===facility.id).installedAssets.some(x=>x.assetId===fixture.id));
@@ -184,7 +185,7 @@ test('forestry props and industrial equipment install only in their supported ga
 
 test('home workshop and furniture props require owned property and persist as installed assets',()=>{
  const state=createInitialState();state.player.cash=100000;state.player.progression.level=99;
- const fixture=WORLD_ASSET_CATALOG.find(x=>x.folder==='tools-furniture-auto-parts');
+ const fixture=WORLD_ASSET_CATALOG.find(x=>x.file==='store_chair04.png');
  assert.ok(fixture);
  assert.match(placeWorldAsset(state,fixture.id,'grandmas-house'),/installed at/);
  assert.ok(state.housing.properties.find(x=>x.id==='grandmas-house').installedAssets.some(x=>x.assetId===fixture.id));
@@ -207,15 +208,15 @@ test('installed forestry sawmill and table saw assets directly improve lumber pr
  const sawmill=FORESTRY_ASSETS.find(x=>x.file==='store_sawmill.png');
  const tableSaw=FORESTRY_ASSETS.find(x=>x.file==='store_tableSaw_PREFAB.png');
  assert.ok(sawmill&&tableSaw,'the original sawmill and table-saw artwork must remain registered');
- state.forestry={selectedArea:'pine-ridge',siteAssets:{'pine-ridge':[{assetId:sawmill.id},{assetId:tableSaw.id}]}};
+ state.player.cash=100000;buyForestryEquipment(state,sawmill.id);buyForestryEquipment(state,tableSaw.id);state.forestry.selectedArea='pine-ridge';
  state.inventory.items.push({id:'wood-logs',qty:4});
  const now=Date.now();
  state.forestry.lumberMill={owned:false,progressSeconds:0,lastProcessedAt:now-1800000};
  const result=processLumber(state,now);
  assert.equal(result.equipment.sawmill,true);
  assert.equal(result.equipment.tableSaw,true);
- assert.ok(result.secondsPerLog<1800,'installed machinery increases processing speed');
- assert.ok(result.processed>=1,'installed machinery activates a lumber-processing workflow without requiring a purchased commercial mill');
+ assert.ok(result.secondsPerLog<1800,'owned work machinery increases processing speed');
+ assert.ok(result.processed>=1,'owned machinery activates a lumber-processing workflow without requiring a purchased commercial mill');
  assert.ok(state.inventory.items.some(x=>x.id==='wood-planks'&&x.qty>0),'milled logs produce planks');
  assert.ok(state.inventory.items.some(x=>x.id==='wood-boards'&&x.qty>0),'milled logs produce boards');
 });
@@ -233,17 +234,18 @@ test('installed forestry storage assets increase unique-item inventory capacity 
 });
 
 test('uploaded home air pump and floor jack assets perform vehicle service interactions',()=>{
- const state=createInitialState();state.player.cash=100000;
- const airPump=TOOL_FURNITURE_ASSETS.find(x=>x.file==='store_airPump01.png');
- const jack=TOOL_FURNITURE_ASSETS.find(x=>x.file==='store_carJack.png');
- assert.ok(airPump&&jack);
- state.vehicles.owned.push({id:'service-test-car',condition:50,fuel:20,value:1000,capacity:40});
- state.vehicles.active='service-test-car';
- state.housing.properties.find(x=>x.id==='grandmas-house').installedAssets=[
-  {assetId:airPump.id},{assetId:jack.id}
- ];
- assert.match(interactWorldAsset(state,airPump.id+':grandmas-house'),/refueled the selected vehicle by 50%/);
- assert.equal(state.vehicles.owned[0].fuel,70);
+ const state=createInitialState();state.player.cash=1000000;state.player.progression.level=99;
+ const airPump=TOOL_FURNITURE_ASSETS.find(x=>x.file==='store_airPump01.png'),jack=TOOL_FURNITURE_ASSETS.find(x=>x.file==='store_carJack.png');
+ const garage=WORLD_ASSET_CATALOG.find(x=>x.file==='store_garageSmall.png');
+ const gasStation=BUSINESS_ASSET_LISTINGS.find(x=>x.category==='Fuel & convenience');
+ assert.ok(airPump&&jack&&garage&&gasStation);
+ buyBusinessAsset(state,gasStation.id);
+ state.vehicles.owned.push({id:'service-test-car',condition:50,fuel:20,tirePressure:45,value:1000,capacity:40});state.vehicles.active='service-test-car';
+ placeWorldAssetAtBusiness(state,airPump.id+':'+gasStation.id);
+ assert.match(interactWorldAsset(state,airPump.id+':'+gasStation.id),/restored 35% tire pressure/);
+ assert.equal(state.vehicles.owned[0].tirePressure,80);
+ placeWorldAssetAtProperty(state,garage.id+':grandmas-house');
+ placeWorldAssetAtProperty(state,jack.id+':grandmas-house');
  assert.match(interactWorldAsset(state,jack.id+':grandmas-house'),/repaired the selected vehicle by 35%/);
  assert.equal(state.vehicles.owned[0].condition,85);
 });
@@ -253,12 +255,12 @@ test('uploaded circular saw accelerates the selected forestry stand production l
  const state=createInitialState();
  const circularSaw=FORESTRY_ASSETS.find(x=>x.file==='store_circularSaw.png');
  assert.ok(circularSaw,'uploaded circular saw must remain registered');
- state.forestry={selectedArea:'pine-ridge',siteAssets:{'pine-ridge':[{assetId:circularSaw.id}]}};
+ state.player.cash=100000;buyForestryEquipment(state,circularSaw.id);state.forestry.selectedArea='pine-ridge';
  state.inventory.items.push({id:'wood-logs',qty:1});
  state.forestry.lumberMill={owned:false,progressSeconds:0,lastProcessedAt:Date.now()-1800000};
  const result=processLumber(state,Date.now());
  assert.equal(result.equipment.tableSaw,true);
- assert.ok(result.processed>=1,'circular saw installation enables lumber processing');
+ assert.ok(result.processed>=1,'owned circular saw enables lumber processing');
  assert.ok(state.inventory.items.some(x=>x.id==='wood-planks'&&x.qty>0));
 });
 
@@ -284,16 +286,16 @@ test('industrial excavators, quarries and storage assets receive operational fac
 
 test('uploaded property fixtures install and remove from the exact selected residence',()=>{
  const state=createInitialState();state.player.cash=100000;
- const airPump=TOOL_FURNITURE_ASSETS.find(x=>x.file==='store_airPump01.png');
- assert.ok(airPump);
+ const chair=TOOL_FURNITURE_ASSETS.find(x=>x.file==='store_chair04.png');
+ assert.ok(chair);
  state.housing.properties.push({id:'asset-test-home',owner:'player',name:'Asset Test Home',installedAssets:[]});
- placeWorldAssetAtProperty(state,airPump.id+':asset-test-home');
- placeWorldAssetAtProperty(state,airPump.id+':grandmas-house');
- assert.equal(state.housing.properties.find(x=>x.id==='asset-test-home').installedAssets.some(x=>x.assetId===airPump.id),true);
- assert.equal(state.housing.properties.find(x=>x.id==='grandmas-house').installedAssets.some(x=>x.assetId===airPump.id),true);
- assert.match(removeWorldAsset(state,airPump.id+':asset-test-home'),/removed from Asset Test Home/);
- assert.equal(state.housing.properties.find(x=>x.id==='asset-test-home').installedAssets.some(x=>x.assetId===airPump.id),false);
- assert.equal(state.housing.properties.find(x=>x.id==='grandmas-house').installedAssets.some(x=>x.assetId===airPump.id),true);
+ placeWorldAssetAtProperty(state,chair.id+':asset-test-home');
+ placeWorldAssetAtProperty(state,chair.id+':grandmas-house');
+ assert.equal(state.housing.properties.find(x=>x.id==='asset-test-home').installedAssets.some(x=>x.assetId===chair.id),true);
+ assert.equal(state.housing.properties.find(x=>x.id==='grandmas-house').installedAssets.some(x=>x.assetId===chair.id),true);
+ assert.match(removeWorldAsset(state,chair.id+':asset-test-home'),/removed from Asset Test Home/);
+ assert.equal(state.housing.properties.find(x=>x.id==='asset-test-home').installedAssets.some(x=>x.assetId===chair.id),false);
+ assert.equal(state.housing.properties.find(x=>x.id==='grandmas-house').installedAssets.some(x=>x.assetId===chair.id),true);
 });
 
 
