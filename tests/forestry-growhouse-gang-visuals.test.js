@@ -40,7 +40,7 @@ test('growhouse and forestry catalogs use their existing original artwork',()=>{
   assert.doesNotThrow(()=>readFileSync(new URL('../'+path.replace(/^\.\//,''),import.meta.url)),'Forestry fallback image must exist');
  }
  for(const scene of Object.values(FORESTRY_SCENES)){
-  assert.equal(scene.source,'vehicle-shop-fallback');
+  assert.equal(scene.source,'vehicle-preview-environment-fallback');
   assert.equal(scene.replaceable,true);
   assert.match(scene.image,/\.webp$/);
  }
