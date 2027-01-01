@@ -10,6 +10,7 @@ import {
   INDUSTRIAL_ASSETS,
   TOOL_FURNITURE_ASSETS,
   ROAD_VEHICLE_CATALOG,
+  ROAD_VEHICLE_ASSETS,
   UPLOADED_INVENTORY_ITEMS,
   CONSTRUCTION_MATERIAL_ITEMS
 } from '../../src/content/catalogs/uploaded-assets.js';
@@ -51,6 +52,26 @@ test('uploaded vehicle identity and image match the inspected source artwork', (
   assert.ok(rx125 && /store_rx125\\.png$/i.test(rx125.image));
   assert.equal(rx125.category, 'Dual-sport motorcycle');
   assert.match(rx125.description, /mixed paved and unpaved riding/i);
+  const expectedVehicleClasses = [
+    ['store_1500Chevy.png', 'Truck'],
+    ['store_17CC.png', 'Truck'],
+    ['store_21Ford.png', 'Truck'],
+    ['store_86Ford.png', 'Truck'],
+    ['store_fordLightning01.png', 'Truck'],
+    ['store_series200.png', 'Truck'],
+    ['store_series2001.png', 'Truck'],
+    ['store_series50003.png', 'Truck'],
+    ['store_tacoma.png', 'Truck'],
+    ['store_pacific.png', 'Truck'],
+    ['store_k51978.png', 'Utility vehicle']
+  ];
+  for (const [file, category] of expectedVehicleClasses) {
+    const source = ROAD_VEHICLE_ASSETS.find(x => x.file === file);
+    assert.ok(source, file);
+    const catalog = ROAD_VEHICLE_CATALOG.find(x => x.assetId === source.id);
+    assert.ok(catalog, file);
+    assert.equal(catalog.category, category, file);
+  }
   const trailer = ROAD_VEHICLE_CATALOG.find(x => x.name === 'Lowboy drop-deck equipment trailer');
   assert.ok(trailer && trailer.image.endsWith('/store_steelDropDeck.png'));
   assert.equal(trailer.category, 'Commercial trailer');
