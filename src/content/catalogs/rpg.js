@@ -47,7 +47,7 @@ const BASE_ITEMS = [
  {id:'repair-parts',image:'/assets/catalog/repair-parts.webp',name:'General repair parts',type:'material',category:'Materials',price:15,level:2,description:'Common parts used in equipment and property maintenance.'},
  {id:'food-stock',name:'Food preparation stock',type:'material',category:'Materials',price:2,level:1,description:'Basic ingredients used for crafted meals and drinks.'},
  {id:'electronic-components',name:'Electronic components',type:'material',category:'Materials',price:18,level:1,description:'General-purpose components used in devices and small electronics.'},
- {id:'packaging',name:'Packaging supplies',type:'material',category:'Materials',price:1,level:1,description:'Boxes, wraps and seals used to finish and protect crafted goods.'},
+ {id:'packaging',image:'/assets/forestry-lumber/store_woodenCrate04.png',name:'Packaging supplies',type:'material',category:'Materials',price:1,level:1,description:'Boxes, wraps and seals used to finish and protect crafted goods.'},
  {id:'first-aid-refill',image:'/assets/catalog/first-aid-refill.webp',name:'First-aid refill pack',type:'supply',price:85,level:2,description:'Replacement supplies for first-aid kits and medical pouches.'},
  {id:'training-gloves',name:'Training gloves',type:'equipment',slot:'hands',price:90,level:1,description:'Protective sports gloves for supervised training.',buff:'Training readiness +2',bonus:{combat:2},iconEmoji:'🥊'},
  {id:'practice-baton',name:'Practice baton',type:'equipment',slot:'training',price:180,level:2,description:'A non-lethal training prop for controlled combat drills.',buff:'Training readiness +3',bonus:{combat:3},image:'/assets/items/street-baton.webp'},
