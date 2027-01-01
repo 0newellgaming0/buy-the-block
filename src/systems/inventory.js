@@ -78,6 +78,7 @@ export const CRAFTING_PROFILES = Object.freeze({
  collectibles: Object.freeze({station:'Finishing bench',category:'Collectibles',materials:item=>({ 'scrap-metal':qty(1,recipeTier(item),3),packaging:1 })})
 });
 function profileFor(item){
+ if(item.id==='asset-item-carpentrytable-prefab')return CRAFTING_PROFILES.tools;
  if(item.category==='Medical'&&['bandage-roll','gauze-wrap'].includes(item.id))return CRAFTING_PROFILES.medicalWrap;
  if(item.slot==='camping'||item.id==='camp-kit')return CRAFTING_PROFILES.camping;
  if(item.category==='Furniture'||item.category==='Storage'||item.slot==='furniture')return CRAFTING_PROFILES.furniture;
@@ -166,6 +167,7 @@ export function craftItem(s,recipeId){
  const recipe=CRAFT_RECIPES.find(x=>x.id===recipeId);
  if(!recipe)throw new Error('Crafting recipe not found.');
  if((Number(s.player?.progression?.level)||1)<recipe.level)throw new Error(`Reach level ${recipe.level} to craft this item.`);
+ if(recipe.station==='Carpentry bench'&&recipe.output!=='asset-item-carpentrytable-prefab'){const home=(s.housing?.properties||[]).find(x=>x.id===s.housing?.currentHomeId&&x.owner==='player'&&x.occupant==='player'),hasStation=(home?.installedAssets||[]).some(row=>/carpentryTable/i.test(WORLD_ASSET_CATALOG.find(asset=>asset.id===row.assetId)?.file||''));if(!hasStation)throw new Error('Craft and install a carpentry workbench before using carpentry recipes.');}
  const inventory=s.inventory?.items||[];
  const craftingDiscount=Math.max(0,Math.min(25,Number(activeHomeBuffs(s).craftingDiscount)||0));
  const requirements=Object.entries(recipe.materials||{}).map(([id,required])=>[id,Math.max(1,Math.ceil(required*(1-craftingDiscount/100)))]);
