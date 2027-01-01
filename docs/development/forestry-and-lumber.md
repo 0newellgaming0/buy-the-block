@@ -1,4 +1,4 @@
-# Forestry and Lumber · Version 1.2.42
+# Forestry and Lumber · Version 1.2.47
 
 ## Player navigation
 
