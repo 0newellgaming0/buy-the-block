@@ -4,7 +4,7 @@ import {existsSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createInitialState} from '../src/core/state.js';
 import {
- UPLOADED_GAMEPLAY_ASSETS,ASSET_REGISTRY_SUMMARY,CITY_PROP_ASSETS,COMMERCIAL_LOCATION_ASSETS,
+ UPLOADED_GAMEPLAY_ASSETS,ASSET_REGISTRY_SUMMARY,CITY_PROP_ASSETS,COMMERCIAL_LOCATION_ASSETS,COMMERCIAL_PROP_ASSETS,
  FORESTRY_ASSETS,INDUSTRIAL_ASSETS,HOUSING_ASSETS,ROAD_VEHICLE_ASSETS,TOOL_FURNITURE_ASSETS,
  ROAD_VEHICLE_CATALOG,HOUSING_ASSET_LISTINGS,BUSINESS_ASSET_LISTINGS,INDUSTRIAL_BUSINESS_LISTINGS,
  UPLOADED_INVENTORY_ITEMS,CONSTRUCTION_MATERIAL_ITEMS,WORLD_ASSET_CATALOG
@@ -15,7 +15,7 @@ import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
 import {buyBusinessAsset,accrueBusinessIncome} from '../src/systems/businesses.js';
 import {buyVehicle} from '../src/systems/vehicles.js';
 import {buyItem,CRAFT_RECIPES} from '../src/systems/inventory.js';
-import {placeWorldAsset,removeWorldAsset,interactWorldAsset,getWorldAssetPlacements} from '../src/systems/world-assets.js';
+import {placeWorldAsset,placeWorldAssetAtBusiness,removeWorldAsset,interactWorldAsset,getWorldAssetPlacements} from '../src/systems/world-assets.js';
 
 const assetPath=path=>{const value=String(path).split('#')[0];return resolve(process.cwd(),value.startsWith('/')?value.slice(1):value.startsWith('./')?value.slice(2):value);};
 
@@ -42,6 +42,8 @@ test('all 437 manually uploaded assets are registered with stable unique IDs and
 test('every uploaded category is connected to its gameplay catalog or world asset system',()=>{
  assert.equal(CITY_PROP_ASSETS.length,49);
  assert.equal(COMMERCIAL_LOCATION_ASSETS.length,86);
+ assert.equal(COMMERCIAL_PROP_ASSETS.length,9);
+ assert.ok(COMMERCIAL_LOCATION_ASSETS.every(asset=>BUSINESS_ASSET_LISTINGS.some(listing=>listing.assetId===asset.id)||COMMERCIAL_PROP_ASSETS.some(prop=>prop.id===asset.id)),'Every commercial asset is either a business listing or an installable business fixture');
  assert.equal(FORESTRY_ASSETS.length,30);
  assert.equal(INDUSTRIAL_ASSETS.length,63);
  assert.equal(HOUSING_ASSETS.length,97);
@@ -51,7 +53,7 @@ test('every uploaded category is connected to its gameplay catalog or world asse
  assert.equal(HOUSING_ASSET_LISTINGS.length,97);
  assert.ok(BUSINESS_ASSET_LISTINGS.length>30);
  assert.ok(INDUSTRIAL_BUSINESS_LISTINGS.length>=8);
- assert.ok(WORLD_ASSET_CATALOG.length>=140);
+ assert.ok(WORLD_ASSET_CATALOG.length>=149);
 });
 
 test('uploaded road vehicles are real purchasable, owned and customizable vehicle definitions',()=>{
@@ -135,6 +137,10 @@ test('forestry props and industrial equipment install only in their supported ga
  const machine=INDUSTRIAL_ASSETS.find(x=>/cementMixer|craneSmall|debrisCrusher/i.test(x.file))||INDUSTRIAL_ASSETS[0];
  assert.match(placeWorldAsset(state,machine.id,facility.id),/installed/);
  assert.ok(state.businessAssets.find(x=>x.id===facility.id).installedAssets.some(x=>x.assetId===machine.id));
+ const fixture=COMMERCIAL_PROP_ASSETS[0];
+ assert.match(placeWorldAssetAtBusiness(state,fixture.id+':'+facility.id),/installed at the business|operating efficiency/);
+ assert.ok(state.businessAssets.find(x=>x.id===facility.id).installedAssets.some(x=>x.assetId===fixture.id));
+ assert.match(removeWorldAsset(state,fixture.id),/removed from the facility/);
  assert.throws(()=>placeWorldAsset(state,CONSTRUCTION_MATERIAL_ITEMS[0].assetId,facility.id),/construction supply bundle/i);
 });
 
