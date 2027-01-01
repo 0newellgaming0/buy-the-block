@@ -12,7 +12,9 @@ const RECIPES=Object.freeze({
  dairy:[
   {id:'fruit-cup',name:'Fresh fruit cups',output:'fruit-cup',quantity:3,seconds:600,inputs:{apple:2,'food-stock':1,packaging:1}},
   {id:'family-meal',name:'Chilled family meal packs',output:'family-meal',quantity:2,seconds:1200,inputs:{'food-stock':4,packaging:2}}
- ]
+ ],
+ cement:[{id:'concrete-culvert',name:'Concrete culvert batch',output:CONSTRUCTION_MATERIAL_ITEMS.find(x=>x.name==='Concrete culvert ring')?.id,quantity:2,seconds:1800,inputs:{'scrap-metal':2,packaging:1}}],
+ metal:[{id:'repair-parts',name:'Fabricated repair-parts batch',output:'repair-parts',quantity:4,seconds:1500,inputs:{'scrap-metal':3,'fastener-kit':1}}]
 });
 const ensureInventory=s=>{s.inventory??={items:[],equipped:{}};s.inventory.items??=[];return s.inventory.items;};
 const itemById=id=>ITEMS.find(x=>x.id===id);
@@ -24,6 +26,9 @@ export function businessProductionRecipes(definition){
 export function startBusinessProduction(s,businessId,recipeId,{now=Date.now()}={}){
  const {owned,definition}=ownedBusiness(s,businessId),recipe=businessProductionRecipes(definition).find(x=>x.id===recipeId);
  if(!recipe)throw new Error('This business does not offer that production recipe.');
+ const machineAssets=(owned.equipment||[]).map(row=>INDUSTRIAL_ASSETS.find(asset=>asset.id===row.assetId)).filter(Boolean);
+ if(definition.productionType==='cement'&&!machineAssets.some(asset=>/cementMixer/i.test(asset.file)))throw new Error('Cement production requires an owned cement mixer work machine at this facility.');
+ if(definition.productionType==='metal'&&!machineAssets.some(asset=>/crane|powerDistributor/i.test(asset.file)))throw new Error('Metal fabrication requires an owned crane or powered handling machine at this facility.');
  owned.productionBatches??=[];
  if(owned.productionBatches.some(x=>x.recipeId===recipeId&&x.status==='running'))throw new Error('That recipe is already running at this production point.');
  const rows=ensureInventory(s);
