@@ -4,7 +4,7 @@ This directory contains implementation-level design notes and the development wo
 
 - [Branch and delivery workflow](branch-and-delivery-workflow.md) — required branch isolation, validation gates and delivery artifacts.
 - [Forestry and Lumber](forestry-and-lumber.md) — harvesting, progression, automated mills, lumber yield and crafting integration.
-- [Growhouses and Cultivars](growhouses-and-cultivars.md) — facility compatibility, production recipes, restored local images and material artwork.
+- [Uploaded asset gameplay mapping](uploaded-asset-gameplay-mapping.md) — source artwork roles, registry paths and gameplay routing.
 - [System and Section Artwork](system-and-section-artwork.md) — separation of navigation glyphs, compact system icons and large original section artwork.
 - [System Image Assets](system-image-assets.md) — original system artwork inventory and asset preservation rules.
 - [Asset Standard](asset-standard.md) — local artwork conventions and verification.
