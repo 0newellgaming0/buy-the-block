@@ -1,0 +1,2279 @@
+// Canonical registry for the manually uploaded gameplay asset packs.
+// Paths are preserved exactly as committed. The registry does not rename, replace or delete source artwork.
+const RAW_ASSETS = [
+  {
+    "path": "assets/city-neighborhood-props/store_basketballHoopStand.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_basketballHoopStand.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_bench02.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_bench02.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_bench021.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_bench021.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_bench03.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_bench03.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_bench08_lod.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_bench08_lod.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_bench11_lod.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_bench11_lod.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_bench12_lod.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_bench12_lod.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_bikeStand.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_bikeStand.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_billboard2x1.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_billboard2x1.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_billboard2x1a.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_billboard2x1a.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_billboard2x1b.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_billboard2x1b.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_billboard2x1c.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_billboard2x1c.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_billboard2x1d.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_billboard2x1d.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_billboard2x1e.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_billboard2x1e.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_billboard2x1f.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_billboard2x1f.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_billboard2x1g.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_billboard2x1g.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_billboard2x1h.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_billboard2x1h.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_billboard2x1i.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_billboard2x1i.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_billboard2x1j.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_billboard2x1j.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_busStation.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_busStation.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_busStop01.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_busStop01.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_busStop02.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_busStop02.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_busStop03.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_busStop03.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_constructionFence01.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_constructionFence01.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_constructionFence02.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_constructionFence02.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_firePlugHut.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_firePlugHut.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_footballGoal.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_footballGoal.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_footballSet.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_footballSet.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_garbageCartGreen.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_garbageCartGreen.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_garbageCartGreen_PREFAB.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_garbageCartGreen_PREFAB.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_garbageCartUSBlack.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_garbageCartUSBlack.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_garbageContainerIndustrial.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_garbageContainerIndustrial.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_garbageContainerSmall.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_garbageContainerSmall.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_hydrant01.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_hydrant01.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_letterBox06.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_letterBox06.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_metalFence.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_metalFence.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_metalFence01.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_metalFence01.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_observationTower.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_observationTower.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_phoneBooth.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_phoneBooth.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_playground01.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_playground01.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_playground02.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_playground02.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_playground03.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_playground03.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_playground04.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_playground04.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_smlBasketball.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_smlBasketball.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_watchtower.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_watchtower.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_watertower01.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_watertower01.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_weightBench.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_weightBench.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_woodFence.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_woodFence.png"
+  },
+  {
+    "path": "assets/city-neighborhood-props/store_woodFence01.png",
+    "folder": "city-neighborhood-props",
+    "file": "store_woodFence01.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_4bayGarage.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_4bayGarage.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_arcadeGames.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_arcadeGames.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_arcadepacmanGame.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_arcadepacmanGame.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_bakery.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_bakery.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_bakeryAS.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_bakeryAS.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_bakeryUS.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_bakeryUS.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_bank.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_bank.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_bankATM.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_bankATM.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_boatShop.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_boatShop.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_bubbaMarket.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_bubbaMarket.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_carRepair.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_carRepair.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_company01_PLACE.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_company01_PLACE.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_company01_PLACE01.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_company01_PLACE01.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_company01_PLACE02.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_company01_PLACE02.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_convenStore.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_convenStore.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_dealership.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_dealership.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_dealership01.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_dealership01.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_dealership02.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_dealership02.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_dealership03.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_dealership03.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_dealership04.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_dealership04.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_dollarGeneral.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_dollarGeneral.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_dollarGeneralSign.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_dollarGeneralSign.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_dollarGeneralSign01.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_dollarGeneralSign01.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_farmersmarket.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_farmersmarket.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_foodCartBig.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_foodCartBig.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_foodCartMedium.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_foodCartMedium.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_foodCartSmall01.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_foodCartSmall01.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_foodCartSmall02.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_foodCartSmall02.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_foodPantry01.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_foodPantry01.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_forgeShop.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_forgeShop.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_garage01.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_garage01.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_garage02.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_garage02.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_garageBig.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_garageBig.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_garageBigService.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_garageBigService.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_garageBigStorageService.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_garageBigStorageService.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_garageContractor.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_garageContractor.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_garageSmall.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_garageSmall.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_garageWoodMid.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_garageWoodMid.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_garageWoodRoof.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_garageWoodRoof.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_gasStation.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_gasStation.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_gasStation01.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_gasStation01.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_gasStation01AS.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_gasStation01AS.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_gasStation01EU.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_gasStation01EU.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_gasStation02.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_gasStation02.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_gasStation02AS.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_gasStation02AS.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_gasstationTank.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_gasstationTank.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_generalStore.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_generalStore.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_groceryStore.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_groceryStore.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_groceryStoreblank.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_groceryStoreblank.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_investmentProperty03.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_investmentProperty03.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_investmentProperty04.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_investmentProperty04.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_investmentProperty05.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_investmentProperty05.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_investmentProperty06.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_investmentProperty06.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_investmentProperty08.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_investmentProperty08.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_investmentProperty13.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_investmentProperty13.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_investmentProperty14.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_investmentProperty14.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_investmentProperty15.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_investmentProperty15.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_investmentProperty16.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_investmentProperty16.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_investmentProperty17.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_investmentProperty17.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_investmentProperty19.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_investmentProperty19.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_largeGarage.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_largeGarage.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_milkBar.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_milkBar.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_napaAuto.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_napaAuto.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_napaAutoSign.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_napaAutoSign.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_ngOffice.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_ngOffice.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_officeBuilding01.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_officeBuilding01.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_opentwoslotGarage.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_opentwoslotGarage.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_pharmacy.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_pharmacy.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_postOffice.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_postOffice.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_sawMillGarage_PLACE.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_sawMillGarage_PLACE.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_sawmillGarage.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_sawmillGarage.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_sellbuyWarehouse.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_sellbuyWarehouse.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_shopBarberSet02.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_shopBarberSet02.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_shoppingMall.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_shoppingMall.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_smallGroceryStore.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_smallGroceryStore.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_smallKiosk.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_smallKiosk.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_storageShop.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_storageShop.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_twoslotGarage.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_twoslotGarage.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_vehicleDealer.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_vehicleDealer.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_vehicleFactory.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_vehicleFactory.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_vehicleFactory01.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_vehicleFactory01.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_vehicleFactory02.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_vehicleFactory02.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_vehicleFactory03.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_vehicleFactory03.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_vehicleFactory04.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_vehicleFactory04.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_warehouseShop.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_warehouseShop.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_xlGarageOpen.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_xlGarageOpen.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_albuttFrontloaderLogFork (2).png",
+    "folder": "forestry-lumber",
+    "file": "store_albuttFrontloaderLogFork (2).png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_albuttFrontloaderLogFork.png",
+    "folder": "forestry-lumber",
+    "file": "store_albuttFrontloaderLogFork.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_boardStack01.png",
+    "folder": "forestry-lumber",
+    "file": "store_boardStack01.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_boardStack02.png",
+    "folder": "forestry-lumber",
+    "file": "store_boardStack02.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_boardStack03.png",
+    "folder": "forestry-lumber",
+    "file": "store_boardStack03.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_boardStackOld_ARRAY.png",
+    "folder": "forestry-lumber",
+    "file": "store_boardStackOld_ARRAY.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_circularSaw.png",
+    "folder": "forestry-lumber",
+    "file": "store_circularSaw.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_decoTree.png",
+    "folder": "forestry-lumber",
+    "file": "store_decoTree.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_firewoodShed01.png",
+    "folder": "forestry-lumber",
+    "file": "store_firewoodShed01.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_firewoodShed02.png",
+    "folder": "forestry-lumber",
+    "file": "store_firewoodShed02.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_firewoodStack01.png",
+    "folder": "forestry-lumber",
+    "file": "store_firewoodStack01.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_firewoodStack_PREFAB.png",
+    "folder": "forestry-lumber",
+    "file": "store_firewoodStack_PREFAB.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_sawhorsehandSaw02_PREFAB.png",
+    "folder": "forestry-lumber",
+    "file": "store_sawhorsehandSaw02_PREFAB.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_sawmill.png",
+    "folder": "forestry-lumber",
+    "file": "store_sawmill.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_sawmillAS.png",
+    "folder": "forestry-lumber",
+    "file": "store_sawmillAS.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_sawmillContainer.png",
+    "folder": "forestry-lumber",
+    "file": "store_sawmillContainer.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_sawmillUS.png",
+    "folder": "forestry-lumber",
+    "file": "store_sawmillUS.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_smallWoodDeposit.png",
+    "folder": "forestry-lumber",
+    "file": "store_smallWoodDeposit.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_stump01.png",
+    "folder": "forestry-lumber",
+    "file": "store_stump01.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_stump03.png",
+    "folder": "forestry-lumber",
+    "file": "store_stump03.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_stump04.png",
+    "folder": "forestry-lumber",
+    "file": "store_stump04.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_stump05.png",
+    "folder": "forestry-lumber",
+    "file": "store_stump05.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_tableSaw_PREFAB.png",
+    "folder": "forestry-lumber",
+    "file": "store_tableSaw_PREFAB.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_treeBroken01.png",
+    "folder": "forestry-lumber",
+    "file": "store_treeBroken01.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_treeBroken02.png",
+    "folder": "forestry-lumber",
+    "file": "store_treeBroken02.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_wheelLoaderLogFork.png",
+    "folder": "forestry-lumber",
+    "file": "store_wheelLoaderLogFork.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_woodBarrelClosed.png",
+    "folder": "forestry-lumber",
+    "file": "store_woodBarrelClosed.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_woodBox01.png",
+    "folder": "forestry-lumber",
+    "file": "store_woodBox01.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_woodenCrate03.png",
+    "folder": "forestry-lumber",
+    "file": "store_woodenCrate03.png"
+  },
+  {
+    "path": "assets/forestry-lumber/store_woodenCrate04.png",
+    "folder": "forestry-lumber",
+    "file": "store_woodenCrate04.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_brickStack01.png",
+    "folder": "industrial-construction",
+    "file": "store_brickStack01.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_brickStack02.png",
+    "folder": "industrial-construction",
+    "file": "store_brickStack02.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_brickStack03.png",
+    "folder": "industrial-construction",
+    "file": "store_brickStack03.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_cageContainer.png",
+    "folder": "industrial-construction",
+    "file": "store_cageContainer.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_cageContainerWithPipes_PREFAB.png",
+    "folder": "industrial-construction",
+    "file": "store_cageContainerWithPipes_PREFAB.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_cargoContainerBlueOpen.png",
+    "folder": "industrial-construction",
+    "file": "store_cargoContainerBlueOpen.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_cementFactory.png",
+    "folder": "industrial-construction",
+    "file": "store_cementFactory.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_cementFactoryPlaceable.png",
+    "folder": "industrial-construction",
+    "file": "store_cementFactoryPlaceable.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_cementFactoryUS.png",
+    "folder": "industrial-construction",
+    "file": "store_cementFactoryUS.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_cementMixer.png",
+    "folder": "industrial-construction",
+    "file": "store_cementMixer.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_concreteBarrier.png",
+    "folder": "industrial-construction",
+    "file": "store_concreteBarrier.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_concreteBlocksPile_PREFAB.png",
+    "folder": "industrial-construction",
+    "file": "store_concreteBlocksPile_PREFAB.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_constructionMaterial04.png",
+    "folder": "industrial-construction",
+    "file": "store_constructionMaterial04.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_constructionMaterial05.png",
+    "folder": "industrial-construction",
+    "file": "store_constructionMaterial05.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_constructionMaterial06.png",
+    "folder": "industrial-construction",
+    "file": "store_constructionMaterial06.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_constructionMaterial08.png",
+    "folder": "industrial-construction",
+    "file": "store_constructionMaterial08.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_constructionMaterial09.png",
+    "folder": "industrial-construction",
+    "file": "store_constructionMaterial09.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_constructionMaterial10.png",
+    "folder": "industrial-construction",
+    "file": "store_constructionMaterial10.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_constructionMaterial11.png",
+    "folder": "industrial-construction",
+    "file": "store_constructionMaterial11.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_constructionMaterial12.png",
+    "folder": "industrial-construction",
+    "file": "store_constructionMaterial12.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_constructionMaterial13.png",
+    "folder": "industrial-construction",
+    "file": "store_constructionMaterial13.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_constructionMaterial14.png",
+    "folder": "industrial-construction",
+    "file": "store_constructionMaterial14.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_constructionMaterial15.png",
+    "folder": "industrial-construction",
+    "file": "store_constructionMaterial15.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_container.png",
+    "folder": "industrial-construction",
+    "file": "store_container.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_container02.png",
+    "folder": "industrial-construction",
+    "file": "store_container02.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_container20.png",
+    "folder": "industrial-construction",
+    "file": "store_container20.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_containerOffice.png",
+    "folder": "industrial-construction",
+    "file": "store_containerOffice.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_containerPallet.png",
+    "folder": "industrial-construction",
+    "file": "store_containerPallet.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_coveredStorage.png",
+    "folder": "industrial-construction",
+    "file": "store_coveredStorage.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_craneSmall01.png",
+    "folder": "industrial-construction",
+    "file": "store_craneSmall01.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_craneSmall02.png",
+    "folder": "industrial-construction",
+    "file": "store_craneSmall02.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_debrisCrusher.png",
+    "folder": "industrial-construction",
+    "file": "store_debrisCrusher.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_electricBox01.png",
+    "folder": "industrial-construction",
+    "file": "store_electricBox01.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_electricBox02.png",
+    "folder": "industrial-construction",
+    "file": "store_electricBox02.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_electricConnection01.png",
+    "folder": "industrial-construction",
+    "file": "store_electricConnection01.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_electricConnection02.png",
+    "folder": "industrial-construction",
+    "file": "store_electricConnection02.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_electricalOutside.png",
+    "folder": "industrial-construction",
+    "file": "store_electricalOutside.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_electricityHouse.png",
+    "folder": "industrial-construction",
+    "file": "store_electricityHouse.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_excavator.png",
+    "folder": "industrial-construction",
+    "file": "store_excavator.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_ironFactory.png",
+    "folder": "industrial-construction",
+    "file": "store_ironFactory.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_ironWheel.png",
+    "folder": "industrial-construction",
+    "file": "store_ironWheel.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_lockedContainer01.png",
+    "folder": "industrial-construction",
+    "file": "store_lockedContainer01.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_metalShelves01.png",
+    "folder": "industrial-construction",
+    "file": "store_metalShelves01.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_metalShelves01_PREFAB.png",
+    "folder": "industrial-construction",
+    "file": "store_metalShelves01_PREFAB.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_oilPlantAS.png",
+    "folder": "industrial-construction",
+    "file": "store_oilPlantAS.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_oilPlantUS.png",
+    "folder": "industrial-construction",
+    "file": "store_oilPlantUS.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_powerDistributor01.png",
+    "folder": "industrial-construction",
+    "file": "store_powerDistributor01.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_refinery.png",
+    "folder": "industrial-construction",
+    "file": "store_refinery.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_scrapPallet.png",
+    "folder": "industrial-construction",
+    "file": "store_scrapPallet.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_scrapPallet1.png",
+    "folder": "industrial-construction",
+    "file": "store_scrapPallet1.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_scrapPallet2.png",
+    "folder": "industrial-construction",
+    "file": "store_scrapPallet2.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_steelDropDeck.png",
+    "folder": "industrial-construction",
+    "file": "store_steelDropDeck.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_stoneCrusher.png",
+    "folder": "industrial-construction",
+    "file": "store_stoneCrusher.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_stoneQuarry.png",
+    "folder": "industrial-construction",
+    "file": "store_stoneQuarry.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_storageEarthworks.png",
+    "folder": "industrial-construction",
+    "file": "store_storageEarthworks.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_warehouse01.png",
+    "folder": "industrial-construction",
+    "file": "store_warehouse01.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_warehouse02.png",
+    "folder": "industrial-construction",
+    "file": "store_warehouse02.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_waterBarrelRack01.png",
+    "folder": "industrial-construction",
+    "file": "store_waterBarrelRack01.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_waterPumpMedium.png",
+    "folder": "industrial-construction",
+    "file": "store_waterPumpMedium.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_waterPumpOld.png",
+    "folder": "industrial-construction",
+    "file": "store_waterPumpOld.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_waterPumpSmall.png",
+    "folder": "industrial-construction",
+    "file": "store_waterPumpSmall.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_waterPumpTowerOld.png",
+    "folder": "industrial-construction",
+    "file": "store_waterPumpTowerOld.png"
+  },
+  {
+    "path": "assets/industrial-construction/store_waterTankLevel01.png",
+    "folder": "industrial-construction",
+    "file": "store_waterTankLevel01.png"
+  },
+  {
+    "path": "assets/property-housing/store_apartmentBuilding01.png",
+    "folder": "property-housing",
+    "file": "store_apartmentBuilding01.png"
+  },
+  {
+    "path": "assets/property-housing/store_apartmentBuilding02.png",
+    "folder": "property-housing",
+    "file": "store_apartmentBuilding02.png"
+  },
+  {
+    "path": "assets/property-housing/store_apartmentBuilding02Variation.png",
+    "folder": "property-housing",
+    "file": "store_apartmentBuilding02Variation.png"
+  },
+  {
+    "path": "assets/property-housing/store_apartmentBuilding03.png",
+    "folder": "property-housing",
+    "file": "store_apartmentBuilding03.png"
+  },
+  {
+    "path": "assets/property-housing/store_containerHouse.png",
+    "folder": "property-housing",
+    "file": "store_containerHouse.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty01 (2).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty01 (2).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty01 (3).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty01 (3).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty01.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty01.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty011.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty011.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty013.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty013.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty014.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty014.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty015.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty015.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty016.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty016.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty02 (2).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty02 (2).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty02 (3).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty02 (3).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty02.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty02.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty021.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty021.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty022.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty022.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty023.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty023.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty024.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty024.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty025.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty025.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty026.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty026.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty027.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty027.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty03 (2).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty03 (2).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty03 (3).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty03 (3).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty03.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty03.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty031.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty031.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty032.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty032.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty033.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty033.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty034.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty034.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty035.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty035.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty036.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty036.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty037.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty037.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty04 (2).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty04 (2).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty04 (3).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty04 (3).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty04.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty04.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty041.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty041.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty042.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty042.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty043.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty043.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty044.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty044.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty05 (2).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty05 (2).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty05 (3).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty05 (3).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty05.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty05.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty051.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty051.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty053.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty053.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty06 (2).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty06 (2).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty06 (3).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty06 (3).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty06.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty06.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty07 (2).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty07 (2).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty07 (3).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty07 (3).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty07.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty07.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty071.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty071.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty073.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty073.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty074.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty074.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty076.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty076.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty077.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty077.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty078.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty078.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty08 (2).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty08 (2).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty08 (3).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty08 (3).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty08.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty08.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty09 (2).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty09 (2).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty09 (3).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty09 (3).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty09.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty09.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty10 (2).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty10 (2).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty10 (3).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty10 (3).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty10.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty10.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty11 (2).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty11 (2).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty11.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty11.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty12 (2).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty12 (2).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty12.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty12.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty13 (2).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty13 (2).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty13.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty13.png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty14 (2).png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty14 (2).png"
+  },
+  {
+    "path": "assets/property-housing/store_rentalProperty14.png",
+    "folder": "property-housing",
+    "file": "store_rentalProperty14.png"
+  },
+  {
+    "path": "assets/property-housing/store_resHouse01Side05.png",
+    "folder": "property-housing",
+    "file": "store_resHouse01Side05.png"
+  },
+  {
+    "path": "assets/property-housing/store_residentialBuildingMotif01.png",
+    "folder": "property-housing",
+    "file": "store_residentialBuildingMotif01.png"
+  },
+  {
+    "path": "assets/property-housing/store_residentialBuildingMotif02.png",
+    "folder": "property-housing",
+    "file": "store_residentialBuildingMotif02.png"
+  },
+  {
+    "path": "assets/property-housing/store_residentialBuildingMotif03.png",
+    "folder": "property-housing",
+    "file": "store_residentialBuildingMotif03.png"
+  },
+  {
+    "path": "assets/property-housing/store_residentialHouse03.png",
+    "folder": "property-housing",
+    "file": "store_residentialHouse03.png"
+  },
+  {
+    "path": "assets/property-housing/store_residentialHouse031.png",
+    "folder": "property-housing",
+    "file": "store_residentialHouse031.png"
+  },
+  {
+    "path": "assets/property-housing/store_residentialHouse032.png",
+    "folder": "property-housing",
+    "file": "store_residentialHouse032.png"
+  },
+  {
+    "path": "assets/property-housing/store_residentialHouse033.png",
+    "folder": "property-housing",
+    "file": "store_residentialHouse033.png"
+  },
+  {
+    "path": "assets/property-housing/store_residentialHouse034.png",
+    "folder": "property-housing",
+    "file": "store_residentialHouse034.png"
+  },
+  {
+    "path": "assets/property-housing/store_residentialHouse09.png",
+    "folder": "property-housing",
+    "file": "store_residentialHouse09.png"
+  },
+  {
+    "path": "assets/property-housing/store_residentialHouse091.png",
+    "folder": "property-housing",
+    "file": "store_residentialHouse091.png"
+  },
+  {
+    "path": "assets/property-housing/store_residentialHouse093.png",
+    "folder": "property-housing",
+    "file": "store_residentialHouse093.png"
+  },
+  {
+    "path": "assets/property-housing/store_residentialHouse095.png",
+    "folder": "property-housing",
+    "file": "store_residentialHouse095.png"
+  },
+  {
+    "path": "assets/property-housing/store_residentialHouse09_PLACE.png",
+    "folder": "property-housing",
+    "file": "store_residentialHouse09_PLACE.png"
+  },
+  {
+    "path": "assets/property-housing/store_residentialHouse101.png",
+    "folder": "property-housing",
+    "file": "store_residentialHouse101.png"
+  },
+  {
+    "path": "assets/property-housing/store_residentiallHome241.png",
+    "folder": "property-housing",
+    "file": "store_residentiallHome241.png"
+  },
+  {
+    "path": "assets/property-housing/store_residentiallHome247.png",
+    "folder": "property-housing",
+    "file": "store_residentiallHome247.png"
+  },
+  {
+    "path": "assets/property-housing/store_riverhome02.png",
+    "folder": "property-housing",
+    "file": "store_riverhome02.png"
+  },
+  {
+    "path": "assets/property-housing/store_townBuilding01.png",
+    "folder": "property-housing",
+    "file": "store_townBuilding01.png"
+  },
+  {
+    "path": "assets/property-housing/store_townBuilding02.png",
+    "folder": "property-housing",
+    "file": "store_townBuilding02.png"
+  },
+  {
+    "path": "assets/property-housing/store_townBuilding03.png",
+    "folder": "property-housing",
+    "file": "store_townBuilding03.png"
+  },
+  {
+    "path": "assets/property-housing/store_trailerHouse.png",
+    "folder": "property-housing",
+    "file": "store_trailerHouse.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_1500Chevy.png",
+    "folder": "road-vehicles",
+    "file": "store_1500Chevy.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_17CC.png",
+    "folder": "road-vehicles",
+    "file": "store_17CC.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_1986pickupnobed.png",
+    "folder": "road-vehicles",
+    "file": "store_1986pickupnobed.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_20sierra.png",
+    "folder": "road-vehicles",
+    "file": "store_20sierra.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_21Ford.png",
+    "folder": "road-vehicles",
+    "file": "store_21Ford.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_58Fury.png",
+    "folder": "road-vehicles",
+    "file": "store_58Fury.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_64impala.png",
+    "folder": "road-vehicles",
+    "file": "store_64impala.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_67f250.png",
+    "folder": "road-vehicles",
+    "file": "store_67f250.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_69charger.png",
+    "folder": "road-vehicles",
+    "file": "store_69charger.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_70gs455.png",
+    "folder": "road-vehicles",
+    "file": "store_70gs455.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_85ram.png",
+    "folder": "road-vehicles",
+    "file": "store_85ram.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_86Ford.png",
+    "folder": "road-vehicles",
+    "file": "store_86Ford.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_ChevelleSS01.png",
+    "folder": "road-vehicles",
+    "file": "store_ChevelleSS01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_Chevy3500HD.png",
+    "folder": "road-vehicles",
+    "file": "store_Chevy3500HD.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_CrownNic.png",
+    "folder": "road-vehicles",
+    "file": "store_CrownNic.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_FordCrownVic01.png",
+    "folder": "road-vehicles",
+    "file": "store_FordCrownVic01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_LizardChallenger01.png",
+    "folder": "road-vehicles",
+    "file": "store_LizardChallenger01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_Ram_5500HD.png",
+    "folder": "road-vehicles",
+    "file": "store_Ram_5500HD.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_SuperSnake.png",
+    "folder": "road-vehicles",
+    "file": "store_SuperSnake.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_barracuda.png",
+    "folder": "road-vehicles",
+    "file": "store_barracuda.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_bicycle02.png",
+    "folder": "road-vehicles",
+    "file": "store_bicycle02.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_bicycle03.png",
+    "folder": "road-vehicles",
+    "file": "store_bicycle03.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_bicycle04.png",
+    "folder": "road-vehicles",
+    "file": "store_bicycle04.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_bicycle05.png",
+    "folder": "road-vehicles",
+    "file": "store_bicycle05.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_bicycle06.png",
+    "folder": "road-vehicles",
+    "file": "store_bicycle06.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_boat01.png",
+    "folder": "road-vehicles",
+    "file": "store_boat01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_boat02.png",
+    "folder": "road-vehicles",
+    "file": "store_boat02.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_boat03.png",
+    "folder": "road-vehicles",
+    "file": "store_boat03.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_boatContainer.png",
+    "folder": "road-vehicles",
+    "file": "store_boatContainer.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_caprice.png",
+    "folder": "road-vehicles",
+    "file": "store_caprice.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_caprice01.png",
+    "folder": "road-vehicles",
+    "file": "store_caprice01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_caprice02.png",
+    "folder": "road-vehicles",
+    "file": "store_caprice02.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_cargoVan.png",
+    "folder": "road-vehicles",
+    "file": "store_cargoVan.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_cementTruck.png",
+    "folder": "road-vehicles",
+    "file": "store_cementTruck.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_challenger.png",
+    "folder": "road-vehicles",
+    "file": "store_challenger.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_challenger18.png",
+    "folder": "road-vehicles",
+    "file": "store_challenger18.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_charger.png",
+    "folder": "road-vehicles",
+    "file": "store_charger.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_charger01.png",
+    "folder": "road-vehicles",
+    "file": "store_charger01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_chevelle.png",
+    "folder": "road-vehicles",
+    "file": "store_chevelle.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_chevelle454.png",
+    "folder": "road-vehicles",
+    "file": "store_chevelle454.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_chevy4500.png",
+    "folder": "road-vehicles",
+    "file": "store_chevy4500.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_chevy4500Monster.png",
+    "folder": "road-vehicles",
+    "file": "store_chevy4500Monster.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_chevy4500Utility.png",
+    "folder": "road-vehicles",
+    "file": "store_chevy4500Utility.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_civic.png",
+    "folder": "road-vehicles",
+    "file": "store_civic.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_cougar.png",
+    "folder": "road-vehicles",
+    "file": "store_cougar.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_cutlass66.png",
+    "folder": "road-vehicles",
+    "file": "store_cutlass66.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_cvSeries.png",
+    "folder": "road-vehicles",
+    "file": "store_cvSeries.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_cvSeriesMonster.png",
+    "folder": "road-vehicles",
+    "file": "store_cvSeriesMonster.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_denali2500.png",
+    "folder": "road-vehicles",
+    "file": "store_denali2500.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_denali3500hd.png",
+    "folder": "road-vehicles",
+    "file": "store_denali3500hd.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_dumpTruck.png",
+    "folder": "road-vehicles",
+    "file": "store_dumpTruck.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_dumpTruck01.png",
+    "folder": "road-vehicles",
+    "file": "store_dumpTruck01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_excavator.png",
+    "folder": "road-vehicles",
+    "file": "store_excavator.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_fireTruck.png",
+    "folder": "road-vehicles",
+    "file": "store_fireTruck.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_flareside78.png",
+    "folder": "road-vehicles",
+    "file": "store_flareside78.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_fordLightning01.png",
+    "folder": "road-vehicles",
+    "file": "store_fordLightning01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_foxBody.png",
+    "folder": "road-vehicles",
+    "file": "store_foxBody.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_gnx.png",
+    "folder": "road-vehicles",
+    "file": "store_gnx.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_highSpeedTrain.png",
+    "folder": "road-vehicles",
+    "file": "store_highSpeedTrain.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_hondaCivic01.png",
+    "folder": "road-vehicles",
+    "file": "store_hondaCivic01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_impalaSS95.png",
+    "folder": "road-vehicles",
+    "file": "store_impalaSS95.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_k100G.png",
+    "folder": "road-vehicles",
+    "file": "store_k100G.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_k51978.png",
+    "folder": "road-vehicles",
+    "file": "store_k51978.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_kenworthWrecker.png",
+    "folder": "road-vehicles",
+    "file": "store_kenworthWrecker.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_kenworthcustom.png",
+    "folder": "road-vehicles",
+    "file": "store_kenworthcustom.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_kwsnowTruck.png",
+    "folder": "road-vehicles",
+    "file": "store_kwsnowTruck.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_mustang.png",
+    "folder": "road-vehicles",
+    "file": "store_mustang.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_oldFuelTruck.png",
+    "folder": "road-vehicles",
+    "file": "store_oldFuelTruck.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_oldPickup.png",
+    "folder": "road-vehicles",
+    "file": "store_oldPickup.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_pacific.png",
+    "folder": "road-vehicles",
+    "file": "store_pacific.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_pete.png",
+    "folder": "road-vehicles",
+    "file": "store_pete.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_pete021.png",
+    "folder": "road-vehicles",
+    "file": "store_pete021.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_peterbilt02.png",
+    "folder": "road-vehicles",
+    "file": "store_peterbilt02.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_peterbiltWrecker01.png",
+    "folder": "road-vehicles",
+    "file": "store_peterbiltWrecker01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_pinnacle.png",
+    "folder": "road-vehicles",
+    "file": "store_pinnacle.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_ram3500.png",
+    "folder": "road-vehicles",
+    "file": "store_ram3500.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_ramSandblast.png",
+    "folder": "road-vehicles",
+    "file": "store_ramSandblast.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_ram_1500.png",
+    "folder": "road-vehicles",
+    "file": "store_ram_1500.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_raptor.png",
+    "folder": "road-vehicles",
+    "file": "store_raptor.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_rubicon.png",
+    "folder": "road-vehicles",
+    "file": "store_rubicon.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_rx125.png",
+    "folder": "road-vehicles",
+    "file": "store_rx125.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_series200.png",
+    "folder": "road-vehicles",
+    "file": "store_series200.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_series2001.png",
+    "folder": "road-vehicles",
+    "file": "store_series2001.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_series50003.png",
+    "folder": "road-vehicles",
+    "file": "store_series50003.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_sierra.png",
+    "folder": "road-vehicles",
+    "file": "store_sierra.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_silverado.png",
+    "folder": "road-vehicles",
+    "file": "store_silverado.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_superliner1979.png",
+    "folder": "road-vehicles",
+    "file": "store_superliner1979.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_superliner19791.png",
+    "folder": "road-vehicles",
+    "file": "store_superliner19791.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_superliner1979flat.png",
+    "folder": "road-vehicles",
+    "file": "store_superliner1979flat.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_superlinerGarbage.png",
+    "folder": "road-vehicles",
+    "file": "store_superlinerGarbage.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_suzuki.png",
+    "folder": "road-vehicles",
+    "file": "store_suzuki.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_suzukiClean.png",
+    "folder": "road-vehicles",
+    "file": "store_suzukiClean.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_tacoma.png",
+    "folder": "road-vehicles",
+    "file": "store_tacoma.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_timberFrameFH16.png",
+    "folder": "road-vehicles",
+    "file": "store_timberFrameFH16.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_titan.png",
+    "folder": "road-vehicles",
+    "file": "store_titan.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_titan01.png",
+    "folder": "road-vehicles",
+    "file": "store_titan01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_toyota.png",
+    "folder": "road-vehicles",
+    "file": "store_toyota.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_vehiclef150.png",
+    "folder": "road-vehicles",
+    "file": "store_vehiclef150.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_airPump01.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_airPump01.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_barrel01.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_barrel01.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_barrel02.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_barrel02.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_barrel03.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_barrel03.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_batteryBoxOld.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_batteryBoxOld.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_boltsPallet.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_boltsPallet.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_boots.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_boots.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_bucketPlasticBlack.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_bucketPlasticBlack.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_bucketPlasticBlue.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_bucketPlasticBlue.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_bucketRusty.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_bucketRusty.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_carJack.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_carJack.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_carpentryTable_PREFAB.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_carpentryTable_PREFAB.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_carpentryTable_PREFAB01.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_carpentryTable_PREFAB01.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_chair04.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_chair04.png"
+  }
+];
+const slug = value => String(value).replace(/\.[^.]+$/,'').replace(/\s*\(\d+\)$/,'').replace(/^store_/i,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase();
+const title = value => String(value).replace(/\.[^.]+$/,'').replace(/\s*\(\d+\)$/,'').replace(/^store_/i,'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g,'$1 $2').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim().replace(/\b\w/g,c=>c.toUpperCase());
+const uniqueId = (prefix, asset, index) => `asset-${prefix}-${slug(asset.file)}${RAW_ASSETS.filter((x,i)=>i<index&&x.folder===asset.folder&&slug(x.file)===slug(asset.file)).length?'-'+(RAW_ASSETS.filter((x,i)=>i<=index&&x.folder===asset.folder&&slug(x.file)===slug(asset.file)).length):''}`;
+export const UPLOADED_GAMEPLAY_ASSETS = Object.freeze(RAW_ASSETS.map((asset,index)=>Object.freeze({
+ id:uniqueId(asset.folder,asset,index),path:'/'+asset.path,name:title(asset.file),file:asset.file,folder:asset.folder,
+ system:({ 'city-neighborhood-props':'city','commercial-property-business-locations':'business','forestry-lumber':'forestry','industrial-construction':'construction','property-housing':'housing','road-vehicles':'vehicles','tools-furniture-auto-parts':'inventory' })[asset.folder],
+ category:({ 'city-neighborhood-props':'Neighborhood props','commercial-property-business-locations':'Commercial locations','forestry-lumber':'Forestry & lumber','industrial-construction':'Industrial & construction','property-housing':'Residential property','road-vehicles':'Road vehicles','tools-furniture-auto-parts':'Tools, furniture & auto parts' })[asset.folder]
+})));
+export const CITY_PROP_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='city-neighborhood-props'));
+export const COMMERCIAL_LOCATION_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='commercial-property-business-locations'));
+export const FORESTRY_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='forestry-lumber'));
+export const INDUSTRIAL_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='industrial-construction'));
+export const HOUSING_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='property-housing'));
+export const ROAD_VEHICLE_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='road-vehicles'));
+export const TOOL_FURNITURE_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='tools-furniture-auto-parts'));
+
+const vehicleClass = file => /bicycle/i.test(file)?'Bicycle':/boat/i.test(file)?'Watercraft':/rx125|suzuki/i.test(file)?'Motorcycle':/truck|pickup|van|kenworth|peterbilt|pete|pinnacle|superliner|k100|k519|titan|ram|chevy.?1500|chevy.?3500|3500hd|4500|f150|f250|f350|fh16|cvseries|denali|sierra|silverado|raptor|cement|dump|wrecker|garbage|flareside/i.test(file)?'Truck':/excavator|firetruck|train|tractor|rubicon/i.test(file)?'Utility vehicle':/mustang|charger|challenger|chevelle|impala|fury|barracuda|cougar|cutlass|gnx|supersnake|foxbody|raptor|lightning|caprice|sierra|silverado|denali|tacoma|civic|toyota|coupe|sedan/i.test(file)?'Performance / passenger car':'Passenger vehicle';
+const vehicleTier = file => /supersnake|super.?sport|racing|limited|hellcat|raptor|lightning|gnx|performance|sport/i.test(file)?4:/denali|platinum|titan|3500|4500|5500|heavy.?duty|pinnacle|superliner|fh16/i.test(file)?3:/classic|vintage|198[0-9]|199[0-9]|old.?school/i.test(file)?1:2;
+const vehicleStats = (kind,file) => {
+ const tier=vehicleTier(file);
+ if(kind==='Bicycle')return {price:180,level:1,speed:2,attack:1,defense:1,capacity:12};
+ if(kind==='Watercraft')return {price:18500,level:12,speed:5,attack:3,defense:8,capacity:120};
+ if(kind==='Motorcycle')return {price:6200,level:4,speed:7,attack:3,defense:3,capacity:15};
+ if(kind==='Truck')return {price:14500+tier*9500,level:7+tier*2,speed:2+Math.min(2,tier-1),attack:6,defense:9+tier*2,capacity:100+tier*35};
+ if(kind==='Utility vehicle')return {price:28000+tier*12000,level:12+tier*2,speed:2,attack:5,defense:12+tier,capacity:180+tier*25};
+ return {price:6500+tier*5200,level:4+tier*2,speed:4+tier,attack:4+tier,defense:4+tier,capacity:30+tier*10};
+};
+export const ROAD_VEHICLE_CATALOG = Object.freeze(ROAD_VEHICLE_ASSETS.map((asset,index)=>{
+ const kind=vehicleClass(asset.file),stats=vehicleStats(kind,asset.file);
+ return Object.freeze({id:asset.id,name:asset.name,image:asset.path,category:kind,vehicleClass:kind,assetId:asset.id,price:stats.price,level:stats.level,speed:stats.speed,attack:stats.attack,defense:stats.defense,capacity:stats.capacity,description:`A ${kind.toLowerCase()} available through the vehicle marketplace. Its image and base specifications are tied to the uploaded model asset.`});
+}));
+
+const homeKind = file => /apartment|building|town|duplex/i.test(file)?'Apartment / multi-unit':/trailer|mobile|container/i.test(file)?'Manufactured home':'House';
+const homeTier = file => /luxury|executive|estate|mansion|penthouse|premium|large/i.test(file)?4:/town|duplex|apartment|multi|block/i.test(file)?3:/trailer|mobile|container|small|cabin/i.test(file)?1:2;
+export const HOUSING_ASSET_LISTINGS = Object.freeze(HOUSING_ASSETS.map(asset=>{
+ const kind=homeKind(asset.file),tier=homeTier(asset.file),base=[0,5200,18500,42000,78000][tier];
+ return Object.freeze({id:asset.id,name:asset.name,kind,price:base,level:1+tier*3,amenityTier:tier,description:`A residence listing using the uploaded ${asset.name.toLowerCase()} property asset. Purchase, occupy, maintain, improve or rent this property through the existing housing system.`,image:asset.path,assetId:asset.id});
+}));
+
+const businessKind = file => /bakery|cafe|food|market|grocery|convenstore|dollarGeneral|milkBar/i.test(file)?'Food & retail':/garage|carRepair|napaAuto|dealership|vehicleDealer|boatShop/i.test(file)?'Automotive & transport':/bank|atm|office|postOffice/i.test(file)?'Professional services':/gasStation|fuel/i.test(file)?'Fuel & convenience':/warehouse|storage|distribution|sawMill|sawmill|factory/i.test(file)?'Industrial & logistics':/barber|arcade|shoppingMall/i.test(file)?'Personal & entertainment':'Commercial property';
+const businessCandidates=COMMERCIAL_LOCATION_ASSETS.filter(a=>!/(sign|atm|PLACE|_AS\\.|_EU\\.|_PREFAB|blank)/i.test(a.file));
+const businessEconomy = category => ({
+ 'Food & retail':{price:42000,level:2,incomePerHour:1450,costPerHour:90},
+ 'Automotive & transport':{price:85000,level:5,incomePerHour:2100,costPerHour:140},
+ 'Professional services':{price:110000,level:7,incomePerHour:1900,costPerHour:160},
+ 'Fuel & convenience':{price:65000,level:4,incomePerHour:1700,costPerHour:120},
+ 'Industrial & logistics':{price:145000,level:10,incomePerHour:2800,costPerHour:350},
+ 'Personal & entertainment':{price:55000,level:4,incomePerHour:1600,costPerHour:120},
+ 'Commercial property':{price:28000,level:2,incomePerHour:1100,costPerHour:90}
+})[category]||{price:28000,level:2,incomePerHour:1100,costPerHour:90};
+export const BUSINESS_ASSET_LISTINGS = Object.freeze(businessCandidates.map(asset=>{
+ const category=businessKind(asset.file),economy=businessEconomy(category);
+ return Object.freeze({id:asset.id,name:asset.name,owner:'Independent seller',category,...economy,description:`A purchasable ${category.toLowerCase()} location represented by the uploaded ${asset.name.toLowerCase()} property asset. Acquire it to add an independently managed business to your portfolio.`,efficiency:0,raidRisk:.025,image:asset.path,assetId:asset.id});
+}));
+
+export const COMMERCIAL_PROP_ASSETS = Object.freeze(COMMERCIAL_LOCATION_ASSETS.filter(asset=>!BUSINESS_ASSET_LISTINGS.some(listing=>listing.assetId===asset.id)));
+
+const inventoryItems = [
+ ['store_airPump01.png','Air pump','equipment','tool','Tools',125,2,'A portable air pump for vehicle and equipment maintenance.'],
+ ['store_boots.png','Work boots','equipment','feet','Workwear',180,2,'Durable work boots for outdoor and industrial jobs.'],
+ ['store_carJack.png','Vehicle jack','equipment','tool','Automotive tools',220,3,'A vehicle jack used for workshop maintenance tasks.'],
+ ['store_carpentryTable_PREFAB.png','Carpentry worktable','equipment','furniture','Furniture',550,4,'A dedicated work surface for carpentry and furniture fabrication.'],
+ ['store_chair04.png','Workshop chair','equipment','furniture','Furniture',90,1,'A sturdy chair for a home, workshop or office.'],
+ ['store_barrel01.png','Utility barrel','material',null,'Materials',35,1,'A reusable storage barrel for workshop and site supplies.'],
+ ['store_batteryBoxOld.png','Battery storage box','material',null,'Materials',85,2,'A battery storage unit for electrical and maintenance work.'],
+ ['store_boltsPallet.png','Fastener pallet','material',null,'Construction Materials',95,2,'Bulk fasteners for construction and workshop assembly.'],
+ ['store_bucketPlasticBlack.png','Utility bucket','supply',null,'Site supplies',18,1,'A durable utility bucket for cleaning and site work.']
+];
+export const UPLOADED_INVENTORY_ITEMS = Object.freeze(inventoryItems.map(([file,name,type,slot,category,price,level,description])=>{
+ const asset=TOOL_FURNITURE_ASSETS.find(x=>x.file===file);
+ return Object.freeze({id:'asset-item-'+slug(file),name,type,slot,category,price,level,description,image:asset?.path,assetId:asset?.id});
+}).filter(x=>x.image));
+export const CONSTRUCTION_MATERIAL_ITEMS = Object.freeze([
+ ['store_brickStack01.png','Brick bundle',24],['store_constructionMaterial04.png','Construction supply bundle',35],['store_constructionMaterial05.png','Reinforcement materials',42],['store_constructionMaterial06.png','Masonry supply bundle',38],['store_scrapPallet.png','Sorted scrap pallet',28],['store_steelDropDeck.png','Steel stock pallet',65]
+].map(([file,name,price])=>{const asset=INDUSTRIAL_ASSETS.find(x=>x.file===file);return Object.freeze({id:'asset-material-'+slug(file),name,type:'material',category:'Construction Materials',price,level:2,description:`A construction material bundle represented by the uploaded ${name.toLowerCase()} asset.`,image:asset?.path,assetId:asset?.id,foundOnly:false});}).filter(x=>x.image));
+
+export const INDUSTRIAL_BUSINESS_LISTINGS = Object.freeze(INDUSTRIAL_ASSETS.filter(asset=>/cementFactory(US)?|ironFactory|oilPlant(US)?|refinery|stoneQuarry|debrisCrusher|warehouse0[12]|storageEarthworks/i.test(asset.file)).map(asset=>{
+ const heavy=/cementFactory|ironFactory|oilPlant|refinery/i.test(asset.file),quarry=/stoneQuarry|debrisCrusher/i.test(asset.file);
+ const price=heavy?245000:quarry?185000:135000,incomePerHour=heavy?5200:quarry?4100:3300,costPerHour=heavy?850:quarry?650:480;
+ return Object.freeze({id:'asset-industrial-business-'+slug(asset.file),name:asset.name,owner:'Independent operator',category:'Industrial & logistics',price,level:heavy?16:quarry?13:10,description:`An industrial operation represented by the uploaded ${asset.name.toLowerCase()} facility asset. Acquire and manage the location through the business portfolio.`,incomePerHour,costPerHour,efficiency:0,raidRisk:.02,image:asset.path,assetId:asset.id});
+}));
+
+export const WORLD_ASSET_CATALOG = Object.freeze([
+ ...CITY_PROP_ASSETS.map(x=>Object.freeze({...x,worldType:'neighborhood-prop',placement:'district'})),
+ ...COMMERCIAL_PROP_ASSETS.map(x=>Object.freeze({...x,worldType:'commercial-fixture',placement:'owned-business'})),
+ ...FORESTRY_ASSETS.map(x=>Object.freeze({...x,worldType:'forestry-prop',placement:'forestry-site'})),
+ ...INDUSTRIAL_ASSETS.map(x=>Object.freeze({...x,worldType:'industrial-prop',placement:'industrial-site'})),
+ ...TOOL_FURNITURE_ASSETS.filter(x=>!UPLOADED_INVENTORY_ITEMS.some(i=>i.assetId===x.id)).map(x=>Object.freeze({...x,worldType:'workshop-prop',placement:'owned-property-or-workshop'}))
+]);
+export const ASSET_REGISTRY_SUMMARY = Object.freeze({total:UPLOADED_GAMEPLAY_ASSETS.length,byFolder:Object.freeze(Object.fromEntries(['city-neighborhood-props','commercial-property-business-locations','forestry-lumber','industrial-construction','property-housing','road-vehicles','tools-furniture-auto-parts'].map(folder=>[folder,UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder===folder).length])))});

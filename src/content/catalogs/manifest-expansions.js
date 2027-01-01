@@ -1,6 +1,7 @@
 // Data-driven additions derived from the supplied item and sprite manifest.
 // Every entry points to a named, verified view in the generated SVG sprite atlases.
-export const MANIFEST_ITEMS = [
+import {UPLOADED_INVENTORY_ITEMS,CONSTRUCTION_MATERIAL_ITEMS,ROAD_VEHICLE_CATALOG} from './uploaded-assets.js';
+const BASE_MANIFEST_ITEMS = [
   {id:"breakfast-sandwich", image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-breakfast', name:"Breakfast sandwich", type:"consumable", category:"Food", price:9, level:1, description:"A hot breakfast sandwich prepared at the neighborhood kitchen.", effect:{"hunger":18}},
   {id:"barbecue-plate", image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-bbq-plate', name:"Barbecue plate", type:"consumable", category:"Food", price:26, level:3, description:"A smoked barbecue plate with filling sides.", effect:{"hunger":42,"health":20}},
   {id:"baked-goods-box", image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-baked-goods', name:"Baked goods box", type:"consumable", category:"Food", price:18, level:2, description:"A shareable box of fresh neighborhood baked goods.", effect:{"hunger":28}},
@@ -40,11 +41,13 @@ export const MANIFEST_ITEMS = [
   {id:'tool-roll-cache',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-screwdriver',name:'Recovered tool roll',type:'supply',category:'Loot',price:42,level:2,description:'A recovered roll of assorted hand tools.',rarity:'uncommon',foundOnly:true},
   {id:'vehicle-parts-cache',image:'/assets/catalog/item-crafting-sprite-atlas.svg#view-vehicle-parts',name:'Vehicle parts cache',type:'material',category:'Materials',price:38,level:3,description:'A small cache of serviceable vehicle components.',rarity:'rare',foundOnly:true},
 ];
+export const MANIFEST_ITEMS = [...BASE_MANIFEST_ITEMS,...UPLOADED_INVENTORY_ITEMS,...CONSTRUCTION_MATERIAL_ITEMS];
 
-export const MANIFEST_VEHICLES = [
+const BASE_MANIFEST_VEHICLES = [
   {id:"pickup-truck",image:'/assets/catalog/vehicle-sprite-atlas.svg#view-pickup',name:"Utility pickup truck",price:11800,level:8,speed:4,attack:8,defense:8,capacity:75,description:"A versatile pickup for supply hauling and neighborhood work."},
   {id:"motorcycle",image:'/assets/catalog/vehicle-sprite-atlas.svg#view-motorcycle',name:"Street motorcycle",price:7600,level:6,speed:7,attack:3,defense:3,capacity:12,description:"A nimble motorcycle with low cargo capacity."},
   {id:"work-van",image:'/assets/catalog/vehicle-sprite-atlas.svg#view-work-van',name:"Work van",price:9200,level:7,speed:3,attack:5,defense:8,capacity:125,description:"A practical van for tools, furniture and delivery contracts."},
   {id:"performance-sedan",image:'/assets/catalog/vehicle-sprite-atlas.svg#view-performance-sedan',name:"Performance sedan",price:18500,level:11,speed:7,attack:8,defense:7,capacity:35,description:"A refined sedan with strong acceleration and balanced handling."},
   {id:"box-truck",image:'/assets/catalog/vehicle-sprite-atlas.svg#view-box-truck',name:"Box truck",price:24500,level:14,speed:2,attack:7,defense:12,capacity:220,description:"A high-capacity truck for commercial freight and large jobs."}
 ];
+export const MANIFEST_VEHICLES = [...BASE_MANIFEST_VEHICLES,...ROAD_VEHICLE_CATALOG];
