@@ -47,6 +47,7 @@ The build scripts and tests use local project assets. Do not replace original ar
 
 - [Game Design Document](docs/GAME_DESIGN_DOCUMENT.md)
 - [Development documentation index](docs/development/README.md)
+- [Employment, Underground and Mission Engagement](docs/development/employment-underground-mission-engagement-1.2.55.md)
 - [Forestry and Lumber](docs/development/forestry-and-lumber.md)
 - [Branch and delivery workflow](docs/development/branch-and-delivery-workflow.md)
 - [Player-facing project README](README.md)
@@ -62,3 +63,8 @@ The public GitHub Wiki publisher requires the repository Actions secret `WIKI_PU
 ## 1.2.54 workspace synchronization
 
 The dedicated developer workspace is synchronized with the tested 1.2.54 main release. It includes the new sawmill firewood output, the corrected use of supplied log/firewood/board product artwork, explicit non-installable product-artwork classification, supplied Player Profile business/medical/bank/residence images, consistent page-level back navigation, and the version-matched release notes. The full original PNG/WebP platform and catalog artwork, development README, Game Design Document, and development documentation remain preserved. No SVG artwork was added.
+
+
+## 1.2.55 workspace synchronization
+
+The dedicated developer workspace is synchronized with the tested 1.2.55 main release. It includes business-linked employment for named businesses, passive employment income and working-stat XP, Energy-consuming shifts, stat-based promotions and employer-specific job-point buffs. The Underground system now includes time-limited buyer leads and player-initiated sales, and the mission/opportunity screens include clearer briefings, dedicated help cards and retained resource emojis. All static and generated page back controls use the dedicated aligned row structure. The complete source, standalone app, release documentation, player Wiki, GDD, original supplied PNG artwork and platform icons remain preserved. No SVG artwork was added.
