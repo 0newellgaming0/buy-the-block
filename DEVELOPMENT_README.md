@@ -57,3 +57,8 @@ The build scripts and tests use local project assets. Do not replace original ar
 The dedicated developer workspace has been synchronized with the tested and deployed 1.2.53 main release while retaining this development-specific guide, the Game Design Document, development workflow documentation, and the original non-SVG PNG/WebP platform and catalog artwork. The synchronized source includes the complete 483-file uploaded PNG registry across all seven source folders, the corrected distinction between the log-stack image (`store_sawmill.png`) and sawmill building artwork (`store_sawmillAS.png` / `store_sawmillUS.png`), updated in-game Library seed documents, versioned GitHub Wiki source pages, the Wiki publisher workflow, and the 1.2.53 release metadata. No legacy SVG artwork was restored.
 
 The public GitHub Wiki publisher requires the repository Actions secret `WIKI_PUBLISH_TOKEN`; the source pages are in `docs/wiki/` and publishing is complete only after the workflow verifies the remote Wiki commit.
+
+
+## 1.2.54 workspace synchronization
+
+The dedicated developer workspace is synchronized with the tested 1.2.54 main release. It includes the new sawmill firewood output, the corrected use of supplied log/firewood/board product artwork, explicit non-installable product-artwork classification, supplied Player Profile business/medical/bank/residence images, consistent page-level back navigation, and the version-matched release notes. The full original PNG/WebP platform and catalog artwork, development README, Game Design Document, and development documentation remain preserved. No SVG artwork was added.
