@@ -4,7 +4,7 @@ import {readFile,readdir,access} from 'node:fs/promises';
 import {NAVIGATION_ICON_MAP,PAGE_SECTION_ICON_MAP,SYSTEM_ICON_MAP,ICON_IDS,ICON_GLYPHS,iconMarkup} from '../src/ui/icons.js';
 const root=new URL('../',import.meta.url);
 const read=path=>readFile(new URL(path,root),'utf8');
-test('navigation and system icon maps resolve to the original WebP system atlas',async()=>{
+test('navigation and system icon maps resolve to semantic emoji glyphs',async()=>{
  const html=await read('index.html');
  for(const id of ICON_IDS){assert.ok(ICON_GLYPHS[id],'Missing glyph '+id);assert.match(iconMarkup(id),/system-image-icon--/);}
  for(const key of Object.keys(NAVIGATION_ICON_MAP))assert.match(iconMarkup(NAVIGATION_ICON_MAP[key]),/system-image-icon--/,'Missing navigation artwork '+key);
@@ -12,23 +12,23 @@ test('navigation and system icon maps resolve to the original WebP system atlas'
  assert.match(html,/data-tab="player-profile">👤 Player Profile/);
  assert.match(html,/data-tab="forestry">🌲 Forestry & Lumber/);
 });
-test('player profile sections use dedicated WebP atlas artwork rather than text-only labels',async()=>{
+test('player profile sections use dedicated emoji artwork rather than text-only labels',async()=>{
  const app=await read('src/app.js');
- for(const key of ['player-portrait','people-group','city-skyline','street-crew','hospital','bank','materials','neighborhood','city-map'])assert.ok(app.includes(key),'Missing profile WebP artwork mapping '+key);assert.match(app,/profile-section-artwork/);
+ for(const key of ['player-portrait','people-group','city-skyline','street-crew','hospital','bank','materials','neighborhood','city-map'])assert.ok(app.includes(key),'Missing profile emoji mapping '+key);assert.match(app,/profile-section-artwork/);
 });
-test('section icon headings have mappings and render through WebP atlas artwork',async()=>{
+test('section icon headings have mappings and render through emoji glyphs',async()=>{
  const app=await read('src/app.js');const module=await read('src/ui/section-artwork.js');
  assert.ok(Object.keys(PAGE_SECTION_ICON_MAP).length>=40);
  assert.match(app,/function pageSectionIcon/);
  assert.match(module,/section-artwork-fallback/);assert.match(app,/iconMarkup\(icon/);
  assert.doesNotMatch(module,/\\.svg|spritesheet/);
 });
-test('removed vector sprite assets and blurry icon sprite are not present',async()=>{
+test('sub-256 sprite atlases and vector assets are fully removed',async()=>{
  const files=(await readdir(new URL('assets/catalog/',root))).filter(x=>x.endsWith('.svg'));
  assert.deepEqual(files,[]);
- await access(new URL('assets/system/system-icons.webp',root));
+ await assert.rejects(access(new URL('assets/system/system-icons.webp',root)));
  const styles=await read('styles.css');
- assert.match(styles,/system-icons\\.webp|system-image-icon/);
+ assert.doesNotMatch(styles,/system-icons\\.webp/);assert.match(styles,/system-image-icon--player-portrait::before\\{content:'👤'\\}/);
 });
 test('all image references in primary catalog modules resolve to repository assets',async()=>{
  const paths=['src/content/catalogs/rpg.js','src/content/catalogs/businesses.js','src/content/catalogs/progression-assets.js','src/content/catalogs/forestry.js','src/content/catalogs/manifest-expansions.js'];
