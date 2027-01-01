@@ -18,7 +18,7 @@
 - Crafting category cards are vertically stacked linked cards; each opens a dedicated category page.
 - Every available recipe has a separate stacked card and dedicated recipe page with output artwork, station, level requirement, ingredient quantities and the existing craft action.
 - Forestry is divided into separate Machinery and Assets directories with individual item detail pages.
-- Newell Lumber Mill is a purchasable business. Business acquisition activates the existing commercial lumber-processing line and preserves passive business income.
+- Newell Lumber Mill is a purchasable business through the displayed business level and acquisition price. Purchase does not require an obsolete forestry-machinery rank. Business acquisition activates the existing commercial lumber-processing line and preserves passive business income.
 - Commercial sawmills are no longer purchasable as forestry work equipment.
 - Home Wood Planer remains in Home Upgrades under Woodworking & carpentry and retains its residential lumber-processing behavior.
 - Existing supplied artwork is preserved; no source image assets are replaced or regenerated.
