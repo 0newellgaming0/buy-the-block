@@ -121,7 +121,7 @@ export const CRAFTABLE_OUTPUT_IDS = Object.freeze(new Set([
  'heavy-duty-baton','reinforced-impact-gear','elite-training-sidearm','masterwork-rifle',
  'advanced-ballistic-vest','brass-knuckles','38-revolver','45-sidearm','50-hand-cannon','ar15-rifle',
  'asset-item-airpump01','asset-item-boots','asset-item-carjack','asset-item-carpentrytable-prefab','asset-item-chair04',
- 'asset-item-stepstool','asset-item-carpentrytable-prefab','asset-item-barrel01',
+ 'asset-item-stepstool','asset-item-table04','asset-item-carpentrytable-prefab','asset-item-barrel01',
  'asset-item-barrel02','asset-item-barrel03','asset-item-bucketplasticblack','asset-item-bucketplasticblue','asset-item-bucketrusty','asset-item-carpentrytable-prefab01',
  'breakfast-sandwich','barbecue-plate','baked-goods-box','fruit-cup',
  'bandage-roll','gauze-wrap','sports-wrap','bedroll','folding-chair','side-table','bookshelf','workbench','storage-crate',
