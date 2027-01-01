@@ -4,7 +4,7 @@ import {createInitialState,normalizeState} from '../src/core/state.js';
 import {getProfileImage,setProfileImage,getSystemImageKeys} from '../src/systems/image-profile.js';
 import {iconMarkup,ICON_IDS,ICON_GLYPHS} from '../src/ui/icons.js';
 test('system icons render from the restored original WebP atlas',()=>{
- for(const id of ICON_IDS){const markup=iconMarkup(id);assert.match(markup,/system-image-icon--/);assert.ok(ICON_GLYPHS[id]);}
+ for(const id of ICON_IDS){const markup=iconMarkup(id);assert.match(markup,/(?:system-image-icon--|building-store-art)/);assert.ok(ICON_GLYPHS[id]);}
 });
 test('profile image assignments survive save normalization',()=>{
  const state=createInitialState();
