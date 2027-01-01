@@ -1,4 +1,4 @@
-import {WORLD_ASSET_CATALOG,CITY_PROP_ASSETS,FORESTRY_ASSETS,INDUSTRIAL_ASSETS,TOOL_FURNITURE_ASSETS} from '../content/catalogs/uploaded-assets.js';
+import {WORLD_ASSET_CATALOG,CITY_PROP_ASSETS,FORESTRY_ASSETS,INDUSTRIAL_ASSETS,TOOL_FURNITURE_ASSETS,CONSTRUCTION_MATERIAL_ITEMS} from '../content/catalogs/uploaded-assets.js';
 import {CITY_NEIGHBORHOODS} from '../content/catalogs/locations.js';
 import {FORESTRY_AREAS} from '../content/catalogs/forestry.js';
 import {BUSINESS_LISTINGS} from '../content/catalogs/businesses.js';
@@ -35,12 +35,13 @@ export function placeWorldAsset(s,assetId,targetId=null){
   rows.push({assetId,installedAt:Date.now()});return `${asset.name} added to ${FORESTRY_AREAS.find(x=>x.id===areaId).name}.`;
  }
  if(asset.folder==='industrial-construction'){
+  if(CONSTRUCTION_MATERIAL_ITEMS.some(item=>item.assetId===assetId))throw new Error('This is a construction supply bundle. Purchase it from the marketplace and use it as an inventory material, not fixed equipment.');
   const owned=(s.businessAssets||[]).find(x=>x.id===(targetId||'')&&BUSINESS_LISTINGS.some(d=>d.id===x.id&&d.category==='Industrial & logistics'));
   if(!owned)throw new Error('Acquire an industrial facility before installing industrial equipment.');
   owned.installedAssets??=[];if(owned.installedAssets.some(x=>x.assetId===assetId))throw new Error('This asset is already installed at that facility.');
   const cost=placementCost(asset);spend(s,cost,`Industrial equipment: ${asset.name}`);
-  owned.installedAssets.push({assetId,installedAt:Date.now()});owned.efficiency=Math.min(100,(Number(owned.efficiency)||0)+1);
-  return `${asset.name} installed. ${owned.efficiency}% operating efficiency.`;
+  owned.installedAssets.push({assetId,installedAt:Date.now()});const improvesEfficiency=/cementMixer|craneSmall|debrisCrusher|excavator|stoneCrusher|powerDistributor|waterPump/i.test(asset.file);if(improvesEfficiency)owned.efficiency=Math.min(100,(Number(owned.efficiency)||0)+1);
+  return improvesEfficiency?`${asset.name} installed. ${owned.efficiency}% operating efficiency.`:`${asset.name} installed at the industrial facility.`;
  }
  if(asset.folder==='tools-furniture-auto-parts'){
   const home=(s.housing?.properties||[]).find(x=>x.id===(targetId||s.housing?.currentHomeId)&&x.owner==='player');
@@ -56,7 +57,7 @@ export function removeWorldAsset(s,placementId){
  const world=ensureWorld(s),index=world.placements.findIndex(x=>x.id===placementId);
  if(index>=0){const [row]=world.placements.splice(index,1);world.history.unshift({at:Date.now(),action:'removed',assetId:row.assetId,locationId:row.locationId});return `${getWorldAsset(row.assetId)?.name||'World prop'} removed from ${row.locationId}.`;}
  const f=ensureForestry(s);for(const [areaId,rows] of Object.entries(f.siteAssets)){const i=rows.findIndex(x=>x.id===placementId||x.assetId===placementId);if(i>=0){const [row]=rows.splice(i,1);return `${getWorldAsset(row.assetId)?.name||'Forestry asset'} removed from ${areaId}.`;}}
- for(const business of s.businessAssets||[]){const rows=business.installedAssets||[],i=rows.findIndex(x=>x.id===placementId||x.assetId===placementId);if(i>=0){const [row]=rows.splice(i,1);business.efficiency=Math.max(0,(Number(business.efficiency)||0)-1);return `${getWorldAsset(row.assetId)?.name||'Industrial asset'} removed from the facility.`;}}
+ for(const business of s.businessAssets||[]){const rows=business.installedAssets||[],i=rows.findIndex(x=>x.id===placementId||x.assetId===placementId);if(i>=0){const [row]=rows.splice(i,1),asset=getWorldAsset(row.assetId);if(asset&&/cementMixer|craneSmall|debrisCrusher|excavator|stoneCrusher|powerDistributor|waterPump/i.test(asset.file))business.efficiency=Math.max(0,(Number(business.efficiency)||0)-1);return `${asset?.name||'Industrial asset'} removed from the facility.`;}}
  for(const home of s.housing?.properties||[]){const rows=home.installedAssets||[],i=rows.findIndex(x=>x.id===placementId||x.assetId===placementId);if(i>=0){const [row]=rows.splice(i,1);return `${getWorldAsset(row.assetId)?.name||'Property fixture'} removed from ${home.name}.`;}}
  throw new Error('Installed world asset not found.');
 }
