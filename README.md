@@ -1,4 +1,12 @@
-# BUY THE BLOCK 1.2.59
+# BUY THE BLOCK 1.2.60
+
+## 1.2.60 crafting recipe pages, forestry directory and lumber-mill business
+
+- Replaced the flat crafting recipe grid with vertically stacked category cards, dedicated category pages, and an individual detail page for every available recipe. Recipe pages show the output, crafting station, level requirement and consumed materials.
+- Split Forestry into separate stacked Machinery and Assets directory cards. Each opens its own page, and individual forestry items retain their dedicated detail and purchase or installation actions.
+- Moved the commercial Lumber Mill purchase into the Businesses catalog as Newell Lumber Mill. Buying the business activates the commercial lumber-processing line and retains passive business income; sawmills are no longer sold as forestry work equipment.
+- Kept the Home Wood Planer in Home Upgrades under Woodworking & carpentry, with its existing home-based processing behavior.
+- Added regression coverage for catalog navigation, lumber-mill business ownership and home-amenity classification. Existing supplied artwork and asset files remain unchanged.
 
 ## 1.2.59 location and building artwork consistency
 
