@@ -10,7 +10,7 @@ Commercial storefront artwork represents three distinct gameplay roles:
 
 Company01 property shells, banks, pharmacies and four-bay garages are not fixture-installation targets. The fixture placement service rejects them even if a player manually invokes the placement action. Food pantries are restricted to food/retail and related locations; arcade machines are restricted to entertainment, retail and suitable hospitality locations. ATMs are limited to eligible operating retail, food, fuel and entertainment locations.
 
-The commercial investment listings use the existing business portfolio and hourly passive-income accrual rather than introducing a second rental engine. They are marked with `investmentProperty` and `passiveRentalIncome` so UI and placement rules can distinguish them from operating locations.
+Generic commercial storefront candidates classified as commercial property, plus the Company01 property shells and four-bay garage investment, use the existing business portfolio and hourly passive-income accrual rather than introducing a second rental engine. They are marked with `investmentProperty` and `passiveRentalIncome` so UI and placement rules can distinguish them from operating locations.
 
 ## Supplied storefront artwork
 
