@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync,readdirSync} from 'node:fs';
+import {existsSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
 import {resolve} from 'node:path';
 import {createInitialState} from '../src/core/state.js';
 import {SYSTEMS,SEED_DOCUMENTS} from '../src/systems/document-library.js';
@@ -46,8 +47,7 @@ test('all 483 manually uploaded assets are registered with stable unique IDs and
   assert.ok(asset.system&&asset.category,asset.id);
  }
  for(const folder of Object.keys(ASSET_REGISTRY_SUMMARY.byFolder)){
-  const unavailablePlaceholders=folder==='commercial-property-business-locations'?new Set(['store_7eleven.png','store_carpentry.png','store_churchsChicken.png','store_generalStore01.png','store_house01.png','store_kfc01.png','store_officeBuilding.png','store_sawmill.png','store_sawmillPlaceable.png']):new Set();
-  const disk=readdirSync(resolve(process.cwd(),'assets',folder)).filter(file=>/\.png$/i.test(file)&&existsSync(resolve(process.cwd(),'assets',folder,file))&&!unavailablePlaceholders.has(file)).sort();
+  const disk=execFileSync('git',['ls-files','--',`assets/${folder}`],{encoding:'utf8'}).split(/\r?\n/).filter(Boolean).map(path=>path.split('/').pop()).filter(file=>/\.png$/i.test(file)).sort();
   const registered=UPLOADED_GAMEPLAY_ASSETS.filter(asset=>asset.folder===folder).map(asset=>asset.file).sort();
   assert.deepEqual(registered,disk,folder+' registry must include every supplied PNG exactly once');
  }
