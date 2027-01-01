@@ -1,9 +1,9 @@
 export const FORESTRY_AREAS = Object.freeze([
- {id:'pine-ridge',name:'Pine Ridge',description:'A managed woodland with steady timber yields.',yield:[1,2],staminaCost:1,level:1,rank:1},
- {id:'hardwood-grove',name:'Hardwood Grove',description:'Dense hardwood stands with better lumber potential.',yield:[2,3],staminaCost:1,level:5,rank:2},
- {id:'old-growth-basin',name:'Old Growth Basin',description:'A remote timber reserve with premium harvests.',yield:[2,4],staminaCost:1,level:10,rank:3},
- {id:'cedar-highlands',name:'Cedar Highlands',description:'A challenging upper woodland with a premium timber yield.',yield:[3,4],staminaCost:1,level:15,rank:4},
- {id:'riverbend-forest',name:'Riverbend Forest',description:'A remote riverbend timber stand with broad harvest lanes and premium hardwood yields.',yield:[4,5],staminaCost:1,level:20,rank:5}
+ {id:'pine-ridge',name:'Pine Ridge',description:'A managed pine woodland with clear access lanes and steady starter timber yields.',image:'assets/environments/forest.webp',yield:[1,2],staminaCost:1,level:1,rank:1},
+ {id:'hardwood-grove',name:'Hardwood Grove',description:'Dense hardwood stands with better lumber potential and a more demanding harvest.',image:'assets/environments/forest01.jpg',yield:[2,3],staminaCost:1,level:5,rank:2},
+ {id:'old-growth-basin',name:'Old Growth Basin',description:'A remote old-growth reserve with premium timber harvests.',image:'assets/environments/forest02.jpg',yield:[2,4],staminaCost:1,level:10,rank:3},
+ {id:'cedar-highlands',name:'Cedar Highlands',description:'A rugged upper woodland with a premium cedar timber yield.',image:'assets/environments/forest03.jpg',yield:[3,4],staminaCost:1,level:15,rank:4},
+ {id:'riverbend-forest',name:'Riverbend Forest',description:'A remote riverbend timber stand with broad harvest lanes and premium hardwood yields.',image:'assets/environments/forest04.jpg',yield:[4,5],staminaCost:1,level:20,rank:5}
 ]);
 export const LUMBER_MILL = Object.freeze({id:'lumber-mill',name:'Commercial Lumber Mill',price:12000,level:8,rank:2,secondsPerLog:600,description:'An automated mill that processes one log every ten minutes.'});
 export const LUMBER_MILL_TIERS = Object.freeze([
