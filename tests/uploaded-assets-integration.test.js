@@ -167,7 +167,13 @@ test('forestry props and industrial equipment install only in their supported ga
  buyBusinessAsset(state,facility.id);
  const machine=INDUSTRIAL_ASSETS.find(x=>/cementMixer|craneSmall|debrisCrusher/i.test(x.file))||INDUSTRIAL_ASSETS[0];
  assert.match(placeWorldAsset(state,machine.id,facility.id),/installed/);
- assert.ok(state.businessAssets.find(x=>x.id===facility.id).installedAssets.some(x=>x.assetId===machine.id));
+ const industrialOwner=state.businessAssets.find(x=>x.id===facility.id);
+ assert.ok(industrialOwner.installedAssets.some(x=>x.assetId===machine.id));
+ assert.ok(industrialOwner.equipmentStats?.processing||industrialOwner.equipmentStats?.handling,'installed machinery is assigned an operational role');
+ assert.ok(industrialOwner.efficiency>0,'installed machinery changes the facility operating efficiency');
+ const machineEfficiency=industrialOwner.efficiency;
+ assert.match(removeWorldAsset(state,machine.id),/removed from the facility/);
+ assert.ok(industrialOwner.efficiency<machineEfficiency,'removing machinery reverses its operating benefit');
  const fixture=COMMERCIAL_PROP_ASSETS[0];
  assert.match(placeWorldAssetAtBusiness(state,fixture.id+':'+facility.id),/installed at the business|operating efficiency/);
  assert.ok(state.businessAssets.find(x=>x.id===facility.id).installedAssets.some(x=>x.assetId===fixture.id));
