@@ -51,6 +51,9 @@ test('uploaded vehicle identity and image match the inspected source artwork', (
   assert.ok(rx125 && /store_rx125\\.png$/i.test(rx125.image));
   assert.equal(rx125.category, 'Dual-sport motorcycle');
   assert.match(rx125.description, /mixed paved and unpaved riding/i);
+  const trailer = ROAD_VEHICLE_CATALOG.find(x => x.name === 'Lowboy drop-deck equipment trailer');
+  assert.ok(trailer && trailer.image.endsWith('/store_steelDropDeck.png'));
+  assert.equal(trailer.category, 'Commercial trailer');
 });
 
 test('progression vehicle display names and categories follow their actual canonical artwork', () => {
@@ -80,4 +83,18 @@ test('uploaded inventory labels match the inspected image subjects', () => {
     assert.ok(item.image.endsWith(file), item.image);
     assert.ok(localAssetExists(item.image), item.image);
   }
+  const materials = [
+    ['Concrete masonry block pallet', 'store_brickStack01.png'],
+    ['Concrete culvert ring', 'store_constructionMaterial04.png'],
+    ['Construction pipe bundle', 'store_constructionMaterial05.png'],
+    ['Concrete drainage pipe', 'store_constructionMaterial06.png'],
+    ['Caged equipment pallet', 'store_scrapPallet.png']
+  ];
+  for (const [name, file] of materials) {
+    const item = CONSTRUCTION_MATERIAL_ITEMS.find(x => x.name === name);
+    assert.ok(item, name);
+    assert.ok(item.image.endsWith(file), item.image);
+    assert.ok(localAssetExists(item.image), item.image);
+  }
+  assert.equal(CONSTRUCTION_MATERIAL_ITEMS.some(x => x.image.endsWith('store_steelDropDeck.png')), false);
 });
