@@ -41,6 +41,8 @@ import {getBusinessOwnerRelationship} from './systems/relationships.js';
 import {CRAFT_RECIPES,inventoryCapacity,inventoryLoad} from './systems/inventory.js';
 import {ownsCellphone,formatUniversalGameTime} from './systems/game-time.js';
 import {BUSINESS_LISTINGS} from './content/catalogs/businesses.js';
+import {CITY_PROP_ASSETS} from './content/catalogs/uploaded-assets.js';
+import {getWorldAssetPlacements,getWorldAssetCost} from './systems/world-assets.js';
 import {BUSINESS_PORTFOLIO_UPGRADES} from './systems/businesses.js';
 import {TRADE_GOODS,DRUG_LABS,LAB_RECIPES} from './content/catalogs/underground-market.js';
 import {FORESTRY_AREAS,LUMBER_MILL,LUMBER_MILL_TIERS,LUMBER_YIELD_BY_RANK} from './content/catalogs/forestry.js';
@@ -302,6 +304,11 @@ function renderForestry(s){
 drawForestryPreview($('forestry-preview-canvas'),area.id,f.sceneSettings?.[area.id]||{});
  }
 
+function renderWorldAssetBuilder(s){
+ const host=$('city-world-assets');if(!host)return;
+ const location=s.player?.district||'The Bottom',placements=getWorldAssetPlacements(s,location);
+ host.innerHTML=`<h3>Neighborhood improvements</h3><p class="muted">Current location: ${esc(location)}. Install a public-space asset to improve the neighborhood, then interact with recreation equipment.</p><details class="world-asset-directory"><summary>Browse ${CITY_PROP_ASSETS.length} uploaded neighborhood assets · ${placements.length} installed here</summary><div class="market-grid">${CITY_PROP_ASSETS.map(asset=>{const installed=placements.find(x=>x.assetId===asset.id),item={name:asset.name,image:asset.path};return `<article class="market-card"><div class="market-card-icon">${catalogIcon(item)}</div><div class="market-card-meta"><span class="tag">Neighborhood prop</span><span class="tag">${installed?'INSTALLED':money(getWorldAssetCost(asset.id))}</span></div><h4>${esc(asset.name)}</h4><p class="muted">${esc(asset.file)}</p>${installed?`<div class="button-row"><button class="secondary" data-action="interactWorldAsset" data-value="${installed.id}">Use / visit</button><button class="secondary" data-action="removeWorldAsset" data-value="${installed.id}">Remove</button></div>`:`<button class="primary" data-action="placeWorldAsset" data-value="${asset.id}">Install in ${esc(location)} · ${money(getWorldAssetCost(asset.id))}</button>`}</article>`;}).join('')}</div></details>`;
+}
 function renderExpansion(){
  const s=engine.state,displayLevel=s.settings.cheatMode&&s.settings.cheats?.unlockAll?999999:s.player.progression.level;
  const inv=sortOwnedRowsLowestFirst(s.inventory.items,[...ITEMS,...WEAPONS,...TRADE_GOODS,...GYM_STORE]);
