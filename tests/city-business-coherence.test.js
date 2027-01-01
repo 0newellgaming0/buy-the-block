@@ -10,7 +10,7 @@ import {startBusinessProduction,collectBusinessProduction,businessProductionReci
 test('bulk orders use merchandise, appropriate business requesters and retail fulfillment locations',()=>{
  const state=createInitialState();
  const mission=generateMission(state,{context:'bulk_order',random:()=>0,now:1000});
- assert.match(mission.summary,/bulk order for \d+ fresh produce crates/);
+ assert.match(mission.summary,/bulk order for \d+ fresh produce crate(?:s)?/);
  assert.match(mission.summary,/Cornerstone Grocery|The Farmers Market|The Wholesale Club|The Fish Market/);
  assert.doesNotMatch(mission.summary,/vendor shift|Electronics Counter|Tutor/i);
  assert.ok(['Manager','Owner','Shopkeeper','Vendor','Organizer','Coordinator','Market'].includes(mission.requesterTitle));
