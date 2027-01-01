@@ -2297,7 +2297,7 @@ export const CONSTRUCTION_MATERIAL_ITEMS = Object.freeze([
 export const INDUSTRIAL_BUSINESS_LISTINGS = Object.freeze(INDUSTRIAL_ASSETS.filter(asset=>/cementFactory(US)?|ironFactory|oilPlant(US)?|refinery|stoneQuarry|debrisCrusher|warehouse0[12]|storageEarthworks/i.test(asset.file)).map(asset=>{
  const heavy=/cementFactory|ironFactory|oilPlant|refinery/i.test(asset.file),quarry=/stoneQuarry|debrisCrusher/i.test(asset.file);
  const price=heavy?245000:quarry?185000:135000,incomePerHour=heavy?5200:quarry?4100:3300,costPerHour=heavy?850:quarry?650:480;
- return Object.freeze({id:'asset-industrial-business-'+slug(asset.file),name:asset.name,owner:'Independent operator',category:'Industrial & logistics',price,level:heavy?16:quarry?13:10,description:`An industrial operation represented by the uploaded ${asset.name.toLowerCase()} facility asset. Acquire and manage the location through the business portfolio.`,incomePerHour,costPerHour,efficiency:0,raidRisk:.02,image:asset.path,assetId:asset.id});
+ const productionType=/cementFactory/i.test(asset.file)?'cement':/ironFactory/i.test(asset.file)?'metal':null;return Object.freeze({id:'asset-industrial-business-'+slug(asset.file),name:asset.name,owner:'Independent operator',category:'Industrial & logistics',price,level:heavy?16:quarry?13:10,...(productionType?{productionType}:{}),description:`An industrial operation represented by the uploaded ${asset.name.toLowerCase()} facility asset. Acquire and manage the location through the business portfolio.`,incomePerHour,costPerHour,efficiency:0,raidRisk:.02,image:asset.path,assetId:asset.id});
 }));
 
 export const WORLD_ASSET_CATALOG = Object.freeze([
