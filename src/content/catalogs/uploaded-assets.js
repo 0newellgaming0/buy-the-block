@@ -2303,9 +2303,9 @@ export const INDUSTRIAL_BUSINESS_LISTINGS = Object.freeze(INDUSTRIAL_ASSETS.filt
 export const WORLD_ASSET_CATALOG = Object.freeze([
  ...CITY_PROP_ASSETS.map(x=>Object.freeze({...x,worldType:'neighborhood-prop',placement:'district'})),
  ...COMMERCIAL_PROP_ASSETS.map(x=>Object.freeze({...x,worldType:/garage/i.test(x.file)?'home-garage-addition':'commercial-fixture',placement:'owned-business'})),
- ...FORESTRY_ASSETS.map(x=>{
+ ...FORESTRY_ASSETS.filter(x=>!/^store_(?:sawmill(?:AS|US)?|treeBroken\d+)\.png$/i.test(x.file)).map(x=>{
   const natural=/stump|treeBroken|decoTree/i.test(x.file);
-  const machine=/^store_(?:sawmill(?:AS|US)?|tableSaw_PREFAB|circularSaw|sawhorsehandSaw02_PREFAB|albuttFrontloaderLogFork(?: \(2\))?|wheelLoaderLogFork)\.png$/i.test(x.file);
+  const machine=/^store_(?:sawmill(?:AS|US)|tableSaw_PREFAB|circularSaw|sawhorsehandSaw02_PREFAB|albuttFrontloaderLogFork(?: \(2\))?|wheelLoaderLogFork)\.png$/i.test(x.file);
   const storageProp=/woodBarrel|woodBox|woodenCrate|smallWoodDeposit|sawmillContainer|firewoodShed/i.test(x.file);
   const facility=/firewoodShed/i.test(x.file);
   return Object.freeze({...x,worldType:natural?'forestry-natural-feature':storageProp?'forestry-storage-prop':facility?'forestry-facility':machine?'forestry-work-equipment':'forestry-site-prop',placement:natural?'non-placeable-natural-feature':machine?'forestry-work-equipment':'forestry-site'});

@@ -12,7 +12,10 @@ export const ICON_GLYPHS=ICON_EMOJI_MAP;
 const EMOJI_ASSET_MAP=Object.freeze({'🏪':'corner-store','🏬':'corner-store','🏦':'bank','🏥':'hospital','🗺️':'city-map','🗺':'city-map','🌆':'city-skyline','🏙️':'city-skyline','🏙':'city-skyline','🏘️':'neighborhood','🏘':'neighborhood','👤':'player-portrait','👥':'people-group','🧑':'player-portrait','🚗':'sports-car','🏎️':'sports-car','🐎':'horse-stable','🌲':'forestry','🪓':'forestry','🛠️':'workshop','🔧':'workshop','📚':'education','🎓':'education','📦':'materials','🧰':'workshop','⚔️':'street-crew','💰':'materials','🛒':'corner-store','🏡':'neighborhood','🎒':'materials'});
 Object.freeze(ICON_ASSET_MAP);
 export const ICON_IDS=Object.freeze(Object.keys(ICON_ASSET_MAP).filter(key=>/^[a-z0-9-]+$/.test(key)));
+const BUILDING_ARTWORK=Object.freeze(['/assets/property-housing/store_residentialHouse03.png','/assets/property-housing/store_residentialHouse09.png','/assets/property-housing/store_townBuilding01.png','/assets/property-housing/store_townBuilding02.png','/assets/property-housing/store_townBuilding03.png','/assets/property-housing/store_apartmentBuilding01.png','/assets/property-housing/store_apartmentBuilding02.png','/assets/property-housing/store_apartmentBuilding03.png','/assets/commercial-property-business-locations/store_officeBuilding01.png']);
+const BUILDING_ICON_NAMES=new Set(['home','house','store','corner-store','building','city','city-skyline','neighborhood','neighborhoods','bank','hospital','rail-yard','flask','tag','coins-stack']);
 export function iconMarkup(name,className='ui-icon'){
  const asset=ICON_ASSET_MAP[name]||'city-map';
+ if(BUILDING_ICON_NAMES.has(name)){const path=BUILDING_ARTWORK[Math.floor(Math.random()*BUILDING_ARTWORK.length)];return '<span class="'+className+' building-store-art" aria-hidden="true"><img src="'+path+'" alt="" loading="eager" decoding="async"></span>';}
  return '<span class="'+className+' system-image-icon system-image-icon--'+asset+'" aria-hidden="true"></span>';
 }

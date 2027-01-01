@@ -1,4 +1,4 @@
-# BUY THE BLOCK 1.2.51
+# BUY THE BLOCK 1.2.52
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
@@ -20,6 +20,10 @@ Open the game in a modern browser. For the best mobile experience, use Safari on
 > **Important:** The launch link requires the GitHub Pages site to be published and configured. If it does not open, the deployment may not yet be active.
 
 ---
+
+## 1.2.52 gameplay persistence, property and forestry corrections
+
+Version 1.2.52 adds an immediate save when player XP changes and saves again when the app is hidden or exits, reducing progress loss after accidental browser or phone navigation. Building and property navigation artwork uses the supplied building PNG assets, Home Operations displays the active residence artwork, and residential properties receive generated street addresses using the game's street-name content. The sawmill is treated as a business rather than a forestry site machine; broken-tree assets are removed from placeable forestry props for conversion into loot and crafting materials. Crafting card artwork is sized to its available image frame.
 
 ## 1.2.51 marketplace and inventory artwork consistency
 

@@ -4,11 +4,11 @@ import {readFile,readdir,access} from 'node:fs/promises';
 import {NAVIGATION_ICON_MAP,PAGE_SECTION_ICON_MAP,SYSTEM_ICON_MAP,ICON_IDS,ICON_GLYPHS,iconMarkup} from '../src/ui/icons.js';
 const root=new URL('../',import.meta.url);
 const read=path=>readFile(new URL(path,root),'utf8');
-test('navigation and system icon maps resolve to semantic emoji glyphs',async()=>{
+test('navigation and system icon maps resolve to semantic glyphs or supplied building artwork',async()=>{
  const html=await read('index.html');
- for(const id of ICON_IDS){assert.ok(ICON_GLYPHS[id],'Missing glyph '+id);assert.match(iconMarkup(id),/system-image-icon--/);}
- for(const key of Object.keys(NAVIGATION_ICON_MAP))assert.match(iconMarkup(NAVIGATION_ICON_MAP[key]),/system-image-icon--/,'Missing navigation artwork '+key);
- for(const key of Object.keys(SYSTEM_ICON_MAP))assert.match(iconMarkup(SYSTEM_ICON_MAP[key]),/system-image-icon--/,'Missing system artwork '+key);
+ for(const id of ICON_IDS){assert.ok(ICON_GLYPHS[id],'Missing glyph '+id);assert.match(iconMarkup(id),/(?:system-image-icon--|building-store-art)/);}
+ for(const key of Object.keys(NAVIGATION_ICON_MAP))assert.match(iconMarkup(NAVIGATION_ICON_MAP[key]),/(?:system-image-icon--|building-store-art)/,'Missing navigation artwork '+key);
+ for(const key of Object.keys(SYSTEM_ICON_MAP))assert.match(iconMarkup(SYSTEM_ICON_MAP[key]),/(?:system-image-icon--|building-store-art)/,'Missing system artwork '+key);
  assert.match(html,/data-tab="player-profile">👤 Player Profile/);
  assert.match(html,/data-tab="forestry">🌲 Forestry & Lumber/);
 });

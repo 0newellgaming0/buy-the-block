@@ -56,3 +56,33 @@ test('vehicle profile click route resolves owned and specialty vehicles without 
  assert.match(handler,/itemProfileReturnCategory='market-'\+\(specialtyVehicle\?'specialty':'vehicles'\)/);
  assert.match(handler,/data-action="purchaseSpecialtyItem"/);
 });
+
+test('PNG grid cards have explicit square image frames and eagerly load the same source used by profiles',async()=>{
+ const app=await read('../src/app.js');
+ const css=await read('../styles.css');
+ assert.match(app,/loading="eager" decoding="async" fetchpriority="high"/);
+ assert.match(css,/\.market-grid \.market-card-icon:has\(> \.catalog-icon-wrap\)\{[^}]*aspect-ratio:1\/1/);
+ assert.match(css,/\.market-grid \.market-card-icon > \.catalog-icon-wrap > \.catalog-item-image\{[^}]*object-fit:contain/);
+});
+test('salvaged metal uses the three supplied scrap pallet images in grid and dedicated profiles',async()=>{
+ const catalog=await read('../src/content/catalogs/rpg.js');
+ const app=await read('../src/app.js');
+ for(const file of ['store_scrapPallet.png','store_scrapPallet1.png','store_scrapPallet2.png'])assert.ok(catalog.includes(file),file+' is mapped');
+ assert.match(catalog,/id:'scrap-metal'[^\n]*images:\[/);
+ assert.match(app,/catalog-icon-wrap-multi/);
+ assert.match(app,/assetProfileHero\(item/);
+});
+test('Grandmas House uses the supplied rental property artwork',async()=>{
+ const property=await read('../src/systems/property.js');
+ assert.match(property,/id:'grandmas-house'[^\n]*image:'\/assets\/property-housing\/store_rentalProperty01\.png'/);
+});
+test('forestry cards hide source filenames and open dedicated purchase or installation profiles',async()=>{
+ const app=await read('../src/app.js');
+ const start=app.indexOf('function renderForestry(s)');
+ const end=app.indexOf('\nfunction ',start+20);
+ const block=app.slice(start,end>start?end:app.length);
+ assert.match(block,/data-forestry-asset-profile/);
+ assert.doesNotMatch(block,/esc\(asset\.file\)/);
+ assert.match(app,/data-forestry-asset-back/);
+ assert.match(app,/activeForestryAssetProfileId\)\{const asset=FORESTRY_ASSETS/);
+});

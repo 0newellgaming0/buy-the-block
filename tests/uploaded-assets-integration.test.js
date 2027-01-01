@@ -74,7 +74,7 @@ test('every uploaded category is connected to its gameplay catalog or world asse
  assert.equal(HOUSING_ASSET_LISTINGS.length,97);
  assert.ok(BUSINESS_ASSET_LISTINGS.length>30);
  assert.ok(INDUSTRIAL_BUSINESS_LISTINGS.length>=8);
- assert.ok(WORLD_ASSET_CATALOG.length>=149);
+ assert.ok(WORLD_ASSET_CATALOG.length>=144);
 });
 
 test('uploaded road vehicles are real purchasable, owned and customizable vehicle definitions',()=>{
@@ -209,7 +209,7 @@ test('existing saved residences and businesses receive their matching uploaded a
 
 test('installed forestry sawmill and table saw assets directly improve lumber processing and output',()=>{
  const state=createInitialState();
- const sawmill=FORESTRY_ASSETS.find(x=>x.file==='store_sawmill.png');
+ const sawmill=FORESTRY_ASSETS.find(x=>x.file==='store_sawmillAS.png');
  const tableSaw=FORESTRY_ASSETS.find(x=>x.file==='store_tableSaw_PREFAB.png');
  assert.ok(sawmill&&tableSaw,'the original sawmill and table-saw artwork must remain registered');
  state.player.cash=100000;buyForestryEquipment(state,sawmill.id);buyForestryEquipment(state,tableSaw.id);state.forestry.selectedArea='pine-ridge';
@@ -469,4 +469,12 @@ test('home garages, forestry sheds, utility huts and warehouses add real carryin
  assert.equal(inventoryCapacity(state),base+150,'garage +30, forestry shed +30, utility hut +30, and warehouse +60 capacity');
  removeWorldAsset(state,warehouse.id+':grandmas-house');
  assert.equal(inventoryCapacity(state),base+90,'removing a storage building removes only its own capacity');
+});
+
+test('Grandmas House keeps the supplied rental-property image in the residence catalog and saved home records',()=>{
+ const home=HOUSING_CATALOG.find(x=>x.id==='grandmas-house');
+ assert.equal(home.image,'/assets/property-housing/store_rentalProperty01.png');
+ const state=createInitialState();
+ ensureHousing(state);
+ assert.equal(state.housing.properties.find(x=>x.id==='grandmas-house').image,home.image);
 });

@@ -1,4 +1,5 @@
 // Editable world hierarchy. Add locations, cities and city subsystems here; the UI builds its directories from these records.
+export const RESIDENTIAL_STREET_NAMES=Object.freeze(['Maple Street','Canal Street','Juniper Street','Foundry Row','Cedar Ridge Road','Willow Park Drive','Lakeview Avenue','Oak Crest Lane']);
 export const LOCATIONS = [
  {id:'newell-metro',name:'Newell Metro',type:'city',icon:'city-skyline',description:'The primary urban location. Explore its neighborhoods, districts, gang spots and local services.',cityId:'newell-metro'}
 ];
