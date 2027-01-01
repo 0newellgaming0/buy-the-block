@@ -1,5 +1,4 @@
-// Data-driven additions derived from the supplied item and sprite manifest.
-// Every entry points to a named, verified view in the generated SVG sprite atlases.
+// Data-driven catalog additions. Use verified matching raster artwork where available; otherwise use the original emoji-style item glyph.
 import {UPLOADED_INVENTORY_ITEMS,CONSTRUCTION_MATERIAL_ITEMS,ROAD_VEHICLE_CATALOG} from './uploaded-assets.js';
 const BASE_MANIFEST_ITEMS = [
   {id:"breakfast-sandwich", image:'/assets/catalog/meal-pack.webp', name:"Breakfast sandwich", type:"consumable", category:"Food", price:9, level:1, description:"A hot breakfast sandwich prepared at the neighborhood kitchen.", effect:{"hunger":18}},
