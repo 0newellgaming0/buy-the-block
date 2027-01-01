@@ -1,4 +1,4 @@
-import {WORLD_ASSET_CATALOG,CITY_PROP_ASSETS,FORESTRY_ASSETS,INDUSTRIAL_ASSETS,TOOL_FURNITURE_ASSETS,CONSTRUCTION_MATERIAL_ITEMS} from '../content/catalogs/uploaded-assets.js';
+import {WORLD_ASSET_CATALOG,CITY_PROP_ASSETS,COMMERCIAL_PROP_ASSETS,FORESTRY_ASSETS,INDUSTRIAL_ASSETS,TOOL_FURNITURE_ASSETS,CONSTRUCTION_MATERIAL_ITEMS} from '../content/catalogs/uploaded-assets.js';
 import {CITY_NEIGHBORHOODS} from '../content/catalogs/locations.js';
 import {FORESTRY_AREAS} from '../content/catalogs/forestry.js';
 import {BUSINESS_LISTINGS} from '../content/catalogs/businesses.js';
@@ -8,9 +8,9 @@ const byId=new Map(WORLD_ASSET_CATALOG.map(asset=>[asset.id,asset]));
 const cityLocation=value=>CITY_NEIGHBORHOODS.find(x=>x.id===value||x.name.toLowerCase()===String(value||'').toLowerCase()||x.districtId===value);
 const ensureWorld=s=>{s.worldAssets??={placements:[],history:[]};s.worldAssets.placements??=[];s.worldAssets.history??=[];return s.worldAssets;};
 const ensureForestry=s=>{s.forestry??={selectedArea:FORESTRY_AREAS[0]?.id||'pine-ridge'};s.forestry.siteAssets??={};return s.forestry;};
-const placementCost=asset=>asset.folder==='city-neighborhood-props'?(/playground|basketball|football|weightBench/i.test(asset.file)?650:/busStation|busStop|billboard|observationTower|watchtower|waterTower/i.test(asset.file)?900:250):asset.folder==='industrial-construction'?(/factory|quarry|refinery|crusher|crane|excavator/i.test(asset.file)?4500:850):asset.folder==='tools-furniture-auto-parts'?(/carJack|airPump|carpentryTable/i.test(asset.file)?180:65):0;
+const placementCost=asset=>asset.folder==='commercial-property-business-locations'?350:asset.folder==='city-neighborhood-props'?(/playground|basketball|football|weightBench/i.test(asset.file)?650:/busStation|busStop|billboard|observationTower|watchtower|waterTower/i.test(asset.file)?900:250):asset.folder==='industrial-construction'?(/factory|quarry|refinery|crusher|crane|excavator/i.test(asset.file)?4500:850):asset.folder==='tools-furniture-auto-parts'?(/carJack|airPump|carpentryTable/i.test(asset.file)?180:65):0;
 
-export {WORLD_ASSET_CATALOG,CITY_PROP_ASSETS,FORESTRY_ASSETS,INDUSTRIAL_ASSETS,TOOL_FURNITURE_ASSETS};
+export {WORLD_ASSET_CATALOG,CITY_PROP_ASSETS,COMMERCIAL_PROP_ASSETS,FORESTRY_ASSETS,INDUSTRIAL_ASSETS,TOOL_FURNITURE_ASSETS};
 export function getWorldAsset(assetId){return byId.get(assetId)||null;}
 export function getWorldAssetPlacements(s,locationId=null){const rows=s.worldAssets?.placements||[];return locationId?rows.filter(x=>x.locationId===locationId):rows.slice();}
 export function getWorldAssetCost(assetId){const asset=getWorldAsset(assetId);return asset?placementCost(asset):null;}
@@ -33,6 +33,15 @@ export function placeWorldAsset(s,assetId,targetId=null){
   const rows=f.siteAssets[areaId]??(f.siteAssets[areaId]=[]);
   if(rows.some(x=>x.assetId===assetId))throw new Error('This forestry asset is already installed at that site.');
   rows.push({assetId,installedAt:Date.now()});return `${asset.name} added to ${FORESTRY_AREAS.find(x=>x.id===areaId).name}.`;
+ }
+ if(asset.folder==='commercial-property-business-locations'){
+  const owned=(s.businessAssets||[]).find(x=>x.id===(targetId||''));
+  if(!owned)throw new Error('Acquire a business before installing its storefront signage or fixtures.');
+  owned.installedAssets??=[];if(owned.installedAssets.some(x=>x.assetId===assetId))throw new Error('This commercial fixture is already installed at that business.');
+  const cost=placementCost(asset);spend(s,cost,`Business fixture: ${asset.name}`);
+  owned.installedAssets.push({assetId,installedAt:Date.now()});
+  const improvesEfficiency=/sign|atm/i.test(asset.file);if(improvesEfficiency)owned.efficiency=Math.min(100,(Number(owned.efficiency)||0)+1);
+  return improvesEfficiency?`${asset.name} installed. ${owned.efficiency}% operating efficiency.`:`${asset.name} installed at the business.`;
  }
  if(asset.folder==='industrial-construction'){
   if(CONSTRUCTION_MATERIAL_ITEMS.some(item=>item.assetId===assetId))throw new Error('This is a construction supply bundle. Purchase it from the marketplace and use it as an inventory material, not fixed equipment.');
@@ -57,7 +66,7 @@ export function removeWorldAsset(s,placementId){
  const world=ensureWorld(s),index=world.placements.findIndex(x=>x.id===placementId);
  if(index>=0){const [row]=world.placements.splice(index,1);world.history.unshift({at:Date.now(),action:'removed',assetId:row.assetId,locationId:row.locationId});return `${getWorldAsset(row.assetId)?.name||'World prop'} removed from ${row.locationId}.`;}
  const f=ensureForestry(s);for(const [areaId,rows] of Object.entries(f.siteAssets)){const i=rows.findIndex(x=>x.id===placementId||x.assetId===placementId);if(i>=0){const [row]=rows.splice(i,1);return `${getWorldAsset(row.assetId)?.name||'Forestry asset'} removed from ${areaId}.`;}}
- for(const business of s.businessAssets||[]){const rows=business.installedAssets||[],i=rows.findIndex(x=>x.id===placementId||x.assetId===placementId);if(i>=0){const [row]=rows.splice(i,1),asset=getWorldAsset(row.assetId);if(asset&&/cementMixer|craneSmall|debrisCrusher|excavator|stoneCrusher|powerDistributor|waterPump/i.test(asset.file))business.efficiency=Math.max(0,(Number(business.efficiency)||0)-1);return `${asset?.name||'Industrial asset'} removed from the facility.`;}}
+ for(const business of s.businessAssets||[]){const rows=business.installedAssets||[],i=rows.findIndex(x=>x.id===placementId||x.assetId===placementId);if(i>=0){const [row]=rows.splice(i,1),asset=getWorldAsset(row.assetId),improves=asset&&(asset.folder==='commercial-property-business-locations'&&/sign|atm/i.test(asset.file)||asset.folder==='industrial-construction'&&/cementMixer|craneSmall|debrisCrusher|excavator|stoneCrusher|powerDistributor|waterPump/i.test(asset.file));if(improves)business.efficiency=Math.max(0,(Number(business.efficiency)||0)-1);return `${asset?.name||'Industrial asset'} removed from the facility.`;}}
  for(const home of s.housing?.properties||[]){const rows=home.installedAssets||[],i=rows.findIndex(x=>x.id===placementId||x.assetId===placementId);if(i>=0){const [row]=rows.splice(i,1);return `${getWorldAsset(row.assetId)?.name||'Property fixture'} removed from ${home.name}.`;}}
  throw new Error('Installed world asset not found.');
 }
@@ -75,3 +84,5 @@ export function interactWorldAsset(s,placementId){
  if(s.events)s.events.unshift({at:Date.now(),text:`You visited the ${asset.name} in ${placement.locationId}.`});
  return `You visited the ${asset.name} in ${placement.locationId}.`;
 }
+
+export function placeWorldAssetAtBusiness(s,value){const [assetId,businessId]=String(value||'').split(':');return placeWorldAsset(s,assetId,businessId);}
