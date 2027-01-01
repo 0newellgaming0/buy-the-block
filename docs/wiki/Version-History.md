@@ -1,5 +1,15 @@
 # Version History
 
+# Version History
+
+## 1.2.66
+
+- Rebuilt Home Upgrades as stacked linked category cards that open dedicated item-and-upgrade views while preserving item profiles, tier gating and installation actions.
+- Registered the supplied `store_carpentry.png` asset in the commercial-property-business-locations directory and assigned it to the Home Wood Planer and Newell Lumber Mill.
+- Made Recent harvests, Forestry help and Lumber processing help collapsed disclosures.
+- Corrected Underground bulk-order missions to require two Sealed Cases plus one Night Dust. Night Dust remains a sellable product.
+- Added regression coverage and updated the in-game Library, release notes and Wiki asset registry.
+
 ## 1.2.55
 
 - Added named business employment, passive income and working-stat XP, Energy-consuming shifts, stat-based promotions and employer-specific job-point buffs.
