@@ -49,6 +49,8 @@ test('every uploaded category is connected to its gameplay catalog or world asse
  assert.equal(HOUSING_ASSETS.length,97);
  assert.equal(ROAD_VEHICLE_ASSETS.length,98);
  assert.equal(TOOL_FURNITURE_ASSETS.length,14);
+ assert.equal(UPLOADED_INVENTORY_ITEMS.length,14,'every uploaded tool, container and furniture asset must enter the inventory catalog');
+ assert.ok(TOOL_FURNITURE_ASSETS.every(asset=>UPLOADED_INVENTORY_ITEMS.some(item=>item.assetId===asset.id)),'every uploaded tools/furniture asset must be connected to an inventory item');
  assert.equal(ROAD_VEHICLE_CATALOG.length,98);
  assert.equal(HOUSING_ASSET_LISTINGS.length,97);
  assert.ok(BUSINESS_ASSET_LISTINGS.length>30);
@@ -101,7 +103,7 @@ test('uploaded tools and construction supplies are marketplace items with valid 
   assert.ok(ITEMS.some(x=>x.id===item.id),'item '+item.id+' missing from ITEMS');
   assert.ok(item.image&&existsSync(assetPath(item.image)),'item artwork missing for '+item.id);
  }
- for(const id of ['asset-item-airpump01','asset-item-boots','asset-item-carjack','asset-item-carpentrytable-prefab','asset-item-chair04']){
+ for(const id of UPLOADED_INVENTORY_ITEMS.filter(item=>item.type!=='material').map(item=>item.id)){
   const item=ITEMS.find(x=>x.id===id);
   assert.ok(item,'new equipment '+id+' missing');
   assert.ok(CRAFT_RECIPES.some(x=>x.output===id),'new equipment '+id+' has no recipe');
