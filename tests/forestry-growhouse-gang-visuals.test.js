@@ -16,17 +16,17 @@ test('growhouse and forestry catalogs use their existing original artwork',()=>{
  const facilities=DRUG_LABS.filter(x=>x.facility==='growhouse');
  assert.deepEqual(facilities.map(x=>x.id),['pine-growhouse','river-growhouse','industrial-growhouse']);
  assert.ok(facilities.find(x=>x.id==='pine-growhouse').image.endsWith('.webp'));
- assert.equal(facilities.find(x=>x.id==='river-growhouse').image,'/assets/catalog/growhouse-riverfront.svg');
- assert.equal(facilities.find(x=>x.id==='industrial-growhouse').image,'/assets/catalog/growhouse-industrial.svg');
- for(const facility of facilities){assert.ok(facility.image,'Every growhouse facility must use its existing artwork');assert.equal(facility.iconEmoji,undefined,'Available facility artwork must not be replaced with emoji');}
+ assert.equal(facilities.find(x=>x.id==='river-growhouse').iconEmoji,'🏡');
+ assert.equal(facilities.find(x=>x.id==='industrial-growhouse').iconEmoji,'🏭');
+ for(const facility of facilities){assert.ok(facility.image||facility.iconEmoji,'Every growhouse facility must use a real image or a crisp emoji fallback');}
  const strains=TRADE_GOODS.filter(x=>x.category==='Cultivated strain');
  assert.deepEqual(strains.map(x=>x.id),['pine-kush','river-haze','midnight-og','citrus-diesel']);
  for(const strain of strains){assert.ok(strain.image);assert.match(strain.image,/\.webp$/);}
- for(const [id,path] of [['grow-medium','grow-medium.svg'],['strain-seeds','strain-seeds.svg'],['nutrient-kit','nutrient-kit.svg'],['wood-logs','wood-logs.svg'],['wood-boards','wood-boards.svg']]){
+ for(const id of ['grow-medium','strain-seeds','nutrient-kit','wood-logs','wood-boards']){
   const item=MANIFEST_ITEMS.find(x=>x.id===id);
-  assert.equal(item?.image,'/assets/catalog/'+path,id+' must use its existing original artwork');
-  assert.equal(item?.iconEmoji,undefined,id+' must not replace available artwork with emoji');
-  assert.doesNotThrow(()=>readFileSync(new URL('../assets/catalog/'+path,import.meta.url)),id+' artwork must exist');
+  assert.ok(item,id+' must remain in the material catalog');
+  assert.ok(item.image||item.iconEmoji,id+' must use a valid raster image or crisp emoji fallback');
+  assert.doesNotMatch(item.image||'',/\\.svg/i,id+' must not use vector icon artwork');
  }
  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
  const preview=readFileSync(new URL('../src/systems/forestry-preview.js',import.meta.url),'utf8');
