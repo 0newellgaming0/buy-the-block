@@ -232,7 +232,7 @@ test('installed forestry storage assets increase unique-item inventory capacity 
  const storage=FORESTRY_ASSETS.find(x=>/woodBarrel|woodBox|woodenCrate|smallWoodDeposit|sawmillContainer|firewoodShed/i.test(x.file));
  assert.ok(storage,'uploaded forestry storage artwork must be registered');
  state.forestry={selectedArea:'pine-ridge',siteAssets:{'pine-ridge':[{assetId:storage.id}]}};
- assert.equal(inventoryCapacity(state),base+12,'installed timber-site barrels and crates add their defined unique-item capacity');
+ assert.equal(inventoryCapacity(state),base+30,'installed timber-site sheds add their defined unique-item capacity');
  state.forestry.selectedArea='hardwood-grove';
  assert.equal(inventoryCapacity(state),base,'storage at another timber stand does not increase current-site capacity');
 });
@@ -333,7 +333,7 @@ test('bakery and dairy businesses run timed production recipes using real invent
  buyBusinessAsset(state,bakery.id);buyBusinessAsset(state,dairy.id);
  state.inventory.items.push({id:'food-stock',qty:20},{id:'packaging',qty:20},{id:'apple',qty:10});
  assert.match(startBusinessProduction(state,bakery.id,'baked-goods-box',{now:1000}),/started/);
- assert.throws(()=>collectBusinessProduction(state,bakery.id,{now:1000}),/not ready/);
+ assert.throws(()=>collectBusinessProduction(state,bakery.id,{now:1000}),/No production batches are ready/);
  assert.match(collectBusinessProduction(state,bakery.id,{now:1000+901000}),/Baked goods box/);
  assert.ok(state.inventory.items.some(x=>x.id==='baked-goods-box'&&x.qty===2));
  assert.match(startBusinessProduction(state,dairy.id,'fruit-cup',{now:2000000}),/started/);
@@ -348,7 +348,7 @@ test('mission contracts require and consume their listed inventory supplies',()=
  state.inventory.items.push({id:'packaging',qty:2});
  assert.match(acceptMission(state,'supply-contract'),/Mission accepted/);
  assert.equal(state.inventory.items.find(x=>x.id==='packaging').qty,2,'supplies are held until the mission is completed, not consumed on acceptance');
- state.player.stamina=20;assert.match(completeMission(state),/completed/);
+ state.player.stamina=20;assert.match(completeMission(state),/Mission complete/);
  assert.equal(state.inventory.items.some(x=>x.id==='packaging'),false,'mission completion consumes the required supplies');
 });
 
