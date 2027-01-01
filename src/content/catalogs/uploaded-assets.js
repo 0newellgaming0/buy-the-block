@@ -2302,7 +2302,7 @@ export const INDUSTRIAL_BUSINESS_LISTINGS = Object.freeze(INDUSTRIAL_ASSETS.filt
 
 export const WORLD_ASSET_CATALOG = Object.freeze([
  ...CITY_PROP_ASSETS.map(x=>Object.freeze({...x,worldType:'neighborhood-prop',placement:'district'})),
- ...COMMERCIAL_PROP_ASSETS.map(x=>Object.freeze({...x,worldType:'commercial-fixture',placement:'owned-business'})),
+ ...COMMERCIAL_PROP_ASSETS.filter(x=>!/garage/i.test(x.file)).map(x=>Object.freeze({...x,worldType:'commercial-fixture',placement:'owned-business'})),
  ...COMMERCIAL_LOCATION_ASSETS.filter(x=>/garage/i.test(x.file)).map(x=>Object.freeze({...x,worldType:'home-garage-addition',placement:'owned-property'})),
  ...FORESTRY_ASSETS.map(x=>{
   const natural=/stump|treeBroken|decoTree/i.test(x.file);
