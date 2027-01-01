@@ -3,7 +3,7 @@ import {spend,earn} from './economy.js';
 import {activeHomeBuffs} from './property.js';
 import {recordMilestoneProgress,ensureMilestones} from './milestones.js';
 import {simulateBusinessEconomy} from './gameplay-intelligence.js';
-const ensure=(s)=>{s.businessAssets||=[];return s.businessAssets};
+const ensure=(s)=>{s.businessAssets||=[];for(const asset of s.businessAssets){const definition=BUSINESS_LISTINGS.find(x=>x.id===asset.id);if(definition?.image&&!asset.image)asset.image=definition.image;if(definition?.assetId&&!asset.assetId)asset.assetId=definition.assetId;}return s.businessAssets};
 const record=(s,id)=>ensure(s).find(x=>x.id===id);
 const defFor=id=>BUSINESS_LISTINGS.find(x=>x.id===id);
 const log=(s,text)=>s.events.unshift({at:Date.now(),text});
