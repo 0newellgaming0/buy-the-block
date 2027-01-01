@@ -10,8 +10,8 @@ import {TRAILER_CATALOG,vehicleCargoCapacity,buyTrailer} from '../src/systems/ve
 test('owned forestry machinery increases logs gained from each tree harvest',()=>{
  const base=createInitialState();base.player.stamina=100;
  const equipped=createInitialState();equipped.player.stamina=100;
- const saw=MACHINERY_ASSETS.find(x=>x.folder==='forestry-lumber'&&/sawmill/i.test(x.file));
- assert.ok(saw,'uploaded sawmill machine asset is cataloged');
+ const saw=MACHINERY_ASSETS.find(x=>x.folder==='forestry-lumber'&&/frontloader/i.test(x.file));
+ assert.ok(saw,'uploaded forestry loader machine asset is cataloged');
  equipped.forestry={equipment:[{assetId:saw.id}],selectedArea:'pine-ridge'};
  const ordinary=Number(chopWood(base,'pine-ridge',()=>0).match(/\+(\d+) logs/)?.[1]);
  const mechanized=Number(chopWood(equipped,'pine-ridge',()=>0).match(/\+(\d+) logs/)?.[1]);
