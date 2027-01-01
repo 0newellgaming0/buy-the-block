@@ -502,3 +502,32 @@ input,select,textarea{font-size:16px}
 .crafting-recipe-hero-art .catalog-icon-wrap,.crafting-recipe-hero-art .catalog-item-image{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
 .crafting-recipe-detail>.primary{margin-top:16px}
 @media(max-width:520px){.stacked-link-card{grid-template-columns:58px minmax(0,1fr) 20px;gap:9px;padding:10px}.stacked-link-art{width:58px;height:54px}.crafting-recipe-hero{grid-template-columns:76px minmax(0,1fr);gap:10px}.crafting-recipe-hero-art{width:76px;height:76px}}
+
+
+/* 1.2.65 — machinery marketplace artwork and timber-stand destination pages. */
+.city-directory-icon--image{padding:0;overflow:hidden;background:#101713}
+.city-directory-icon--image img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.machinery-market-environment{position:relative;display:flex;align-items:flex-end;min-height:190px;overflow:hidden;margin:12px 0 18px;border:1px solid var(--line);border-radius:16px;background:#101713}
+.machinery-market-environment>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 52%;opacity:.72}
+.machinery-market-environment:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,14,9,.94),rgba(7,14,9,.52) 58%,rgba(7,14,9,.08))}
+.machinery-market-environment>div{position:relative;z-index:1;max-width:680px;padding:22px}
+.machinery-market-environment h3{font-size:clamp(20px,3vw,29px);margin:5px 0}
+.machinery-market-environment p{margin:0;color:#e0e8dc;font-size:12px;line-height:1.5}
+.machinery-card-art{display:grid;place-items:center;width:100%;height:142px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#26372b,#111a14);padding:8px}
+.machinery-card-art .catalog-icon-wrap{display:grid;place-items:center;width:100%;height:100%;max-width:100%;max-height:100%;background:transparent}
+.machinery-card-art .catalog-item-image{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
+.machinery-card-art .catalog-icon-placeholder{font-size:38px}
+.machinery-market-card{min-height:290px}
+.timber-stand-list{display:grid;grid-template-columns:1fr;gap:10px}
+.timber-stand-card{width:100%;min-height:104px;grid-template-columns:116px minmax(0,1fr) 16px;text-align:left}
+.timber-stand-art{width:116px;height:78px;padding:0;overflow:hidden;border-radius:10px;background:#101713}
+.timber-stand-art img{display:block;width:100%;height:100%;object-fit:cover}
+.timber-stand-card[aria-disabled="true"]{opacity:.58}
+.timber-stand-card .stacked-link-copy small+small{color:var(--green);font-weight:700}
+.timber-stand-location-hero,.timber-stand-directory-hero{position:relative;display:flex;align-items:flex-end;min-height:260px;overflow:hidden;border-radius:15px;background:#101713;margin-bottom:14px}
+.timber-stand-location-hero>img,.timber-stand-directory-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.timber-stand-location-shade{position:relative;z-index:1;width:100%;padding:clamp(18px,4vw,30px);background:linear-gradient(0deg,rgba(5,12,8,.94),rgba(5,12,8,.08))}
+.timber-stand-location-shade h2{font-size:clamp(24px,4vw,36px);margin:5px 0}
+.timber-stand-location-shade p{max-width:64ch;margin:0;color:#e0e8dc}
+.timber-stand-detail .chop-wood-button{min-height:54px}
+@media(max-width:560px){.machinery-market-environment{min-height:170px}.machinery-card-art{height:120px}.timber-stand-card{grid-template-columns:92px minmax(0,1fr) 12px;min-height:92px}.timber-stand-art{width:92px;height:68px}.timber-stand-location-hero,.timber-stand-directory-hero{min-height:220px}}
