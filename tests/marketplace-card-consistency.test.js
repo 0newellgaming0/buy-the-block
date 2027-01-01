@@ -68,9 +68,9 @@ test('salvaged metal consists of three separately named single-image inventory i
  const catalog=await read('../src/content/catalogs/rpg.js');
  const app=await read('../src/app.js');
  const items=[['salvaged-steel-pallet','Sorted steel scrap pallet','store_scrapPallet.png'],['salvaged-mixed-metal-pallet','Mixed-metal salvage pallet','store_scrapPallet1.png'],['salvaged-metal-offcuts-pallet','Heavy metal offcuts pallet','store_scrapPallet2.png']];
- for(const [id,name,file] of items){const line=catalog.split('\\n').find(row=>row.includes("id:'"+id+"'"));assert.ok(line,id+' is mapped');assert.ok(line.includes("name:'"+name+"'"));assert.ok(line.includes("image:'/assets/industrial-construction/"+file+"'"));assert.doesNotMatch(line,/images:\[/,'each salvage item has exactly one image');}
+ for(const [id,name,file] of items){const line=catalog.split(String.fromCharCode(10)).find(row=>row.includes("id:'"+id+"'"));assert.ok(line,id+' is mapped');assert.ok(line.includes("name:'"+name+"'"));assert.ok(line.includes("image:'/assets/industrial-construction/"+file+"'"));assert.doesNotMatch(line,/images:\[/,'each salvage item has exactly one image');}
  assert.doesNotMatch(catalog,/id:'scrap-metal'/,'the legacy generic item is not in the current catalog');
- assert.match(app,/assetProfileHero\\(item/);
+ assert.ok(app.includes('assetProfileHero(item'));
 });
 test('Grandmas House uses the supplied rental property artwork',async()=>{
  const property=await read('../src/systems/property.js');
