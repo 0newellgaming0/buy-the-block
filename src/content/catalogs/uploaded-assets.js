@@ -2250,7 +2250,7 @@ const businessKind = file => /forgeShop/i.test(file)?'Automotive repair':/carRep
  // Generic investment-property shells, arcade machines, signs, ATMs, place markers and
  // other fixtures remain commercial/world assets until they have a real gameplay role.
 const BUSINESS_PREMISE_FILE = /^store_(?:4bayGarage|bakery(?:AS|US)?|boatShop|bubbaMarket|carRepair|convenStore|dealership\d*|dollarGeneral|farmersmarket|foodCart(?:Big|Medium|Small0[12])|forgeShop|garage(?:01|02|Big(?:Service|StorageService)?|Contractor|Small|WoodMid|WoodRoof)|gasStation(?:01(?:AS|EU)?|02(?:AS)?)?|generalStore|groceryStore|milkBar|napaAuto|ngOffice|officeBuilding01|pharmacy|postOffice|sawmillGarage|sellbuyWarehouse|shoppingMall|smallGroceryStore|smallKiosk|storageShop|twoslotGarage|vehicleDealer|vehicleFactory\d*|warehouseShop|xlGarageOpen)\.png$/i;
-const businessCandidates=COMMERCIAL_LOCATION_ASSETS.filter(a=>BUSINESS_PREMISE_FILE.test(a.file));
+const businessCandidates=COMMERCIAL_LOCATION_ASSETS.filter(a=>BUSINESS_PREMISE_FILE.test(a.file)&&!/garage/i.test(a.file));
 const businessEconomy = category => ({
  'Food & retail':{price:42000,level:2,incomePerHour:1450,costPerHour:90},
  'Food production':{price:72000,level:4,incomePerHour:1850,costPerHour:260},
