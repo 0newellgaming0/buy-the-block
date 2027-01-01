@@ -35,7 +35,7 @@ npm run test:browser
 To verify the packaged standalone application in Chromium:
 
 ```sh
-BTB_BROWSER_ROOT=artifacts/workspace/standalone npm run test:browser
+BTB_BROWSER_ROOT=artifacts/BUY_THE_BLOCK_1.2.60_DEVELOPMENT_WORKSPACE/standalone npm run test:browser
 ```
 
 The build scripts and tests use local project assets. Do not replace original art with text labels, placeholder symbols, or newly invented sprite systems. Add new artwork using the existing catalog tile presentation and validate every referenced path.
