@@ -14,7 +14,10 @@ import {
   UPLOADED_INVENTORY_ITEMS,
   CONSTRUCTION_MATERIAL_ITEMS
 } from '../../src/content/catalogs/uploaded-assets.js';
-import { VEHICLES, PROGRESSION_VEHICLE_ART } from '../../src/content/catalogs/rpg.js';
+import { ITEMS, VEHICLES, PROGRESSION_VEHICLE_ART } from '../../src/content/catalogs/rpg.js';
+import { createInitialState } from '../../src/core/state.js';
+import { buyItem } from '../../src/systems/inventory.js';
+import { buyVehicle } from '../../src/systems/vehicles.js';
 import { validateImportedAssetRegistry, getImportedAssetFolders, resolveImportedAssetPath } from '../../src/systems/imported-assets.js';
 
 const localAssetExists = imagePath => {
@@ -118,4 +121,27 @@ test('uploaded inventory labels match the inspected image subjects', () => {
     assert.ok(localAssetExists(item.image), item.image);
   }
   assert.equal(CONSTRUCTION_MATERIAL_ITEMS.some(x => x.image.endsWith('store_steelDropDeck.png')), false);
+});
+
+test('uploaded catalog entries are connected to playable purchase systems', () => {
+  for (const vehicle of ROAD_VEHICLE_CATALOG) {
+    assert.ok(VEHICLES.some(x => x.id === vehicle.id), `Vehicle missing from playable catalog: ${vehicle.name}`);
+  }
+  for (const item of [...UPLOADED_INVENTORY_ITEMS, ...CONSTRUCTION_MATERIAL_ITEMS]) {
+    assert.ok(ITEMS.some(x => x.id === item.id), `Item missing from playable catalog: ${item.name}`);
+  }
+
+  const state = createInitialState();
+  state.player.cash = 10000000;
+  state.player.bank = 10000000;
+  state.player.progression.level = 100;
+  const vehicle = ROAD_VEHICLE_CATALOG.find(x => x.name === 'RX125 dual-sport motorcycle');
+  assert.ok(vehicle);
+  buyVehicle(state, vehicle.id);
+  assert.ok(state.vehicles.owned.some(x => x.id === vehicle.id));
+
+  const item = UPLOADED_INVENTORY_ITEMS.find(x => x.name === 'Hydraulic floor jack');
+  assert.ok(item);
+  buyItem(state, item.id);
+  assert.ok(state.inventory.items.some(x => x.id === item.id && x.qty === 1));
 });
