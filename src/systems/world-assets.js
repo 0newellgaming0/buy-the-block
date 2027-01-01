@@ -14,8 +14,8 @@ const commercialFixtureProfile=file=>/sign/i.test(file)?{role:'signage',efficien
 
 const isHomeGarageAsset=asset=>!!asset&&asset.folder==='commercial-property-business-locations'&&/garage/i.test(asset.file);
 const isHomeStorageAsset=asset=>!!asset&&(
- asset.folder==='forestry-lumber'&&/firewoodShed|sawmillContainer|woodBarrel|woodBox|woodenCrate|smallWoodDeposit/i.test(asset.file)||
- asset.folder==='industrial-construction'&&/warehouse|container|coveredStorage|metalShelves|storageEarthworks|cageContainer|waterBarrelRack/i.test(asset.file)||
+ asset.folder==='forestry-lumber'&&/firewoodShed|sawmillContainer|smallWoodDeposit/i.test(asset.file)||
+ asset.folder==='industrial-construction'&&/warehouse|container(?!.*(?:locked|cage|pallet))|coveredStorage|metalShelves|storageEarthworks|waterBarrelRack/i.test(asset.file)||
  asset.folder==='city-neighborhood-props'&&/firePlugHut|garbageContainer/i.test(asset.file)||
  asset.folder==='tools-furniture-auto-parts'&&/barrel/i.test(asset.file)
 );
@@ -46,6 +46,7 @@ export function getWorldAssetCost(assetId){const asset=getWorldAsset(assetId);re
 
 export function placeWorldAsset(s,assetId,targetId=null){
  const asset=getWorldAsset(assetId);if(!asset)throw new Error('World asset not found.');
+ if(/lockedContainer/i.test(asset.file))throw new Error('Locked containers are loot-cache artwork for random finds and missions, not installable property or business assets.');
  if(asset.placement==='forestry-product-artwork')throw new Error('This is inventory product artwork for logs, firewood or milled boards, not an installable world asset.');
  if(homeAddon(asset)&&targetId&&propertyFor(s,targetId)){
   const home=propertyFor(s,targetId);home.installedAssets??=[];
