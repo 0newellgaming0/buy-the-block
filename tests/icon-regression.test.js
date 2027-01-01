@@ -72,6 +72,12 @@ test('original source sprite sheets remain byte-for-byte unchanged',async()=>{
  }
 });
 
+test('neighborhood improvements section has an explicit graphical icon mapping',async()=>{
+ const app=await read('src/app.js');
+ assert.match(app,/'city-neighborhood':\['wrench'\]/,'Neighborhood improvements must retain its dedicated wrench artwork mapping');
+ assert.ok(ICON_GLYPHS.wrench,'Neighborhood improvements must resolve to a graphical icon');
+});
+
 test('original navigation artwork remains intact while system icons serve supplemental UI',async()=>{
  const html=await read('index.html');const app=await read('src/app.js');
  const navStart=html.indexOf('<nav class="tabs');const navEnd=html.indexOf('</nav>',navStart);
