@@ -80,6 +80,7 @@ test('every uploaded category is connected to its gameplay catalog or world asse
 test('sawmill building and log-stack artwork retain separate roles',()=>{
  const sawmill=BUSINESS_LISTINGS.find(item=>item.id==='newell-sawmill');
  assert.equal(sawmill?.image,'/assets/forestry-lumber/store_sawmillUS.png');
+ assert.equal(ITEMS.find(item=>item.id==='wood-logs')?.image,'/assets/forestry-lumber/store_sawmill.png');
  const logs=FORESTRY_ASSETS.find(asset=>asset.file==='store_sawmill.png');
  assert.ok(logs,'the supplied log-stack image remains registered');
  assert.ok(WORLD_ASSET_CATALOG.some(asset=>asset.id===logs.id&&asset.worldType==='forestry-log-stack'&&asset.placement==='forestry-product-artwork'));
