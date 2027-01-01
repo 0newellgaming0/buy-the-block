@@ -1,4 +1,4 @@
-# BUY THE BLOCK 1.2.65
+# BUY THE BLOCK 1.2.66
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
@@ -616,6 +616,18 @@ Release history is kept here so the README introduction and player instructions 
 
 <details>
 <summary><strong>Version history</strong></summary>
+
+<details>
+<summary><strong>1.2.66 Home upgrade navigation, forestry artwork & underground bulk products</strong></summary>
+
+- Rebuilt Home Upgrades as vertically stacked linked category cards. Each category opens its own item-and-upgrade page, with the existing item profiles, installation actions, tier requirements and property-specific ownership preserved.
+- Mapped the supplied `store_tableSaw_PREFAB.png` woodworking-machine artwork to the Home Wood Planer and `store_carpentry.png` commercial storefront artwork to Newell Lumber Mill.
+- Registered the remaining eight commercial-property images and 72 road-vehicle images, bringing the complete gameplay asset registry to 619 images across eight directories. New storefront/building assets are passive commercial investment properties; all 170 road vehicles are connected to the purchasable vehicle catalog.
+- Made Recent harvests, Forestry help and Lumber processing help collapsible and collapsed by default.
+- Corrected bulk-order lab product requirements so every bulk order requests two Sealed Cases **and** one Night Dust. Night Dust remains a sellable underground-market product.
+- Added regression coverage for home category navigation, supplied artwork, collapsed forestry disclosures, bulk-order requirements and Night Dust sales.
+
+</details>
 
 <details>
 <summary><strong>1.2.65 Machinery marketplace and timber stand navigation</strong></summary>

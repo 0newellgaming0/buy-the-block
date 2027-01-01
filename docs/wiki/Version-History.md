@@ -1,5 +1,16 @@
 # Version History
 
+# Version History
+
+## 1.2.66
+
+- Rebuilt Home Upgrades as stacked linked category cards that open dedicated item-and-upgrade views while preserving item profiles, tier gating and installation actions.
+- Registered `store_carpentry.png` in the commercial-property-business-locations directory for Newell Lumber Mill and mapped `store_tableSaw_PREFAB.png` to the Home Wood Planer.
+- Registered the remaining eight commercial-property images and 72 road-vehicle images, bringing the canonical registry to 619 assets across eight directories; new storefront/building assets are passive investment properties and all 170 road vehicles are purchasable catalog entries.
+- Made Recent harvests, Forestry help and Lumber processing help collapsed disclosures.
+- Corrected Underground bulk-order missions to require two Sealed Cases plus one Night Dust. Night Dust remains a sellable product.
+- Added regression coverage and updated the in-game Library, release notes and Wiki asset registry.
+
 ## 1.2.55
 
 - Added named business employment, passive income and working-stat XP, Energy-consuming shifts, stat-based promotions and employer-specific job-point buffs.

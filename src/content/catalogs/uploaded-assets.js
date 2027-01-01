@@ -297,6 +297,11 @@ const RAW_ASSETS = [
     "file": "store_bubbaMarket.png"
   },
   {
+    "path": "assets/commercial-property-business-locations/store_carpentry.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_carpentry.png"
+  },
+  {
     "path": "assets/commercial-property-business-locations/store_carRepair.png",
     "folder": "commercial-property-business-locations",
     "file": "store_carRepair.png"
@@ -675,6 +680,46 @@ const RAW_ASSETS = [
     "path": "assets/commercial-property-business-locations/store_xlGarageOpen.png",
     "folder": "commercial-property-business-locations",
     "file": "store_xlGarageOpen.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_7eleven.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_7eleven.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_churchsChicken.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_churchsChicken.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_generalStore01.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_generalStore01.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_house01.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_house01.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_kfc01.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_kfc01.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_officeBuilding.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_officeBuilding.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_sawmill.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_sawmill.png"
+  },
+  {
+    "path": "assets/commercial-property-business-locations/store_sawmillPlaceable.png",
+    "folder": "commercial-property-business-locations",
+    "file": "store_sawmillPlaceable.png"
   },
   {
     "path": "assets/forestry-lumber/store_albuttFrontloaderLogFork (2).png",
@@ -2117,6 +2162,366 @@ const RAW_ASSETS = [
     "file": "store_vehiclef150.png"
   },
   {
+    "path": "assets/road-vehicles/store_09f150.png",
+    "folder": "road-vehicles",
+    "file": "store_09f150.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_09f150_01.png",
+    "folder": "road-vehicles",
+    "file": "store_09f150_01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_17sierra.png",
+    "folder": "road-vehicles",
+    "file": "store_17sierra.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_17silverado01.png",
+    "folder": "road-vehicles",
+    "file": "store_17silverado01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_21Ford01.png",
+    "folder": "road-vehicles",
+    "file": "store_21Ford01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_529300.png",
+    "folder": "road-vehicles",
+    "file": "store_529300.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_95mustang.png",
+    "folder": "road-vehicles",
+    "file": "store_95mustang.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_95mustang01.png",
+    "folder": "road-vehicles",
+    "file": "store_95mustang01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_avalanche.png",
+    "folder": "road-vehicles",
+    "file": "store_avalanche.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_bSeries.png",
+    "folder": "road-vehicles",
+    "file": "store_bSeries.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_bronco.png",
+    "folder": "road-vehicles",
+    "file": "store_bronco.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_bubbleCaprice.png",
+    "folder": "road-vehicles",
+    "file": "store_bubbleCaprice.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_camaro.png",
+    "folder": "road-vehicles",
+    "file": "store_camaro.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_camaro02.png",
+    "folder": "road-vehicles",
+    "file": "store_camaro02.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_cateyeChevy01.png",
+    "folder": "road-vehicles",
+    "file": "store_cateyeChevy01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_chevyBaby01.png",
+    "folder": "road-vehicles",
+    "file": "store_chevyBaby01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_coronet.png",
+    "folder": "road-vehicles",
+    "file": "store_coronet.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_cougar01.png",
+    "folder": "road-vehicles",
+    "file": "store_cougar01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_dDurango01.png",
+    "folder": "road-vehicles",
+    "file": "store_dDurango01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_denali3500hd01.png",
+    "folder": "road-vehicles",
+    "file": "store_denali3500hd01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_durangomk.png",
+    "folder": "road-vehicles",
+    "file": "store_durangomk.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_eclipse.png",
+    "folder": "road-vehicles",
+    "file": "store_eclipse.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_eleanor.png",
+    "folder": "road-vehicles",
+    "file": "store_eleanor.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_escortRS.png",
+    "folder": "road-vehicles",
+    "file": "store_escortRS.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_expedition.png",
+    "folder": "road-vehicles",
+    "file": "store_expedition.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_f150lariat.png",
+    "folder": "road-vehicles",
+    "file": "store_f150lariat.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_falcon.png",
+    "folder": "road-vehicles",
+    "file": "store_falcon.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_flaresideF150.png",
+    "folder": "road-vehicles",
+    "file": "store_flaresideF150.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_fury.png",
+    "folder": "road-vehicles",
+    "file": "store_fury.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_gSuburban.png",
+    "folder": "road-vehicles",
+    "file": "store_gSuburban.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_gaz53.png",
+    "folder": "road-vehicles",
+    "file": "store_gaz53.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_gt500.png",
+    "folder": "road-vehicles",
+    "file": "store_gt500.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_hilux.png",
+    "folder": "road-vehicles",
+    "file": "store_hilux.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_hoonicorn.png",
+    "folder": "road-vehicles",
+    "file": "store_hoonicorn.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_hoonitruck.png",
+    "folder": "road-vehicles",
+    "file": "store_hoonitruck.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_hotRod.png",
+    "folder": "road-vehicles",
+    "file": "store_hotRod.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_impala.png",
+    "folder": "road-vehicles",
+    "file": "store_impala.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_maserati.png",
+    "folder": "road-vehicles",
+    "file": "store_maserati.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_modelA.png",
+    "folder": "road-vehicles",
+    "file": "store_modelA.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_modelT.png",
+    "folder": "road-vehicles",
+    "file": "store_modelT.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_morePower.png",
+    "folder": "road-vehicles",
+    "file": "store_morePower.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_polaris.png",
+    "folder": "road-vehicles",
+    "file": "store_polaris.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_powerWagon46.png",
+    "folder": "road-vehicles",
+    "file": "store_powerWagon46.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_ramCharger.png",
+    "folder": "road-vehicles",
+    "file": "store_ramCharger.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_ranger.png",
+    "folder": "road-vehicles",
+    "file": "store_ranger.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_rivierra.png",
+    "folder": "road-vehicles",
+    "file": "store_rivierra.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_rtvx1140.png",
+    "folder": "road-vehicles",
+    "file": "store_rtvx1140.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_s10.png",
+    "folder": "road-vehicles",
+    "file": "store_s10.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_savana.png",
+    "folder": "road-vehicles",
+    "file": "store_savana.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_seaBoat.png",
+    "folder": "road-vehicles",
+    "file": "store_seaBoat.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_series200_custom.png",
+    "folder": "road-vehicles",
+    "file": "store_series200_custom.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_sierra01.png",
+    "folder": "road-vehicles",
+    "file": "store_sierra01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_sierra02.png",
+    "folder": "road-vehicles",
+    "file": "store_sierra02.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_sierra03.png",
+    "folder": "road-vehicles",
+    "file": "store_sierra03.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_silverado01.png",
+    "folder": "road-vehicles",
+    "file": "store_silverado01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_silveradoBig.png",
+    "folder": "road-vehicles",
+    "file": "store_silveradoBig.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_srt10.png",
+    "folder": "road-vehicles",
+    "file": "store_srt10.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_suburban05.png",
+    "folder": "road-vehicles",
+    "file": "store_suburban05.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_supra.png",
+    "folder": "road-vehicles",
+    "file": "store_supra.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_svt (2).png",
+    "folder": "road-vehicles",
+    "file": "store_svt (2).png"
+  },
+  {
+    "path": "assets/road-vehicles/store_svt.png",
+    "folder": "road-vehicles",
+    "file": "store_svt.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_tahoez71.png",
+    "folder": "road-vehicles",
+    "file": "store_tahoez71.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_tigrecar3200.png",
+    "folder": "road-vehicles",
+    "file": "store_tigrecar3200.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_timberFrameSuperliner.png",
+    "folder": "road-vehicles",
+    "file": "store_timberFrameSuperliner.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_titan02.png",
+    "folder": "road-vehicles",
+    "file": "store_titan02.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_topKick01.png",
+    "folder": "road-vehicles",
+    "file": "store_topKick01.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_transtarII.png",
+    "folder": "road-vehicles",
+    "file": "store_transtarII.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_tundraCustom.png",
+    "folder": "road-vehicles",
+    "file": "store_tundraCustom.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_turbine.png",
+    "folder": "road-vehicles",
+    "file": "store_turbine.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_volgaCombi.png",
+    "folder": "road-vehicles",
+    "file": "store_volgaCombi.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_yamahaTrailer.png",
+    "folder": "road-vehicles",
+    "file": "store_yamahaTrailer.png"
+  },
+  {
+    "path": "assets/road-vehicles/store_yukonDenali01.png",
+    "folder": "road-vehicles",
+    "file": "store_yukonDenali01.png"
+  },
+  {
     "path": "assets/tools-furniture-auto-parts/store_airPump01.png",
     "folder": "tools-furniture-auto-parts",
     "file": "store_airPump01.png"
@@ -2186,52 +2591,236 @@ const RAW_ASSETS = [
     "folder": "tools-furniture-auto-parts",
     "file": "store_chair04.png"
   },
-  {"path":"assets/tools-furniture-auto-parts/store_chairPallet.png","folder":"tools-furniture-auto-parts","file":"store_chairPallet.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_doubleBenchTable.png","folder":"tools-furniture-auto-parts","file":"store_doubleBenchTable.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_engineCrane.png","folder":"tools-furniture-auto-parts","file":"store_engineCrane.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_enginePallet.png","folder":"tools-furniture-auto-parts","file":"store_enginePallet.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_enginePallet01.png","folder":"tools-furniture-auto-parts","file":"store_enginePallet01.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_furniture38_lod.png","folder":"tools-furniture-auto-parts","file":"store_furniture38_lod.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_furniturePlastic01_chair.png","folder":"tools-furniture-auto-parts","file":"store_furniturePlastic01_chair.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_furniturePlastic01_table.png","folder":"tools-furniture-auto-parts","file":"store_furniturePlastic01_table.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_furnitureWood01_table_PREFAB.png","folder":"tools-furniture-auto-parts","file":"store_furnitureWood01_table_PREFAB.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_furnitureWood01_table_PREFAB01.png","folder":"tools-furniture-auto-parts","file":"store_furnitureWood01_table_PREFAB01.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_gasCanister.png","folder":"tools-furniture-auto-parts","file":"store_gasCanister.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_lobbyArmchair.png","folder":"tools-furniture-auto-parts","file":"store_lobbyArmchair.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_lobbyChair.png","folder":"tools-furniture-auto-parts","file":"store_lobbyChair.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_lobbyDecoTable.png","folder":"tools-furniture-auto-parts","file":"store_lobbyDecoTable.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_lobbyFileCabinet.png","folder":"tools-furniture-auto-parts","file":"store_lobbyFileCabinet.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_lobbyTable.png","folder":"tools-furniture-auto-parts","file":"store_lobbyTable.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_lobbyTableSmall.png","folder":"tools-furniture-auto-parts","file":"store_lobbyTableSmall.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_metalShelf.png","folder":"tools-furniture-auto-parts","file":"store_metalShelf.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_metalShelf01.png","folder":"tools-furniture-auto-parts","file":"store_metalShelf01.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_metalShelf_PREFAB.png","folder":"tools-furniture-auto-parts","file":"store_metalShelf_PREFAB.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_norcalenginePallet.png","folder":"tools-furniture-auto-parts","file":"store_norcalenginePallet.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_nutsPallet.png","folder":"tools-furniture-auto-parts","file":"store_nutsPallet.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_officeDesk01.png","folder":"tools-furniture-auto-parts","file":"store_officeDesk01.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_oilfiltersPallet.png","folder":"tools-furniture-auto-parts","file":"store_oilfiltersPallet.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_plasticBox.png","folder":"tools-furniture-auto-parts","file":"store_plasticBox.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_plasticBoxes01.png","folder":"tools-furniture-auto-parts","file":"store_plasticBoxes01.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_plasticboxPallet.png","folder":"tools-furniture-auto-parts","file":"store_plasticboxPallet.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_scrapBarrel.png","folder":"tools-furniture-auto-parts","file":"store_scrapBarrel.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_screwsPallet.png","folder":"tools-furniture-auto-parts","file":"store_screwsPallet.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_sparkplugsPallet.png","folder":"tools-furniture-auto-parts","file":"store_sparkplugsPallet.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_sportsBag.png","folder":"tools-furniture-auto-parts","file":"store_sportsBag.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_stepstool.png","folder":"tools-furniture-auto-parts","file":"store_stepstool.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_streetsparkplugsPallet.png","folder":"tools-furniture-auto-parts","file":"store_streetsparkplugsPallet.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_table04.png","folder":"tools-furniture-auto-parts","file":"store_table04.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_tableChairs04_PREFAB.png","folder":"tools-furniture-auto-parts","file":"store_tableChairs04_PREFAB.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_tableChairsEmpty01_PREFAB.png","folder":"tools-furniture-auto-parts","file":"store_tableChairsEmpty01_PREFAB.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_tableChairsEmpty02_PREFAB.png","folder":"tools-furniture-auto-parts","file":"store_tableChairsEmpty02_PREFAB.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_tireBig_PREFAB.png","folder":"tools-furniture-auto-parts","file":"store_tireBig_PREFAB.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_tireBuoy.png","folder":"tools-furniture-auto-parts","file":"store_tireBuoy.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_tireHuge.png","folder":"tools-furniture-auto-parts","file":"store_tireHuge.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_tiresPallet.png","folder":"tools-furniture-auto-parts","file":"store_tiresPallet.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_toolBox.png","folder":"tools-furniture-auto-parts","file":"store_toolBox.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_transportBarrow.png","folder":"tools-furniture-auto-parts","file":"store_transportBarrow.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_wateringCan.png","folder":"tools-furniture-auto-parts","file":"store_wateringCan.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_wateringCanCopper.png","folder":"tools-furniture-auto-parts","file":"store_wateringCanCopper.png"},
-  {"path":"assets/tools-furniture-auto-parts/store_wateringCanIron.png","folder":"tools-furniture-auto-parts","file":"store_wateringCanIron.png"},
+  {
+    "path": "assets/tools-furniture-auto-parts/store_chairPallet.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_chairPallet.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_doubleBenchTable.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_doubleBenchTable.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_engineCrane.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_engineCrane.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_enginePallet.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_enginePallet.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_enginePallet01.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_enginePallet01.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_furniture38_lod.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_furniture38_lod.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_furniturePlastic01_chair.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_furniturePlastic01_chair.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_furniturePlastic01_table.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_furniturePlastic01_table.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_furnitureWood01_table_PREFAB.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_furnitureWood01_table_PREFAB.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_furnitureWood01_table_PREFAB01.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_furnitureWood01_table_PREFAB01.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_gasCanister.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_gasCanister.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_lobbyArmchair.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_lobbyArmchair.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_lobbyChair.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_lobbyChair.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_lobbyDecoTable.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_lobbyDecoTable.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_lobbyFileCabinet.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_lobbyFileCabinet.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_lobbyTable.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_lobbyTable.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_lobbyTableSmall.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_lobbyTableSmall.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_metalShelf.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_metalShelf.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_metalShelf01.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_metalShelf01.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_metalShelf_PREFAB.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_metalShelf_PREFAB.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_norcalenginePallet.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_norcalenginePallet.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_nutsPallet.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_nutsPallet.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_officeDesk01.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_officeDesk01.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_oilfiltersPallet.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_oilfiltersPallet.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_plasticBox.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_plasticBox.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_plasticBoxes01.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_plasticBoxes01.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_plasticboxPallet.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_plasticboxPallet.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_scrapBarrel.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_scrapBarrel.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_screwsPallet.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_screwsPallet.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_sparkplugsPallet.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_sparkplugsPallet.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_sportsBag.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_sportsBag.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_stepstool.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_stepstool.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_streetsparkplugsPallet.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_streetsparkplugsPallet.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_table04.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_table04.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_tableChairs04_PREFAB.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_tableChairs04_PREFAB.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_tableChairsEmpty01_PREFAB.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_tableChairsEmpty01_PREFAB.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_tableChairsEmpty02_PREFAB.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_tableChairsEmpty02_PREFAB.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_tireBig_PREFAB.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_tireBig_PREFAB.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_tireBuoy.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_tireBuoy.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_tireHuge.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_tireHuge.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_tiresPallet.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_tiresPallet.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_toolBox.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_toolBox.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_transportBarrow.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_transportBarrow.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_wateringCan.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_wateringCan.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_wateringCanCopper.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_wateringCanCopper.png"
+  },
+  {
+    "path": "assets/tools-furniture-auto-parts/store_wateringCanIron.png",
+    "folder": "tools-furniture-auto-parts",
+    "file": "store_wateringCanIron.png"
+  },
   {
     "path": "assets/machinery/store_combiplow.png",
     "folder": "machinery",
@@ -2570,7 +3159,7 @@ export const HOUSING_ASSET_LISTINGS = Object.freeze(HOUSING_ASSETS.map(asset=>{
  return Object.freeze({id:asset.id,name:asset.name,kind,price:base,level:1+tier*3,amenityTier:tier,description:`A residence listing using the uploaded ${asset.name.toLowerCase()} property asset. Purchase, occupy, maintain, improve or rent this property through the existing housing system.`,image:asset.path,assetId:asset.id});
 }));
 
-export const COMMERCIAL_INVESTMENT_ASSETS = Object.freeze(COMMERCIAL_LOCATION_ASSETS.filter(asset=>/^store_(?:company01_PLACE(?:0[12])?|4bayGarage)\.png$/i.test(asset.file)));
+export const COMMERCIAL_INVESTMENT_ASSETS = Object.freeze(COMMERCIAL_LOCATION_ASSETS.filter(asset=>/^store_(?:company01_PLACE(?:0[12])?|4bayGarage|7eleven|churchsChicken|generalStore01|house01|kfc01|officeBuilding|sawmill|sawmillPlaceable)\.png$/i.test(asset.file)));
 export const COMMERCIAL_FIXTURE_ASSETS = Object.freeze(COMMERCIAL_LOCATION_ASSETS.filter(asset=>/^store_(?:arcadeGames|arcadepacmanGame|bankATM|foodPantry01)\.png$/i.test(asset.file)));
 
 const businessKind = file => /forgeShop/i.test(file)?'Automotive repair':/carRepair/i.test(file)?'Tire & wheel service':/bakery|milkBar/i.test(file)?'Food production':/cafe|food|market|grocery|convenstore|dollarGeneral/i.test(file)?'Food & retail':/garage|napaAuto|dealership|vehicleDealer|boatShop/i.test(file)?'Automotive & transport':/bank|atm|office|postOffice/i.test(file)?'Professional services':/gasStation|fuel/i.test(file)?'Fuel & convenience':/warehouse|storage|distribution|sawMill|sawmill|factory/i.test(file)?'Industrial & logistics':/barber|arcade|shoppingMall/i.test(file)?'Personal & entertainment':'Commercial property';
@@ -2578,7 +3167,7 @@ const businessKind = file => /forgeShop/i.test(file)?'Automotive repair':/carRep
  // Generic investment-property shells, arcade machines, signs, ATMs, place markers and
  // other fixtures remain commercial/world assets until they have a real gameplay role.
 const BUSINESS_PREMISE_FILE = /^store_(?:4bayGarage|bakery(?:AS|US)?|boatShop|bubbaMarket|carRepair|convenStore|dealership04|dollarGeneral|farmersmarket|foodCart(?:Big|Medium|Small0[12])|forgeShop|garage(?:01|02|Big(?:Service|StorageService)?|Contractor|Small|WoodMid|WoodRoof)|gasStation(?:01(?:AS|EU)?|02(?:AS)?)?|generalStore|groceryStore|milkBar|napaAuto|ngOffice|officeBuilding01|pharmacy|postOffice|sawmillGarage|sellbuyWarehouse|shoppingMall|smallGroceryStore|smallKiosk|storageShop|twoslotGarage|vehicleDealer|vehicleFactory\d*|warehouseShop|xlGarageOpen)\.png$/i;
-const businessCandidates=COMMERCIAL_LOCATION_ASSETS.filter(a=>BUSINESS_PREMISE_FILE.test(a.file)&&!/garage/i.test(a.file));
+const businessCandidates=COMMERCIAL_LOCATION_ASSETS.filter(a=>BUSINESS_PREMISE_FILE.test(a.file)&&!/garage/i.test(a.file)&&!COMMERCIAL_INVESTMENT_ASSETS.some(investment=>investment.id===a.id));
 const investmentCandidates=COMMERCIAL_INVESTMENT_ASSETS;
 const businessEconomy = category => ({
  'Food & retail':{price:42000,level:2,incomePerHour:1450,costPerHour:90},
@@ -2602,7 +3191,7 @@ const FACTORY_BUSINESS_LISTINGS = Object.freeze([
 export const BUSINESS_ASSET_LISTINGS = Object.freeze([...businessCandidates.map(asset=>{
  const category=businessKind(asset.file),economy=businessEconomy(category);
  const productionType=/bakery/i.test(asset.file)?'bakery':/milkBar/i.test(asset.file)?'dairy':/forgeShop|napaAuto|carRepair/i.test(asset.file)?'parts':null,serviceType=/forgeShop/i.test(asset.file)?'vehicle-repair':/carRepair/i.test(asset.file)?'tire-service':/gasStation/i.test(asset.file)?'fuel-and-tire-air':null;return Object.freeze({id:asset.id,name:/dealership04/i.test(asset.file)?'Vehicle Dealership':asset.name,owner:'Independent seller',category,...economy,...(productionType?{productionType}:{}),...(serviceType?{serviceType}:{}),description:category==='Commercial property'?`A commercial real-estate investment represented by the uploaded ${asset.name.toLowerCase()} property asset. Acquire it for passive commercial rental income; it is not a fixture installed inside another business.`:`A purchasable ${category.toLowerCase()} location represented by the uploaded ${asset.name.toLowerCase()} property asset. Acquire it to add an independently managed business to your portfolio.`,efficiency:0,raidRisk:.025,...(category==='Commercial property'?{investmentProperty:true,passiveRentalIncome:true}:{}),image:asset.path,assetId:asset.id});
-}),...FACTORY_BUSINESS_LISTINGS,...investmentCandidates.map((asset,index)=>Object.freeze({id:`commercial-investment-${asset.id}`,name:asset.file.includes('4bayGarage')?'Four-Bay Commercial Garage Investment':`Commercial Property Investment ${index+1}`,owner:'Independent property seller',category:'Commercial property investment',price:asset.file.includes('4bayGarage')?165000:125000+index*18000,level:6+index,incomePerHour:1250+index*225,costPerHour:120,efficiency:0,raidRisk:.01,investmentProperty:true,passiveRentalIncome:true,description:`A commercial real-estate investment represented by ${asset.name}. Own the property and collect passive commercial rental income; this is not an installable fixture at another business.`,image:asset.path,assetId:asset.id}))]);
+}),...FACTORY_BUSINESS_LISTINGS,...investmentCandidates.map((asset,index)=>Object.freeze({id:`commercial-investment-${asset.id}`,name:asset.file.includes('4bayGarage')?'Four-Bay Commercial Garage Investment':({'store_7eleven.png':'7-Eleven Investment Property','store_churchsChicken.png':"Church's Chicken Investment Property",'store_generalStore01.png':'General Store Investment Property','store_house01.png':'Commercial House Investment Property','store_kfc01.png':'KFC Investment Property','store_officeBuilding.png':'Office Building Investment Property','store_sawmill.png':'Sawmill Investment Property','store_sawmillPlaceable.png':'Sawmill Premises Investment Property'}[asset.file]||`${asset.name} Investment Property`),owner:'Independent property seller',category:'Commercial property investment',price:asset.file.includes('4bayGarage')?165000:125000+index*18000,level:6+index,incomePerHour:1250+index*225,costPerHour:120,efficiency:0,raidRisk:.01,investmentProperty:true,passiveRentalIncome:true,description:`A commercial real-estate investment represented by ${asset.name}. Own the property and collect passive commercial rental income; this is not an installable fixture at another business.`,image:asset.path,assetId:asset.id}))]);
 
 export const COMMERCIAL_PROP_ASSETS = Object.freeze(COMMERCIAL_LOCATION_ASSETS.filter(asset=>!BUSINESS_ASSET_LISTINGS.some(listing=>listing.assetId===asset.id)));
 

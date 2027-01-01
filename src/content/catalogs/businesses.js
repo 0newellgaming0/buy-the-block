@@ -20,7 +20,7 @@ const BASE_BUSINESS_LISTINGS = [
  {id:'private-lab',name:'Private Research Lab',owner:'Dr. Ellis Ward',icon:'materials',category:'Black-market business',price:620000,level:14,description:'A concealed fictional production site with specialist equipment and a contested perimeter.',incomePerHour:18500,costPerHour:480,efficiency:0,raidRisk:0.2,blackMarket:true,location:'The Cut',occupantStrength:155,lab:true}
 ]; 
 const BASE_BUSINESS_IMAGE_FILES = Object.freeze({
- 'newell-sawmill':'store_sawmillUS.png',
+ 'newell-sawmill':'store_carpentry.png',
  'market-row-dairy':'store_milkBar.png',
  'community-pharmacy':'store_pharmacy.png',
  'community-bank':'store_bank.png',

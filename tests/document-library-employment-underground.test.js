@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {SEED_DOCUMENTS,SYSTEMS,SystemDocumentLibrary} from '../src/systems/document-library.js';
 
 const required={
- 'job-business-careers-1255':['Market Row Dairy','Newell Timber & Sawmill','businessId'],
+ 'job-business-careers-1255':['Market Row Dairy','Newell Lumber Mill','businessId'],
  'job-passive-progression-1255':['passiveIncomePerHour','Manual Labor','24 hours'],
  'job-career-buffs-1255':['five points','shift Energy cost','employer'],
  'underground-buyer-sales-1255':['buyer leads','limited-time','inventory','heat'],

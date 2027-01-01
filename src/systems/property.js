@@ -55,7 +55,7 @@ export const HOUSING_UPGRADES = [
  {id:'security',tier:2,name:'Reinforced doors and cameras',price:1100,description:'Reduce property vulnerability after moving out.',buff:{security:20}},
  {id:'entertainment',tier:1,name:'Entertainment system',price:750,description:'Improve comfort and stress recovery.',buff:{comfort:10}},
  {id:'storage',tier:1,name:'Expanded household storage',price:550,description:'Increase household storage capacity.',buff:{storage:20}},
- {id:'wood-planer',tier:1,name:'Home wood planer',price:4800,description:'A compact planer slowly mills stored logs into finished planks and boards while you live here.',buff:{woodPlaner:1}},
+ {id:'wood-planer',tier:1,name:'Home wood planer',price:4800,image:'/assets/forestry-lumber/store_tableSaw_PREFAB.png',description:'A compact planer slowly mills stored logs into finished planks and boards while you live here.',buff:{woodPlaner:1}},
  {id:'water-filter',tier:1,name:'Whole-home water filtration',price:320,description:'Clean water improves hydration and the quality of daily recovery.',buff:{hunger:2,health:1}},
  {id:'medicine-cabinet',tier:1,name:'Stocked home medicine cabinet',price:480,description:'Keep basic recovery supplies organized and improve at-home health recovery.',buff:{health:3}},
  {id:'laundry-suite',tier:1,name:'Washer and dryer set',price:620,description:'A dedicated laundry setup makes it easier to maintain hygiene.',buff:{hygiene:8,comfort:3}},

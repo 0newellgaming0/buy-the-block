@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
+import {existsSync,readdirSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {createInitialState} from '../src/core/state.js';
 import {SYSTEMS,SEED_DOCUMENTS} from '../src/systems/document-library.js';
 import {
- UPLOADED_GAMEPLAY_ASSETS,ASSET_REGISTRY_SUMMARY,CITY_PROP_ASSETS,COMMERCIAL_LOCATION_ASSETS,COMMERCIAL_PROP_ASSETS,
+ UPLOADED_GAMEPLAY_ASSETS,ASSET_REGISTRY_SUMMARY,CITY_PROP_ASSETS,COMMERCIAL_LOCATION_ASSETS,COMMERCIAL_PROP_ASSETS,COMMERCIAL_INVESTMENT_ASSETS,
  FORESTRY_ASSETS,INDUSTRIAL_ASSETS,MACHINERY_ASSETS,HOUSING_ASSETS,ROAD_VEHICLE_ASSETS,TOOL_FURNITURE_ASSETS,
  ROAD_VEHICLE_CATALOG,HOUSING_ASSET_LISTINGS,BUSINESS_ASSET_LISTINGS,INDUSTRIAL_BUSINESS_LISTINGS,
  UPLOADED_INVENTORY_ITEMS,CONSTRUCTION_MATERIAL_ITEMS,WORLD_ASSET_CATALOG
@@ -27,16 +27,16 @@ import {placeWorldAsset,placeWorldAssetAtBusiness,placeWorldAssetAtProperty,remo
 
 const assetPath=path=>{const value=String(path).split('#')[0];return resolve(process.cwd(),value.startsWith('/')?value.slice(1):value.startsWith('./')?value.slice(2):value);};
 
-test('all 538 manually uploaded assets are registered with stable unique IDs and exact existing paths',()=>{
- assert.equal(ASSET_REGISTRY_SUMMARY.total,538);
+test('all 619 manually uploaded assets are registered with stable unique IDs and exact existing paths',()=>{
+ assert.equal(ASSET_REGISTRY_SUMMARY.total,619);
  assert.deepEqual(ASSET_REGISTRY_SUMMARY.byFolder,{
   'city-neighborhood-props':49,
-  'commercial-property-business-locations':86,
+  'commercial-property-business-locations':95,
   'forestry-lumber':30,
   'industrial-construction':63,
   'machinery':55,
   'property-housing':97,
-  'road-vehicles':98,
+  'road-vehicles':170,
   'tools-furniture-auto-parts':60
  });
  const ids=UPLOADED_GAMEPLAY_ASSETS.map(x=>x.id);
@@ -48,6 +48,14 @@ test('all 538 manually uploaded assets are registered with stable unique IDs and
  }
  for(const [folder,count] of Object.entries(ASSET_REGISTRY_SUMMARY.byFolder)){
   assert.equal(UPLOADED_GAMEPLAY_ASSETS.filter(asset=>asset.folder===folder).length,count,`${folder} registry count is stable`);
+ }
+});
+
+test('every PNG in all eight supplied asset directories is present in the canonical registry',()=>{
+ for(const [folder,count] of Object.entries(ASSET_REGISTRY_SUMMARY.byFolder)){
+  const files=readdirSync(resolve(process.cwd(),'assets',folder)).filter(file=>/\.png$/i.test(file));
+  assert.equal(files.length,count,folder+' directory file count matches the registry');
+  for(const file of files)assert.ok(UPLOADED_GAMEPLAY_ASSETS.some(asset=>asset.path==='/assets/'+folder+'/'+file),folder+' image is registered: '+file);
  }
 });
 
@@ -67,22 +75,35 @@ test('every uploaded category is connected to its gameplay catalog or world asse
  ]);
  for(const asset of UPLOADED_GAMEPLAY_ASSETS)assert.ok(routed.has(asset.id),'uploaded asset has no gameplay-system route: '+asset.path);
  assert.equal(CITY_PROP_ASSETS.length,49);
- assert.equal(COMMERCIAL_LOCATION_ASSETS.length,86);
+ assert.equal(COMMERCIAL_LOCATION_ASSETS.length,95);
  assert.ok(COMMERCIAL_PROP_ASSETS.length>13,'non-business commercial fixtures remain separate from business listings');
  assert.ok(COMMERCIAL_LOCATION_ASSETS.every(asset=>BUSINESS_ASSET_LISTINGS.some(listing=>listing.assetId===asset.id)||COMMERCIAL_PROP_ASSETS.some(prop=>prop.id===asset.id)),'Every commercial asset is either a business listing or an installable business fixture');
  assert.equal(FORESTRY_ASSETS.length,30);
  assert.equal(INDUSTRIAL_ASSETS.length,63);
  assert.equal(MACHINERY_ASSETS.filter(x=>x.folder==='machinery').length,55);
  assert.equal(HOUSING_ASSETS.length,97);
- assert.equal(ROAD_VEHICLE_ASSETS.length,98);
+ assert.equal(ROAD_VEHICLE_ASSETS.length,170);
  assert.equal(TOOL_FURNITURE_ASSETS.length,60);
  assert.ok(UPLOADED_INVENTORY_ITEMS.some(item=>item.assetId===TOOL_FURNITURE_ASSETS.find(asset=>asset.file==='store_toolBox.png')?.id),'the supplied toolbox is connected to the inventory catalog');
  assert.ok(TOOL_FURNITURE_ASSETS.every(asset=>WORLD_ASSET_CATALOG.some(item=>item.id===asset.id)),'every uploaded tools/furniture asset is routed through the world-asset catalog');
- assert.equal(ROAD_VEHICLE_CATALOG.length,98);
+ assert.equal(ROAD_VEHICLE_CATALOG.length,170);
  assert.equal(HOUSING_ASSET_LISTINGS.length,97);
  assert.ok(BUSINESS_ASSET_LISTINGS.length>30);
  assert.ok(INDUSTRIAL_BUSINESS_LISTINGS.length>=8);
  assert.ok(WORLD_ASSET_CATALOG.length>=144);
+});
+
+test('new storefront and commercial-building artwork is routed as passive investment property',()=>{
+ const expected=['store_7eleven.png','store_churchsChicken.png','store_generalStore01.png','store_house01.png','store_kfc01.png','store_officeBuilding.png','store_sawmill.png','store_sawmillPlaceable.png'];
+ for(const file of expected){
+  const asset=COMMERCIAL_INVESTMENT_ASSETS.find(x=>x.file===file);
+  assert.ok(asset,'commercial investment artwork '+file+' is registered');
+  const listing=BUSINESS_ASSET_LISTINGS.find(x=>x.assetId===asset.id);
+  assert.ok(listing,'commercial investment '+file+' has a purchasable listing');
+  assert.equal(listing.investmentProperty,true,file+' is an investment property');
+  assert.equal(listing.passiveRentalIncome,true,file+' earns passive commercial income');
+ }
+ assert.equal(COMMERCIAL_INVESTMENT_ASSETS.length,12);
 });
 
 test('in-game Library seeds the complete asset registry and Wiki publishing references',()=>{
@@ -92,14 +113,14 @@ test('in-game Library seeds the complete asset registry and Wiki publishing refe
  assert.ok(assets.docs.some(([id])=>id==='wiki-publishing-process'));
  const registry=SEED_DOCUMENTS.find(doc=>doc.id==='uploaded-asset-registry');
  const wiki=SEED_DOCUMENTS.find(doc=>doc.id==='wiki-publishing-process');
- assert.match(registry?.content||'',/538/);
+ assert.match(registry?.content||'',/619/);
  assert.match(registry?.content||'',/store_sawmill\.png/);
  assert.match(wiki?.content||'',/WIKI_PUBLISH_TOKEN/);
 });
 
 test('sawmill, logs, firewood and board-stack artwork have distinct product and building roles',()=>{
  const sawmill=BUSINESS_LISTINGS.find(item=>item.id==='newell-sawmill');
- assert.equal(sawmill?.image,'/assets/forestry-lumber/store_sawmillUS.png');
+ assert.equal(sawmill?.image,'/assets/commercial-property-business-locations/store_carpentry.png');
  assert.equal(ITEMS.find(item=>item.id==='wood-logs')?.image,'/assets/forestry-lumber/store_sawmill.png');
  assert.equal(ITEMS.find(item=>item.id==='firewood')?.image,'/assets/forestry-lumber/store_firewoodStack01.png');
  const logs=FORESTRY_ASSETS.find(asset=>asset.file==='store_sawmill.png');

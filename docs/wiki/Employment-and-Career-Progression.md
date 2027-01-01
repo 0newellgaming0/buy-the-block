@@ -1,8 +1,8 @@
 # Employment and Career Progression
 
-**Game version: 1.2.55**
+**Game version: 1.2.66**
 
-Employment is a persistent career path tied to named businesses. Job cards use the exact supplied building image registered to the employer in the Business catalog. Current employers include Market Row Dairy, Newell Timber & Sawmill, Newell Community Bank, Newell Community Pharmacy, Newell Learning Center, Community Athletic Club, Rail Yards Contractors, Newell Applied Sciences and Uptown Property Group, alongside retail, café, logistics, repair and other local businesses.
+Employment is a persistent career path tied to named businesses. Job cards use the exact supplied building image registered to the employer in the Business catalog. Current employers include Market Row Dairy, Newell Lumber Mill, Newell Community Bank, Newell Community Pharmacy, Newell Learning Center, Community Athletic Club, Rail Yards Contractors, Newell Applied Sciences and Uptown Property Group, alongside retail, café, logistics, repair and other local businesses.
 
 ## Working a shift
 

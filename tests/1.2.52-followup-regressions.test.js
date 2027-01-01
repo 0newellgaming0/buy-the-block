@@ -37,7 +37,7 @@ test('housing addresses use four- or five-digit street numbers and building artw
 test('sawmill is a business and not a forestry site machine',()=>{
  const sawmill=BUSINESS_LISTINGS.find(x=>x.id==='newell-sawmill');
  assert.ok(sawmill);
- assert.equal(sawmill.image,'/assets/forestry-lumber/store_sawmillUS.png');
+ assert.equal(sawmill.image,'/assets/commercial-property-business-locations/store_carpentry.png');
  assert.ok(FORESTRY_ASSETS.some(x=>x.file==='store_sawmill.png'));
  assert.ok(WORLD_ASSET_CATALOG.some(x=>x.file==='store_sawmill.png'&&x.worldType==='forestry-log-stack'));
  assert.ok(sawmill.assetId);
