@@ -1,15 +1,15 @@
-name: BUY THE BLOCK — Developer Workspace 1.2.58 Package
+name: BUY THE BLOCK — Developer Workspace 1.2.59 Package
 
 on:
   push:
-    branches: ["developer-workspace-1.2.58"]
+    branches: ["developer-workspace-1.2.59"]
 
 permissions:
   contents: read
 
 jobs:
   package:
-    name: Validate and package the complete 1.2.58 workspace
+    name: Validate and package the complete 1.2.59 workspace
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,8 +27,8 @@ jobs:
       - name: Upload the complete editable source, standalone app and Pages payload
         uses: actions/upload-artifact@v4
         with:
-          name: BUY_THE_BLOCK_1.2.58_DEVELOPMENT_WORKSPACE
-          path: artifacts/BUY_THE_BLOCK_1.2.58_DEVELOPMENT_WORKSPACE/
+          name: BUY_THE_BLOCK_1.2.59_DEVELOPMENT_WORKSPACE
+          path: artifacts/BUY_THE_BLOCK_1.2.59_DEVELOPMENT_WORKSPACE/
           if-no-files-found: error
           include-hidden-files: true
           retention-days: 14
