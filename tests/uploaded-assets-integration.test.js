@@ -16,7 +16,7 @@ import {buyBusinessAsset,accrueBusinessIncome} from '../src/systems/businesses.j
 import {buyVehicle} from '../src/systems/vehicles.js';
 import {processLumber} from '../src/systems/forestry.js';
 import {buyItem,CRAFT_RECIPES,inventoryCapacity} from '../src/systems/inventory.js';
-import {placeWorldAsset,placeWorldAssetAtBusiness,removeWorldAsset,interactWorldAsset,getWorldAssetPlacements} from '../src/systems/world-assets.js';
+import {placeWorldAsset,placeWorldAssetAtBusiness,placeWorldAssetAtProperty,removeWorldAsset,interactWorldAsset,getWorldAssetPlacements} from '../src/systems/world-assets.js';
 
 const assetPath=path=>{const value=String(path).split('#')[0];return resolve(process.cwd(),value.startsWith('/')?value.slice(1):value.startsWith('./')?value.slice(2):value);};
 
@@ -279,4 +279,19 @@ test('industrial excavators, quarries and storage assets receive operational fac
  assert.equal(owned.equipmentStats.handling,1);
  assert.equal(owned.equipmentStats.processing,1);
  assert.equal(owned.equipmentStats.storage,1);
+});
+
+
+test('uploaded property fixtures install and remove from the exact selected residence',()=>{
+ const state=createInitialState();state.player.cash=100000;
+ const airPump=TOOL_FURNITURE_ASSETS.find(x=>x.file==='store_airPump01.png');
+ assert.ok(airPump);
+ state.housing.properties.push({id:'asset-test-home',owner:'player',name:'Asset Test Home',installedAssets:[]});
+ placeWorldAssetAtProperty(state,airPump.id+':asset-test-home');
+ placeWorldAssetAtProperty(state,airPump.id+':grandmas-house');
+ assert.equal(state.housing.properties.find(x=>x.id==='asset-test-home').installedAssets.some(x=>x.assetId===airPump.id),true);
+ assert.equal(state.housing.properties.find(x=>x.id==='grandmas-house').installedAssets.some(x=>x.assetId===airPump.id),true);
+ assert.match(removeWorldAsset(state,airPump.id+':asset-test-home'),/removed from Asset Test Home/);
+ assert.equal(state.housing.properties.find(x=>x.id==='asset-test-home').installedAssets.some(x=>x.assetId===airPump.id),false);
+ assert.equal(state.housing.properties.find(x=>x.id==='grandmas-house').installedAssets.some(x=>x.assetId===airPump.id),true);
 });
