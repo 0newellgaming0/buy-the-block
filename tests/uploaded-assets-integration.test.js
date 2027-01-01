@@ -249,10 +249,11 @@ test('commercial lumber processing is activated by the purchasable Lumber Mill b
  const sawmill=FORESTRY_ASSETS.find(x=>x.file==='store_sawmillAS.png');
  const tableSaw=FORESTRY_ASSETS.find(x=>x.file==='store_tableSaw_PREFAB.png');
  assert.ok(sawmill&&tableSaw,'the original sawmill and table-saw artwork must remain registered');
- state.player.cash=300000;state.player.progression.level=12;state.forestry.rank=2;
+ state.player.cash=300000;state.player.progression.level=12;state.forestry.rank=1;
  assert.throws(()=>buyForestryEquipment(state,sawmill.id),/Choose a forestry machine/,'commercial sawmill is not sold as forestry work equipment');
  buyForestryEquipment(state,tableSaw.id);
  buyBusinessAsset(state,'newell-sawmill');
+ assert.equal(state.forestry.rank,1,'commercial business acquisition does not require a forestry machinery rank');
  assert.equal(state.forestry.lumberMill.owned,true,'owning Newell Lumber Mill activates commercial processing');
  assert.equal(state.forestry.lumberMill.businessId,'newell-sawmill');
  state.forestry.selectedArea='pine-ridge';
