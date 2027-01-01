@@ -108,11 +108,11 @@ test('failed crafting is atomic and does not consume partial ingredients',()=>{
  assert.equal(state.inventory.items.some(row=>row.id===recipe.output),false);
 });
 
-test('crafting recipes are grouped into sorted category sections with sorted station and item order',async()=>{
+test('crafting categories preserve deterministic category and recipe ordering',async()=>{
  const app=readFileSync(resolve(process.cwd(),'src/app.js'),'utf8');
  assert.match(app,/const recipeGroups=new Map\(\)/);
  assert.match(app,/String\(a\.category\|\|'Other'\)\.localeCompare\(String\(b\.category\|\|'Other'\)\)/);
- assert.match(app,/crafting-category-group/);
+ assert.match(app,/crafting-category-directory/);
  assert.match(app,/recipes\.map\(r=>/);
 });
 
