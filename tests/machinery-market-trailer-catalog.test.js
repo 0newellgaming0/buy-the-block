@@ -28,7 +28,7 @@ test('marketplace machinery cards use the complete uploaded work-equipment catal
  assert.ok(start>=0&&end>start);
  const renderer=app.slice(start,end);
  assert.match(renderer,/\[\.\.\.MACHINERY_ASSETS\]/);
- assert.match(renderer,/class="market-card"/);
+ assert.match(renderer,/class="market-card machinery-market-card"/);
  assert.match(renderer,/Work equipment/);
  assert.doesNotMatch(renderer,/Forestry work machine|Industrial work machine|Forestry machinery for/);
  assert.match(renderer,/data-action="buyForestryEquipment"/);
@@ -66,13 +66,14 @@ test('every machinery source folder uses one purchase path and persists owned eq
  assert.ok(start>=0&&end>start);
  const purchase=forestry.slice(start,end);
  assert.match(purchase,/MACHINERY_ASSETS\.find/);
- assert.doesNotMatch(purchase,/asset\.folder===|forestry-lumber.*machinery/);
+ assert.match(purchase,/asset\.folder==='forestry-lumber'/);
+ assert.match(purchase,/sawmill/i,'building artwork is excluded from machinery purchases');
  assert.match(purchase,/f\.equipment\.push\(\{assetId,ownedAt:Date\.now\(\)\}\)/);
  const folders=new Set(MACHINERY_ASSETS.map(x=>x.folder));
  for(const folder of ['machinery','forestry-lumber','industrial-construction'])assert.ok(folders.has(folder),folder+' source folder is represented');
- for(const asset of MACHINERY_ASSETS)assert.ok(existsSync(resolve(process.cwd(),asset.path)),asset.path+' resolves to original artwork');
+ for(const asset of MACHINERY_ASSETS)assert.ok(existsSync(resolve(process.cwd(),asset.path.replace(/^\\//,''))),asset.path+' resolves to original artwork');
  const state={player:{progression:{level:99},cash:100000,bank:0},inventory:{items:[]},events:[],ledger:[],assets:[],settings:{}};
- const asset=MACHINERY_ASSETS.find(x=>x.folder==='forestry-lumber')||MACHINERY_ASSETS[0];
+ const asset=MACHINERY_ASSETS.find(x=>x.folder==='forestry-lumber'&&!/sawmill/i.test(x.file));
  const result=buyForestryEquipment(state,asset.id);
  assert.match(result,/purchased/i);
  assert.ok(state.forestry.equipment.some(x=>x.assetId===asset.id),'purchase is persisted in owned equipment');
