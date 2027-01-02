@@ -45,12 +45,12 @@ export function upgradeLumberMill(s){
 }
 export function buyForestryEquipment(s,assetId){
  const asset=MACHINERY_ASSETS.find(x=>x.id===assetId);
- if(!asset)throw new Error('Choose a work-equipment item from the Items Market catalog.');
+ if(!asset||!['forestry-lumber','machinery'].includes(asset.folder)||asset.folder==='forestry-lumber'&&(!FORESTRY_ASSETS.some(x=>x.id===assetId)||/sawmill/i.test(asset.file)))throw new Error('Choose a forestry machine from the Items Market catalog.');
  const f=ensure(s);if(f.equipment.some(x=>x.assetId===assetId))throw new Error('You already own this forestry machine.');
- const price=/fellerBuncher/i.test(asset.file)?14500:/frontloader|wheelLoader/i.test(asset.file)?5200:/sawmill/i.test(asset.file)?6800:/tableSaw/i.test(asset.file)?1450:/circularSaw/i.test(asset.file)?950:Math.max(850,Math.round(1800+(asset.file.length%9)*275));
- spend(s,price,`Forestry work equipment: ${asset.name}`);f.equipment.push({assetId,ownedAt:Date.now()});
- s.events?.unshift({at:Date.now(),text:`Purchased forestry work equipment: ${asset.name}. It is now available for timber work and lumber processing.`});
- return `${asset.name} purchased as forestry work equipment.`;
+ const price=/fellerBuncher/i.test(asset.file)?14500:/frontloader|wheelLoader/i.test(asset.file)?5200:/tableSaw/i.test(asset.file)?1450:/circularSaw/i.test(asset.file)?950:Math.max(850,Math.round(1800+(asset.file.length%9)*275));
+ spend(s,price,`Work equipment: ${asset.name}`);f.equipment.push({assetId,ownedAt:Date.now()});
+ s.events?.unshift({at:Date.now(),text:`Purchased work equipment: ${asset.name}. It is now available for its supported work activities.`});
+ return `${asset.name} purchased as work equipment.`;
 }
 function siteEquipmentProfile(s,areaId){
  const rows=ensure(s).equipment||[];
