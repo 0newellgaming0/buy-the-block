@@ -602,3 +602,12 @@ body{font-size:calc(15px * var(--font-scale))}
 .pref-color-vision-high-contrast .tag,.pref-color-vision-high-contrast .positive,.pref-color-vision-high-contrast .negative{outline:2px solid currentColor;outline-offset:2px;font-weight:900}
 .pref-color-vision-protanopia .meter span,.pref-color-vision-deuteranopia .meter span,.pref-color-vision-tritanopia .meter span{background:repeating-linear-gradient(135deg,#66d9e8 0 5px,#173b46 5px 9px)}
 @media(max-width:640px){.setting-control{min-width:0;max-width:52%}.setting-control input[type=range]{min-width:90px}.setting-row{gap:12px}}
+
+.market-stacked-categories{display:grid;grid-template-columns:1fr;gap:9px;margin:12px 0 18px}
+.market-stacked-categories .stacked-link-card{width:100%;min-height:82px;text-align:left}
+.market-stacked-categories .stacked-link-art{width:58px;height:58px;display:grid;place-items:center;flex:none;font-size:25px;border-radius:12px;background:color-mix(in srgb,var(--theme-color) 14%,#17231b);color:var(--theme-color)}
+.market-stacked-categories .stacked-link-copy{display:grid;gap:4px;min-width:0}
+.market-stacked-categories .stacked-link-copy strong{font-size:15px}
+.market-stacked-categories .stacked-link-copy small{color:var(--muted);line-height:1.4}
+.market-stacked-categories .stacked-link-arrow{margin-left:auto;color:var(--theme-color);font-size:20px}
+.market-stacked-categories [data-vehicle-filter].active-filter{border-color:var(--theme-color);background:color-mix(in srgb,var(--theme-color) 13%,#19231d)}
