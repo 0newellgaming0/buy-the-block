@@ -182,8 +182,10 @@ test('canonical image baseline detects missing or unnecessarily changed source a
  }
 });
 
-test('the city satellite viewer exposes all three preserved overview maps',()=>{
+test('the city satellite viewer exposes all three preserved overview maps through the shared engine',()=>{
  const html=fs.readFileSync(path.resolve('index.html'),'utf8');
+ const mapEngine=fs.readFileSync(path.resolve('src/systems/satellite-map.js'),'utf8');
  assert.match(html,/id="city-satellite-map" data-city-page="satellite-map"/);
- for(const file of ['satellite_overview01.png','satellite_overview02.png','satellite_overview05.png'])assert.ok(html.includes('assets/maps/'+file),`Satellite map missing from viewer: ${file}`);
+ assert.match(html,/id="satellite-map-workspace"/);
+ for(const file of ['satellite_overview01.png','satellite_overview02.png','satellite_overview05.png'])assert.ok(mapEngine.includes('assets/maps/'+file),`Satellite map missing from shared engine: ${file}`);
 });
