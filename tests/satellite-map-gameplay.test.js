@@ -73,3 +73,16 @@ test('satellite viewer renders existing travel, explore, loot and mission action
 test('satellite map presentation does not invent image-relative landmark coordinates',()=>{
  assert.doesNotMatch(html,/data-map-(?:x|y|lng|lat)=/i);
 });
+
+test('player README and application metadata identify satellite overview version 1.2.77',async()=>{
+ const readme=await read('../README.md');
+ const pkg=JSON.parse(await read('../package.json'));
+ const lock=JSON.parse(await read('../package-lock.json'));
+ assert.match(readme,/^# BUY THE BLOCK 1\.2\.77/m);
+ assert.match(readme,/Satellite overview maps/);
+ assert.equal(pkg.version,'1.2.77');
+ assert.equal(lock.version,'1.2.77');
+ assert.equal(lock.packages[''].version,'1.2.77');
+ assert.match(html,/<title>BUY THE BLOCK 1\.2\.77<\/title>/);
+ assert.match(html,/BUY THE BLOCK · <a[^>]*>1\.2\.77<\/a>/);
+});
