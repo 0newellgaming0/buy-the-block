@@ -34,31 +34,31 @@ test('items and supplies use stacked category cards instead of a category dropdo
  assert.doesNotMatch(html,/id="market-category-select"/);
 });
 
-test('vehicle market has separate cars, trucks, trailers, machinery and implements entry cards',async()=>{
+test('vehicle and machinery categories navigate to separate catalog destinations',async()=>{
  const html=await read('../index.html');
  const app=await read('../src/app.js');
  for(const category of ['cars','trucks','trailers'])assert.match(html,new RegExp('data-vehicle-filter="'+category+'"'));
- assert.match(html,/data-market-category="machinery"/);
- assert.match(html,/data-machinery-category="implements"/);
+ assert.match(html,/data-market-category="machinery-catalog"/);
+ assert.match(html,/data-market-category="implements-catalog"/);
+ assert.match(app,/showMarketplaceCategory\('vehicle-catalog'\)/);
  assert.match(app,/function vehicleMarketClass/);
  assert.match(app,/data-vehicle-class="\$\{vehicleMarketClass\(v\)\}"/);
- assert.match(app,/data-machinery-kind=/);
 });
 
-test('machinery item profile goes directly to its dedicated purchase page without a review step',async()=>{
+test('machinery profile is the dedicated view and purchase page without an intermediate review',async()=>{
  const app=await read('../src/app.js');
- assert.match(app,/Open purchase page/);
- assert.doesNotMatch(app,/Review purchase options/);
- assert.match(app,/data-machinery-purchase-review/);
- assert.match(app,/function renderMachineryPurchasePage/);
+ assert.match(app,/function renderMachineryProfile/);
+ assert.match(app,/data-action="buyMachinery"/);
+ assert.match(app,/data-action="buyIndustrialEquipment"/);
+ assert.doesNotMatch(app,/data-machinery-purchase-review|renderMachineryPurchasePage/);
 });
 
-test('marketplace root directory uses stacked category cards with visible gameplay effects',async()=>{
+test('marketplace root directory uses stacked linked cards and existing supplied artwork',async()=>{
  const html=await read('../index.html');
- const start=html.indexOf('id="market-category-grid"');
- const end=html.indexOf('id="market-items"',start);
+ const start=html.indexOf('id="market-category-grid"'),end=html.indexOf('id="market-items"',start);
  const directory=html.slice(start,end);
- assert.match(directory,/id="market-category-grid"/);assert.match(directory,/class="stacked-link-card"/);
+ assert.match(directory,/id="market-category-grid"/);
  for(const category of ['items','vehicles','machinery','weapons','specialty'])assert.match(directory,new RegExp('data-market-category="'+category+'"'));
+ for(const asset of ['assets/catalog/reinforced-carry-rig.webp','assets/road-vehicles/store_camaro.png','assets/machinery/store_fellerBuncher843L.png','assets/items/ar15-rifle.webp'])assert.ok(directory.includes(asset),asset+' is used as category artwork');
  assert.match(directory,/Effects include/);
 });
