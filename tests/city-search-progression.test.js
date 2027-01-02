@@ -48,3 +48,12 @@ test('city loot rejects unknown district identifiers without spending stamina',(
  assert.throws(()=>searchCityLoot(state,'unknown-district','local',()=>.4),/District not found/i);
  assert.equal(state.player.stamina,20);
 });
+
+test('city loot prioritizes missing supplies from offered missions',()=>{
+ const state=createInitialState();state.player.stamina=20;
+ state.missions.offers=[{id:'supply-lead',requiredItems:[{id:'snack-pack',quantity:3}]}];
+ const message=searchCityLoot(state,'the-bottom','local',()=>.4);
+ assert.match(message,/snack-pack ×1/);
+ assert.equal(state.inventory.items.find(x=>x.id==='snack-pack')?.qty,1);
+ assert.equal(state.player.stamina,16);
+});
