@@ -71,8 +71,7 @@ test('every machinery source folder uses one purchase path and persists owned eq
  const folders=new Set(MACHINERY_ASSETS.map(x=>x.folder));
  for(const folder of ['machinery','forestry-lumber','industrial-construction'])assert.ok(folders.has(folder),folder+' source folder is represented');
  for(const asset of MACHINERY_ASSETS)assert.ok(existsSync(resolve(process.cwd(),asset.path)),asset.path+' resolves to original artwork');
- const state={player:{progression:{level:99},cash:100000},inventory:{items:[]},events:[]};
- state.economy={cash:100000};
+ const state={player:{progression:{level:99},cash:100000,bank:0},inventory:{items:[]},events:[],ledger:[],assets:[],settings:{}};
  const asset=MACHINERY_ASSETS.find(x=>x.folder==='forestry-lumber')||MACHINERY_ASSETS[0];
  const result=buyForestryEquipment(state,asset.id);
  assert.match(result,/purchased/i);
