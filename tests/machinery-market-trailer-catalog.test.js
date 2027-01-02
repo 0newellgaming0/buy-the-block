@@ -29,7 +29,8 @@ test('marketplace machinery cards use the complete uploaded work-equipment catal
  assert.ok(start>=0&&end>start);
  const renderer=app.slice(start,end);
  assert.match(renderer,/\[\.\.\.MACHINERY_ASSETS\]/);
- assert.match(renderer,/class="market-grid machinery-market-grid"/);
+ assert.match(renderer,/class="stacked-link-list machinery-market-list"/);
+ assert.match(renderer,/class="stacked-link-card machinery-market-link"/);
  assert.match(renderer,/data-item-profile=/);
  assert.match(renderer,/machineryListing/);
  assert.match(renderer,/listing\.kind/);
