@@ -574,3 +574,31 @@ input,select,textarea{font-size:16px}
 .machinery-card-level{color:var(--muted,#9ba8b4)}
 .machinery-card-view-label{font-size:.78rem;font-weight:800;color:var(--accent,#8ed7a6);margin-top:auto}
 .machinery-card-view:focus-visible{outline:2px solid var(--accent,#8ed7a6);outline-offset:-2px}
+
+/* 1.2.72: user-selectable theme palette and visual accessibility controls. */
+:root{--font-scale:1;--theme-color:#b5e48c}
+body{font-size:calc(15px * var(--font-scale))}
+.card,.market-card,.owned-asset,.setting-row,.city-directory-card{background-color:color-mix(in srgb,var(--theme-color) 7%,#19231d);border-color:color-mix(in srgb,var(--theme-color) 24%,#314238)}
+.card{background-image:linear-gradient(145deg,color-mix(in srgb,var(--theme-color) 12%,#202d25),color-mix(in srgb,var(--theme-color) 5%,#19231d))}
+.market-card{background:linear-gradient(145deg,color-mix(in srgb,var(--theme-color) 12%,#202d25),color-mix(in srgb,var(--theme-color) 5%,#19231d))}
+.hud>div,.tabs,.tab,.action,.avatar,.icon-tile,.market-card-icon{border-color:color-mix(in srgb,var(--theme-color) 26%,#314238)}
+.tabs{background:color-mix(in srgb,var(--theme-color) 5%,#101713ed)}
+.tab.active,.primary{background:var(--theme-color);border-color:var(--theme-color);color:color-mix(in srgb,var(--theme-color) 12%,#101713)}
+.eyebrow,.save-pill,.tag,.positive,.market-buff,.meter span,.progress span{color:var(--theme-color)}
+.meter span,.progress span{background:var(--green2)}
+.setting-control{display:flex;align-items:center;gap:10px;min-width:min(52%,260px)}
+.setting-control input[type=range]{width:min(190px,100%);accent-color:var(--theme-color)}
+.setting-control input[type=color]{width:52px;height:42px;padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--panel);cursor:pointer}
+.setting-control output{min-width:54px;font-weight:800;color:var(--theme-color);font-variant-numeric:tabular-nums}
+.settings-visual-preferences{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.settings-visual-preferences h3{margin:0 0 6px}
+.setting-range-row{align-items:center}
+.pref-color-vision-protanopia .positive,.pref-color-vision-protanopia .tag.legitimate{color:#66d9e8}
+.pref-color-vision-protanopia .negative,.pref-color-vision-protanopia .tag.underground{color:#ffbf69}
+.pref-color-vision-deuteranopia .positive,.pref-color-vision-deuteranopia .tag.legitimate{color:#6ed8ef}
+.pref-color-vision-deuteranopia .negative,.pref-color-vision-deuteranopia .tag.underground{color:#e5a5ff}
+.pref-color-vision-tritanopia .positive,.pref-color-vision-tritanopia .tag.legitimate{color:#f0d36a}
+.pref-color-vision-tritanopia .negative,.pref-color-vision-tritanopia .tag.underground{color:#ff9c78}
+.pref-color-vision-high-contrast .tag,.pref-color-vision-high-contrast .positive,.pref-color-vision-high-contrast .negative{outline:2px solid currentColor;outline-offset:2px;font-weight:900}
+.pref-color-vision-protanopia .meter span,.pref-color-vision-deuteranopia .meter span,.pref-color-vision-tritanopia .meter span{background:repeating-linear-gradient(135deg,#66d9e8 0 5px,#173b46 5px 9px)}
+@media(max-width:640px){.setting-control{min-width:0;max-width:52%}.setting-control input[type=range]{min-width:90px}.setting-row{gap:12px}}
