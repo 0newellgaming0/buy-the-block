@@ -87,3 +87,9 @@ test('mission delivery quantities scale upward with player level',()=>{
  assert.ok(c.quantity>b.quantity);
  assert.equal(c.requiredVehicle.trailer,true);
 });
+
+test('machinery excludes buildings, road vehicles, storage fixtures and production factories',()=>{
+ const excluded=['commercial-property-business-locations','property-housing','road-vehicles','tools-furniture-auto-parts'];
+ assert.equal(MACHINERY_ASSETS.some(x=>excluded.includes(x.folder)),false);
+ assert.equal(MACHINERY_ASSETS.some(x=>/cementFactory|ironFactory|oilPlant|refinery|stoneCrusher|debrisCrusher|stoneQuarry|electricBox|electricConnection|waterTank|garageContractor|trailerHouse|yamahaTrailer/i.test(x.file)),false);
+});
