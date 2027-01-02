@@ -14,6 +14,22 @@ test('primary Marketplace tab route also clears nested navigation state',async()
  assert.ok(app.includes("const tab=event.target.closest('[data-tab]');if(tab){if(tab.dataset.tab==='marketplace')showMarketplaceDirectory();showTab(tab.dataset.tab);"));
 });
 
+test('all Marketplace category pages are sibling destinations in the DOM',async()=>{
+ const html=await read('../index.html');
+ const start=html.indexOf('id="panel-marketplace"'),end=html.indexOf('id="panel-inventory"',start);
+ assert.ok(start>=0&&end>start,'Marketplace panel bounds exist');
+ const section=html.slice(start,end),stack=[],parents=[];
+ for(const match of section.matchAll(/<\\/?div\\b[^>]*>/gi)){
+  const tag=match[0];
+  if(/^<\\/div/i.test(tag)){stack.pop();continue;}
+  const id=tag.match(/\\bid="([^"]+)"/)?.[1];
+  if(id&&id.startsWith('market-')&&tag.includes('market-category-page'))parents.push(stack.at(-1)||null);
+  stack.push(id||null);
+ }
+ assert.ok(parents.length>=8,'Marketplace category destinations are present');
+ assert.equal(new Set(parents).size,1,'Marketplace category pages must not be nested under another category page');
+});
+
 test('catalog back links restore their parent marketplace category',async()=>{
  const html=await read('../index.html');
  const app=await read('../src/app.js');
