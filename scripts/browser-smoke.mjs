@@ -51,10 +51,18 @@ try {
   await assertMarketplaceDirectory('Primary navigation entry');
   await page.locator('#market-category-grid [data-market-category="items"]').click();
   if (!(await page.locator('#market-items').isVisible())) throw new Error('Items category did not open from the Marketplace directory.');
+  await page.locator('#market-items [data-market-filter="all"]').click();
+  if (!(await page.locator('#market-items-catalog').isVisible())) throw new Error('Dedicated items catalog did not open.');
+  await page.locator('#market-items-catalog [data-market-back]').click();
+  if (!(await page.locator('#market-items').isVisible())) throw new Error('Items catalog did not return to its parent category.');
   await page.locator('#market-items [data-market-back]').first().click();
   await assertMarketplaceDirectory('Items category back navigation');
   await page.locator('#market-category-grid [data-market-category="vehicles"]').click();
   if (!(await page.locator('#market-vehicles').isVisible())) throw new Error('Vehicle category did not open from the Marketplace directory.');
+  await page.locator('#market-vehicles [data-vehicle-filter="cars"]').click();
+  if (!(await page.locator('#market-vehicle-catalog').isVisible())) throw new Error('Dedicated vehicle catalog did not open.');
+  await page.locator('#market-vehicle-catalog [data-market-back]').click();
+  if (!(await page.locator('#market-vehicles').isVisible())) throw new Error('Vehicle catalog did not return to its parent category.');
   await page.locator('#market-vehicles [data-market-back]').first().click();
   await assertMarketplaceDirectory('Vehicle category back navigation');
   await page.locator('#market-category-grid [data-market-category="machinery"]').click();
@@ -62,7 +70,9 @@ try {
   await page.locator('#market-machinery [data-market-category="machinery-catalog"]').click();
   if (!(await page.locator('#market-machinery-catalog').isVisible())) throw new Error('Dedicated machinery catalog did not open.');
   await page.locator('#market-machinery-catalog [data-market-back]').click();
-  if (!(await page.locator('#market-machinery').isVisible())) throw new Error('Machinery catalog back navigation did not restore its category page.');
+  if (!(await page.locator('#market-machinery').isVisible())) throw new Error('Machinery catalog did not return to its parent category.');
+  await page.locator('#market-machinery [data-market-back]').first().click();
+  await assertMarketplaceDirectory('Machinery category back navigation');
   // The Crafting shortcut uses data-open-tab, a separate event path from the top navigation.
   const craftingTab = page.locator('[data-tab="crafting"]').first();
   if (!(await craftingTab.count())) throw new Error('Crafting navigation entry is missing.');
