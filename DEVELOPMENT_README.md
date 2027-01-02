@@ -104,3 +104,13 @@ The 1.2.40 development archive's docs/library/progression/ and mission progressi
 
 
 The original 1.2.40 progression and mission references are preserved under docs/development/reference/1.2.40/. The 1.2.43 module-project source is retained in projects/modules/ and validated as part of the developer workspace workflow.
+
+
+## 1.2.72 visual accessibility and marketplace update
+
+- Added player-selectable interface font scaling from 100% to 160%, color-vision support profiles, and a theme color picker that updates the primary and secondary palette variants, cards, panels, borders, backgrounds and accent text.
+- Replaced the Items & Supplies dropdown with stacked category cards and added Cars, Trucks, Trailers, Machinery and Implements category entry cards to the Vehicles marketplace.
+- Standardized the marketplace root into stacked category cards with gameplay-effect summaries and aligned top-level page header styling.
+- Removed the redundant machinery purchase-review label while preserving the dedicated machinery detail and purchase pages.
+- Image integrity tests now compare each tracked image's Git blob hash to the reviewed immutable baseline; they fail if original image bytes are replaced or edited without an explicit baseline update.
+- No image files were intentionally modified in this release.
