@@ -70,3 +70,31 @@ Business portfolio navigation is a two-level directory. The first level presents
 ### Catalog copy
 - Item and business descriptions describe the actual product, service, operation or player-facing use. They must not describe the image or artwork used to illustrate the listing.
 The existing development store-image request list remains the single artwork request inventory. Update its entries against the current catalog and uploaded asset registry; preserve existing item IDs and original supplied artwork paths. Do not create replacement images or list a mapped asset as missing. Business category cards reuse the artwork already attached to their representative business listing; missing-artwork requests must identify the exact business/item ID and expected store asset.
+
+
+## 1.2.71 Addendum
+
+### City search and discovery progression
+- Search the City and citywide loot discovery actions each consume exactly 4 Stamina.
+- Do not show or retain a city-search history. Existing unique discovery records are migrated into player progression statistics, then legacy search-history rows are cleared.
+- Unique discoveries are tracked once per location in the player's exploration progression statistics and are not duplicated by repeat searches.
+
+### Independent career save slots
+- Players can maintain up to ten independently named career slots in browser storage.
+- Each slot owns its own save data and recovery backup. Switching careers saves the active career before loading the selected slot.
+- Starting a new career initializes a fresh player and never inherits the previous career's NGNCM marker.
+- Importing a save replaces only the selected career slot and clears imported NGNCM metadata.
+
+### NGNCM cheat-mode metadata
+- NGNCM silently records the first activation of Cheat Mode for the current career save and the player's level at activation.
+- The marker remains informational metadata for that save only. It must not affect rewards, access, missions, economy, progression or other gameplay behavior.
+- Disabling Cheat Mode does not erase the marker from the same save. New careers and imported saves begin unflagged.
+
+### Satellite overview maps and asset preservation
+- The three source satellite overview maps remain at their original 4096 × 4096 dimensions and are used as source material for world geography and location design.
+- A canonical SHA-1 Git-blob baseline records the existing 762 image assets. Tests fail when a baseline image is missing or modified without an intentional baseline update.
+- Navigation, page-section and system icon references must resolve to registered icon assets. Every neighborhood must resolve to its mapped source artwork.
+
+### Forestry and neighborhood destinations
+- Forestry is a timber-stand directory with separate destination cards and dedicated harvesting pages. Commercial lumber production belongs in Businesses and Factories; the residential Wood Planer belongs in Home Amenities.
+- Neighborhood cards use their mapped neighborhood artwork. Neighborhood improvements must be presented as a separate destination with linked item cards and dedicated item viewing and purchasing surfaces, including benefits that apply in the selected neighborhood.
