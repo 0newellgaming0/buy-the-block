@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {existsSync} from 'node:fs';
+import {HOUSING_CATALOG} from '../src/systems/property.js';
 import {createInitialState} from '../src/core/state.js';
 import {HOUSING_UPGRADES} from '../src/systems/property.js';
 import {UPLOADED_GAMEPLAY_ASSETS} from '../src/content/catalogs/uploaded-assets.js';
@@ -58,4 +60,13 @@ test('Night Dust remains a market product the player can sell',()=>{
  assert.match(result,/Night Dust ×2/);
  assert.equal(state.inventory.items.find(x=>x.id==='night-dust')?.qty,1);
  assert.ok(state.player.cash>before);
+});
+
+test('owned residence cards and profiles resolve their original housing artwork',async()=>{
+ const app=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
+ const starter=HOUSING_CATALOG.find(x=>x.id==='grandmas-house');
+ assert.ok(starter?.image,'starting residence keeps its original image mapping');
+ assert.ok(existsSync(new URL('..'+starter.image,import.meta.url)),'starting residence image file exists');
+ assert.match(app,/catalogIcon\(HOUSING_CATALOG\.find\(def=>def\.id===a\.id\)\|\|a\)/);
+ assert.match(app,/assetProfileHero\(\{\.\.\.HOUSING_CATALOG\.find\(x=>x\.id===home\.id\),\.\.\.home\}/);
 });
