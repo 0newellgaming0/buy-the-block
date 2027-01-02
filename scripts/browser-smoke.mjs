@@ -85,7 +85,15 @@ try {
   await marketplaceShortcut.evaluate(element => element.click());
   await assertMarketplaceDirectory('Initial Crafting shortcut');
   await page.locator('#market-category-grid [data-market-category="items"]').evaluate(element => element.click());
-  if (!(await page.locator('#market-items').isVisible())) throw new Error('Items category did not open from the Marketplace directory.');
+  await page.waitForTimeout(50);
+  const itemCategoryState = await page.evaluate(() => ({
+    panel: document.querySelector('#panel-marketplace')?.className,
+    directory: document.querySelector('#market-category-grid')?.className,
+    items: document.querySelector('#market-items')?.className,
+    itemButtonDisabled: document.querySelector('#market-category-grid [data-market-category="items"]')?.disabled,
+    activePanels: [...document.querySelectorAll('.panel.active')].map(node => node.id)
+  }));
+  if (!(await page.locator('#market-items').isVisible())) throw new Error('Items category did not open from the Marketplace directory: ' + JSON.stringify(itemCategoryState));
   await page.locator('#market-items [data-market-filter="all"]').click();
   if (!(await page.locator('#market-items-catalog').isVisible())) throw new Error('Dedicated items catalog did not open.');
   await page.locator('#market-items-catalog [data-market-back]').click();
