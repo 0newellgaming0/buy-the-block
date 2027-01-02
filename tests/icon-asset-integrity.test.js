@@ -13,4 +13,5 @@ test('every registered icon resolves to a rendered CSS icon asset',()=>{
 test('navigation and page-section icon references resolve through the shared icon registry',()=>{
  for(const [name,icon] of Object.entries(NAVIGATION_ICON_MAP))assert.ok(hasIcon(icon),`Missing navigation icon ${name}: ${icon}`);
  for(const [name,icon] of Object.entries(PAGE_SECTION_ICON_MAP))assert.ok(hasIcon(icon),`Missing page-section icon ${name}: ${icon}`);
+ assert.ok(PAGE_SECTION_ICON_MAP['Import or export a companion link'],'FS25 Companion section must have a registered icon');
 });
