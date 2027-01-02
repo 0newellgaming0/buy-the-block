@@ -2,6 +2,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import packageInfo from '../package.json' with { type: 'json' };
 const roots = ['assets','src','wiki','docs/releases'];
+const forceCacheRefresh=process.argv.includes('--force-cache-refresh');
 const files = ['404.html','index.html','manifest.webmanifest','styles.css'];
 async function walk(directory) {
   for (const entry of await readdir(directory,{withFileTypes:true})) {
@@ -29,10 +30,11 @@ if(JSON.stringify(old)!==JSON.stringify(next)) {
  } else {
   const cacheMatch=source.match(/const CACHE_NAME='([^']+)'/);
   const version=Number((cacheMatch?.[1]||'').match(/shell-v(\d+)$/)?.[1]||0);
-  const expected='buy-the-block-'+packageInfo.version+'-shell-v'+version;
+  const targetVersion=forceCacheRefresh?version+1:version;
+  const expected='buy-the-block-'+packageInfo.version+'-shell-v'+targetVersion;
   if(cacheMatch?.[1]!==expected) {
     const updated=source.replace(/const CACHE_NAME='[^']+';/,"const CACHE_NAME='"+expected+"';");
     await writeFile(path,updated);
-    console.log('Updated service-worker cache version to '+expected+'.');
+    console.log((forceCacheRefresh?'Forced':'Updated')+' service-worker cache version to '+expected+'.');
   } else console.log('Service-worker precache and cache version are current ('+next.length+' entries).');
 }
