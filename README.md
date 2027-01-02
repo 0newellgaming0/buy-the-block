@@ -623,7 +623,7 @@ Release history is kept here so the README introduction and player instructions 
 - Aligned machinery listings to actual work equipment, restored full square artwork frames, and added separate dedicated machinery detail and purchase pages.
 - Moved cement factories, ironworks, oil plants, refineries, quarries and stone/debris crushers into production-business listings with timed recipes, real inputs/outputs and facility-equipment requirements.
 - Added NGNCM save metadata to silently record cheat activation and the player level at activation without gameplay penalties.
-- Scheduled monthly promotional generation at the first hourly UTC boundary on the first day of each month; each code is valid for seven days.
+- Scheduled monthly promotional generation at the next top-of-hour UTC boundary whenever the current calendar month has no code; each code is valid for seven days.
 - Rewrote business descriptions to explain real services and operations, removed image-representation language from item descriptions, and confirmed new games do not own Neighborhood Corner Store.
 - Updated the existing Game Design Document and canonical store-image request inventory.
 

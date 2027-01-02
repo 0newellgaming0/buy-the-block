@@ -13,11 +13,12 @@ test('monthly workflow uses valid token expressions and resumes an existing mont
  assert.match(workflow,/git fetch origin main[\s\S]*git ls-remote[\s\S]*git checkout -B "\$BRANCH" FETCH_HEAD[\s\S]*node scripts\/generate-monthly-promo\.mjs/);
  assert.doesNotMatch(workflow,/git push --force/);
  assert.match(workflow,/cron:\s*'0 \* \* \* \*'/);
- assert.match(workflow,/date -u \+%d/);
+ assert.match(workflow,/MONTHLY_PROMOTIONS/);
+ assert.match(workflow,/git ls-remote/);
  assert.match(workflow,/steps\.window\.outputs\.due == 'true'/);
 });
 
-test('monthly promotion generator is idempotent and uses a seven-day first-of-month window',()=>{
+test('monthly promotion generator is idempotent and uses a seven-day current-month window',()=>{
  const directory=mkdtempSync(join(tmpdir(),'btb-promo-'));
  try{
   const path=join(directory,'monthly-promotions.js');writeFileSync(path,'export const MONTHLY_PROMOTIONS = [];\n');

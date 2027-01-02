@@ -20,14 +20,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check the monthly generation window
+      - name: Check whether this month still needs a promotion
         id: window
         run: |
-          if [ "$(date -u +%d)" = "01" ]; then echo "due=true" >> "$GITHUB_OUTPUT"; else echo "due=false" >> "$GITHUB_OUTPUT"; fi
+          MONTH="$(date -u +%Y-%m)"
+          BRANCH="automation/monthly-promo-$MONTH"
+          if node --input-type=module -e "import {MONTHLY_PROMOTIONS} from './src/content/catalogs/monthly-promotions.js'; const now=new Date(); process.exit(MONTHLY_PROMOTIONS.some(p=>p.year===now.getUTCFullYear()&&p.month===now.getUTCMonth()+1)?1:0)"; then
+            if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null 2>&1; then echo "due=false" >> "$GITHUB_OUTPUT"; else echo "due=true" >> "$GITHUB_OUTPUT"; fi
+          else
+            echo "due=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Prepare monthly branch and generate one code
         if: steps.window.outputs.due == 'true'
         run: |
-          # Scheduled at minute zero: generate once on the first hourly boundary of each UTC month.
+          # Scheduled at minute zero: generate once on the first hourly boundary when the current UTC month has no code.
           MONTH="$(date -u +%Y-%m)"
           BRANCH="automation/monthly-promo-$MONTH"
           git config user.name "github-actions[bot]"
