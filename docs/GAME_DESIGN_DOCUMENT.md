@@ -130,3 +130,75 @@ The existing development store-image request list remains the single artwork req
 
 ### Catalog copy
 - Item and business descriptions describe the actual product, service, operation or player-facing use. They must not describe the image or artwork used to illustrate the listing.
+
+## Marketplace catalogue interaction standard
+
+### Player-facing presentation
+Every categorized marketplace listing is presented as a vertically stacked linked card. The catalogue is a navigation surface, not a purchase form. A card contains the item's original artwork, name, category, price or ownership state, and level requirement. The full card is the activation target and opens the dedicated item profile.
+
+### Dedicated item profile
+The item profile is the authoritative purchase surface. It contains the detailed asset presentation, relevant stats and eligibility, quantity controls where supported, and the purchase action. Do not duplicate purchase buttons or quantity inputs in the catalogue list.
+
+### Machinery & Work Equipment
+Machinery listings use the same card component, spacing, one-column layout and dedicated-profile navigation as ordinary items and weapons. Work machinery remains purchasable by the player and stored in forestry equipment state. Industrial machinery remains purchasable only for eligible owned Industrial & Logistics facilities and is tracked against that facility. A common presentation must not collapse these distinct ownership rules.
+
+### Responsive and accessibility requirements
+- One column at all viewport widths; no auto-fit multi-column marketplace grids.
+- Full-card keyboard-accessible button semantics with visible focus.
+- Original uploaded artwork paths remain canonical; do not replace source assets to solve layout defects.
+- Card copy wraps within its content column without horizontal overflow.
+- Profile back navigation returns to the originating marketplace category.
+
+### Out of scope
+Timber-stand destination cards, residential amenities, commercial lumber businesses, and decorative building artwork are not machinery marketplace listings.
+
+## 1.2.69 Addendum
+
+### Business directory navigation
+Business portfolio navigation is a two-level directory. The first level presents business categories as vertically stacked, full-card links. Selecting a category opens only that category's business listing cards; selecting a listing opens its existing dedicated business profile. Category assignment follows each listing's existing category metadata. Investment properties are grouped separately so passive property investments are not conflated with operating businesses. Existing business IDs, artwork, purchase values, ownership state, and profile actions remain authoritative.
+
+### Save persistence and overwrite protection
+- Validate the complete save structure and schema version before every write; reject malformed or newer-version data.
+- Preserve the previous known-good save before replacing the current save.
+- Never overwrite a corrupt or incompatible primary save with a newly initialized game state. Keep the original bytes intact and require an explicit recovery, import, or Reset Game action.
+- On load, recover from the validated previous save when the primary save is damaged; do not downgrade a save created by a newer game version.
+- An explicit Reset Game action writes a reset tombstone so stale IndexedDB snapshots cannot resurrect deleted progress. The tombstone clears only after a new valid save is committed.
+- Apply the same validation to IndexedDB recovery, save import, and export.
+- Autosave, XP-triggered saves, setting changes, and page lifecycle saves must all pass through the same guarded write path.
+
+## 1.2.71 Addendum
+
+### City search and discovery progression
+- Search the City and citywide loot discovery actions each consume exactly 4 Stamina.
+- Do not show or retain a city-search history. Existing unique discovery records are migrated into player progression statistics, then legacy search-history rows are cleared.
+- Unique discoveries are tracked once per location in the player's exploration progression statistics and are not duplicated by repeat searches.
+
+### Independent career save slots
+- Players can maintain up to ten independently named career slots in browser storage.
+- Each slot owns its own save data and recovery backup. Switching careers saves the active career before loading the selected slot.
+- Starting a new career initializes a fresh player and never inherits the previous career's NGNCM marker.
+- Importing a save replaces only the selected career slot and clears imported NGNCM metadata.
+
+### NGNCM cheat-mode metadata
+- NGNCM silently records the first activation of Cheat Mode for the current career save and the player's level at activation.
+- The marker remains informational metadata for that save only. It must not affect rewards, access, missions, economy, progression or other gameplay behavior.
+- Disabling Cheat Mode does not erase the marker from the same save. New careers and imported saves begin unflagged.
+
+### Satellite overview maps and asset preservation
+- The three satellite overview maps are displayed in the city as source material for geographic review. The current GitHub PNG copies have been verified as 2048 × 2048; do not upscale or overwrite them. If original 4096 × 4096 files exist, replace the repository copies only after their provenance and dimensions are verified.
+- A canonical SHA-1 Git-blob baseline records the existing 762 image assets. Tests fail when a baseline image is missing or modified without an intentional baseline update.
+- Navigation, page-section and system icon references must resolve to registered icon assets. Every neighborhood must resolve to its mapped source artwork.
+
+### FS25 Companion interoperability contract (future integration)
+- The planned Companion reads an offline complete FS25 savegame folder together with the associated map and mod metadata; an in-game mod is not required for the first offline-reader stage.
+- The reader should resolve career, farm, placeable, item, farmland, field, economy and player data from the savegame XML and associated map/mod files.
+- BUY THE BLOCK imports only explicitly supported career, progression, farm/business, production and financial context. Vehicle, implement and equipment ownership or state must never be connected or transferred.
+- The future FS25-compatible BUY THE BLOCK mod is a separate coordinated deliverable. The current browser game's JSON bridge is not represented as a complete FS25 savegame parser.
+
+### Forestry and neighborhood destinations
+- Forestry is a timber-stand directory with separate destination cards and dedicated harvesting pages. Commercial lumber production belongs in Businesses and Factories; the residential Wood Planer belongs in Home Amenities.
+- Neighborhood cards use their mapped neighborhood artwork. Neighborhood improvements must be presented as a separate destination with linked item cards and dedicated item viewing and purchasing surfaces, including benefits that apply in the selected neighborhood.
+- Neighborhood improvements are stored independently by neighborhood. Players browse stacked project cards, view a dedicated project profile, review a separate purchase page, and see the local benefit before purchase. Purchased projects affect only their selected neighborhood; transit access, exploration foot traffic, green space and resident engagement contribute to local gameplay. Project access is mission-first: the required assignment categories and mastery thresholds reuse the existing Hustle & Opportunity mission system rather than creating a parallel mission tab.
+- The Machinery catalog uses square item cards with linked detail and purchase pages. Industrial production factories remain businesses, while only actual powered machines, implements and transport equipment appear in machinery.
+- Large-scale factory recipes can declare required facility equipment. Cement production requires a purchased cement mixer before a batch can start.
+- Monthly promotion generation runs at the hourly boundary when the current UTC month has no code. A manually dispatched generation starts at the next top-of-hour, and each promotion expires exactly seven days after its start.
