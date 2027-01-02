@@ -20,6 +20,8 @@ export function searchCityLoot(s,locationId='current',method='local',random=Math
  s.player.stamina-=4;
  const stats=s.player.statistics||(s.player.statistics={}),exploration=stats.exploration||(stats.exploration={uniqueLocations:[],uniqueDiscoveries:0});
  exploration.uniqueLocations=Array.isArray(exploration.uniqueLocations)?exploration.uniqueLocations:[];
+ for(const prior of s.worldSearch.history||[]){if(prior.method!=='unique')continue;const priorDistrict=DISTRICTS.find(x=>x.name===prior.district);const id=priorDistrict?.id||prior.district;if(!exploration.uniqueLocations.includes(id))exploration.uniqueLocations.push(id);}
+ exploration.uniqueDiscoveries=exploration.uniqueLocations.length;
  const unique=[
   {id:'market-row-cache',district:'Market Row',items:[['phone-charger',1],['collectible-pin',2]],cash:45,xp:6},
   {id:'rail-yard-toolbox',district:'Rail Yards',items:[['toolkit',1],['scrap-metal',3],['fastener-kit',1]],cash:20,xp:8},
@@ -29,9 +31,9 @@ export function searchCityLoot(s,locationId='current',method='local',random=Math
   {id:'bottom-community-donation',district:'The Bottom',items:[['first-aid',1],['snack-pack',2],['heavy-fabric',1],['medical-supplies',1]],cash:15,xp:5}
  ].filter(x=>x.district===district.name);
  const found=exploration.uniqueLocations.includes(district.id||district.name);
- let reward;
+ let reward,isUniqueDiscovery=false;
  if(method==='unique'&&unique.length&&!found){
-  reward=unique[0];
+  reward=unique[0];isUniqueDiscovery=true;
   exploration.uniqueLocations.push(district.id||district.name);
   exploration.uniqueLocations=[...new Set(exploration.uniqueLocations)];
   exploration.uniqueDiscoveries=exploration.uniqueLocations.length;
@@ -46,7 +48,7 @@ export function searchCityLoot(s,locationId='current',method='local',random=Math
  for(const [id,qty] of reward.items){const row=s.inventory.items.find(x=>x.id===id);if(row)row.qty+=qty;else s.inventory.items.push({id,qty,foundAt:district.name});}
  if(reward.cash)earn(s,reward.cash,`City search: ${district.name}`);
  awardXp(s,reward.xp);
- return `${method==='unique'&&reward.id!=='random-'+Date.now()?'Unique location discovery':'City search'} in ${district.name}: ${reward.items.map(([id,n])=>`${id} ×${n}`).join(', ')}${reward.cash?`, $${reward.cash}`:''}, +${reward.xp} XP.`;
+ return `${isUniqueDiscovery?'Unique location discovery':'City search'} in ${district.name}: ${reward.items.map(([id,n])=>`${id} ×${n}`).join(', ')}${reward.cash?`, $${reward.cash}`:''}, +${reward.xp} XP.`;
 }
 export function acceptLabOutputMission(s,id){ensure(s);const missions=[{id:'catalyst-contract',name:'Catalyst supply contract',outputs:{'lab-catalyst':3},cash:650,xp:35,rep:2},{id:'sealed-case-order',name:'Sealed case procurement',outputs:{'sealed-cases':5},cash:500,xp:28,rep:1},{id:'blue-tabs-wholesale',name:'Wholesale production delivery',outputs:{'blue-tabs':20},cash:1800,xp:80,rep:5},{id:'night-dust-special',name:'Specialist batch delivery',outputs:{'night-dust':12},cash:2600,xp:115,rep:7},{id:'red-crystal-premium',name:'Premium research materials delivery',outputs:{'red-crystal':6},cash:4200,xp:180,rep:10}];const m=missions.find(x=>x.id===id);if(!m)throw new Error('Lab contract not found.');s.labContracts??={active:[],completed:[]};if(s.labContracts.completed.includes(id)||s.labContracts.active.some(x=>x.id===id))throw new Error('This lab contract is already accepted or completed.');s.labContracts.active.push({...m,acceptedAt:Date.now()});return `${m.name} accepted. Deliver the required lab outputs to complete it.`;}
 export function completeLabOutputMission(s,id){ensure(s);const active=s.labContracts?.active||[],m=active.find(x=>x.id===id);if(!m)throw new Error('Accept this lab contract first.');for(const [item,qty] of Object.entries(m.outputs)){if((s.inventory.items.find(x=>x.id===item)?.qty||0)<qty)throw new Error(`Requires ${qty} × ${item}.`);}for(const [item,qty] of Object.entries(m.outputs)){const row=s.inventory.items.find(x=>x.id===item);row.qty-=qty;}s.inventory.items=s.inventory.items.filter(x=>x.qty>0);earn(s,m.cash,`Lab contract: ${m.name}`);awardXp(s,m.xp);s.player.progression.streetRep=(s.player.progression.streetRep||0)+m.rep;s.labContracts.active=active.filter(x=>x.id!==id);s.labContracts.completed.push(id);return `${m.name} delivered. +$${m.cash}, +${m.xp} XP and +${m.rep} street reputation.`;}
