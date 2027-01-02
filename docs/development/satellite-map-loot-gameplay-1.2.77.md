@@ -13,7 +13,7 @@
 - The satellite overview page now includes a live district activity directory beneath the three source maps.
 - The directory uses the existing six-district catalog and live career state. It reports unlock state, current district, unique district-cache discovery, and mission leads from the authoritative `district`, `location`, and `locationId` fields.
 - Travel, ordinary district search, and unique-cache discovery use the existing action registry and existing energy, stamina, economy, loot and progression systems.
-- Mission offers can be accepted from their destination district card when no other mission is active. Active missions are identified separately.
+- Mission offers can be accepted from their recorded destination-area card when no other mission is active. Active missions are identified separately.
 - The directory is a district-level interaction surface, not a claim that a particular pixel or visible building has been verified as a landmark.
 - The new `getCityExplorationOverview` projection is read-only. It does not write to saves, generate missions, grant rewards or change progression.
 
@@ -21,7 +21,7 @@
 
 - Unique cache progress continues to be recorded in `player.statistics.exploration.uniqueLocations` and `uniqueDiscoveries`, so it remains career/save-specific.
 - Locked districts cannot be searched by passing their IDs directly to the city loot action.
-- The existing four-stamina city-search cost and existing district cache rewards remain authoritative.
+- The existing four-stamina city-search cost and existing district cache rewards remain authoritative. Ordinary city loot can also prioritize missing supplies required by currently offered missions, helping players prepare before accepting an assignment.
 - No new loot is granted merely by opening the map or viewing a district card.
 
 ## Future verified landmark mapping
