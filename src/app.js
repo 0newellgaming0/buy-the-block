@@ -49,7 +49,7 @@ import {BUSINESS_PORTFOLIO_UPGRADES} from './systems/businesses.js';
 import {businessProductionRecipes} from './systems/production.js';
 import {machineryPrice,machineryLevel,machineryKind,machineryDescription} from './systems/machinery.js';
 import {importFS25CompanionExport,exportBuyTheBlockCompanionLink} from './systems/fs25-companion.js';
-import {getNeighborhoodImprovementCatalog,NEIGHBORHOOD_IMPROVEMENTS} from './systems/neighborhood-improvements.js';
+import {getNeighborhoodImprovementCatalog,NEIGHBORHOOD_IMPROVEMENTS} from './systems/community.js';
 import {TRADE_GOODS,DRUG_LABS,LAB_RECIPES} from './content/catalogs/underground-market.js';
 import {UNDERGROUND_ACTIVITY_REQUIREMENTS} from './systems/underground.js';
 import {FORESTRY_AREAS,LUMBER_MILL,LUMBER_MILL_TIERS,LUMBER_YIELD_BY_RANK} from './content/catalogs/forestry.js';
