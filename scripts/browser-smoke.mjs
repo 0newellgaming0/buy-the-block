@@ -93,7 +93,10 @@ try {
   await page.locator('#market-category-grid [data-market-category="vehicles"]').click();
   if (!(await page.locator('#market-vehicles').isVisible())) throw new Error('Vehicle category did not open from the Marketplace directory.');
   await page.locator('#market-vehicles [data-vehicle-filter="cars"]').click();
-  if (!(await page.locator('#market-vehicle-catalog').isVisible())) throw new Error('Dedicated vehicle catalog did not open.');
+  await page.waitForFunction(() => { const panel = document.querySelector('#market-vehicle-catalog'); return panel && !panel.classList.contains('hidden'); }, null, { timeout: 3000 }).catch(async () => {
+    const state = await page.evaluate(() => ({ marketplace: document.querySelector('#panel-marketplace')?.className, vehicles: document.querySelector('#market-vehicles')?.className, catalog: document.querySelector('#market-vehicle-catalog')?.className, title: document.querySelector('#vehicle-catalog-title')?.textContent }));
+    throw new Error('Dedicated vehicle catalog did not open: ' + JSON.stringify(state));
+  });
   await page.locator('#market-vehicle-catalog [data-market-back]').click();
   if (!(await page.locator('#market-vehicles').isVisible())) throw new Error('Vehicle catalog did not return to its parent category.');
   await page.locator('#market-vehicles [data-market-back]').first().click();
