@@ -26,7 +26,10 @@ test('marketplace machinery cards use the complete uploaded work-equipment catal
  assert.ok(start>=0&&end>start);
  const renderer=app.slice(start,end);
  assert.match(renderer,/\[\.\.\.MACHINERY_ASSETS\]/);
- assert.match(renderer,/machinery-market-card/);
+ assert.match(renderer,/class="market-card"/);
+ assert.match(renderer,/Work equipment/);
+ assert.doesNotMatch(renderer,/Forestry work machine|Industrial work machine|Forestry machinery for/);
+ assert.match(renderer,/data-action="buyForestryEquipment"/);
  assert.match(renderer,/catalogIcon\(\{name:asset\.name,image:asset\.path\}\)/);
  assert.ok(MACHINERY_ASSETS.some(x=>x.folder==='machinery'));
  assert.ok(MACHINERY_ASSETS.some(x=>x.folder==='forestry-lumber'));
