@@ -58,7 +58,7 @@ test('marketplace root directory uses stacked category cards with visible gamepl
  const start=html.indexOf('id="market-category-grid"');
  const end=html.indexOf('id="market-items"',start);
  const directory=html.slice(start,end);
- assert.match(directory,/class="market-stacked-categories"/);
+ assert.match(directory,/id="market-category-grid"/);assert.match(directory,/class="stacked-link-card"/);
  for(const category of ['items','vehicles','machinery','weapons','specialty'])assert.match(directory,new RegExp('data-market-category="'+category+'"'));
  assert.match(directory,/Effects include/);
 });
