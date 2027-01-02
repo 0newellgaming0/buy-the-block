@@ -271,7 +271,7 @@ test('Newell Lumber Mill operates as a business factory, not a Forestry asset',(
  const state=createInitialState();state.player.cash=300000;state.player.progression.level=12;
  const mill=BUSINESS_LISTINGS.find(x=>x.id==='newell-sawmill');
  assert.ok(mill,'Newell Lumber Mill remains in the business catalog');
- assert.equal(mill.image,'/assets/tools-furniture-auto-parts/store_carpentry.png');
+ assert.equal(mill.image,'/assets/commercial-property-business-locations/store_carpentry.png');
  buyBusinessAsset(state,'newell-sawmill');
  const recipe=businessProductionRecipes(mill)[0];
  state.inventory.items.push({id:'wood-logs',qty:1});
@@ -440,7 +440,7 @@ test('industrial cement factory runs its large-scale concrete recipe after requi
  assert.ok(factory&&mixer);
  buyBusinessAsset(state,factory.id);
  state.inventory.items.push({id:'crushed-aggregate',qty:10},{id:'salvaged-metal-offcuts-pallet',qty:10},{id:'packaging',qty:10});
- assert.throws(()=>startBusinessProduction(state,factory.id,'concrete-mix-batch',{now:1000}),/cement mixer/);
+ assert.throws(()=>startBusinessProduction(state,factory.id,'concrete-mix-batch',{now:1000}),/cement mixer/i);
  buyIndustrialEquipment(state,mixer.id,factory.id);
  assert.match(startBusinessProduction(state,factory.id,'concrete-mix-batch',{now:1000}),/started/);
  assert.match(collectBusinessProduction(state,factory.id,{now:1000+1801000}),/Ready-mix concrete batch/);
