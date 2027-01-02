@@ -1,4 +1,4 @@
-# BUY THE BLOCK 1.2.71
+# BUY THE BLOCK 1.2.72
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
