@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import {
   WORLD_ASSET_CATALOG,
   CITY_PROP_ASSETS,
@@ -18,6 +19,8 @@ import { ITEMS, VEHICLES, PROGRESSION_VEHICLE_ART } from '../../src/content/cata
 import { createInitialState } from '../../src/core/state.js';
 import { buyItem } from '../../src/systems/inventory.js';
 import { buyVehicle } from '../../src/systems/vehicles.js';
+import {NAVIGATION_ICON_MAP,PAGE_SECTION_ICON_MAP,SYSTEM_ICON_MAP,hasIcon} from '../../src/ui/icons.js';
+import {NEIGHBORHOOD_ARTWORK} from '../../src/content/catalogs/location-artwork.js';
 import { validateImportedAssetRegistry, getImportedAssetFolders, resolveImportedAssetPath } from '../../src/systems/imported-assets.js';
 
 const localAssetExists = imagePath => {
@@ -144,4 +147,43 @@ test('uploaded catalog entries are connected to playable purchase systems', () =
   assert.ok(item);
   buyItem(state, item.id);
   assert.ok(state.inventory.items.some(x => x.id === item.id && x.qty === 1));
+});
+
+test('all navigation, page-section and system icon references resolve to registered assets',()=>{
+ for(const [group,icons] of Object.entries({navigation:NAVIGATION_ICON_MAP,sections:PAGE_SECTION_ICON_MAP,systems:SYSTEM_ICON_MAP})){
+  for(const [label,id] of Object.entries(icons))assert.equal(hasIcon(id),true,`Missing ${group} icon ${label}: ${id}`);
+ }
+});
+test('every neighborhood has a real mapped image asset',()=>{
+ assert.equal(Object.keys(NEIGHBORHOOD_ARTWORK).length,6);
+ for(const [id,image] of Object.entries(NEIGHBORHOOD_ARTWORK)){
+  assert.ok(fs.existsSync(path.resolve(image)),`Missing neighborhood image for ${id}: ${image}`);
+ }
+});
+test('satellite overview maps are present and retain their uploaded square source dimensions',()=>{
+ for(const file of ['assets/maps/satellite_overview01.png','assets/maps/satellite_overview02.png','assets/maps/satellite_overview05.png']){
+  const image=fs.readFileSync(path.resolve(file));
+  assert.equal(image.toString('hex',0,8),'89504e470d0a1a0a',file);
+  assert.equal(image.readUInt32BE(16),2048,file);
+  assert.equal(image.readUInt32BE(20),2048,file);
+ }
+});
+
+test('canonical image baseline detects missing or unnecessarily changed source assets',()=>{
+ const baseline=JSON.parse(fs.readFileSync('docs/development/asset-integrity-baseline.json','utf8'));
+ assert.equal(baseline.schema,'buy-the-block.asset-integrity-baseline');
+ assert.ok(baseline.assets.length>=700);
+ for(const asset of baseline.assets){
+  const file=path.resolve(asset.path);
+  assert.ok(fs.existsSync(file),`Missing canonical image asset: ${asset.path}`);
+  const bytes=fs.readFileSync(file);
+  const hash=createHash('sha1').update(Buffer.concat([Buffer.from(`blob ${bytes.length}\0`),bytes])).digest('hex');
+  assert.equal(hash,asset.sha,`Image asset changed without an explicit baseline update: ${asset.path}`);
+ }
+});
+
+test('the city satellite viewer exposes all three preserved overview maps',()=>{
+ const html=fs.readFileSync(path.resolve('index.html'),'utf8');
+ assert.match(html,/id="city-satellite-map" data-city-page="satellite-map"/);
+ for(const file of ['satellite_overview01.png','satellite_overview02.png','satellite_overview05.png'])assert.ok(html.includes('assets/maps/'+file),`Satellite map missing from viewer: ${file}`);
 });

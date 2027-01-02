@@ -15,3 +15,5 @@ export function recommendCommunityWorldEvent(s, seed = 1) {
    seed
  });
 }
+
+export {NEIGHBORHOOD_IMPROVEMENTS,getNeighborhoodImprovementCatalog,getNeighborhoodImprovementEffects,purchaseNeighborhoodImprovement} from './neighborhood-improvements.js';

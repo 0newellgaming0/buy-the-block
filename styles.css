@@ -539,9 +539,38 @@ input,select,textarea{font-size:16px}
 .market-grid .stacked-link-copy,.machinery-market-list .stacked-link-copy{min-width:0;}
 .market-grid .stacked-link-copy small,.machinery-market-list .stacked-link-copy small{overflow-wrap:anywhere;}
 
-/* 1.2.70: machinery artwork uses the same full square frame as standard item cards. */
-.machinery-market-list>.stacked-link-card{grid-template-columns:96px minmax(0,1fr) 24px!important}
-.machinery-market-list .machinery-link-art{box-sizing:border-box;width:96px!important;height:auto!important;min-width:96px;aspect-ratio:1/1;padding:6px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#26372b,#111a14);overflow:hidden}
+/* 1.2.71: machinery artwork uses a full-size square card frame consistent with item detail art. */
+.machinery-market-list>.stacked-link-card{grid-template-columns:112px minmax(0,1fr) 24px!important;min-height:136px}
+.machinery-market-list .machinery-link-art{box-sizing:border-box;display:grid;width:112px!important;height:112px!important;min-width:112px;min-height:112px;aspect-ratio:1/1;padding:7px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#26372b,#111a14);overflow:hidden}
 .machinery-market-list .machinery-link-art>.catalog-icon-wrap{display:grid;width:100%;height:100%;min-width:0;min-height:0;place-items:center}
 .machinery-market-list .machinery-link-art .catalog-item-image{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center}
-@media(max-width:560px){.machinery-market-list>.stacked-link-card{grid-template-columns:78px minmax(0,1fr) 20px!important}.machinery-market-list .machinery-link-art{width:78px!important;height:auto!important;min-width:78px;aspect-ratio:1/1}}
+@media(max-width:560px){.machinery-market-list>.stacked-link-card{grid-template-columns:88px minmax(0,1fr) 20px!important;min-height:112px}.machinery-market-list .machinery-link-art{width:88px!important;height:88px!important;min-width:88px;min-height:88px;aspect-ratio:1/1}}
+
+/* Neighborhood improvement navigation and dedicated purchase surfaces. */
+.neighborhood-improvement-directory{display:grid;gap:12px;margin-top:16px}
+.neighborhood-improvement-link{width:100%;min-height:92px;text-align:left;display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;align-items:center;gap:14px}
+.neighborhood-improvement-art{width:64px;height:64px;display:grid;place-items:center;border-radius:12px;background:var(--surface-raised,#20262d)}
+.neighborhood-improvement-art .ui-icon{width:30px;height:30px}
+.neighborhood-improvement-link .stacked-link-copy{min-width:0;display:grid;gap:5px}
+.neighborhood-improvement-link .stacked-link-copy small{white-space:normal}
+.neighborhood-improvement-link .stacked-link-status{font-size:.68rem;font-weight:800;letter-spacing:.06em;color:var(--muted,#9ba8b4)}
+.neighborhood-improvement-large-icon{width:120px;height:120px;display:grid;place-items:center;border-radius:18px;background:var(--surface-raised,#20262d)}
+.neighborhood-improvement-large-icon .ui-icon{width:58px;height:58px}
+.neighborhood-improvement-benefits{margin:10px 0 0;padding-left:22px;display:grid;gap:7px}
+@media(max-width:640px){.neighborhood-improvement-link{grid-template-columns:48px minmax(0,1fr) auto;gap:10px}.neighborhood-improvement-art{width:48px;height:48px}.neighborhood-improvement-link .stacked-link-status{display:none}}
+
+.satellite-overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:16px}
+.satellite-overview-card{min-width:0}
+.satellite-overview-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#101713;border-radius:12px;border:1px solid var(--border,#303943)}
+.satellite-overview-card h3{margin-top:0}
+
+.machinery-market-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px}
+.machinery-market-card{padding:0;overflow:hidden}
+.machinery-card-view{width:100%;height:100%;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:12px;text-align:left;background:transparent;border:0;color:inherit;cursor:pointer}
+.machinery-card-art{width:100%;height:auto;aspect-ratio:1/1;min-height:0;display:grid;place-items:center;padding:12px;background:#101713;border-radius:10px;overflow:hidden}
+.machinery-card-art .catalog-item-image{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+.machinery-card-meta{display:flex;flex-wrap:wrap;gap:6px}
+.machinery-card-title{font-size:1rem;line-height:1.3}
+.machinery-card-level{color:var(--muted,#9ba8b4)}
+.machinery-card-view-label{font-size:.78rem;font-weight:800;color:var(--accent,#8ed7a6);margin-top:auto}
+.machinery-card-view:focus-visible{outline:2px solid var(--accent,#8ed7a6);outline-offset:-2px}

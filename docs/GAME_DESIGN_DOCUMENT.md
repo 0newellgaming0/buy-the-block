@@ -70,3 +70,41 @@ Business portfolio navigation is a two-level directory. The first level presents
 ### Catalog copy
 - Item and business descriptions describe the actual product, service, operation or player-facing use. They must not describe the image or artwork used to illustrate the listing.
 The existing development store-image request list remains the single artwork request inventory. Update its entries against the current catalog and uploaded asset registry; preserve existing item IDs and original supplied artwork paths. Do not create replacement images or list a mapped asset as missing. Business category cards reuse the artwork already attached to their representative business listing; missing-artwork requests must identify the exact business/item ID and expected store asset.
+
+
+## 1.2.71 Addendum
+
+### City search and discovery progression
+- Search the City and citywide loot discovery actions each consume exactly 4 Stamina.
+- Do not show or retain a city-search history. Existing unique discovery records are migrated into player progression statistics, then legacy search-history rows are cleared.
+- Unique discoveries are tracked once per location in the player's exploration progression statistics and are not duplicated by repeat searches.
+
+### Independent career save slots
+- Players can maintain up to ten independently named career slots in browser storage.
+- Each slot owns its own save data and recovery backup. Switching careers saves the active career before loading the selected slot.
+- Starting a new career initializes a fresh player and never inherits the previous career's NGNCM marker.
+- Importing a save replaces only the selected career slot and clears imported NGNCM metadata.
+
+### NGNCM cheat-mode metadata
+- NGNCM silently records the first activation of Cheat Mode for the current career save and the player's level at activation.
+- The marker remains informational metadata for that save only. It must not affect rewards, access, missions, economy, progression or other gameplay behavior.
+- Disabling Cheat Mode does not erase the marker from the same save. New careers and imported saves begin unflagged.
+
+### Satellite overview maps and asset preservation
+- The three satellite overview maps are displayed in the city as source material for geographic review. The current GitHub PNG copies have been verified as 2048 × 2048; do not upscale or overwrite them. If original 4096 × 4096 files exist, replace the repository copies only after their provenance and dimensions are verified.
+- A canonical SHA-1 Git-blob baseline records the existing 762 image assets. Tests fail when a baseline image is missing or modified without an intentional baseline update.
+- Navigation, page-section and system icon references must resolve to registered icon assets. Every neighborhood must resolve to its mapped source artwork.
+
+### FS25 Companion interoperability contract (future integration)
+- The planned Companion reads an offline complete FS25 savegame folder together with the associated map and mod metadata; an in-game mod is not required for the first offline-reader stage.
+- The reader should resolve career, farm, placeable, item, farmland, field, economy and player data from the savegame XML and associated map/mod files.
+- BUY THE BLOCK imports only explicitly supported career, progression, farm/business, production and financial context. Vehicle, implement and equipment ownership or state must never be connected or transferred.
+- The future FS25-compatible BUY THE BLOCK mod is a separate coordinated deliverable. The current browser game's JSON bridge is not represented as a complete FS25 savegame parser.
+
+### Forestry and neighborhood destinations
+- Forestry is a timber-stand directory with separate destination cards and dedicated harvesting pages. Commercial lumber production belongs in Businesses and Factories; the residential Wood Planer belongs in Home Amenities.
+- Neighborhood cards use their mapped neighborhood artwork. Neighborhood improvements must be presented as a separate destination with linked item cards and dedicated item viewing and purchasing surfaces, including benefits that apply in the selected neighborhood.
+- Neighborhood improvements are stored independently by neighborhood. Players browse stacked project cards, view a dedicated project profile, review a separate purchase page, and see the local benefit before purchase. Purchased projects affect only their selected neighborhood; transit access, exploration foot traffic, green space and resident engagement contribute to local gameplay. Project access is mission-first: the required assignment categories and mastery thresholds reuse the existing Hustle & Opportunity mission system rather than creating a parallel mission tab.
+- The Machinery catalog uses square item cards with linked detail and purchase pages. Industrial production factories remain businesses, while only actual powered machines, implements and transport equipment appear in machinery.
+- Large-scale factory recipes can declare required facility equipment. Cement production requires a purchased cement mixer before a batch can start.
+- Monthly promotion generation runs at the hourly boundary when the current UTC month has no code. A manually dispatched generation starts at the next top-of-hour, and each promotion expires exactly seven days after its start.

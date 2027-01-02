@@ -1,5 +1,5 @@
 import {createInitialState,normalizeState} from './state.js';
-import {loadGame,saveGame,deleteSave,safeStorage,decodeSave} from './persistence.js';
+import {loadGame,saveGame,deleteSave,safeStorage,decodeSave,listSaveSlots,createSaveSlot,switchSaveSlot,deleteSaveSlot} from './persistence.js';
 import {ACTION_REGISTRY} from './action-registry.js';
 import {DEFAULT_SETTINGS} from './settings.js';
 import {regenerateResources} from '../systems/resources.js';
@@ -85,6 +85,23 @@ export class GameEngine {
   }
   syncResources(now=Date.now()){const before=`${this.state.player.energy}:${this.state.player.stamina}:${this.state.player.hunger}:${this.state.player.training?.type||''}`;const crewBefore=(this.state.gangs?.roster||[]).map(m=>`${m.id}:${m.currentHealth??m.health??100}:${m.status||''}`).join('|');regenerateResources(this.state,now);const after=`${this.state.player.energy}:${this.state.player.stamina}:${this.state.player.hunger}:${this.state.player.training?.type||''}`;const crewAfter=(this.state.gangs?.roster||[]).map(m=>`${m.id}:${m.currentHealth??m.health??100}:${m.status||''}`).join('|');const changed=after!==before||crewAfter!==crewBefore;if(changed&&this.state.settings.autoSave)this.write(this.state);return changed}
   save(){return this.write(this.state)}
+  listCareerSlots(){return listSaveSlots(this.storage)}
+  createCareerSlot(name='New Career'){
+    this.write(this.state);
+    const id=createSaveSlot(name,createInitialState(),this.storage);
+    this.state=loadGame(this.storage)||createInitialState();this.lastError=null;this.saveBlocked=false;regenerateResources(this.state);return id;
+  }
+  switchCareerSlot(id){
+    this.write(this.state);
+    const next=switchSaveSlot(id,this.storage);if(!next||next.error)throw new Error(next?.error||'The selected career could not be loaded.');
+    this.state=next;this.lastError=null;this.saveBlocked=false;regenerateResources(this.state);return this.state;
+  }
+  deleteCareerSlot(id){
+    const wasActive=listSaveSlots(this.storage).some(x=>x.id===id&&x.active);
+    const nextId=deleteSaveSlot(id,this.storage);
+    if(wasActive){const next=loadGame(this.storage);if(!next||next.error)throw new Error(next?.error||'The remaining career could not be loaded.');this.state=next;this.lastError=null;this.saveBlocked=false;regenerateResources(this.state);}
+    return nextId;
+  }
   importSave(text){const next=decodeSave(text);deleteSave(this.storage);this.saveBlocked=false;try{this.write(next)}catch(error){this.saveBlocked=true;throw error}this.state=next;this.lastError=null;return true;}
   reset(){deleteSave(this.storage);this.saveBlocked=false;this.lastError=null;this.state=createInitialState();if(this.state.settings.autoSave)this.save();return this.state}
   snapshot(){return structuredClone(this.state)}

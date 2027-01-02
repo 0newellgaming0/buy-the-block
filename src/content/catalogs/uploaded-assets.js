@@ -3117,7 +3117,7 @@ export const TOOL_FURNITURE_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filt
 export const PRODUCTION_FACTORY_ASSETS = Object.freeze(INDUSTRIAL_ASSETS.filter(asset=>/cementFactory|ironFactory|oilPlant|refinery|stoneCrusher|debrisCrusher|stoneQuarry/i.test(asset.file)));
 // Machinery contains actual mobile, powered and workshop equipment only. Factories, quarries and crushers are excluded.
 const PRODUCTION_FACTORY_FILE = /cementFactory|ironFactory|oilPlant|refinery|stoneCrusher|debrisCrusher|stoneQuarry/i;
-const FORESTRY_MACHINE_FILE = /albuttFrontloaderLogFork|circularSaw|tableSaw_PREFAB|wheelLoaderLogFork/i;
+const FORESTRY_MACHINE_FILE = /albuttFrontloaderLogFork|circularSaw|wheelLoaderLogFork/i;
 const INDUSTRIAL_MACHINE_FILE = /cementMixer|craneSmall|excavator|steelDropDeck|waterPump/i;
 export const MACHINERY_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(asset=>!PRODUCTION_FACTORY_FILE.test(asset.file)&&(
  asset.folder==='machinery'&&/\.png$/i.test(asset.file)||
@@ -3156,7 +3156,7 @@ const VEHICLE_PROFILE_OVERRIDES = Object.freeze({
 export const ROAD_VEHICLE_CATALOG = Object.freeze(ROAD_VEHICLE_ASSETS.map(asset=>{
  const profile=VEHICLE_PROFILE_OVERRIDES[asset.file]||{};
  const kind=profile.category||vehicleClass(asset.file),stats=vehicleStats(kind,asset.file);
- const description=kind==='Dual-sport motorcycle'?'A dual-sport motorcycle built for mixed paved and unpaved riding.':kind==='Police pursuit sedan'?'A police-spec pursuit sedan with a reinforced front push bar.':'A '+kind.toLowerCase()+' available through the vehicle marketplace. Its image and base specifications are tied to the uploaded model asset.';
+ const description=kind==='Dual-sport motorcycle'?'A dual-sport motorcycle built for mixed paved and unpaved riding.':kind==='Police pursuit sedan'?'A police-spec pursuit sedan with a reinforced front push bar.':kind==='Truck'?'A road truck configured for hauling cargo, towing equipment and supporting commercial transport.':'A '+kind.toLowerCase()+' configured for dependable everyday travel and city transport.';
  return Object.freeze({id:asset.id,name:profile.name||asset.name,image:asset.path,category:kind,vehicleClass:kind,assetId:asset.id,price:stats.price,level:stats.level,speed:stats.speed,attack:stats.attack,defense:stats.defense,capacity:stats.capacity,description});
 }));
 
@@ -3164,7 +3164,7 @@ const homeKind = file => /apartment|building|town|duplex/i.test(file)?'Apartment
 const homeTier = file => /luxury|executive|estate|mansion|penthouse|premium|large/i.test(file)?4:/town|duplex|apartment|multi|block/i.test(file)?3:/trailer|mobile|container|small|cabin/i.test(file)?1:2;
 export const HOUSING_ASSET_LISTINGS = Object.freeze(HOUSING_ASSETS.map(asset=>{
  const kind=homeKind(asset.file),tier=homeTier(asset.file),base=[0,5200,18500,42000,78000][tier];
- return Object.freeze({id:asset.id,name:asset.name,kind,price:base,level:1+tier*3,amenityTier:tier,description:`A residence listing using the uploaded ${asset.name.toLowerCase()} property asset. Purchase, occupy, maintain, improve or rent this property through the existing housing system.`,image:asset.path,assetId:asset.id});
+ return Object.freeze({id:asset.id,name:asset.name,kind,price:base,level:1+tier*3,amenityTier:tier,description:kind==='Apartment'?'A city apartment with a manageable footprint and convenient access to neighborhood services.':kind==='Townhome'?'A multi-level townhome offering additional residential space and room for future improvements.':kind==='Family home'?'A detached family residence with space for household amenities, storage and long-term improvements.':kind==='Luxury home'?'A premium residence with a higher property value and expanded amenity potential.':'A residential property available for purchase, occupancy, maintenance, improvement and rental through the housing system.',image:asset.path,assetId:asset.id});
 }));
 
 export const COMMERCIAL_INVESTMENT_ASSETS = Object.freeze(COMMERCIAL_LOCATION_ASSETS.filter(asset=>/^store_(?:company01_PLACE(?:0[12])?|4bayGarage|7eleven|churchsChicken|generalStore01|house01|kfc01|officeBuilding|sawmill|sawmillPlaceable)\.png$/i.test(asset.file)));

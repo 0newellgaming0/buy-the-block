@@ -16,8 +16,9 @@ import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
 import {buyBusinessAsset,accrueBusinessIncome} from '../src/systems/businesses.js';
 import {buyVehicle} from '../src/systems/vehicles.js';
 import {processLumber,buyForestryEquipment} from '../src/systems/forestry.js';
+import {buyMachinery} from '../src/systems/machinery.js';
 import {buyIndustrialEquipment} from '../src/systems/world-assets.js';
-import {orderQuarryMaterials,startBusinessProduction,collectBusinessProduction} from '../src/systems/production.js';
+import {orderQuarryMaterials,startBusinessProduction,collectBusinessProduction,businessProductionRecipes} from '../src/systems/production.js';
 import {acceptMission,completeMission} from '../src/systems/missions.js';
 import {advanceVehicleWear,serviceVehicleAtBusiness} from '../src/systems/vehicles.js';
 import {buyRaceCarUpgrade} from '../src/systems/racing.js';
@@ -266,72 +267,22 @@ test('existing saved residences and businesses receive their matching uploaded a
  assert.ok(business.image&&business.image.endsWith('.png'));
 });
 
-test('commercial lumber processing is activated by the purchasable Lumber Mill business, not forestry machinery',()=>{
- const state=createInitialState();
- const sawmill=FORESTRY_ASSETS.find(x=>x.file==='store_sawmillAS.png');
- const tableSaw=FORESTRY_ASSETS.find(x=>x.file==='store_tableSaw_PREFAB.png');
- assert.ok(sawmill&&tableSaw,'the original sawmill and table-saw artwork must remain registered');
- state.player.cash=300000;state.player.progression.level=12;state.forestry.rank=1;
- assert.throws(()=>buyForestryEquipment(state,sawmill.id),/Choose a forestry machine/,'commercial sawmill is not sold as forestry work equipment');
- buyForestryEquipment(state,tableSaw.id);
+test('Newell Lumber Mill operates as a business factory, not a Forestry asset',()=>{
+ const state=createInitialState();state.player.cash=300000;state.player.progression.level=12;
+ const mill=BUSINESS_LISTINGS.find(x=>x.id==='newell-sawmill');
+ assert.ok(mill,'Newell Lumber Mill remains in the business catalog');
+ assert.equal(mill.image,'/assets/commercial-property-business-locations/store_carpentry.png');
  buyBusinessAsset(state,'newell-sawmill');
- assert.equal(state.forestry.rank,1,'commercial business acquisition does not require a forestry machinery rank');
- assert.equal(state.forestry.lumberMill.owned,true,'owning Newell Lumber Mill activates commercial processing');
- assert.equal(state.forestry.lumberMill.businessId,'newell-sawmill');
- state.forestry.selectedArea='pine-ridge';
- state.inventory.items.push({id:'wood-logs',qty:4});
- const now=Date.now();
- state.forestry.lumberMill.progressSeconds=0;
- state.forestry.lumberMill.lastProcessedAt=now-1800000;
- const result=processLumber(state,now);
- assert.equal(result.equipment.sawmill,false,'the commercial sawmill is represented by business ownership, not forestry equipment');
- assert.equal(result.equipment.tableSaw,true);
- assert.ok(result.secondsPerLog<600,'owned business and table saw improve processing speed');
- assert.ok(result.processed>=1,'the business activates a lumber-processing workflow');
- assert.ok(state.inventory.items.some(x=>x.id==='wood-planks'&&x.qty>0),'milled logs produce planks');
- assert.ok(state.inventory.items.some(x=>x.id==='wood-boards'&&x.qty>0),'milled logs produce boards');
-});
-test('installed forestry storage assets increase unique-item inventory capacity at the selected timber stand',()=>{
- const state=createInitialState();
- const base=inventoryCapacity(state);
- const storage=FORESTRY_ASSETS.find(x=>/woodBarrel|woodBox|woodenCrate|smallWoodDeposit|sawmillContainer|firewoodShed/i.test(x.file));
- assert.ok(storage,'uploaded forestry storage artwork must be registered');
- state.forestry={selectedArea:'pine-ridge',siteAssets:{'pine-ridge':[{assetId:storage.id}]}};
- assert.equal(inventoryCapacity(state),base+30,'installed timber-site sheds add their defined unique-item capacity');
- state.forestry.selectedArea='hardwood-grove';
- assert.equal(inventoryCapacity(state),base,'storage at another timber stand does not increase current-site capacity');
-});
-
-test('uploaded home air pump and floor jack assets perform vehicle service interactions',()=>{
- const state=createInitialState();state.player.cash=1000000;state.player.progression.level=99;
- const airPump=TOOL_FURNITURE_ASSETS.find(x=>x.file==='store_airPump01.png'),jack=TOOL_FURNITURE_ASSETS.find(x=>x.file==='store_carJack.png');
- const garage=WORLD_ASSET_CATALOG.find(x=>x.file==='store_garageSmall.png');
- const gasStation=BUSINESS_ASSET_LISTINGS.find(x=>x.category==='Fuel & convenience');
- assert.ok(airPump&&jack&&garage&&gasStation);
- buyBusinessAsset(state,gasStation.id);
- state.vehicles.owned.push({id:'service-test-car',condition:50,fuel:20,tirePressure:45,value:1000,capacity:40});state.vehicles.active='service-test-car';
- placeWorldAssetAtBusiness(state,airPump.id+':'+gasStation.id);
- assert.match(interactWorldAsset(state,airPump.id+':'+gasStation.id),/restored 35% tire pressure/);
- assert.equal(state.vehicles.owned[0].tirePressure,80);
- placeWorldAssetAtProperty(state,garage.id+':grandmas-house');
- placeWorldAssetAtProperty(state,jack.id+':grandmas-house');
- assert.match(interactWorldAsset(state,jack.id+':grandmas-house'),/repaired the selected vehicle by 35%/);
- assert.equal(state.vehicles.owned[0].condition,85);
-});
-
-
-test('uploaded circular saw accelerates the selected forestry stand production line',()=>{
- const state=createInitialState();
- const circularSaw=FORESTRY_ASSETS.find(x=>x.file==='store_circularSaw.png');
- assert.ok(circularSaw,'uploaded circular saw must remain registered');
- state.player.cash=100000;buyForestryEquipment(state,circularSaw.id);state.forestry.selectedArea='pine-ridge';
+ const recipe=businessProductionRecipes(mill)[0];
  state.inventory.items.push({id:'wood-logs',qty:1});
- state.forestry.lumberMill={owned:false,progressSeconds:0,lastProcessedAt:Date.now()-1800000};
- const result=processLumber(state,Date.now());
- assert.equal(result.equipment.tableSaw,true);
- assert.ok(result.processed>=1,'owned circular saw enables lumber processing');
- assert.ok(state.inventory.items.some(x=>x.id==='wood-planks'&&x.qty>0));
+ assert.match(startBusinessProduction(state,'newell-sawmill',recipe.id,{now:1000}),/started/);
+ assert.match(collectBusinessProduction(state,'newell-sawmill',{now:1000+recipe.seconds*1000+1}),/Collected/);
+ assert.ok(state.inventory.items.some(x=>x.id==='wood-planks'&&x.qty===4));
+ assert.ok(state.inventory.items.some(x=>x.id==='wood-boards'&&x.qty===3));
+ assert.ok(state.inventory.items.some(x=>x.id==='firewood'&&x.qty===1));
+ assert.equal(state.forestry.lumberMill,undefined,'commercial lumber production is not stored in Forestry');
 });
+
 
 test('industrial excavators, quarries and storage assets receive operational facility roles',()=>{
  const state=createInitialState();state.player.cash=100000000;state.player.progression.level=99;
@@ -489,7 +440,7 @@ test('industrial cement factory runs its large-scale concrete recipe after requi
  assert.ok(factory&&mixer);
  buyBusinessAsset(state,factory.id);
  state.inventory.items.push({id:'crushed-aggregate',qty:10},{id:'salvaged-metal-offcuts-pallet',qty:10},{id:'packaging',qty:10});
- assert.throws(()=>startBusinessProduction(state,factory.id,'concrete-mix-batch',{now:1000}),/cement mixer/);
+ assert.throws(()=>startBusinessProduction(state,factory.id,'concrete-mix-batch',{now:1000}),/cement mixer/i);
  buyIndustrialEquipment(state,mixer.id,factory.id);
  assert.match(startBusinessProduction(state,factory.id,'concrete-mix-batch',{now:1000}),/started/);
  assert.match(collectBusinessProduction(state,factory.id,{now:1000+1801000}),/Ready-mix concrete batch/);

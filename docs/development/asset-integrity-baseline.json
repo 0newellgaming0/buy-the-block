@@ -1,0 +1,3819 @@
+{
+  "schema": "buy-the-block.asset-integrity-baseline",
+  "version": 1,
+  "sourceCommit": "dd06aa5ce8bfb9911ea9965cc29a357bd51b62be",
+  "policy": "Tracked image assets are immutable unless a deliberate asset replacement updates this baseline in the same reviewed change.",
+  "total": 762,
+  "assets": [
+    {
+      "path": "assets/catalog/38-revolver.webp",
+      "sha": "8f4ddc477bf8badc79aaa8c3cc3752f160acc344",
+      "size": 14582
+    },
+    {
+      "path": "assets/catalog/45-sidearm.webp",
+      "sha": "6d8fed948050327736238240f964b7e0d66ca584",
+      "size": 27670
+    },
+    {
+      "path": "assets/catalog/50-hand-cannon.webp",
+      "sha": "fb4e5730c60cc79cdba64d1446fa87dd4c96cce5",
+      "size": 23606
+    },
+    {
+      "path": "assets/catalog/advanced-ballistic-vest.webp",
+      "sha": "ecfce2dad84ac2ed8ff76bebbcaa1693e199a3ac",
+      "size": 31216
+    },
+    {
+      "path": "assets/catalog/advanced-footwear.webp",
+      "sha": "9349be73cf5f700bec68331ad900f9e4ce26909f",
+      "size": 44768
+    },
+    {
+      "path": "assets/catalog/advanced-training-gloves.webp",
+      "sha": "c93c631cfd896c5b3a8f5623d218bc1334053433",
+      "size": 35772
+    },
+    {
+      "path": "assets/catalog/apple.webp",
+      "sha": "e7acbd494bef3c298cf3501d14659781cbec0b2c",
+      "size": 54134
+    },
+    {
+      "path": "assets/catalog/ar15-rifle.webp",
+      "sha": "ff5b68ba9f8f064acf54b131a16092b55f0d4696",
+      "size": 23398
+    },
+    {
+      "path": "assets/catalog/ballistic-vest.webp",
+      "sha": "01b6216e7fa1af98e4e4e065ccbba85224066367",
+      "size": 30458
+    },
+    {
+      "path": "assets/catalog/brass-knuckles.webp",
+      "sha": "9567c3a2354b3bf3e75a2af4968f29c72bbfb78b",
+      "size": 23540
+    },
+    {
+      "path": "assets/catalog/bus-pass.webp",
+      "sha": "e79492978e437bc148828bca7f32e249d7714375",
+      "size": 15432
+    },
+    {
+      "path": "assets/catalog/chicken-rice-bowl.webp",
+      "sha": "cd87c78d17dcde5c7e7d31af3ef2605adcb571b9",
+      "size": 51764
+    },
+    {
+      "path": "assets/catalog/clean-water-case.webp",
+      "sha": "49c02b652975001923d5f43d4ecef86384a60a44",
+      "size": 29248
+    },
+    {
+      "path": "assets/catalog/cleaning-kit.webp",
+      "sha": "79765199b29a926df23206e37295e945416a76eb",
+      "size": 29518
+    },
+    {
+      "path": "assets/catalog/collectible-pin.webp",
+      "sha": "1c1ba06a17da2f013401859cce8e51c46a8dce55",
+      "size": 13310
+    },
+    {
+      "path": "assets/catalog/compact-sidearm.webp",
+      "sha": "79d4f71cb93a372f69f12370a05559d4580caeaf",
+      "size": 14214
+    },
+    {
+      "path": "assets/catalog/conditioning-kit.webp",
+      "sha": "80ea3c4da94e3f022bdb06d7049e002a2729b178",
+      "size": 26922
+    },
+    {
+      "path": "assets/catalog/courier-pack.webp",
+      "sha": "ae5066c69cc601b8f63d16a69c664b2a874d632d",
+      "size": 33964
+    },
+    {
+      "path": "assets/catalog/daypack.webp",
+      "sha": "757d1852ed92384dc5098e03641c904495f2e347",
+      "size": 41832
+    },
+    {
+      "path": "assets/catalog/deli-sandwich.webp",
+      "sha": "b0feb7428683e2ffe69e0fbff6432da427626a09",
+      "size": 74300
+    },
+    {
+      "path": "assets/catalog/delivery-bag.webp",
+      "sha": "f0a3849c66bb316bb06b0ba00a719014d6909948",
+      "size": 35470
+    },
+    {
+      "path": "assets/catalog/elbow-pads.webp",
+      "sha": "102efa20b5ee663fc8fec95493f0002db2c3c61e",
+      "size": 20636
+    },
+    {
+      "path": "assets/catalog/electrolyte-powder.webp",
+      "sha": "8a251560f37c2c7999353932d32f83cdb50c99c8",
+      "size": 12024
+    },
+    {
+      "path": "assets/catalog/elite-protection-suit.webp",
+      "sha": "6b0e6c0cd32ef4c40fbff93494337afe2f04efd6",
+      "size": 35830
+    },
+    {
+      "path": "assets/catalog/elite-training-sidearm.webp",
+      "sha": "6203129ffdb163cee65fd1b9b825f11b2634bca8",
+      "size": 23854
+    },
+    {
+      "path": "assets/catalog/energy-drink.webp",
+      "sha": "9c3fe1b3d18bfa50abe0dc076aa9a160eae24e76",
+      "size": 50388
+    },
+    {
+      "path": "assets/catalog/family-meal.webp",
+      "sha": "a14695650d7b7f5b8bc996fe255d44fb2afc5f73",
+      "size": 69374
+    },
+    {
+      "path": "assets/catalog/fastener-kit.webp",
+      "sha": "17a2d7d2f168ff17967459ebd52f2017b66a9a67",
+      "size": 30218
+    },
+    {
+      "path": "assets/catalog/field-duffel.webp",
+      "sha": "2924db0d41a221c59b9635b48d001644316e7de0",
+      "size": 25486
+    },
+    {
+      "path": "assets/catalog/first-aid-pouch.webp",
+      "sha": "2d189fd67199b4c31e552d8ca57872db806ce8f6",
+      "size": 36628
+    },
+    {
+      "path": "assets/catalog/first-aid-refill.webp",
+      "sha": "2d36d4b9cff1ff62deae5afb777a4b0b83233346",
+      "size": 35338
+    },
+    {
+      "path": "assets/catalog/first-aid.webp",
+      "sha": "9d7307c99b49b18b35846133f90d5cfb8d4d224c",
+      "size": 37376
+    },
+    {
+      "path": "assets/catalog/foam-padding.webp",
+      "sha": "7657616086800a17ec4af970710003db32a6bfa6",
+      "size": 30846
+    },
+    {
+      "path": "assets/catalog/focus-mitts.webp",
+      "sha": "9d7307c99b49b18b35846133f90d5cfb8d4d224c",
+      "size": 37376
+    },
+    {
+      "path": "assets/catalog/granola-bar.webp",
+      "sha": "37bf869980456823649c8fdeee0307248a43651f",
+      "size": 47304
+    },
+    {
+      "path": "assets/catalog/heavy-duty-baton.webp",
+      "sha": "314cecb395e9a4d17e7bc291448a2a03afca5989",
+      "size": 14096
+    },
+    {
+      "path": "assets/catalog/heavy-fabric.webp",
+      "sha": "aa774736597d36abd3a092500405c9773a6a6232",
+      "size": 27824
+    },
+    {
+      "path": "assets/catalog/impact-padding.webp",
+      "sha": "518c9d0a5591cb6801ed7b5a75bdd4399f558121",
+      "size": 24014
+    },
+    {
+      "path": "assets/catalog/knee-pads.webp",
+      "sha": "4152024b47f2f59c3d2e80fe59f48abb14367255",
+      "size": 20378
+    },
+    {
+      "path": "assets/catalog/masterwork-rifle.webp",
+      "sha": "f35eb8b071bd202c20395c348fc59e3317eaf154",
+      "size": 23502
+    },
+    {
+      "path": "assets/catalog/meal-pack.webp",
+      "sha": "104a2247533e8718e9f67d9e773f1d360245c94c",
+      "size": 47334
+    },
+    {
+      "path": "assets/catalog/medical-supplies.webp",
+      "sha": "be59b16ddc40a3f24d9f78028fc2abecffb8c5b8",
+      "size": 34742
+    },
+    {
+      "path": "assets/catalog/padded-jacket.webp",
+      "sha": "8654cd31ecb4a7cbc7247fb1f172f398736684c5",
+      "size": 21200
+    },
+    {
+      "path": "assets/catalog/patrol-rifle.webp",
+      "sha": "c597e37988bd731b81525cf47ac863d608902b1e",
+      "size": 24086
+    },
+    {
+      "path": "assets/catalog/peanut-butter-sandwich.webp",
+      "sha": "9e96fa03d37511c98a395f799ac77215c03108c4",
+      "size": 56430
+    },
+    {
+      "path": "assets/catalog/phone-basic.webp",
+      "sha": "27fa895e93cd53ab3718666a8a3c3a7b0b9a7315",
+      "size": 23144
+    },
+    {
+      "path": "assets/catalog/phone-charger.webp",
+      "sha": "f8e491dd8ac1483029c3d65ed398efa63ed6d5ae",
+      "size": 13710
+    },
+    {
+      "path": "assets/catalog/practice-baton.webp",
+      "sha": "9686476a8d020d6db444b1631162212668c345ac",
+      "size": 22946
+    },
+    {
+      "path": "assets/catalog/practice-staff.webp",
+      "sha": "d8e38d742397c175fd5ebeec528c8dfef6269147",
+      "size": 24136
+    },
+    {
+      "path": "assets/catalog/premium-phone.webp",
+      "sha": "4dc5b1a6be73c5b7916d74b1210dc59337a44a0b",
+      "size": 25528
+    },
+    {
+      "path": "assets/catalog/protective-vest.webp",
+      "sha": "cdc11fde1ed329e4242677b1da294b7acc4f9a4a",
+      "size": 29404
+    },
+    {
+      "path": "assets/catalog/recovery-meal.webp",
+      "sha": "e11b52543a3335446f503277941fdc1f20232651",
+      "size": 36238
+    },
+    {
+      "path": "assets/catalog/reinforced-carry-rig.webp",
+      "sha": "9850a57a5262bdd7dc519c462d0b432a4dfbfea6",
+      "size": 42994
+    },
+    {
+      "path": "assets/catalog/reinforced-club.webp",
+      "sha": "9686476a8d020d6db444b1631162212668c345ac",
+      "size": 22946
+    },
+    {
+      "path": "assets/catalog/reinforced-helmet.webp",
+      "sha": "6b0e6c0cd32ef4c40fbff93494337afe2f04efd6",
+      "size": 35830
+    },
+    {
+      "path": "assets/catalog/reinforced-impact-gear.webp",
+      "sha": "7ef6d20bf9e747f2112ecfefc973261e57748285",
+      "size": 33842
+    },
+    {
+      "path": "assets/catalog/reinforced-vest.webp",
+      "sha": "56d873d4fd157774e1cec3b1f30d4aafcf14a4af",
+      "size": 36814
+    },
+    {
+      "path": "assets/catalog/repair-kit.webp",
+      "sha": "fec55a661d429a640b6407655657f8260fd03beb",
+      "size": 34840
+    },
+    {
+      "path": "assets/catalog/repair-parts.webp",
+      "sha": "39d9f91d0f7eebb68cebb18585aedb78c4156a1d",
+      "size": 33724
+    },
+    {
+      "path": "assets/catalog/scrap-metal.webp",
+      "sha": "d371de9c5dbd84e64547ed74ed17c2cabb6cbda5",
+      "size": 43252
+    },
+    {
+      "path": "assets/catalog/service-revolver.webp",
+      "sha": "6fb8aca948c9760b2bb3f96782b3dbc534c88f69",
+      "size": 28874
+    },
+    {
+      "path": "assets/catalog/snack-pack.webp",
+      "sha": "4c775685ce01aaf64f2bd2e01f4b03f504e334fa",
+      "size": 17014
+    },
+    {
+      "path": "assets/catalog/soul-food-plate.webp",
+      "sha": "257afdc894a4570d6abc6a3ee602faed6a09c9c2",
+      "size": 60396
+    },
+    {
+      "path": "assets/catalog/specialist-toolkit.webp",
+      "sha": "3921630ed7c147d7f91077f0f21304c7ecdcf3f3",
+      "size": 41546
+    },
+    {
+      "path": "assets/catalog/sports-wraps.webp",
+      "sha": "44067ab92c6a696be1d6189791de23ec0ff59078",
+      "size": 34216
+    },
+    {
+      "path": "assets/catalog/street-baton.webp",
+      "sha": "ff5b68ba9f8f064acf54b131a16092b55f0d4696",
+      "size": 23398
+    },
+    {
+      "path": "assets/catalog/street-shotgun.webp",
+      "sha": "310d39dc2acaae411ff4de53987acdb5cb45e518",
+      "size": 24088
+    },
+    {
+      "path": "assets/catalog/streetwear.webp",
+      "sha": "aa1679f788d2606b9f6ba7681b7fe82b42904840",
+      "size": 33022
+    },
+    {
+      "path": "assets/catalog/toolkit.webp",
+      "sha": "706715150bf407c65c77cf84cbcacb3a57274acc",
+      "size": 35240
+    },
+    {
+      "path": "assets/catalog/training-gloves.webp",
+      "sha": "c3803759f75e1a68edfdf67595fdb48b18291fd8",
+      "size": 30708
+    },
+    {
+      "path": "assets/catalog/training-shield.webp",
+      "sha": "de64dc5d502b6167f6e6663b34e5227030a10e63",
+      "size": 42190
+    },
+    {
+      "path": "assets/catalog/training-shoes.webp",
+      "sha": "ae0cb32629ef3e8f522d128dcdadefb060407798",
+      "size": 42888
+    },
+    {
+      "path": "assets/catalog/utility-belt.webp",
+      "sha": "5c264a7f8e0d9f4eeff944d33857cdae36fd3496",
+      "size": 43944
+    },
+    {
+      "path": "assets/catalog/utility-blade.webp",
+      "sha": "42ddf0617938f68d5adeddc4e15924739f80c16a",
+      "size": 22644
+    },
+    {
+      "path": "assets/catalog/work-gloves.webp",
+      "sha": "289d6a6a384c52a48169515233970204d5cd524f",
+      "size": 32422
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_basketballHoopStand.png",
+      "sha": "8eb91411328d9b2b8ccef144d78a3ce6f1169ff7",
+      "size": 33482
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_bench02.png",
+      "sha": "eb91b584ce336c24a5e36483cba5ec068655197c",
+      "size": 77730
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_bench021.png",
+      "sha": "8e6b7a7807f5fab1ea9e76f5b0b02f040f435931",
+      "size": 98105
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_bench03.png",
+      "sha": "78a4ccc546606e17b0d750b43bd9fd9db21b4946",
+      "size": 89033
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_bench08_lod.png",
+      "sha": "eff93ca80121845359c0b90c691cbfc4ff2f742b",
+      "size": 77748
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_bench11_lod.png",
+      "sha": "0020064143ea21c16ff8fc968da8c4b0333db352",
+      "size": 70925
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_bench12_lod.png",
+      "sha": "46369b624070a0f3e93bf59a7c5876e2ba7cd0a5",
+      "size": 98247
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_bikeStand.png",
+      "sha": "b0a0b862b16707c5ffe709a36c72dce158098d1d",
+      "size": 93626
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_billboard2x1.png",
+      "sha": "da4c754e3ef5e584cf4c93257f08a12e3c445b85",
+      "size": 109460
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_billboard2x1a.png",
+      "sha": "787ae7dcba13f976ba7190c182de3fdd4bf3fd1e",
+      "size": 97094
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_billboard2x1b.png",
+      "sha": "452c617b833e0d48f0b7163343ed1bb53d5aff32",
+      "size": 103010
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_billboard2x1c.png",
+      "sha": "f9c3ccb6e90ba2b99223cb40aa7282dbbe60f11b",
+      "size": 81547
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_billboard2x1d.png",
+      "sha": "82728dfc5248f139c7f94d9f8a65d25e1c3990cd",
+      "size": 105269
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_billboard2x1e.png",
+      "sha": "45674bfae9fc265deb27a1dec5bff326170214ed",
+      "size": 105211
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_billboard2x1f.png",
+      "sha": "abb3da2cd74733a39ff7c17d307000e0801eb84d",
+      "size": 82207
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_billboard2x1g.png",
+      "sha": "bff972cd0b51ab97488169c1dfa9ea41978942b4",
+      "size": 120975
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_billboard2x1h.png",
+      "sha": "71459e8a3ad0edab1c10ef5cd910d5209e9c3268",
+      "size": 117124
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_billboard2x1i.png",
+      "sha": "8de3d55f7544084b05bcb05f6628f55d04dfaac3",
+      "size": 111730
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_billboard2x1j.png",
+      "sha": "c3a19b08a12d242b0cfe20d27771e165eb4208cf",
+      "size": 105756
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_busStation.png",
+      "sha": "9f05d11b8200927e5d54a226d019c6586ca8ef67",
+      "size": 161466
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_busStop01.png",
+      "sha": "577090a6be2aa8c0a6f4daf43cec6ab619e56c84",
+      "size": 118414
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_busStop02.png",
+      "sha": "82c1bec985b0f10da6fe3f73e65dc7c470b6c673",
+      "size": 122102
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_busStop03.png",
+      "sha": "d59b1aaf24131d58600b26e6944995635242b390",
+      "size": 181344
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_constructionFence01.png",
+      "sha": "2fb407a10558d44b836a1c3cf7a4422d03004574",
+      "size": 126959
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_constructionFence02.png",
+      "sha": "f6e4e32cf1e62f1495dbe02df4313d4e55594aee",
+      "size": 129051
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_firePlugHut.png",
+      "sha": "93543daeedda2b8d5515a2a30d244b912608535b",
+      "size": 146475
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_footballGoal.png",
+      "sha": "f649e35126d3e1ddd3841ad540eec7e863a4ff43",
+      "size": 17756
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_footballSet.png",
+      "sha": "ca2d111234174c84a54a16952d4bbbf95b8c47bc",
+      "size": 107992
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_garbageCartGreen.png",
+      "sha": "6f61d99812ba1ab84b3cad7a0bec8bfb7e43e61c",
+      "size": 84519
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_garbageCartGreen_PREFAB.png",
+      "sha": "1f5ff8858b3341882e3f04fea92a82fd679afc82",
+      "size": 75233
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_garbageCartUSBlack.png",
+      "sha": "824c98338d3ff4b44141c38215dd9128431b1a14",
+      "size": 86358
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_garbageContainerIndustrial.png",
+      "sha": "8bfb511707e08476ad5ffbfe7d1dce12a4052ee7",
+      "size": 102443
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_garbageContainerSmall.png",
+      "sha": "9372be704b1a71e92a5a37b60a3fa8db4fabcea7",
+      "size": 131933
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_hydrant01.png",
+      "sha": "1a41aa6130e7c1a8aeeb1d5bffff74006c013bd3",
+      "size": 57277
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_letterBox06.png",
+      "sha": "32863e529975451a8d604dcb78635ae86233258f",
+      "size": 47728
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_metalFence.png",
+      "sha": "1fa59a0ece2bc9e1858a37a524f318eecf58beac",
+      "size": 149706
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_metalFence01.png",
+      "sha": "f7f5a8a6b3480876422fa16d618be94202c004d6",
+      "size": 104534
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_observationTower.png",
+      "sha": "7e6555ec2a74bfa16507af86caf8b74b89242125",
+      "size": 123735
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_phoneBooth.png",
+      "sha": "64ccde758e56d62cafafade160487985780bb9ae",
+      "size": 98605
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_playground01.png",
+      "sha": "390450562ab3fcf36ed27ca0900d989ab07f21f5",
+      "size": 82097
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_playground02.png",
+      "sha": "2c1254772ee9fff6270174f8c872927db39ea07b",
+      "size": 94456
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_playground03.png",
+      "sha": "6b00d3e4aaad60b5442545b0c1b001da4cc39e1c",
+      "size": 116579
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_playground04.png",
+      "sha": "662272f1923d393eabf16adbb09409d7f1f6dca5",
+      "size": 37481
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_smlBasketball.png",
+      "sha": "5bc16d1e50194debca66abf00c67cd24399759ea",
+      "size": 224073
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_watchtower.png",
+      "sha": "1be5d1a44e784f13eb0e522cc9fe0a17a67bcd26",
+      "size": 148510
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_watertower01.png",
+      "sha": "d72787bc0d89a173a69e361264cc0db36e38b5ee",
+      "size": 119942
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_weightBench.png",
+      "sha": "eee46fb2bf313087b6deab656005c85173c46784",
+      "size": 52206
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_woodFence.png",
+      "sha": "f02d70e1de0a4046bc98643804816c182aec3208",
+      "size": 88109
+    },
+    {
+      "path": "assets/city-neighborhood-props/store_woodFence01.png",
+      "sha": "816b08a668ff1b5ab5423fd6133a0881e022e25b",
+      "size": 88222
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_4bayGarage.png",
+      "sha": "23fc1685dc7ce2681eb1ff3ff3ff6ee4d9c0cb74",
+      "size": 83315
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_7eleven.png",
+      "sha": "c0f8e4e1d70b2fb8d657668f42a808c595adbb4c",
+      "size": 89106
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_arcadeGames.png",
+      "sha": "b501628a3ac0cb52501c2e342aa62e6d3bb0445a",
+      "size": 95990
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_arcadepacmanGame.png",
+      "sha": "f4f0420637fc7047c270054c6ce8a19378a667b6",
+      "size": 88488
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_bakery.png",
+      "sha": "a7cecee4b80157003d0f2d55e89e8bd16a3fe0d9",
+      "size": 131978
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_bakeryAS.png",
+      "sha": "5cf42354fa6138285aa87ead5cdb1186b759109e",
+      "size": 96646
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_bakeryUS.png",
+      "sha": "813f71bdecf8063d4401c042c8eb862b98e8d52c",
+      "size": 634767
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_bank.png",
+      "sha": "cd6943cb059ce94bb79bf229f7b95f3df3194019",
+      "size": 121868
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_bankATM.png",
+      "sha": "8e2f91f390194bd44ce359fd13441e1e2cf5c99b",
+      "size": 99313
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_boatShop.png",
+      "sha": "d27b328ee5c97efc676cd3e15b78c5169b3caf4d",
+      "size": 94037
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_bubbaMarket.png",
+      "sha": "443a20c7582b57a88338a7b152b57c91fbb5d4ec",
+      "size": 36224
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_carRepair.png",
+      "sha": "dbb984664bccb89ac8c4da6b7f7d0610376d7a9c",
+      "size": 73988
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_carpentry.png",
+      "sha": "7c46f55e8bb362d89bff68d7cc4439f3bbb2f3cc",
+      "size": 99570
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_churchsChicken.png",
+      "sha": "8d88c7fc7217c43e8088cf07842ff3e59bdb66bf",
+      "size": 87274
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_company01_PLACE.png",
+      "sha": "3a15d2274369e56741dc84aeb623759803042dc4",
+      "size": 105862
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_company01_PLACE01.png",
+      "sha": "73a582dbcab575bc5d755b2469b50c3b102cd30a",
+      "size": 95747
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_company01_PLACE02.png",
+      "sha": "17ff008ff890276d80c65cbac17e824a9a1e0b8d",
+      "size": 105271
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_convenStore.png",
+      "sha": "d830b98186fdb8a1cda44827a73bb39d189ff019",
+      "size": 91550
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_dealership.png",
+      "sha": "41243271edf970f16a63f89a3b9afed7c98d92c9",
+      "size": 76215
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_dealership01.png",
+      "sha": "f14fdc690ae806fc2a51f5116158cd9c91566005",
+      "size": 75228
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_dealership02.png",
+      "sha": "c670fcb8d5ffdf40dd9cc24736e1345d7cc99359",
+      "size": 75403
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_dealership03.png",
+      "sha": "1b75911c23efaad5d847286aaf46564b1ddc1694",
+      "size": 76876
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_dealership04.png",
+      "sha": "22d606934598a4c4544fb41cbd954457d1341321",
+      "size": 71603
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_dollarGeneral.png",
+      "sha": "844f61654bdd5de47ba38a90567a90c7029bf98e",
+      "size": 89247
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_dollarGeneralSign.png",
+      "sha": "d6c2a49a86f0cab6fc1e7102faf5701d4469bbdd",
+      "size": 32592
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_dollarGeneralSign01.png",
+      "sha": "188958f0ccc5da161d593ccbde58c165163f67f6",
+      "size": 17656
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_farmersmarket.png",
+      "sha": "3e2120915d0a457f4b9f3ae2387e19c23111a26f",
+      "size": 93612
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_foodCartBig.png",
+      "sha": "9bde0b6b60bf1b88990caeb047cf0ca6bfb8d967",
+      "size": 120037
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_foodCartMedium.png",
+      "sha": "20c87280a2dda88c4ac652124a708b6933428b5f",
+      "size": 116802
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_foodCartSmall01.png",
+      "sha": "60f87fa943a45814e1c13a5b13a233925e19eb4d",
+      "size": 127578
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_foodCartSmall02.png",
+      "sha": "0d06bb5407ec30cd75edb842020d900b8b0e1604",
+      "size": 60447
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_foodPantry01.png",
+      "sha": "c8c0980bc8f4d99626f7b8f02bdcba33667605f7",
+      "size": 78310
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_forgeShop.png",
+      "sha": "91dd6e1053c7ac39d2d8aab45a40eb9357fe5b0e",
+      "size": 95885
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_garage01.png",
+      "sha": "8554d74add3bc3fec112cdf4fa63b6af8fb9317b",
+      "size": 137100
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_garage02.png",
+      "sha": "e8a70977337ce8b9d6b1c83c04bd169f54c6aa91",
+      "size": 158155
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_garageBig.png",
+      "sha": "087bc0de0db99ee9c20da8b4ea9ef54d5bf51505",
+      "size": 55396
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_garageBigService.png",
+      "sha": "bc7e2f089b39b2ef6559eebad4c8b71f2847a675",
+      "size": 52628
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_garageBigStorageService.png",
+      "sha": "ec205ba58a4fd064a35addb3826fe7a7df203bea",
+      "size": 55303
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_garageContractor.png",
+      "sha": "abcb151752cdb789a9faa01aba84d7b2075f3ae1",
+      "size": 53463
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_garageSmall.png",
+      "sha": "52704f82c708b7764472e2766890f261acef3198",
+      "size": 91011
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_garageWoodMid.png",
+      "sha": "402eb9769bfe51fa23fb544d76aab5a4e16f8a49",
+      "size": 65893
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_garageWoodRoof.png",
+      "sha": "87f213c0d134278d1bafab60d82d9bdab99c1e5f",
+      "size": 96642
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_gasStation.png",
+      "sha": "3c99545ed1b5b030509436d1b41d37ddafe1943b",
+      "size": 43763
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_gasStation01.png",
+      "sha": "281babee652e6d67864b362331d3b1fa1d5bfd7e",
+      "size": 42240
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_gasStation01AS.png",
+      "sha": "8119368e022824d62df4ef17b7bcd47c68ba148b",
+      "size": 118536
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_gasStation01EU.png",
+      "sha": "9bd430f1ef754ae0724d901d1cd7efa490cf90b6",
+      "size": 54578
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_gasStation02.png",
+      "sha": "de4e0c8fb50de169da4dbf143e99ae71fb0c0e0c",
+      "size": 57850
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_gasStation02AS.png",
+      "sha": "b15847da0c98539f01352aabbe4efbe006f7194b",
+      "size": 78490
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_gasstationTank.png",
+      "sha": "855b21b9e874e006559bfa4fad3425000ea2efbc",
+      "size": 191773
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_generalStore.png",
+      "sha": "6c71948300ab7688b703cc896f99155c5c474917",
+      "size": 72135
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_generalStore01.png",
+      "sha": "7fae59e02dcbc268724389c1c4a90eb154655b23",
+      "size": 89122
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_groceryStore.png",
+      "sha": "67f1e95a6df3425468fcc7d12f0f4d8937b84d6a",
+      "size": 110854
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_groceryStoreblank.png",
+      "sha": "92d79b75a7b115c1b945173ecfc14da7af360993",
+      "size": 108742
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_house01.png",
+      "sha": "93f6467a6919dae25d536914c12f0895f488fe9e",
+      "size": 105052
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_investmentProperty03.png",
+      "sha": "975e61b8c0bbacbf53f0bd86696767b0d74d93fc",
+      "size": 77694
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_investmentProperty04.png",
+      "sha": "17b409ea923c1f276ecd8a73fb71d8f6e0cf7309",
+      "size": 78906
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_investmentProperty05.png",
+      "sha": "15febbb4a6932ef162ba297a9ea192c2707fcdd6",
+      "size": 69990
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_investmentProperty06.png",
+      "sha": "927ad1e22853eba8c93d726e3cf4f0fa03d5d8f9",
+      "size": 92502
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_investmentProperty08.png",
+      "sha": "81dd18bd9e543284f5e23a16f625716dc6350c0b",
+      "size": 55711
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_investmentProperty13.png",
+      "sha": "a0cdb3bb1870e65f79e1e3ccb645f921320a6c8b",
+      "size": 114515
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_investmentProperty14.png",
+      "sha": "dfd2f235b4166174db3aba657f547e8dc0ca9dbc",
+      "size": 102482
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_investmentProperty15.png",
+      "sha": "f3628a060ea6fbb05e514b477e03ba0e72891d95",
+      "size": 21093
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_investmentProperty16.png",
+      "sha": "a46ee3d80f2da094412c025efac1d0ef8e37838b",
+      "size": 155354
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_investmentProperty17.png",
+      "sha": "a8df4a5c7350e51f6a2351a165ef4dee93831e1d",
+      "size": 85891
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_investmentProperty19.png",
+      "sha": "9be620854890e03f0c0a9cc8234d3df04762cddb",
+      "size": 102305
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_kfc01.png",
+      "sha": "20152c7cbc43ba20ae7c5ae83081723f0aaf6d39",
+      "size": 71137
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_largeGarage.png",
+      "sha": "4d411c5dc0d6d30de8734d90647c77e9ba2b9e0c",
+      "size": 34591
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_milkBar.png",
+      "sha": "9b5680e9069943fa61e960f6cf1b47468026ee7c",
+      "size": 125554
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_napaAuto.png",
+      "sha": "4294616558fafcdb65849228b227dca5c5a733d8",
+      "size": 80864
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_napaAutoSign.png",
+      "sha": "acc54cd813ae767def0483e5f092c4b7da7e870a",
+      "size": 12053
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_ngOffice.png",
+      "sha": "3304775c1a86cc9030ed2591513ab8c833c755eb",
+      "size": 82802
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_officeBuilding.png",
+      "sha": "5c433fea1e48f03213c1745c74ef4d4aac1e09bf",
+      "size": 58813
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_officeBuilding01.png",
+      "sha": "d4d8aea063d7fc69a50e88fe746e7bbf5777fa8e",
+      "size": 69999
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_opentwoslotGarage.png",
+      "sha": "f52ed1bdb34120cb3200c19f1e338ef5d264efe5",
+      "size": 52803
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_pharmacy.png",
+      "sha": "b8eda49b7bf0b48af5be69ae7acc972a86ade009",
+      "size": 151900
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_postOffice.png",
+      "sha": "ccc274d34c4e81eae73934b8ff5c4957f75667c0",
+      "size": 87975
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_sawMillGarage_PLACE.png",
+      "sha": "5a83a9c5b1f202a9fedff68c62cdf4f8f21edb24",
+      "size": 97307
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_sawmill.png",
+      "sha": "22d12a052b15bc96bf1686dae172d5b638640bf1",
+      "size": 147772
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_sawmillGarage.png",
+      "sha": "c4f6c945034ff12b5a57e7bbd6f6a0a8c6b600b8",
+      "size": 95552
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_sawmillPlaceable.png",
+      "sha": "f998f288ab3f2656566218ebf7a7e07a49a6b852",
+      "size": 90893
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_sellbuyWarehouse.png",
+      "sha": "9920588f5c95e600e836769d5c090210e1a834dd",
+      "size": 72298
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_shopBarberSet02.png",
+      "sha": "ffbe422398519fd181bb743416eab99c67dc312c",
+      "size": 86373
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_shoppingMall.png",
+      "sha": "8e521d10db5d6e2d6128ae99ce4526304ef162d2",
+      "size": 68947
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_smallGroceryStore.png",
+      "sha": "6abda8b031b55030cea6f6a45a96ce49ec47b2a6",
+      "size": 134890
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_smallKiosk.png",
+      "sha": "84482a64cee0e163bf11b3b468703b2603465587",
+      "size": 157915
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_storageShop.png",
+      "sha": "9867173bc79a52e6d889e9220ddf89ebf5ce5ac7",
+      "size": 90462
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_twoslotGarage.png",
+      "sha": "005e32210fd6d5cad643a188e6db6a9f8fd9b0e5",
+      "size": 39625
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_vehicleDealer.png",
+      "sha": "d8093f43369ba8ccfe3e83f64b4e36b2f4d6cb1a",
+      "size": 20392
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_vehicleFactory.png",
+      "sha": "325815fae90b2dc4c825480ac0f47eba63ee6493",
+      "size": 123980
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_vehicleFactory01.png",
+      "sha": "3b8dc6bb50c772914affa598db13ff69d15eab38",
+      "size": 123197
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_vehicleFactory02.png",
+      "sha": "2cb711647533bd07942dddfb7d467c8114c6a18b",
+      "size": 123410
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_vehicleFactory03.png",
+      "sha": "34599567b3dad673e96cfdd3a78e86e0e907eab1",
+      "size": 124900
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_vehicleFactory04.png",
+      "sha": "9243f577005875983d247d62e0e0b1b782c08139",
+      "size": 110661
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_warehouseShop.png",
+      "sha": "8763756e9bc54bb79a5849948992a82afaf8476c",
+      "size": 98505
+    },
+    {
+      "path": "assets/commercial-property-business-locations/store_xlGarageOpen.png",
+      "sha": "734b5edc6c74863749fd1d2e58f61b1b21970c1e",
+      "size": 27082
+    },
+    {
+      "path": "assets/environments/alley.webp",
+      "sha": "4d64d9f876d4a797dd5abbe3b4b5d9f4c9b48044",
+      "size": 17520
+    },
+    {
+      "path": "assets/environments/forest.webp",
+      "sha": "708977bccb6262cdd55b52f2cd811ebc20558206",
+      "size": 337064
+    },
+    {
+      "path": "assets/environments/forest01.jpg",
+      "sha": "3e919d12d453d9f14a7b6190097c02721b5271e4",
+      "size": 1305083
+    },
+    {
+      "path": "assets/environments/forest02.jpg",
+      "sha": "a63a1e8772ea1ce78817d9f4fcb75ff44b06e06d",
+      "size": 3942171
+    },
+    {
+      "path": "assets/environments/forest03.jpg",
+      "sha": "bed35d867bb0f70fe330282c4f237c4549ebcad2",
+      "size": 2444943
+    },
+    {
+      "path": "assets/environments/forest04.jpg",
+      "sha": "8357846b7346afd4a8a9588b67408c28794696c2",
+      "size": 1912280
+    },
+    {
+      "path": "assets/environments/forest05.jpg",
+      "sha": "365fcc171081f9674b75a00049c23e5b932d4f16",
+      "size": 1994500
+    },
+    {
+      "path": "assets/environments/garage.webp",
+      "sha": "5ba7ae29ba10a5731d39caee96be63384371bd8c",
+      "size": 71368
+    },
+    {
+      "path": "assets/environments/industrial.webp",
+      "sha": "af03ba9f690d4ad2658b4c7f2811b5b1a743408e",
+      "size": 92432
+    },
+    {
+      "path": "assets/environments/showroom.webp",
+      "sha": "7920cb7bab98de14b19348e4885c3a235e4f1891",
+      "size": 91116
+    },
+    {
+      "path": "assets/environments/street.webp",
+      "sha": "c2c1e1c6eb4476bb5881a61d8338b75bc67d23eb",
+      "size": 156368
+    },
+    {
+      "path": "assets/environments/track.webp",
+      "sha": "d975e9f98855fd52e560bf90b2d7c24f0ecb0fb7",
+      "size": 110370
+    },
+    {
+      "path": "assets/environments/underground.webp",
+      "sha": "83147cea4cd5f8efed6f928c817ae6ac1c6d790c",
+      "size": 69230
+    },
+    {
+      "path": "assets/forestry-lumber/store_albuttFrontloaderLogFork (2).png",
+      "sha": "c82dcd1b9459c467e76284b3387145d5cafe8a34",
+      "size": 73799
+    },
+    {
+      "path": "assets/forestry-lumber/store_albuttFrontloaderLogFork.png",
+      "sha": "d499e33a4a4e2ed0d403f89695b775c6e34704d6",
+      "size": 84909
+    },
+    {
+      "path": "assets/forestry-lumber/store_boardStack01.png",
+      "sha": "d33dfcb78866c2343c13623c43960757077852dc",
+      "size": 32519
+    },
+    {
+      "path": "assets/forestry-lumber/store_boardStack02.png",
+      "sha": "75bf242bc8af2fdfe5a4423b02e3e6d1ad1e974b",
+      "size": 45501
+    },
+    {
+      "path": "assets/forestry-lumber/store_boardStack03.png",
+      "sha": "be9067e5f20203e678936e5b1c5b698bd6925301",
+      "size": 36535
+    },
+    {
+      "path": "assets/forestry-lumber/store_boardStackOld_ARRAY.png",
+      "sha": "aa43d06cdd02645ce739b7755422c546553a0fe2",
+      "size": 57901
+    },
+    {
+      "path": "assets/forestry-lumber/store_circularSaw.png",
+      "sha": "173a4856ee7ab07c4c53ce8eddc9901199455ff4",
+      "size": 121872
+    },
+    {
+      "path": "assets/forestry-lumber/store_decoTree.png",
+      "sha": "0596856aadb8ca30148fdd223e3834c63726b5ea",
+      "size": 158006
+    },
+    {
+      "path": "assets/forestry-lumber/store_firewoodShed01.png",
+      "sha": "c3b3a72d12c1c17c963d1be6da8eb44724654314",
+      "size": 149906
+    },
+    {
+      "path": "assets/forestry-lumber/store_firewoodShed02.png",
+      "sha": "a366daefb162e6eb767011615f5af20c694cbfdd",
+      "size": 75965
+    },
+    {
+      "path": "assets/forestry-lumber/store_firewoodStack01.png",
+      "sha": "24bf6b3d3a04bea169416c2c8c8fe209fa0dee4d",
+      "size": 173271
+    },
+    {
+      "path": "assets/forestry-lumber/store_firewoodStack_PREFAB.png",
+      "sha": "ca32875f13ec21b71b4b649e16524abe8ac44d15",
+      "size": 38109
+    },
+    {
+      "path": "assets/forestry-lumber/store_sawhorsehandSaw02_PREFAB.png",
+      "sha": "667359b53d811e6abbb8dafc4152b635c3da3606",
+      "size": 102546
+    },
+    {
+      "path": "assets/forestry-lumber/store_sawmill.png",
+      "sha": "21e8a72d66f8bf6dbf271122ed397f175f5cee55",
+      "size": 134893
+    },
+    {
+      "path": "assets/forestry-lumber/store_sawmillAS.png",
+      "sha": "dfc7bb90405bb27c79f8b9dcf14c92d9f5907439",
+      "size": 76275
+    },
+    {
+      "path": "assets/forestry-lumber/store_sawmillContainer.png",
+      "sha": "3eaa2173703721e39a98e0fd0f06eb4622d0e812",
+      "size": 159722
+    },
+    {
+      "path": "assets/forestry-lumber/store_sawmillUS.png",
+      "sha": "05cbadeed3a552a990f426f4eb5aca3777fcda18",
+      "size": 376740
+    },
+    {
+      "path": "assets/forestry-lumber/store_smallWoodDeposit.png",
+      "sha": "2ebac3c7bebad906ed8668ab2d29ae87effcd3d0",
+      "size": 186130
+    },
+    {
+      "path": "assets/forestry-lumber/store_stump01.png",
+      "sha": "d6487cbd6afe6119a011075f5c84ff927c38e2d0",
+      "size": 91245
+    },
+    {
+      "path": "assets/forestry-lumber/store_stump03.png",
+      "sha": "19e2d0fda5068752e009cc0c3285e666daa12575",
+      "size": 158548
+    },
+    {
+      "path": "assets/forestry-lumber/store_stump04.png",
+      "sha": "865a12689e395042aa6d08d6e6125adb09092357",
+      "size": 66976
+    },
+    {
+      "path": "assets/forestry-lumber/store_stump05.png",
+      "sha": "0c666b5b5750e1326958d1e64ea16ce7c6fe8d04",
+      "size": 76485
+    },
+    {
+      "path": "assets/forestry-lumber/store_tableSaw_PREFAB.png",
+      "sha": "bdf1a89b2e216ec34dd1d818c741ae9f56ff9ee0",
+      "size": 121903
+    },
+    {
+      "path": "assets/forestry-lumber/store_treeBroken01.png",
+      "sha": "e1ae4318a0d049ae680b1288107e54f4e796ac14",
+      "size": 33681
+    },
+    {
+      "path": "assets/forestry-lumber/store_treeBroken02.png",
+      "sha": "6545533f652c20c234df7f7b90f52029c9a71763",
+      "size": 60361
+    },
+    {
+      "path": "assets/forestry-lumber/store_wheelLoaderLogFork.png",
+      "sha": "9a1557058e58787a981fb0db787cc0240d79e268",
+      "size": 137604
+    },
+    {
+      "path": "assets/forestry-lumber/store_woodBarrelClosed.png",
+      "sha": "667b8a876c151c618948fffb0e3dbc583f5c8d04",
+      "size": 155703
+    },
+    {
+      "path": "assets/forestry-lumber/store_woodBox01.png",
+      "sha": "f85e102c0510d2e2db720d7cf3b40cf2df7db2e4",
+      "size": 116538
+    },
+    {
+      "path": "assets/forestry-lumber/store_woodenCrate03.png",
+      "sha": "f153f8e200da911069d1d77aa0ad790a6bcc232a",
+      "size": 112087
+    },
+    {
+      "path": "assets/forestry-lumber/store_woodenCrate04.png",
+      "sha": "bde367410988614c5e78bd6fe504877d3fb6939b",
+      "size": 184614
+    },
+    {
+      "path": "assets/icons/buy-the-block-256.png",
+      "sha": "471c4778f10558b5dce8c1251226d7c87486552e",
+      "size": 38642
+    },
+    {
+      "path": "assets/icons/buy-the-block-512.png",
+      "sha": "87f33d7b24a0702a5a5a7b73d029715d69d37454",
+      "size": 132556
+    },
+    {
+      "path": "assets/icons/icon-192.png",
+      "sha": "471c4778f10558b5dce8c1251226d7c87486552e",
+      "size": 38642
+    },
+    {
+      "path": "assets/icons/icon-512.png",
+      "sha": "471c4778f10558b5dce8c1251226d7c87486552e",
+      "size": 38642
+    },
+    {
+      "path": "assets/icons/newell-gaming-developer-mark-source.png",
+      "sha": "471c4778f10558b5dce8c1251226d7c87486552e",
+      "size": 38642
+    },
+    {
+      "path": "assets/icons/platforms/linux/hicolor/256x256/apps/buy-the-block.png",
+      "sha": "471c4778f10558b5dce8c1251226d7c87486552e",
+      "size": 38642
+    },
+    {
+      "path": "assets/icons/platforms/linux/hicolor/512x512/apps/buy-the-block.png",
+      "sha": "87f33d7b24a0702a5a5a7b73d029715d69d37454",
+      "size": 132556
+    },
+    {
+      "path": "assets/industrial-construction/store_brickStack01.png",
+      "sha": "5c500150eb453b456558f126918a35ede3aaaee5",
+      "size": 170303
+    },
+    {
+      "path": "assets/industrial-construction/store_brickStack02.png",
+      "sha": "2c89d1ad0a2df55c49ec79c4db8e6740632cd0ef",
+      "size": 100384
+    },
+    {
+      "path": "assets/industrial-construction/store_brickStack03.png",
+      "sha": "4a29eecfc00a6e175c2c4ef700104c175bf014bb",
+      "size": 130144
+    },
+    {
+      "path": "assets/industrial-construction/store_cageContainer.png",
+      "sha": "9c99615edb5f5c229e3ef862919943e24d6fbf13",
+      "size": 171789
+    },
+    {
+      "path": "assets/industrial-construction/store_cageContainerWithPipes_PREFAB.png",
+      "sha": "ced0b88d8fce7ddb1223a96e45d4e1bbc5cb3159",
+      "size": 211890
+    },
+    {
+      "path": "assets/industrial-construction/store_cargoContainerBlueOpen.png",
+      "sha": "748819b7a9ad11a25dd41ffbbd9541bda8c9afa4",
+      "size": 128464
+    },
+    {
+      "path": "assets/industrial-construction/store_cementFactory.png",
+      "sha": "6067f3587db6ae8793c6bc5dea5a94112273704e",
+      "size": 81919
+    },
+    {
+      "path": "assets/industrial-construction/store_cementFactoryPlaceable.png",
+      "sha": "415f55b15fc00a1becfea2978269b651b2bf4346",
+      "size": 103184
+    },
+    {
+      "path": "assets/industrial-construction/store_cementFactoryUS.png",
+      "sha": "94663900bd5eb37e4346a9505ee5964993ea7f5e",
+      "size": 166656
+    },
+    {
+      "path": "assets/industrial-construction/store_cementMixer.png",
+      "sha": "d0c40861c3555434dc398247233fdfa08754f050",
+      "size": 68122
+    },
+    {
+      "path": "assets/industrial-construction/store_concreteBarrier.png",
+      "sha": "2ef9e39b6b893114d7b83ec243de05e0881f030f",
+      "size": 150233
+    },
+    {
+      "path": "assets/industrial-construction/store_concreteBlocksPile_PREFAB.png",
+      "sha": "0a877180eb114c5258facf28a9ea61d7267759a4",
+      "size": 190740
+    },
+    {
+      "path": "assets/industrial-construction/store_constructionMaterial04.png",
+      "sha": "5a4231f00c759dacac199e87cc126cb07e7b05a9",
+      "size": 120953
+    },
+    {
+      "path": "assets/industrial-construction/store_constructionMaterial05.png",
+      "sha": "9a17b6508fbce13f9fd68e943c4235b9ada97df7",
+      "size": 97937
+    },
+    {
+      "path": "assets/industrial-construction/store_constructionMaterial06.png",
+      "sha": "35cb6bbffa581f800ee3f54f0d46f4903ad92b0f",
+      "size": 139448
+    },
+    {
+      "path": "assets/industrial-construction/store_constructionMaterial08.png",
+      "sha": "b98e31a2c1b6ee8b918f84f10edbf0cc0a48a8fb",
+      "size": 81117
+    },
+    {
+      "path": "assets/industrial-construction/store_constructionMaterial09.png",
+      "sha": "7308cdff4c837226cf105376c5e061040eb202d5",
+      "size": 135459
+    },
+    {
+      "path": "assets/industrial-construction/store_constructionMaterial10.png",
+      "sha": "9a47f13ab52e57d36ac0f2969b67277e117fddd7",
+      "size": 156571
+    },
+    {
+      "path": "assets/industrial-construction/store_constructionMaterial11.png",
+      "sha": "f04a53dd22d25dc016f3805b2dd6ad4901a93627",
+      "size": 115097
+    },
+    {
+      "path": "assets/industrial-construction/store_constructionMaterial12.png",
+      "sha": "a83a7846aa5b6687acda04561fa23dddd302464d",
+      "size": 73294
+    },
+    {
+      "path": "assets/industrial-construction/store_constructionMaterial13.png",
+      "sha": "0c88d921abce55c52ebd0bd76f576d4de08e45d1",
+      "size": 73308
+    },
+    {
+      "path": "assets/industrial-construction/store_constructionMaterial14.png",
+      "sha": "5ce7dc03949ff2cb93a6fd9b1cc34e2caa3a4f9e",
+      "size": 68861
+    },
+    {
+      "path": "assets/industrial-construction/store_constructionMaterial15.png",
+      "sha": "4b1b8f2b112c76fb5aa1feed8cf18b68ca6b4cc0",
+      "size": 118538
+    },
+    {
+      "path": "assets/industrial-construction/store_container.png",
+      "sha": "7ec1af5f4fe614bb0f409045e3c91ea42451367f",
+      "size": 191275
+    },
+    {
+      "path": "assets/industrial-construction/store_container02.png",
+      "sha": "891ffbdb442a25a3c588e4f383b47297fef7922a",
+      "size": 179942
+    },
+    {
+      "path": "assets/industrial-construction/store_container20.png",
+      "sha": "555bfab4340daef3dcf8c7d08247be4c15f912fe",
+      "size": 44197
+    },
+    {
+      "path": "assets/industrial-construction/store_containerOffice.png",
+      "sha": "b05c21680760db15368ac9d2037a45890ea981a7",
+      "size": 126849
+    },
+    {
+      "path": "assets/industrial-construction/store_containerPallet.png",
+      "sha": "f49bb200c9409710cc47aa99c3847a309dd9f71a",
+      "size": 121147
+    },
+    {
+      "path": "assets/industrial-construction/store_coveredStorage.png",
+      "sha": "86b94dde84f19316dbe72f16656dccb0ea9b10de",
+      "size": 92465
+    },
+    {
+      "path": "assets/industrial-construction/store_craneSmall01.png",
+      "sha": "b39ba025c8f6f0e1eb424bf7e7cd6f2d11a0835d",
+      "size": 75358
+    },
+    {
+      "path": "assets/industrial-construction/store_craneSmall02.png",
+      "sha": "23e0bb2f355b10c000f08783d6b057bba04642ea",
+      "size": 47055
+    },
+    {
+      "path": "assets/industrial-construction/store_debrisCrusher.png",
+      "sha": "8e7dddcf469123c864517ceeeab4ec19de0beaf0",
+      "size": 115962
+    },
+    {
+      "path": "assets/industrial-construction/store_electricBox01.png",
+      "sha": "87bf1a793e3392ff978216b425be64f23e4f9354",
+      "size": 133963
+    },
+    {
+      "path": "assets/industrial-construction/store_electricBox02.png",
+      "sha": "e542fa046b41c8ed023e611d903a94f72889e950",
+      "size": 126682
+    },
+    {
+      "path": "assets/industrial-construction/store_electricConnection01.png",
+      "sha": "4c0004a9dcc69f76dfb8475d11d124fd821c90bd",
+      "size": 156657
+    },
+    {
+      "path": "assets/industrial-construction/store_electricConnection02.png",
+      "sha": "e87b4ac4e067ec65a60d9d86ba60627ed7ab60b2",
+      "size": 39111
+    },
+    {
+      "path": "assets/industrial-construction/store_electricalOutside.png",
+      "sha": "5ef012a2dd758477c16cbd8616dc3de99e9fbeba",
+      "size": 58764
+    },
+    {
+      "path": "assets/industrial-construction/store_electricityHouse.png",
+      "sha": "7af9bd80dd7af6033cc351217df1b22a6e5cec53",
+      "size": 134072
+    },
+    {
+      "path": "assets/industrial-construction/store_excavator.png",
+      "sha": "91b831a92fa7e9e0db6d545bbd24bad0b81e7af8",
+      "size": 141342
+    },
+    {
+      "path": "assets/industrial-construction/store_ironFactory.png",
+      "sha": "3d29720faa808dec6f276e0026e2bde1537f159e",
+      "size": 178331
+    },
+    {
+      "path": "assets/industrial-construction/store_ironWheel.png",
+      "sha": "da050f7c68ffc56dd21929ab8b86222fb1506efd",
+      "size": 159612
+    },
+    {
+      "path": "assets/industrial-construction/store_lockedContainer01.png",
+      "sha": "7193e5def92ac9584d23a7c193545c6d24c35599",
+      "size": 125052
+    },
+    {
+      "path": "assets/industrial-construction/store_metalShelves01.png",
+      "sha": "a35d376492b55451b097067cf3ff47b34b05ddf8",
+      "size": 86587
+    },
+    {
+      "path": "assets/industrial-construction/store_metalShelves01_PREFAB.png",
+      "sha": "4a814728adfc0f422eae533a38761b053df0505d",
+      "size": 110782
+    },
+    {
+      "path": "assets/industrial-construction/store_oilPlantAS.png",
+      "sha": "11837fc7534a2e72371a6dcd5e9be4c5ea9a107d",
+      "size": 119588
+    },
+    {
+      "path": "assets/industrial-construction/store_oilPlantUS.png",
+      "sha": "0678af6886e04efdaf9593f3adcd718b6fd698f1",
+      "size": 543518
+    },
+    {
+      "path": "assets/industrial-construction/store_powerDistributor01.png",
+      "sha": "8dfb4f50047bf87958fee5ac2afd077eb42b428c",
+      "size": 150170
+    },
+    {
+      "path": "assets/industrial-construction/store_refinery.png",
+      "sha": "39c1e29504224748641c559b3208706550dbf10e",
+      "size": 46201
+    },
+    {
+      "path": "assets/industrial-construction/store_scrapPallet.png",
+      "sha": "d44d52177e9d42be5a58979bcf1d3c4a5476acb3",
+      "size": 192842
+    },
+    {
+      "path": "assets/industrial-construction/store_scrapPallet1.png",
+      "sha": "2832592df4e6e65ea52ad22d23572f75c9a0faa9",
+      "size": 181226
+    },
+    {
+      "path": "assets/industrial-construction/store_scrapPallet2.png",
+      "sha": "13d7b81148afec3ac6e9c0c8f8581efb31858fa6",
+      "size": 177042
+    },
+    {
+      "path": "assets/industrial-construction/store_steelDropDeck.png",
+      "sha": "c953db152db8123b74845138d12d00291139e957",
+      "size": 52093
+    },
+    {
+      "path": "assets/industrial-construction/store_stoneCrusher.png",
+      "sha": "86bee259153825d8550c9dd44fbbe48fb3755e66",
+      "size": 152007
+    },
+    {
+      "path": "assets/industrial-construction/store_stoneQuarry.png",
+      "sha": "1db94681b09e32ea56d96a89e4f5806c86477a15",
+      "size": 88875
+    },
+    {
+      "path": "assets/industrial-construction/store_storageEarthworks.png",
+      "sha": "91657bb3249843abe27bd03293bc9aff6f1d5f24",
+      "size": 124967
+    },
+    {
+      "path": "assets/industrial-construction/store_warehouse01.png",
+      "sha": "aca2c02a2edff0b0d2326054df6d2c41bed5ecf2",
+      "size": 74161
+    },
+    {
+      "path": "assets/industrial-construction/store_warehouse02.png",
+      "sha": "eb557c438f5a8cda75bc203be6883cc42a9bbf57",
+      "size": 77173
+    },
+    {
+      "path": "assets/industrial-construction/store_waterBarrelRack01.png",
+      "sha": "08fe925e58256f28b85aac191fb338976413ec29",
+      "size": 99811
+    },
+    {
+      "path": "assets/industrial-construction/store_waterPumpMedium.png",
+      "sha": "721b83652f2b808422bbcdb58649fbd29b03267d",
+      "size": 47315
+    },
+    {
+      "path": "assets/industrial-construction/store_waterPumpOld.png",
+      "sha": "8bc7d894bb1663b2ae9c7a9f77ec1aa5f7608146",
+      "size": 41198
+    },
+    {
+      "path": "assets/industrial-construction/store_waterPumpSmall.png",
+      "sha": "5b7668d84ac1b30d4b632747f89b70292ba83b9c",
+      "size": 69718
+    },
+    {
+      "path": "assets/industrial-construction/store_waterPumpTowerOld.png",
+      "sha": "63766a4b551ae6151ba66ac5ec59fe623ffc97f5",
+      "size": 144124
+    },
+    {
+      "path": "assets/industrial-construction/store_waterTankLevel01.png",
+      "sha": "bd32a10aa92d1466f9881514692fe2d9a3713d29",
+      "size": 113581
+    },
+    {
+      "path": "assets/items/38-revolver.webp",
+      "sha": "989064d29dac6a9e734de417a18356932735b3ee",
+      "size": 26858
+    },
+    {
+      "path": "assets/items/45-sidearm.webp",
+      "sha": "a2c9ccd68ab9f377fe11e4345fc45ebe153bbc05",
+      "size": 26824
+    },
+    {
+      "path": "assets/items/50-hand-cannon.webp",
+      "sha": "668d4488b265c4ef6cf047e53d921fa28fa1a8bf",
+      "size": 24992
+    },
+    {
+      "path": "assets/items/ar15-rifle.webp",
+      "sha": "9731de0d110648a464d6324505ea277a9c312e5d",
+      "size": 25058
+    },
+    {
+      "path": "assets/items/ballistic-vest.webp",
+      "sha": "31466d67aaf9a91bbc5a3a7ac481f1b49e4773c6",
+      "size": 39734
+    },
+    {
+      "path": "assets/items/brass-knuckles.webp",
+      "sha": "5f07de399f42909b88d85d5078a00e8514f7d2b8",
+      "size": 33154
+    },
+    {
+      "path": "assets/items/cash-valuables.webp",
+      "sha": "ffb9f479976a04d6130c4329100984c8abd6c62f",
+      "size": 62232
+    },
+    {
+      "path": "assets/items/expedition-duffel.webp",
+      "sha": "b96b89cbe91851542addecb4f8518798556aec28",
+      "size": 38806
+    },
+    {
+      "path": "assets/items/medical-kit.webp",
+      "sha": "0b20b2c35f0a54037da57761b322f55fa6afcc9e",
+      "size": 39264
+    },
+    {
+      "path": "assets/items/reinforced-backpack.webp",
+      "sha": "c398935456c57f20d0eefdc23f31953d73467f1c",
+      "size": 49220
+    },
+    {
+      "path": "assets/items/reinforced-helmet.webp",
+      "sha": "73e55ce7abc7896a224c9bda7578111390c7c972",
+      "size": 33482
+    },
+    {
+      "path": "assets/items/repair-kit.webp",
+      "sha": "c1a7dea6e088b3b28f85bb9bd4b82d969e1d0553",
+      "size": 38526
+    },
+    {
+      "path": "assets/items/smartphone.webp",
+      "sha": "7f97407905ea529e099075a83677b910d4fb3f16",
+      "size": 27370
+    },
+    {
+      "path": "assets/items/street-baton.webp",
+      "sha": "19f3f068ac8bcb5b09321a038c533244dce54179",
+      "size": 15002
+    },
+    {
+      "path": "assets/items/toolkit.webp",
+      "sha": "ead13d34502e820c918d71a8be075b060b1d7926",
+      "size": 47512
+    },
+    {
+      "path": "assets/items/utility-belt.webp",
+      "sha": "4e143cd0623f93dc6fd10f7863b6ea24d6dd57d0",
+      "size": 28776
+    },
+    {
+      "path": "assets/machinery/store_combiplow.png",
+      "sha": "71fc0e2e5b8ef047bf4c7b6c9c881e3fae6a3722",
+      "size": 115468
+    },
+    {
+      "path": "assets/machinery/store_condorEndurance2.png",
+      "sha": "dbc2c88d1049a98d48c26f2144d222a07c8b3d6d",
+      "size": 163770
+    },
+    {
+      "path": "assets/machinery/store_cp690.png",
+      "sha": "c14b33af3cf3f485b88e1d5a17d5a64189528784",
+      "size": 231850
+    },
+    {
+      "path": "assets/machinery/store_cultivator980.png",
+      "sha": "40204170a067bffe804dfa82e636bb2ae7b7a183",
+      "size": 93792
+    },
+    {
+      "path": "assets/machinery/store_dinoII.png",
+      "sha": "f59ade17515a7f48dab5a770215047cb6f0ee80f",
+      "size": 216442
+    },
+    {
+      "path": "assets/machinery/store_discOVigne.png",
+      "sha": "076145b1b61f158dd9293abef27641b33503a5b4",
+      "size": 152336
+    },
+    {
+      "path": "assets/machinery/store_efgS50S.png",
+      "sha": "6dc7fe4565a1cecf17be94b06aa911529964952d",
+      "size": 134377
+    },
+    {
+      "path": "assets/machinery/store_fellerBuncher843L.png",
+      "sha": "819d5597785368cd32f35e05e40394d36bc30f90",
+      "size": 178402
+    },
+    {
+      "path": "assets/machinery/store_frontloader663R.png",
+      "sha": "25f607258169fb1e6e719b298ea6777e46b8b10b",
+      "size": 93761
+    },
+    {
+      "path": "assets/machinery/store_gasTrailer.png",
+      "sha": "274499a2ddb0cbbb491d1a3d10c0e95c10dfb4ce",
+      "size": 109494
+    },
+    {
+      "path": "assets/machinery/store_gl86.png",
+      "sha": "cc20daf217a618e5b5dc9ab28e4f93ce9e858518",
+      "size": 211203
+    },
+    {
+      "path": "assets/machinery/store_gooseneckFlatbed.png",
+      "sha": "2cf82110553f4e94a774e900009f2c9bebe0c3aa",
+      "size": 54813
+    },
+    {
+      "path": "assets/machinery/store_header639.png",
+      "sha": "6523d15ff0585c056be8a3859ba447c794f26590",
+      "size": 154928
+    },
+    {
+      "path": "assets/machinery/store_headerC16F.png",
+      "sha": "0a6a58a1f3aff8dc2abf07687283928b7a2a7a23",
+      "size": 135141
+    },
+    {
+      "path": "assets/machinery/store_headerHD45X.png",
+      "sha": "e39eec94770f233071b9732c48a2b4d5f9d0e683",
+      "size": 129439
+    },
+    {
+      "path": "assets/machinery/store_kExtreme500.png",
+      "sha": "881a393655afbc50befad67251c455165f571d49",
+      "size": 96793
+    },
+    {
+      "path": "assets/machinery/store_lightOptitraxx.png",
+      "sha": "4f152853984f44072710a73518690c9d44bd551b",
+      "size": 180533
+    },
+    {
+      "path": "assets/machinery/store_m504.png",
+      "sha": "2b9eab6ae2748998c6591590319122d78e9f7625",
+      "size": 96314
+    },
+    {
+      "path": "assets/machinery/store_macFlatbed.png",
+      "sha": "43f641572c3bb251af4c1f0aacba063fdac4b24e",
+      "size": 55319
+    },
+    {
+      "path": "assets/machinery/store_mach4R.png",
+      "sha": "25dbbba65cee45f5f9703fde984a0447e3e26de7",
+      "size": 137746
+    },
+    {
+      "path": "assets/machinery/store_miloStar1630.png",
+      "sha": "61d1aaad0252b70fbcb6bde50fd5262b82c3a086",
+      "size": 77728
+    },
+    {
+      "path": "assets/machinery/store_module4.png",
+      "sha": "b8636459e60f136c75e41ce7256feeec823bda21",
+      "size": 101010
+    },
+    {
+      "path": "assets/machinery/store_mt655.png",
+      "sha": "e3c933a9131fd3afaa59169a2209fc96f8ed9ece",
+      "size": 169054
+    },
+    {
+      "path": "assets/machinery/store_noahTTW140.png",
+      "sha": "f1d585cc85a67196332ba5f1c01c7557fa1e492d",
+      "size": 125728
+    },
+    {
+      "path": "assets/machinery/store_northStar1230FB.png",
+      "sha": "43c66527ada6b576e2f6ad634992a1802c635347",
+      "size": 137311
+    },
+    {
+      "path": "assets/machinery/store_semiTrailer.png",
+      "sha": "501dd8a9170a8fe1876b6971fab6089de662a506",
+      "size": 134510
+    },
+    {
+      "path": "assets/machinery/store_series3650.png",
+      "sha": "acfdb1c8a44ae70f28cdf6ff1a68db1535d280b8",
+      "size": 166081
+    },
+    {
+      "path": "assets/machinery/store_series7.png",
+      "sha": "9e52725b4928083b61ed08c560a633d23acaf377",
+      "size": 183226
+    },
+    {
+      "path": "assets/machinery/store_series7R.png",
+      "sha": "5a8e86abe98eb881228a8a0486e592092206cc30",
+      "size": 181452
+    },
+    {
+      "path": "assets/machinery/store_series8000.png",
+      "sha": "75b1a597f509006d91106a13a09d3e1e83e6fba3",
+      "size": 168060
+    },
+    {
+      "path": "assets/machinery/store_series848L.png",
+      "sha": "0273227b7392260358ccd45078b89d7ed65f0428",
+      "size": 137638
+    },
+    {
+      "path": "assets/machinery/store_series8R.png",
+      "sha": "3111c13c669ae6e1799fd081cc001cc8c64295b7",
+      "size": 199195
+    },
+    {
+      "path": "assets/machinery/store_series8RT.png",
+      "sha": "d5697181cbea0c269b3bfc5ab93af2593fcd9770",
+      "size": 206212
+    },
+    {
+      "path": "assets/machinery/store_series8RX.png",
+      "sha": "c598fa66c8dabd29eca1ebb13b1423748c6aacef",
+      "size": 218857
+    },
+    {
+      "path": "assets/machinery/store_series9000.png",
+      "sha": "ade1ccecacc9d74a524fc9f4308b8e0124200099",
+      "size": 228993
+    },
+    {
+      "path": "assets/machinery/store_series9R.png",
+      "sha": "508a5a2732fd00f8e4e1ab778c41499d3cfbc71d",
+      "size": 194018
+    },
+    {
+      "path": "assets/machinery/store_series9RX.png",
+      "sha": "cf85c5ee9f27b9ec609e0625bb8301f9773e42fe",
+      "size": 205185
+    },
+    {
+      "path": "assets/machinery/store_seriesS7.png",
+      "sha": "1e1fb0b83a19a29287848b19ac5e8c2b7c8c1288",
+      "size": 184632
+    },
+    {
+      "path": "assets/machinery/store_seriesX9.png",
+      "sha": "378fc6afbd75215b01444e7f121defa222394ec6",
+      "size": 188344
+    },
+    {
+      "path": "assets/machinery/store_silverstar.png",
+      "sha": "51364d80ca3d4da911e06610bb03c3d6671e04a2",
+      "size": 137512
+    },
+    {
+      "path": "assets/machinery/store_terraDosT540.png",
+      "sha": "bb53504c84e45ff30924aa08883d32a67d642d76",
+      "size": 232229
+    },
+    {
+      "path": "assets/machinery/store_tractorSmall.png",
+      "sha": "401c8143c18de24e7f2484797d0e8d6a6fd49d86",
+      "size": 140298
+    },
+    {
+      "path": "assets/machinery/store_tractorTrailer.png",
+      "sha": "1a1f75a9ffa7de1e5062c65a309a7b190f1e5e44",
+      "size": 55347
+    },
+    {
+      "path": "assets/machinery/store_trailer14500L.png",
+      "sha": "7d1ca633ec3cd80297f323079609162464705b0a",
+      "size": 108689
+    },
+    {
+      "path": "assets/machinery/store_trailer6000L.png",
+      "sha": "0ce0e56dde0d9d649d9ca7136ae1ed720e441a66",
+      "size": 111458
+    },
+    {
+      "path": "assets/machinery/store_utilityTrailer.png",
+      "sha": "dbbdf06587a5fe4b4ba974fc6f9beb246d83eeaa",
+      "size": 71691
+    },
+    {
+      "path": "assets/machinery/store_ux5201Super.png",
+      "sha": "e6e5fb703778909fad21864395a8e767132eaf18",
+      "size": 207667
+    },
+    {
+      "path": "assets/machinery/store_walkBehind.png",
+      "sha": "6b267a9a0a39d3548ff265222f307b31c2c0e60f",
+      "size": 108467
+    },
+    {
+      "path": "assets/machinery/store_waterTrailer.png",
+      "sha": "598c55ebaf31046d9f77922c512630e0fbc37511",
+      "size": 102697
+    },
+    {
+      "path": "assets/machinery/store_waterTrailer1600.png",
+      "sha": "d575f3bcf4495569591ee732f8984226c587ba15",
+      "size": 154584
+    },
+    {
+      "path": "assets/machinery/store_waterTrailer550.png",
+      "sha": "9e4508a6af47a38af7c26b6fd1d50afd9b0fd82b",
+      "size": 142048
+    },
+    {
+      "path": "assets/machinery/store_wheelLoader435S.png",
+      "sha": "514ac21fd4910e61f7cb069c6455726ae5c22bed",
+      "size": 183786
+    },
+    {
+      "path": "assets/machinery/store_wheelLoaderLogFork.png",
+      "sha": "9a1557058e58787a981fb0db787cc0240d79e268",
+      "size": 137604
+    },
+    {
+      "path": "assets/machinery/store_wilsoncarTrailer.png",
+      "sha": "661745e15b508dbc4909a8ebb04f269fdc6e3878",
+      "size": 61024
+    },
+    {
+      "path": "assets/machinery/store_x1112.png",
+      "sha": "e2c81f555ca65da75894f1879e3a4f542f4ff60c",
+      "size": 181913
+    },
+    {
+      "path": "assets/maps/satellite_overview01.png",
+      "sha": "c6f88f6be874f5e35f76222539544e8beba578ef",
+      "size": 9645863
+    },
+    {
+      "path": "assets/maps/satellite_overview02.png",
+      "sha": "fe0ca15651332c1d9d4c0c9ee99c45dc106c53a2",
+      "size": 8612644
+    },
+    {
+      "path": "assets/maps/satellite_overview05.png",
+      "sha": "993163e1be727b949818d0ba00ec3d09bd0b13c1",
+      "size": 10031443
+    },
+    {
+      "path": "assets/progression/canonical/protection-01.webp",
+      "sha": "8c394b56d1290cd085041f9b628c8eb1860e0c48",
+      "size": 33348
+    },
+    {
+      "path": "assets/progression/canonical/protection-02.webp",
+      "sha": "a187aeed94c15c8e6e6f3215de630aec77bff386",
+      "size": 35228
+    },
+    {
+      "path": "assets/progression/canonical/protection-03.webp",
+      "sha": "7db63d3bb96695b7870d9f9d1e15c5d1f14bf38b",
+      "size": 29962
+    },
+    {
+      "path": "assets/progression/canonical/protection-04.webp",
+      "sha": "a163432d759baa8e81201987da53cd4a57838d2e",
+      "size": 42356
+    },
+    {
+      "path": "assets/progression/canonical/protection-05.webp",
+      "sha": "295d857be97f928195893407aae5518847d9126d",
+      "size": 33706
+    },
+    {
+      "path": "assets/progression/canonical/protection-06.webp",
+      "sha": "c4a7781c0445057d355e6e9915773bd13980667f",
+      "size": 25928
+    },
+    {
+      "path": "assets/progression/canonical/vehicle-07.webp",
+      "sha": "da312d1cc9c288d747b94dbf3ae6501a04f95a88",
+      "size": 28806
+    },
+    {
+      "path": "assets/progression/canonical/vehicle-08.webp",
+      "sha": "0efa799bee72c1643ed8b9f4ff89c42e364d36a4",
+      "size": 19230
+    },
+    {
+      "path": "assets/progression/canonical/vehicle-09.webp",
+      "sha": "7ab79648bcdb65af3ce25567a5c1abfdb81097c3",
+      "size": 20492
+    },
+    {
+      "path": "assets/progression/canonical/vehicle-10.webp",
+      "sha": "2fc269740c67eba8bd27bcd54a8753cc50271b48",
+      "size": 28468
+    },
+    {
+      "path": "assets/progression/canonical/vehicle-11.webp",
+      "sha": "5f5a998d6b690898b9a45554a516eddb245d8f25",
+      "size": 22838
+    },
+    {
+      "path": "assets/progression/canonical/vehicle-12.webp",
+      "sha": "129976161c61d2b7c18917ab32d385327d55d195",
+      "size": 28928
+    },
+    {
+      "path": "assets/progression/canonical/vehicle-13.webp",
+      "sha": "0d36b0c21c379eea07cde6eb0d814abc9000cb24",
+      "size": 23724
+    },
+    {
+      "path": "assets/progression/canonical/vehicle-14.webp",
+      "sha": "a2e2942cb023a7259748e9bb09aba21543d0d467",
+      "size": 20350
+    },
+    {
+      "path": "assets/progression/canonical/vehicle-15.webp",
+      "sha": "e9e186ee083d14b81abac1dc13d5c33bd62b63bb",
+      "size": 25570
+    },
+    {
+      "path": "assets/progression/canonical/vehicle-16.webp",
+      "sha": "0e9fa9a55a6fa5fb13be031076163b9dce269c5b",
+      "size": 20166
+    },
+    {
+      "path": "assets/progression/canonical/vehicle-17.webp",
+      "sha": "5f624a1556186ff9f398c01297621ee340f69eae",
+      "size": 20964
+    },
+    {
+      "path": "assets/progression/canonical/vehicle-18.webp",
+      "sha": "3a65651220bd3d3ce03648e82abbd3ee1d4d9f4b",
+      "size": 22122
+    },
+    {
+      "path": "assets/progression/canonical/vehicle-19.webp",
+      "sha": "e2d42e89a73d80bbe5c83749a8adde3b92ef2f21",
+      "size": 19816
+    },
+    {
+      "path": "assets/progression/canonical/vehicle-20.webp",
+      "sha": "75d18b79920f7676786b5037b2d3e10e827d1eec",
+      "size": 24326
+    },
+    {
+      "path": "assets/progression/canonical/vehicle-21.webp",
+      "sha": "62a83e9d78ca63aa1eacdb12c345af695fb2e716",
+      "size": 32658
+    },
+    {
+      "path": "assets/progression/canonical/vehicle-22.webp",
+      "sha": "27c73d5b3c774ad4fd749a4a97c885040a2ea8a3",
+      "size": 21408
+    },
+    {
+      "path": "assets/progression/canonical/weapon-23.webp",
+      "sha": "a255b78ed65c3bbdccbe9cbf83bd05d6dd1bfbca",
+      "size": 27684
+    },
+    {
+      "path": "assets/progression/canonical/weapon-24.webp",
+      "sha": "381995e6cb2e5818c6b5e451b9dd71f0017d1677",
+      "size": 13726
+    },
+    {
+      "path": "assets/progression/canonical/weapon-25.webp",
+      "sha": "8216b3f4b5af2ff338e34870a853190100b8ade8",
+      "size": 24148
+    },
+    {
+      "path": "assets/progression/canonical/weapon-26.webp",
+      "sha": "0b9988d10b9a3023921a4df64908227a7f6a7ffd",
+      "size": 22454
+    },
+    {
+      "path": "assets/progression/canonical/weapon-27.webp",
+      "sha": "1827eaff6752ceda738e64cd7570d8d956c71440",
+      "size": 22104
+    },
+    {
+      "path": "assets/progression/canonical/weapon-28.webp",
+      "sha": "6837f208b80c9d962564c4ffacee4f7293f41484",
+      "size": 22630
+    },
+    {
+      "path": "assets/property-housing/store_apartmentBuilding01.png",
+      "sha": "78165467a8a69ae302e1dfd0f8ed1e35863bf878",
+      "size": 177031
+    },
+    {
+      "path": "assets/property-housing/store_apartmentBuilding02.png",
+      "sha": "4948814b531a9bd05ef97191005ee7c7f1d56f8a",
+      "size": 199285
+    },
+    {
+      "path": "assets/property-housing/store_apartmentBuilding02Variation.png",
+      "sha": "f6ecaee651637a703276a638a0facaab9278183c",
+      "size": 194330
+    },
+    {
+      "path": "assets/property-housing/store_apartmentBuilding03.png",
+      "sha": "b7df12aaee69184a4c8dfc9a3f069677913a9059",
+      "size": 275817
+    },
+    {
+      "path": "assets/property-housing/store_containerHouse.png",
+      "sha": "1b6acea1eead2e5a7d55ba3f6d450d5323ac9ccd",
+      "size": 168636
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty.png",
+      "sha": "777a3cb5d24acd025650877c347af2bdca910198",
+      "size": 180242
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty01 (2).png",
+      "sha": "f52fd83d5520e9ad5c72229f27e240ae12956822",
+      "size": 241916
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty01 (3).png",
+      "sha": "010e054a51bde292a97833a800d6d5a760bef014",
+      "size": 107985
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty01.png",
+      "sha": "de990c7dcfb2f2ed878f6960ac00a5fc751909a5",
+      "size": 184451
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty011.png",
+      "sha": "f718a8d08460fd50fe3ab190b2572339c980dcef",
+      "size": 180040
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty013.png",
+      "sha": "c3ecead280e441f82697f3f60cb31cc55f299598",
+      "size": 178316
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty014.png",
+      "sha": "c1e535c2cf00e74109b97618d24881446eb02fc8",
+      "size": 173256
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty015.png",
+      "sha": "06120c530fc2c2ee668ed122d2ce3b14cfce6a4c",
+      "size": 183351
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty016.png",
+      "sha": "737b50c7150181e4bc188c9097241bf4f24b8ab4",
+      "size": 201337
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty02 (2).png",
+      "sha": "8b791f3b713ef550bfc2ab321ea91d3a775606de",
+      "size": 175306
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty02 (3).png",
+      "sha": "01f731d82dc0ef09117b1ea77c3005c887cabaef",
+      "size": 171930
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty02.png",
+      "sha": "13cd581524e1be26c8997962d5d2a5f555a6420b",
+      "size": 171520
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty021.png",
+      "sha": "82a284fe3395b86669e7e8c8c6a4eef1fc17c3ed",
+      "size": 170705
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty022.png",
+      "sha": "7e2c48eeb1677e4b1788946f93b64bfbbe7d1197",
+      "size": 184353
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty023.png",
+      "sha": "b167b9f528fd726d790b01461a27781aebf1cf23",
+      "size": 177776
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty024.png",
+      "sha": "294b987d0bf6a79a4bf6a170ddc6cd00838aaee5",
+      "size": 163170
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty025.png",
+      "sha": "f15f49e76b1867cfccb6a2d903601de5983cfb4d",
+      "size": 172488
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty026.png",
+      "sha": "c561097b89adba437df02eb559cd05086556b57d",
+      "size": 198364
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty027.png",
+      "sha": "9bfce952c30c0131e79e5790c2429c5cafbc1f53",
+      "size": 192457
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty03 (2).png",
+      "sha": "3274251c3a684916c6730b7534c4241fdee854a4",
+      "size": 224391
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty03 (3).png",
+      "sha": "c3d4d10e99c472d406e59e44ac42eba93de21602",
+      "size": 157408
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty03.png",
+      "sha": "1d4c75a0446ea689bce8413644f0713200b05055",
+      "size": 171842
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty031.png",
+      "sha": "33e503aa8df68c249cc10ea0a5f01b06003544ee",
+      "size": 172869
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty032.png",
+      "sha": "39fe6a3cad6c2aabcf15d576922dc4f558799120",
+      "size": 172019
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty033.png",
+      "sha": "ed26b9906137d2a7df81b8c5ae3b2d1504147d5a",
+      "size": 168372
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty034.png",
+      "sha": "9eebe7db9441cff3cb95b8b8b0aa4b273bd4f42a",
+      "size": 165693
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty035.png",
+      "sha": "84c9efb3496142991d85e15988aebd991ced0dfe",
+      "size": 171140
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty036.png",
+      "sha": "4945d44c6d1efae926988607bf4a48a3c8859d24",
+      "size": 172181
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty037.png",
+      "sha": "6569e2adf846c99f73c8519ec9ab77852c9fa207",
+      "size": 174922
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty04 (2).png",
+      "sha": "995b3b472c4b1dc5b31d99fbcd7434fbf0dfd967",
+      "size": 165099
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty04 (3).png",
+      "sha": "0b37059da4ff733a35582aeec3e75db703daf980",
+      "size": 220095
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty04.png",
+      "sha": "c22586931c20ba02a70e111fad12dffa299a4d35",
+      "size": 171485
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty041.png",
+      "sha": "b2e02ba3508f48345471c7b8dea1716b55584957",
+      "size": 177716
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty042.png",
+      "sha": "4463b1558bc096ef8beef01540576ddd753ce67b",
+      "size": 174919
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty043.png",
+      "sha": "313471f54cce1800411987ecc8c3e01d22e51f44",
+      "size": 170017
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty044.png",
+      "sha": "8cab1ea27c11941224b9244f1dbb4482988cdf6e",
+      "size": 168605
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty05 (2).png",
+      "sha": "c49eb1ece50748ebaec5f26f0e93ebf9c17ad6fe",
+      "size": 199659
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty05 (3).png",
+      "sha": "ee6e23b8be0b7977f8d5f753ba0458e05cd08de7",
+      "size": 116709
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty05.png",
+      "sha": "5d6105fbc720676718898035e4ddcc57a2ccf70c",
+      "size": 217330
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty051.png",
+      "sha": "e899443f150a7ed83f9a3b4a4171e927f86e8d05",
+      "size": 218042
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty053.png",
+      "sha": "5aaeef72828116a9a78c871b7db5523b5dc37dfb",
+      "size": 209921
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty06 (2).png",
+      "sha": "ec6f224e42cc2a0aadaed8258a0c5aa4d9c659e9",
+      "size": 252772
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty06 (3).png",
+      "sha": "4294076e78ff00dd73e7d8a6601ce01964869127",
+      "size": 124283
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty06.png",
+      "sha": "b11cd5c6bed2d49bb4bd6a0a6f38dcbc741b2d16",
+      "size": 119554
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty07 (2).png",
+      "sha": "013727b5bc7a2683756c7974acd7e983df7bae58",
+      "size": 162676
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty07 (3).png",
+      "sha": "03f73ef0195cab9dffa77d6c4a799376fe422660",
+      "size": 157908
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty07.png",
+      "sha": "c406ae4dc872c528b45aa8316d5a63aa1b131f3d",
+      "size": 128218
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty071.png",
+      "sha": "777cc582a84d30ac8e39fcf8a8ae4e2a18ff15d1",
+      "size": 131300
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty073.png",
+      "sha": "c117db9039b8238b4b51c24bd24e2f8de82a12fd",
+      "size": 122382
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty074.png",
+      "sha": "9bcdf51c7d1e07516c1d1c0363fbbdf874260169",
+      "size": 131140
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty076.png",
+      "sha": "0362a75ad174bff6a9dc019bfb2704a21ab43ed4",
+      "size": 123047
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty077.png",
+      "sha": "a2c3f71ce67a12f61ec3fa3a7d6e6e5561b398a9",
+      "size": 122374
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty078.png",
+      "sha": "486027dca44656f396eeb3fa5d7afc57f41e0008",
+      "size": 123310
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty08 (2).png",
+      "sha": "c55e0bc4c8203aa8345de3d6be847ae94d3517ee",
+      "size": 264616
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty08 (3).png",
+      "sha": "3f0d2ed952ea82738ed41aed70f1c07eeae3545e",
+      "size": 182561
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty08.png",
+      "sha": "4aa538e1a3aa2cc149d7275669b89828cb9dd457",
+      "size": 138692
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty09 (2).png",
+      "sha": "4c8ab2722b378dc2f36f9f83b5e3b5bb3dbcd454",
+      "size": 222290
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty09 (3).png",
+      "sha": "5aa30320067cb65f2aa66c4cba50b228cbd1e05a",
+      "size": 160722
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty09.png",
+      "sha": "3adf51e6ef492746d160b6c04381bb28362fa380",
+      "size": 170881
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty10 (2).png",
+      "sha": "67a5f91a643c422882128d3ad066779e818a9cca",
+      "size": 196634
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty10 (3).png",
+      "sha": "b1a7f8ca4ac2c192ebb26be0fc756fec404fb599",
+      "size": 148610
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty10.png",
+      "sha": "ef2035e5a9277958fe991d5eada69bc95601c7a1",
+      "size": 84619
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty11 (2).png",
+      "sha": "6249708bdc8fd652dc064a9bdbfe84daf142870e",
+      "size": 198681
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty11.png",
+      "sha": "fe2e45df0bc7cca89e14b12e8b36504b2e372b1e",
+      "size": 142948
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty12 (2).png",
+      "sha": "98236b68ec61eaf497ba308db6c95b5e41b05752",
+      "size": 106272
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty12.png",
+      "sha": "c85f45f1b01d475cf1e7f3b9c114599f60d069f8",
+      "size": 172474
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty13 (2).png",
+      "sha": "9f0b57dde693aa4542d00c63df4dcb69c83f2071",
+      "size": 157685
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty13.png",
+      "sha": "9e19a07d7ffe59c026cc3703c90a74190c599b9b",
+      "size": 107328
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty14 (2).png",
+      "sha": "4b3e61a6232231809c362c76c7adca51c5716fd6",
+      "size": 137907
+    },
+    {
+      "path": "assets/property-housing/store_rentalProperty14.png",
+      "sha": "92813e57fbc77645762d7d24e663e06d1a94384f",
+      "size": 113760
+    },
+    {
+      "path": "assets/property-housing/store_resHouse01Side05.png",
+      "sha": "af3f44afbd2989dc4e8294000af095cd8000ef36",
+      "size": 124173
+    },
+    {
+      "path": "assets/property-housing/store_residentialBuildingMotif01.png",
+      "sha": "97bd3e1610c67a06947ce3b338ab0f5b65d8fb15",
+      "size": 158760
+    },
+    {
+      "path": "assets/property-housing/store_residentialBuildingMotif02.png",
+      "sha": "4e60bf8b5d9cd6a75d49ac08f81bdb71efc9b399",
+      "size": 161252
+    },
+    {
+      "path": "assets/property-housing/store_residentialBuildingMotif03.png",
+      "sha": "44e530f71b29d7a888b9b83bedbd1310253293d1",
+      "size": 124388
+    },
+    {
+      "path": "assets/property-housing/store_residentialHouse03.png",
+      "sha": "83cb1fbd5fd4c6c5599996087e55699025b57c9c",
+      "size": 92979
+    },
+    {
+      "path": "assets/property-housing/store_residentialHouse031.png",
+      "sha": "54848d87baaa8e04c3a97e857d57fef74d134607",
+      "size": 93013
+    },
+    {
+      "path": "assets/property-housing/store_residentialHouse032.png",
+      "sha": "e58e78c621eca75863b782c4315c6ae3f7fa8f1a",
+      "size": 95755
+    },
+    {
+      "path": "assets/property-housing/store_residentialHouse033.png",
+      "sha": "b8849b4ff109b4856daf3b9807e169862149dd50",
+      "size": 91858
+    },
+    {
+      "path": "assets/property-housing/store_residentialHouse034.png",
+      "sha": "f723ff20a8e4060cec58cd7e2a3466faffa52983",
+      "size": 96696
+    },
+    {
+      "path": "assets/property-housing/store_residentialHouse09.png",
+      "sha": "68463f35c341f87706ec7497f5fe131a587a7a14",
+      "size": 106370
+    },
+    {
+      "path": "assets/property-housing/store_residentialHouse091.png",
+      "sha": "9cae31eca0b2506386b5e6ecc99de5f051c03d2e",
+      "size": 109939
+    },
+    {
+      "path": "assets/property-housing/store_residentialHouse093.png",
+      "sha": "a82674a0245b57058dcbe74925dd502a3e8b519a",
+      "size": 105160
+    },
+    {
+      "path": "assets/property-housing/store_residentialHouse095.png",
+      "sha": "e4dffc430645ab6fa903a1d5521f19c0436af21d",
+      "size": 106366
+    },
+    {
+      "path": "assets/property-housing/store_residentialHouse09_PLACE.png",
+      "sha": "6e6355d4016c26cd444a44eae953924145a8dfd8",
+      "size": 38850
+    },
+    {
+      "path": "assets/property-housing/store_residentialHouse101.png",
+      "sha": "c54540464bcf3ff7c5c0806d3a68660af371e0e9",
+      "size": 98246
+    },
+    {
+      "path": "assets/property-housing/store_residentiallHome241.png",
+      "sha": "b64d9c3f68157fa0d1be1be4e67f89b3d1e9ed33",
+      "size": 99251
+    },
+    {
+      "path": "assets/property-housing/store_residentiallHome247.png",
+      "sha": "ac3177be73151451fcd0c1d000f60c72f5178e55",
+      "size": 101703
+    },
+    {
+      "path": "assets/property-housing/store_riverhome02.png",
+      "sha": "50509ae245c2994e3de8ddae490c044def446fb2",
+      "size": 140986
+    },
+    {
+      "path": "assets/property-housing/store_townBuilding01.png",
+      "sha": "dbc462cf1500b84591df12c1176658fe12424f3e",
+      "size": 120051
+    },
+    {
+      "path": "assets/property-housing/store_townBuilding02.png",
+      "sha": "de1cb7330d32528da509c0294f15e3b8a92db095",
+      "size": 91107
+    },
+    {
+      "path": "assets/property-housing/store_townBuilding03.png",
+      "sha": "04580ff6c2a8f1b157cb4150ac7d047de857721e",
+      "size": 91630
+    },
+    {
+      "path": "assets/property-housing/store_trailerHouse.png",
+      "sha": "9c5155e98f6eea3a104f87c2c06c0ef34d1f0a7c",
+      "size": 97549
+    },
+    {
+      "path": "assets/road-vehicles/store_09f150.png",
+      "sha": "ae4b58bdb46d56535c32b17a83ab64ef898250fb",
+      "size": 133500
+    },
+    {
+      "path": "assets/road-vehicles/store_09f150_01.png",
+      "sha": "1cda3f2bec320a1298cf546a9f6bbe8db6146200",
+      "size": 126748
+    },
+    {
+      "path": "assets/road-vehicles/store_1500Chevy.png",
+      "sha": "88389170f8a27c6e4e12e30e9788db2ed4864e51",
+      "size": 99439
+    },
+    {
+      "path": "assets/road-vehicles/store_17CC.png",
+      "sha": "3033edc0e6b62d278d4dc209119b45b738b47c78",
+      "size": 107744
+    },
+    {
+      "path": "assets/road-vehicles/store_17sierra.png",
+      "sha": "8d3e06132ed040aebf814dbea91e6d9c99d4c280",
+      "size": 129073
+    },
+    {
+      "path": "assets/road-vehicles/store_17silverado01.png",
+      "sha": "96595b756f08e09f6d6e988105497db1138521e7",
+      "size": 127901
+    },
+    {
+      "path": "assets/road-vehicles/store_1986pickupnobed.png",
+      "sha": "d0d4478613e0e8b5f98248b3f2a08001f4d89f8b",
+      "size": 142777
+    },
+    {
+      "path": "assets/road-vehicles/store_20sierra.png",
+      "sha": "d249dbf17d7cda25a92e8e3fa4ec2e7a15f5f6e3",
+      "size": 108667
+    },
+    {
+      "path": "assets/road-vehicles/store_21Ford.png",
+      "sha": "29e74c1852e9e8fed138bbd3b7e32fddb941dc76",
+      "size": 114252
+    },
+    {
+      "path": "assets/road-vehicles/store_21Ford01.png",
+      "sha": "6b164b5b2ac65de6532e669937e3495ddc91f55c",
+      "size": 119074
+    },
+    {
+      "path": "assets/road-vehicles/store_529300.png",
+      "sha": "ad1aa698f48af74967c124e588faeedea6b3518f",
+      "size": 104497
+    },
+    {
+      "path": "assets/road-vehicles/store_58Fury.png",
+      "sha": "e4edecac9374a1de601108954eb272f53ef08699",
+      "size": 124153
+    },
+    {
+      "path": "assets/road-vehicles/store_64impala.png",
+      "sha": "524a187857589eab84d43eeba2685348f10ef286",
+      "size": 111055
+    },
+    {
+      "path": "assets/road-vehicles/store_67f250.png",
+      "sha": "6e60039dfc3307143b5cc7552a8e18a77fae9d7d",
+      "size": 131805
+    },
+    {
+      "path": "assets/road-vehicles/store_69charger.png",
+      "sha": "ffb5e945ae350edbb472edbee80b4fb65a94efc0",
+      "size": 105081
+    },
+    {
+      "path": "assets/road-vehicles/store_70gs455.png",
+      "sha": "34d73123e94ca29f76d1327936df2046adb7d51c",
+      "size": 113730
+    },
+    {
+      "path": "assets/road-vehicles/store_85ram.png",
+      "sha": "c403fa547b930ff10bc15f0a265d4b904094d021",
+      "size": 127074
+    },
+    {
+      "path": "assets/road-vehicles/store_86Ford.png",
+      "sha": "5f90d4cb23e92c52655ed40d9958497776fefdac",
+      "size": 129647
+    },
+    {
+      "path": "assets/road-vehicles/store_95mustang.png",
+      "sha": "4e8ac2e6b3ab2527d95904c5f90e17301c2b66c6",
+      "size": 71759
+    },
+    {
+      "path": "assets/road-vehicles/store_95mustang01.png",
+      "sha": "51e953026e39b209c24d893fd47261900a63ee98",
+      "size": 101147
+    },
+    {
+      "path": "assets/road-vehicles/store_ChevelleSS01.png",
+      "sha": "05e99a7dab735bf4598687f78555aca8b61729a0",
+      "size": 107298
+    },
+    {
+      "path": "assets/road-vehicles/store_Chevy3500HD.png",
+      "sha": "183f439ad68271f5ca9567ce56ebc2d072371705",
+      "size": 116971
+    },
+    {
+      "path": "assets/road-vehicles/store_CrownNic.png",
+      "sha": "0b28d043a24e224d09d0a6b0333956c156bb7265",
+      "size": 110143
+    },
+    {
+      "path": "assets/road-vehicles/store_FordCrownVic01.png",
+      "sha": "0eb8641c9fa5531e3b04a99badc49676483ebc4c",
+      "size": 123232
+    },
+    {
+      "path": "assets/road-vehicles/store_LizardChallenger01.png",
+      "sha": "3d86ff19045737489bf0677ae99d72848f84cec2",
+      "size": 104616
+    },
+    {
+      "path": "assets/road-vehicles/store_Ram_5500HD.png",
+      "sha": "21d95d384e38f76bd9e2ace7032fedaa4e1a8fd3",
+      "size": 95437
+    },
+    {
+      "path": "assets/road-vehicles/store_SuperSnake.png",
+      "sha": "d029003248979eccee186ee9adde4be63bb72115",
+      "size": 103781
+    },
+    {
+      "path": "assets/road-vehicles/store_avalanche.png",
+      "sha": "dde030dce89ed7470baf337860c5fc8670c33b6b",
+      "size": 126036
+    },
+    {
+      "path": "assets/road-vehicles/store_bSeries.png",
+      "sha": "431f03bc06fcce956b65f25df84524d61ce53f4a",
+      "size": 103927
+    },
+    {
+      "path": "assets/road-vehicles/store_barracuda.png",
+      "sha": "655442591d9b51b9395b8affa45d48dad38d7c8d",
+      "size": 108745
+    },
+    {
+      "path": "assets/road-vehicles/store_bicycle02.png",
+      "sha": "3e4da5c66aaef1f7c42035a27d5a9d6ad67f6424",
+      "size": 174182
+    },
+    {
+      "path": "assets/road-vehicles/store_bicycle03.png",
+      "sha": "4bebea3588c95bef0842538ba11335fd8d8c0c0a",
+      "size": 153420
+    },
+    {
+      "path": "assets/road-vehicles/store_bicycle04.png",
+      "sha": "63ac74c13870c794c1cc352338675fb65dea7e21",
+      "size": 148605
+    },
+    {
+      "path": "assets/road-vehicles/store_bicycle05.png",
+      "sha": "02283bfc64535ec4eb3b3f175db4f8709712aebe",
+      "size": 116669
+    },
+    {
+      "path": "assets/road-vehicles/store_bicycle06.png",
+      "sha": "77caaf62bb363ca1f87bf7cd30d824ed64a1c101",
+      "size": 145175
+    },
+    {
+      "path": "assets/road-vehicles/store_boat01.png",
+      "sha": "339ea19c940e1954fceb00a25b988ac553c28193",
+      "size": 132236
+    },
+    {
+      "path": "assets/road-vehicles/store_boat02.png",
+      "sha": "6d55f963bf526c2d7e4e4c0960c318ae1e407df5",
+      "size": 130247
+    },
+    {
+      "path": "assets/road-vehicles/store_boat03.png",
+      "sha": "62b3b396396aa15dc664773516511624f1183880",
+      "size": 87730
+    },
+    {
+      "path": "assets/road-vehicles/store_boatContainer.png",
+      "sha": "34ca5cb3ca6d8759e750cfb6dd60ddf342014689",
+      "size": 141298
+    },
+    {
+      "path": "assets/road-vehicles/store_bronco.png",
+      "sha": "1419f1f4f1cdc0d38f7be8f49ee2ddcc9f8f7a82",
+      "size": 122074
+    },
+    {
+      "path": "assets/road-vehicles/store_bubbleCaprice.png",
+      "sha": "8bc872a87e4e754893400bfbbf6f17f1ae36526c",
+      "size": 116673
+    },
+    {
+      "path": "assets/road-vehicles/store_camaro.png",
+      "sha": "4c94e3f789b88dd07359777a35bff964ed07c014",
+      "size": 82228
+    },
+    {
+      "path": "assets/road-vehicles/store_camaro02.png",
+      "sha": "b6d81a4d03cda3842339fbbc79548eb4fc783d37",
+      "size": 79367
+    },
+    {
+      "path": "assets/road-vehicles/store_caprice.png",
+      "sha": "cd52dd58c12ec816c7fded1bd30166336f129514",
+      "size": 118136
+    },
+    {
+      "path": "assets/road-vehicles/store_caprice01.png",
+      "sha": "dbf50a6b5fb443698e193e5d714111b0640e4025",
+      "size": 92473
+    },
+    {
+      "path": "assets/road-vehicles/store_caprice02.png",
+      "sha": "9a2dcf84cec9ef3aa3c2bfd56dc1712536bb1715",
+      "size": 89202
+    },
+    {
+      "path": "assets/road-vehicles/store_cargoVan.png",
+      "sha": "4413f2d85cd4c9cba597e93be205f9813de947a5",
+      "size": 101633
+    },
+    {
+      "path": "assets/road-vehicles/store_cateyeChevy01.png",
+      "sha": "4a10d0d402f4d864dec53656309b9445b0041ebf",
+      "size": 113480
+    },
+    {
+      "path": "assets/road-vehicles/store_cementTruck.png",
+      "sha": "24294fc44cdde47202c6501f44218296fd25c455",
+      "size": 128528
+    },
+    {
+      "path": "assets/road-vehicles/store_challenger.png",
+      "sha": "9c3afa56bf54956cfb841995b6a9086248b7d04f",
+      "size": 111437
+    },
+    {
+      "path": "assets/road-vehicles/store_challenger18.png",
+      "sha": "3f1c461eb6a58bcb05382774e59f5269b2eeb53c",
+      "size": 104886
+    },
+    {
+      "path": "assets/road-vehicles/store_charger.png",
+      "sha": "3b898ee9c240405d0eaca5be70dfdf64f1b8978f",
+      "size": 104712
+    },
+    {
+      "path": "assets/road-vehicles/store_charger01.png",
+      "sha": "ff7c93a9bdfd719cef7acc9118a6b77c85afa9ac",
+      "size": 100757
+    },
+    {
+      "path": "assets/road-vehicles/store_chevelle.png",
+      "sha": "a7c2b881a60ca22ee696dd863b7a053268da8644",
+      "size": 116676
+    },
+    {
+      "path": "assets/road-vehicles/store_chevelle454.png",
+      "sha": "17a25dcd345d8ad658b6df3f2d4681429200decb",
+      "size": 116910
+    },
+    {
+      "path": "assets/road-vehicles/store_chevy4500.png",
+      "sha": "d9d2128f9ce041b45cd6ecfb3456e389aba025f4",
+      "size": 118626
+    },
+    {
+      "path": "assets/road-vehicles/store_chevy4500Monster.png",
+      "sha": "6f4febe66c2cf28787cd3e798bc32b6fc65da782",
+      "size": 133673
+    },
+    {
+      "path": "assets/road-vehicles/store_chevy4500Utility.png",
+      "sha": "5bae6234ece6e249d6d3d90b1e341c0ee37b9b74",
+      "size": 125981
+    },
+    {
+      "path": "assets/road-vehicles/store_chevyBaby01.png",
+      "sha": "914915099c4e1b49b49086ebab993e65095c580c",
+      "size": 123900
+    },
+    {
+      "path": "assets/road-vehicles/store_civic.png",
+      "sha": "9cf7aaafd5461283b55f63262d30c9994ca7b0d3",
+      "size": 78777
+    },
+    {
+      "path": "assets/road-vehicles/store_coronet.png",
+      "sha": "5070803ffd5e1d09f1b34135eb634fbc7409fa01",
+      "size": 117272
+    },
+    {
+      "path": "assets/road-vehicles/store_cougar.png",
+      "sha": "96a9fc443616adbd2ba06b8d3249917ee8f39c22",
+      "size": 114788
+    },
+    {
+      "path": "assets/road-vehicles/store_cougar01.png",
+      "sha": "196ee2592270db6c3a54645ed06e757cc6a47994",
+      "size": 108018
+    },
+    {
+      "path": "assets/road-vehicles/store_cutlass66.png",
+      "sha": "006aefbddcf400a885fd6bfea8772e72eacaf49b",
+      "size": 129107
+    },
+    {
+      "path": "assets/road-vehicles/store_cvSeries.png",
+      "sha": "46f29b11151f05b7e2f50b9c7f7713b40b868f5d",
+      "size": 144031
+    },
+    {
+      "path": "assets/road-vehicles/store_cvSeriesMonster.png",
+      "sha": "a53336bd6b3deaefd18d1b0c30f4f91fca2da680",
+      "size": 152251
+    },
+    {
+      "path": "assets/road-vehicles/store_dDurango01.png",
+      "sha": "3ea718d17198f6aec1d874b6b1f467ed2e0fe195",
+      "size": 108795
+    },
+    {
+      "path": "assets/road-vehicles/store_denali2500.png",
+      "sha": "227e25a91f3690990665b1422de5d6709a0a3f26",
+      "size": 137173
+    },
+    {
+      "path": "assets/road-vehicles/store_denali3500hd.png",
+      "sha": "8b121c8cef6a9dfeaeb63b06aa28dfb287f7a611",
+      "size": 102936
+    },
+    {
+      "path": "assets/road-vehicles/store_denali3500hd01.png",
+      "sha": "88602575e584ae8df4b4119ee7a95cc1b0fa9071",
+      "size": 112808
+    },
+    {
+      "path": "assets/road-vehicles/store_dumpTruck.png",
+      "sha": "97d0a3c35fc33bf73a5c3aa208f3e19cd6d0d2e8",
+      "size": 152148
+    },
+    {
+      "path": "assets/road-vehicles/store_dumpTruck01.png",
+      "sha": "f6f2eab813ed6e75d567d4469954184fd0aa9d90",
+      "size": 144859
+    },
+    {
+      "path": "assets/road-vehicles/store_durangomk.png",
+      "sha": "57f963b4e518fb8a9a743a83d948e12798181e29",
+      "size": 123970
+    },
+    {
+      "path": "assets/road-vehicles/store_eclipse.png",
+      "sha": "d3a9b42a3749c1617726e41d65edc6d2563c73d8",
+      "size": 93098
+    },
+    {
+      "path": "assets/road-vehicles/store_eleanor.png",
+      "sha": "e8f2f0abcbc147f5e92e530a78d8928d131677e2",
+      "size": 89764
+    },
+    {
+      "path": "assets/road-vehicles/store_escortRS.png",
+      "sha": "1eb8616fdfed4c8407c45a21edb7dbf9ffb8d308",
+      "size": 92596
+    },
+    {
+      "path": "assets/road-vehicles/store_excavator.png",
+      "sha": "176f7b25eebe4123696bafec6fb777d094846876",
+      "size": 142368
+    },
+    {
+      "path": "assets/road-vehicles/store_expedition.png",
+      "sha": "2011af1b8d3bd5e04805ec82eb55e57f54f3565f",
+      "size": 134300
+    },
+    {
+      "path": "assets/road-vehicles/store_f150lariat.png",
+      "sha": "cf6cc2de72cc2c57076e200c7aabea856a3c7432",
+      "size": 132410
+    },
+    {
+      "path": "assets/road-vehicles/store_falcon.png",
+      "sha": "137ee1745ffca2072531bb8cf46546192a58a7d5",
+      "size": 105022
+    },
+    {
+      "path": "assets/road-vehicles/store_fireTruck.png",
+      "sha": "ea1cd372da4d647cf0a3873e07f743ee9b570c1a",
+      "size": 188964
+    },
+    {
+      "path": "assets/road-vehicles/store_flareside78.png",
+      "sha": "c981cac9f66a2b1440bd69f29bfabf3ec3b5bc07",
+      "size": 120662
+    },
+    {
+      "path": "assets/road-vehicles/store_flaresideF150.png",
+      "sha": "c04fdc975e1a4810466b1c0410d17cd491c76aa5",
+      "size": 131458
+    },
+    {
+      "path": "assets/road-vehicles/store_fordLightning01.png",
+      "sha": "68f6c514d7fc7bd1ec23364d7806bc3bd01f9a73",
+      "size": 107252
+    },
+    {
+      "path": "assets/road-vehicles/store_foxBody.png",
+      "sha": "4bf8ea3034dd04ad9a6ea0a80845c56c3be9ef5f",
+      "size": 78805
+    },
+    {
+      "path": "assets/road-vehicles/store_fury.png",
+      "sha": "cbac93bc2a5091c01a97723e380bf77b82e453dc",
+      "size": 92345
+    },
+    {
+      "path": "assets/road-vehicles/store_gSuburban.png",
+      "sha": "9df84eee2a124a1c4ca71d6803dfb94deb987194",
+      "size": 122654
+    },
+    {
+      "path": "assets/road-vehicles/store_gaz53.png",
+      "sha": "a35480217e9be3a7a464ac42e567122b5438cc6e",
+      "size": 131054
+    },
+    {
+      "path": "assets/road-vehicles/store_gnx.png",
+      "sha": "1c8a022dbe6e7b21394231bb9c5c49ef5d5a0816",
+      "size": 109148
+    },
+    {
+      "path": "assets/road-vehicles/store_gt500.png",
+      "sha": "b0e219799c9194bbbef2d0fe15845549fdef3050",
+      "size": 98969
+    },
+    {
+      "path": "assets/road-vehicles/store_highSpeedTrain.png",
+      "sha": "d6664257e8fb408bf958b2d5e10819ab1f9cfe0f",
+      "size": 92558
+    },
+    {
+      "path": "assets/road-vehicles/store_hilux.png",
+      "sha": "861e2a5903dc3b0857f59b45b80d547cb45794d4",
+      "size": 114599
+    },
+    {
+      "path": "assets/road-vehicles/store_hondaCivic01.png",
+      "sha": "01d51c4f63e477f273d45e66801b160548165eb2",
+      "size": 90960
+    },
+    {
+      "path": "assets/road-vehicles/store_hoonicorn.png",
+      "sha": "1333f0263f1affa3776a75d0e11a1b7328ef770a",
+      "size": 123713
+    },
+    {
+      "path": "assets/road-vehicles/store_hoonitruck.png",
+      "sha": "47e992c275af970b3cd526cd0bb18494e995e12a",
+      "size": 114850
+    },
+    {
+      "path": "assets/road-vehicles/store_hotRod.png",
+      "sha": "dd49e14355b28769a3ae46f14f22c33bb8522e85",
+      "size": 98905
+    },
+    {
+      "path": "assets/road-vehicles/store_impala.png",
+      "sha": "b23d698b7e974c25a950e49b4f73a458693c17b5",
+      "size": 119119
+    },
+    {
+      "path": "assets/road-vehicles/store_impalaSS95.png",
+      "sha": "da6c11d4c0ad29a602f4b0e55ba82991a8103784",
+      "size": 108091
+    },
+    {
+      "path": "assets/road-vehicles/store_k100G.png",
+      "sha": "50ef80444381c5c31315d6eb91701f8eca931a0d",
+      "size": 205079
+    },
+    {
+      "path": "assets/road-vehicles/store_k51978.png",
+      "sha": "4ae40c4efda540ab2257dafe8ed1a01bf63e2b73",
+      "size": 121715
+    },
+    {
+      "path": "assets/road-vehicles/store_kenworthWrecker.png",
+      "sha": "e5a8d7c1fa0ff59049b40188e62bdd82fae2e6b7",
+      "size": 149157
+    },
+    {
+      "path": "assets/road-vehicles/store_kenworthcustom.png",
+      "sha": "77ce7b43b8cc5e6423d38e930ca77ccf5c3d2b23",
+      "size": 129715
+    },
+    {
+      "path": "assets/road-vehicles/store_kwsnowTruck.png",
+      "sha": "e74686c1a41bf05d59ebac0aef7248868a15e955",
+      "size": 124446
+    },
+    {
+      "path": "assets/road-vehicles/store_maserati.png",
+      "sha": "afa446033c675c3eff55e34c55d41924cc987d82",
+      "size": 103268
+    },
+    {
+      "path": "assets/road-vehicles/store_modelA.png",
+      "sha": "cd7e3ad922aa6e909de24614f9e56080aa9fa589",
+      "size": 141058
+    },
+    {
+      "path": "assets/road-vehicles/store_modelT.png",
+      "sha": "92c07cf076abe6ad2e767691cf9f5f1f11a7d754",
+      "size": 148092
+    },
+    {
+      "path": "assets/road-vehicles/store_morePower.png",
+      "sha": "6db411e39f82548d7603eae623af1863ee7df516",
+      "size": 106942
+    },
+    {
+      "path": "assets/road-vehicles/store_mustang.png",
+      "sha": "53938b1ff5ded4c10df3bb5e502591c98da5f86b",
+      "size": 79917
+    },
+    {
+      "path": "assets/road-vehicles/store_oldFuelTruck.png",
+      "sha": "3db821a872f01fd4901620899c001bfc43341d65",
+      "size": 157758
+    },
+    {
+      "path": "assets/road-vehicles/store_oldPickup.png",
+      "sha": "f1314ad567ecf768ea775f31cc1f8ad30d857388",
+      "size": 166700
+    },
+    {
+      "path": "assets/road-vehicles/store_pacific.png",
+      "sha": "c7f0415d8ced07df147e5ec31cd81942ab1556bb",
+      "size": 151182
+    },
+    {
+      "path": "assets/road-vehicles/store_pete.png",
+      "sha": "5bed005789a5cc3228e51d9e4038a95d177428b5",
+      "size": 167846
+    },
+    {
+      "path": "assets/road-vehicles/store_pete021.png",
+      "sha": "75f91c4c2a1921886cb6c1419a82dc94c89ac67c",
+      "size": 116610
+    },
+    {
+      "path": "assets/road-vehicles/store_peterbilt02.png",
+      "sha": "4f6531372091bf792fa614f3aa8bca351bcbb050",
+      "size": 133164
+    },
+    {
+      "path": "assets/road-vehicles/store_peterbiltWrecker01.png",
+      "sha": "1a1ce7b5b55617e89d9dcabe8af4b98a17b49fb1",
+      "size": 127005
+    },
+    {
+      "path": "assets/road-vehicles/store_pinnacle.png",
+      "sha": "e257c9f4283584a54085aefb4684f2e2ee783662",
+      "size": 128461
+    },
+    {
+      "path": "assets/road-vehicles/store_polaris.png",
+      "sha": "b9c16115c6f350e4d59bd65774ffde5669a0913b",
+      "size": 158443
+    },
+    {
+      "path": "assets/road-vehicles/store_powerWagon46.png",
+      "sha": "8c99447a38d9b05a407d98b1dd980e88bedd6973",
+      "size": 123944
+    },
+    {
+      "path": "assets/road-vehicles/store_ram3500.png",
+      "sha": "09c1bbb429a0aae8fa81f936a70c7648225b41df",
+      "size": 121937
+    },
+    {
+      "path": "assets/road-vehicles/store_ramCharger.png",
+      "sha": "a96490de8cce2f2096b079bc5609c31d11b493ba",
+      "size": 149643
+    },
+    {
+      "path": "assets/road-vehicles/store_ramSandblast.png",
+      "sha": "1a7dedbf8f78b02f22ce756b5bab81c81ae5b5bc",
+      "size": 132690
+    },
+    {
+      "path": "assets/road-vehicles/store_ram_1500.png",
+      "sha": "1c95314c187b40694ab7ceefd163be15d4d277f1",
+      "size": 124563
+    },
+    {
+      "path": "assets/road-vehicles/store_ranger.png",
+      "sha": "e1a263e2a4c620ddf5f1336d6cd7f5f8959404f1",
+      "size": 111462
+    },
+    {
+      "path": "assets/road-vehicles/store_raptor.png",
+      "sha": "861b38bddd21ef821a2ee71e4036576e522a114f",
+      "size": 125370
+    },
+    {
+      "path": "assets/road-vehicles/store_rivierra.png",
+      "sha": "f00f39e90c7e9d6b8b3156b97de73794bda09239",
+      "size": 108170
+    },
+    {
+      "path": "assets/road-vehicles/store_rtvx1140.png",
+      "sha": "f072f66b6aa7c05b093a9ad240faf0f8cc6b0229",
+      "size": 167305
+    },
+    {
+      "path": "assets/road-vehicles/store_rubicon.png",
+      "sha": "629f752180a3eaff3625889114adc9a70bb49225",
+      "size": 142279
+    },
+    {
+      "path": "assets/road-vehicles/store_rx125.png",
+      "sha": "6b7305f349c4ba1057a9ab83f31ad938884550c7",
+      "size": 142171
+    },
+    {
+      "path": "assets/road-vehicles/store_s10.png",
+      "sha": "ab63481026ec7910ef339de1b393190f422ab739",
+      "size": 115011
+    },
+    {
+      "path": "assets/road-vehicles/store_savana.png",
+      "sha": "4182ab00f0fc78f1ec3db038ec052514373a8779",
+      "size": 126969
+    },
+    {
+      "path": "assets/road-vehicles/store_seaBoat.png",
+      "sha": "b3de3812e3e39ce3e503309cc6da5ee0565eab84",
+      "size": 106010
+    },
+    {
+      "path": "assets/road-vehicles/store_series200.png",
+      "sha": "b512f32146ff3a657b9d3b5530f57d0e58da25ba",
+      "size": 133469
+    },
+    {
+      "path": "assets/road-vehicles/store_series2001.png",
+      "sha": "0ec3abbfaea3d185bf389cb69cfdbb6531f98c7f",
+      "size": 97712
+    },
+    {
+      "path": "assets/road-vehicles/store_series200_custom.png",
+      "sha": "3e689e3f777392e91f880c355d01c041b72c3752",
+      "size": 122598
+    },
+    {
+      "path": "assets/road-vehicles/store_series50003.png",
+      "sha": "8a05534e734883b90b42c606bfbd3018b8542c85",
+      "size": 134820
+    },
+    {
+      "path": "assets/road-vehicles/store_sierra.png",
+      "sha": "f33d5ff505290312ee0310f8bc9954b3fae0fa9c",
+      "size": 123937
+    },
+    {
+      "path": "assets/road-vehicles/store_sierra01.png",
+      "sha": "657c0f186b373729416e133784bedf87bf9f75b0",
+      "size": 125090
+    },
+    {
+      "path": "assets/road-vehicles/store_sierra02.png",
+      "sha": "d8a5305c8835da1e13f8ac9b9fdca80271464f5e",
+      "size": 123720
+    },
+    {
+      "path": "assets/road-vehicles/store_sierra03.png",
+      "sha": "d0e49ece97f2de28dddcc98580ffb186a2656b10",
+      "size": 120543
+    },
+    {
+      "path": "assets/road-vehicles/store_silverado.png",
+      "sha": "a9ad2902320d0fe1bc220a59d4707ad7e45262f6",
+      "size": 120052
+    },
+    {
+      "path": "assets/road-vehicles/store_silverado01.png",
+      "sha": "6cec23ae51318382159f34c72bc12f33e8212abc",
+      "size": 125707
+    },
+    {
+      "path": "assets/road-vehicles/store_silveradoBig.png",
+      "sha": "9e5392594c82139d28bc51b44aa2d44dbb2c878b",
+      "size": 147801
+    },
+    {
+      "path": "assets/road-vehicles/store_srt10.png",
+      "sha": "2553c3475dfc23f06e3951be0de39b29b8bd0ece",
+      "size": 114767
+    },
+    {
+      "path": "assets/road-vehicles/store_suburban05.png",
+      "sha": "cd8125ab04adc641e4f10f678635e3b254ef1084",
+      "size": 118843
+    },
+    {
+      "path": "assets/road-vehicles/store_superliner1979.png",
+      "sha": "e21ec1f1340d985f13ae2f1dd068938821f785a5",
+      "size": 168245
+    },
+    {
+      "path": "assets/road-vehicles/store_superliner19791.png",
+      "sha": "ddb89cef655a89192b5eaf5ac086c363e746bb0d",
+      "size": 181619
+    },
+    {
+      "path": "assets/road-vehicles/store_superliner1979flat.png",
+      "sha": "c0acf10ec360b6ab1d14a36d191bf49c30a25cb1",
+      "size": 153178
+    },
+    {
+      "path": "assets/road-vehicles/store_superlinerGarbage.png",
+      "sha": "780df7998223e580d6b78d48b13ea6b3375ea934",
+      "size": 160825
+    },
+    {
+      "path": "assets/road-vehicles/store_supra.png",
+      "sha": "4267562f83fa5ae9b857d318c3a10452fb571a39",
+      "size": 92350
+    },
+    {
+      "path": "assets/road-vehicles/store_suzuki.png",
+      "sha": "8aeee025cb4cc35e8794e6a3d6fec66925bb73c1",
+      "size": 88770
+    },
+    {
+      "path": "assets/road-vehicles/store_suzukiClean.png",
+      "sha": "eda97f6ea2a08bc3ef53ec45249b93ab738d7ff8",
+      "size": 81484
+    },
+    {
+      "path": "assets/road-vehicles/store_svt (2).png",
+      "sha": "c9c0b58baacf01296fa1f4b228a695632fee9fc3",
+      "size": 127458
+    },
+    {
+      "path": "assets/road-vehicles/store_svt.png",
+      "sha": "42d7a448256f52eecec69aab3fa34af12ff367b5",
+      "size": 134146
+    },
+    {
+      "path": "assets/road-vehicles/store_tacoma.png",
+      "sha": "9eb65f9385e9123dcb59a621e0b8e8b8533863d8",
+      "size": 127284
+    },
+    {
+      "path": "assets/road-vehicles/store_tahoez71.png",
+      "sha": "b2298892210c22fb4ac5f5a7762e286af4d1a8ba",
+      "size": 143472
+    },
+    {
+      "path": "assets/road-vehicles/store_tigrecar3200.png",
+      "sha": "366e094551b0a41dfcbdc8905a3d62f5f7a0a034",
+      "size": 129770
+    },
+    {
+      "path": "assets/road-vehicles/store_timberFrameFH16.png",
+      "sha": "96ff40a6b8ebbd8af356a9ca276ede38c3b74f50",
+      "size": 197413
+    },
+    {
+      "path": "assets/road-vehicles/store_timberFrameSuperliner.png",
+      "sha": "c7b07d6c69947434ea9968eb9eca5cded922702b",
+      "size": 172971
+    },
+    {
+      "path": "assets/road-vehicles/store_titan.png",
+      "sha": "a3c5d72ceac3a834d8b175bd92228a090319f7ad",
+      "size": 129365
+    },
+    {
+      "path": "assets/road-vehicles/store_titan01.png",
+      "sha": "cad0754256cedf2794c288b405cbe2e739ad8644",
+      "size": 130646
+    },
+    {
+      "path": "assets/road-vehicles/store_titan02.png",
+      "sha": "cfe095df317d41b3df13039a7712296125af4126",
+      "size": 132366
+    },
+    {
+      "path": "assets/road-vehicles/store_topKick01.png",
+      "sha": "26aa7eb118f75368a5beb5b30cff849758a76ac5",
+      "size": 134844
+    },
+    {
+      "path": "assets/road-vehicles/store_toyota.png",
+      "sha": "f31e13ec7eac4856f04e134766c703f81a0948d7",
+      "size": 80901
+    },
+    {
+      "path": "assets/road-vehicles/store_transtarII.png",
+      "sha": "da9c97a73bacf37fbcf902cefaef1fcdfa9fc74c",
+      "size": 146923
+    },
+    {
+      "path": "assets/road-vehicles/store_tundraCustom.png",
+      "sha": "9a2c71c8f696c9ab99dedfe6e3249d46878634e0",
+      "size": 140371
+    },
+    {
+      "path": "assets/road-vehicles/store_turbine.png",
+      "sha": "18b1408bc292fc9b74d585a56417917401c1cd26",
+      "size": 110871
+    },
+    {
+      "path": "assets/road-vehicles/store_vehiclef150.png",
+      "sha": "3834023aa509e91689edf7d95dbc509fac540006",
+      "size": 102233
+    },
+    {
+      "path": "assets/road-vehicles/store_volgaCombi.png",
+      "sha": "a460131c238051ff8a06ff64e1420fc60d3d0794",
+      "size": 123062
+    },
+    {
+      "path": "assets/road-vehicles/store_yamahaTrailer.png",
+      "sha": "156a6dfc4d0ab354228c784757423fe412f0ce3b",
+      "size": 130796
+    },
+    {
+      "path": "assets/road-vehicles/store_yukonDenali01.png",
+      "sha": "532919b296751b972749e5ea141a0eae03a41efc",
+      "size": 136487
+    },
+    {
+      "path": "assets/source/marketplace-items-spritesheet.png",
+      "sha": "ae872f61299c7d7d222015716903bbfc78debbba",
+      "size": 2551434
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_airPump01.png",
+      "sha": "1e3faf581ffe40dc7b61955efc5239d2f23456c7",
+      "size": 55108
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_barrel01.png",
+      "sha": "3c7e8d738190db5e63b39b53430b2096c69de57e",
+      "size": 65899
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_barrel02.png",
+      "sha": "bfdf3d19f5c4e4ccd111c4f01c56d45a897336dd",
+      "size": 71026
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_barrel03.png",
+      "sha": "65070fce46caeb13342991915fb71bf4059009eb",
+      "size": 99922
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_batteryBoxOld.png",
+      "sha": "0297677cb3e66e969b45e51290f36b2615322679",
+      "size": 119649
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_boltsPallet.png",
+      "sha": "662884067d7124b4f8321965d24cae7aca53f8d2",
+      "size": 193519
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_boots.png",
+      "sha": "8e36efba774f0b67cbec69527b6959488ef14867",
+      "size": 70998
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_bucketPlasticBlack.png",
+      "sha": "62bb621d41c616f6a8cd42bb6081be2057c2cdb0",
+      "size": 81792
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_bucketPlasticBlue.png",
+      "sha": "5430753d09db06a9a5dc3052137e494a39846cb9",
+      "size": 100085
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_bucketRusty.png",
+      "sha": "8e54fbe254ef57848b4d6a287b6b15b0e3c776e7",
+      "size": 128537
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_carJack.png",
+      "sha": "51313dcc477bf9e25f32ae0565180750bdbb04d8",
+      "size": 33465
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_carpentryTable_PREFAB.png",
+      "sha": "bc8d286606ebfb68a9c59419ef05fb4e70ae8dc1",
+      "size": 110816
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_carpentryTable_PREFAB01.png",
+      "sha": "6c024d8e2b76b9d3cbc76eca9042e3516610f2ed",
+      "size": 109644
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_chair04.png",
+      "sha": "e2bfb6acad91038b0222326b92bf09cbaaf346fd",
+      "size": 76350
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_chairPallet.png",
+      "sha": "2877b7ad377da118d1e52192275acb06fd0d07a3",
+      "size": 150078
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_doubleBenchTable.png",
+      "sha": "f1b2439e6ccee1bf654e8b975726272f7c2e6d85",
+      "size": 62816
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_engineCrane.png",
+      "sha": "81e8c6dbd39ff69e84ebe896de57c17b040eafc6",
+      "size": 49793
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_enginePallet.png",
+      "sha": "14dfde9724905ecb611790d449a7ef13153f3f69",
+      "size": 158440
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_enginePallet01.png",
+      "sha": "9265a4f18dfa267f5fa39c89f03a2c136fa8464c",
+      "size": 180308
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_furniture38_lod.png",
+      "sha": "4701baef711fcc52ab4ec3526d6a7f43930e49a5",
+      "size": 67668
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_furniturePlastic01_chair.png",
+      "sha": "eed2a9ad300ef3af3f205e8b12ebe8ada2173269",
+      "size": 70742
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_furniturePlastic01_table.png",
+      "sha": "7686468a8a69c1bcd276fd6d225b9564ae10a29f",
+      "size": 99696
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_furnitureWood01_table_PREFAB.png",
+      "sha": "8e6c2a46b252caef57067e3a4ba48cc62b4be436",
+      "size": 91668
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_furnitureWood01_table_PREFAB01.png",
+      "sha": "6f1182667bff8cf2d7d6c40949a65c7898bcd161",
+      "size": 92827
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_gasCanister.png",
+      "sha": "20b0fd7199a0b90c82278fddfa66d2d20544cf5a",
+      "size": 92645
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_lobbyArmchair.png",
+      "sha": "48d652eef076e95c34c39c25fffa7d1ca822b125",
+      "size": 92768
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_lobbyChair.png",
+      "sha": "87b8b1e2c1a7e73b14b3972463794e1bd29c21bd",
+      "size": 58300
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_lobbyDecoTable.png",
+      "sha": "fda3af79619eda027605a59563fbe954cdcb188e",
+      "size": 55341
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_lobbyFileCabinet.png",
+      "sha": "9bd1245c1cd6e1487d6e278c6a7a2e9d42936981",
+      "size": 41486
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_lobbyTable.png",
+      "sha": "666d0b3b36ed84cd9163e5609df5cd92a20018f0",
+      "size": 38184
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_lobbyTableSmall.png",
+      "sha": "f62deebee7f34e591d13e385dd7fbf7aa30ec787",
+      "size": 23370
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_metalShelf.png",
+      "sha": "0bc54b296093baea8a8adebb9118641b29d2fc8a",
+      "size": 87852
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_metalShelf01.png",
+      "sha": "979357734d3c58e88dbb25f92d8b6492d79094e7",
+      "size": 63805
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_metalShelf_PREFAB.png",
+      "sha": "61e24314a3d70e5326c5c0411ae543b9f5399f1a",
+      "size": 76059
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_norcalenginePallet.png",
+      "sha": "a5b6e4f756e6372dd2a49d585ca878c2ce554734",
+      "size": 211328
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_nutsPallet.png",
+      "sha": "df6457cd566814f2234288a612ef2fd6743a6d45",
+      "size": 203539
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_officeDesk01.png",
+      "sha": "0c02934eeca8074b60078acd0e4a6ff485c8c9f2",
+      "size": 106744
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_oilfiltersPallet.png",
+      "sha": "785172405d1326fcfe471fa2e370e2692aecce9c",
+      "size": 210608
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_plasticBox.png",
+      "sha": "17f90349831429c7221afa73516acc43f548b6f3",
+      "size": 134169
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_plasticBoxes01.png",
+      "sha": "6c12954bb86ecb9f304f12a63d0894070bb893ef",
+      "size": 166796
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_plasticboxPallet.png",
+      "sha": "9dcb6a7a645fd3d59b20fb52edb99909b9b32758",
+      "size": 224925
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_scrapBarrel.png",
+      "sha": "2e574504e2ac0b48f382c37b5844ad2a7f0b988d",
+      "size": 154226
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_screwsPallet.png",
+      "sha": "0ca3199be07ad7fd0fbd4736c9c128d07dfa3207",
+      "size": 202192
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_sparkplugsPallet.png",
+      "sha": "7f1369d6e2b835bda39aad2e1f2f290199155972",
+      "size": 211540
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_sportsBag.png",
+      "sha": "651170d404fa8e0d0016624434d5252a5588fd71",
+      "size": 130628
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_stepstool.png",
+      "sha": "b88b33613572862ca5b81c921fffb05d64757f23",
+      "size": 94700
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_streetsparkplugsPallet.png",
+      "sha": "833ae66a5b98d562013a9f623093a047df237249",
+      "size": 193866
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_table04.png",
+      "sha": "491fffd662df7931868a7f29ae0913a555d116bb",
+      "size": 75807
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_tableChairs04_PREFAB.png",
+      "sha": "abad46fae1f1dcdfc589209b566249e75b7ac56f",
+      "size": 79896
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_tableChairsEmpty01_PREFAB.png",
+      "sha": "c59a733914dc543ba6d57a7ec6d6153fd125032d",
+      "size": 111302
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_tableChairsEmpty02_PREFAB.png",
+      "sha": "941dd3ebcdafff8dc17cc5374f8187a52f0c0cb1",
+      "size": 103589
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_tireBig_PREFAB.png",
+      "sha": "6854c9d2c275b450d53d7899653d710edba95057",
+      "size": 103819
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_tireBuoy.png",
+      "sha": "c4940cf72404b7729e3eea98e1031cc5ade97564",
+      "size": 113352
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_tireHuge.png",
+      "sha": "fb378785b97c05161179e1b81d393182d3a5e077",
+      "size": 155146
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_tiresPallet.png",
+      "sha": "7a4152cd84574e4d07261e40b78c01527930e480",
+      "size": 167656
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_toolBox.png",
+      "sha": "f3e7c9dc7f87f6830af151fb75a3578534dfc5b1",
+      "size": 98383
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_transportBarrow.png",
+      "sha": "1a1166435d8a1cec3a3e0c9b3c5679a8a9325b18",
+      "size": 46247
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_wateringCan.png",
+      "sha": "89020ebf50d62319d4627f489cfeb064c4c5786b",
+      "size": 108256
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_wateringCanCopper.png",
+      "sha": "48603b5072cc665a7d4e6f7141c70723e2bedaf4",
+      "size": 125394
+    },
+    {
+      "path": "assets/tools-furniture-auto-parts/store_wateringCanIron.png",
+      "sha": "f9d63b075224d839f5c3c1360452b89c97f41e4f",
+      "size": 120319
+    }
+  ]
+}
