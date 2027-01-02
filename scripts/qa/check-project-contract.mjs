@@ -4,6 +4,7 @@ for(const name of ['test','validate:content','simulate','verify','test:browser',
 const html=fs.readFileSync('index.html','utf8');
 if(!html.includes('BUY THE BLOCK '+pkg.version))errors.push('Visible application title does not match package version '+pkg.version);
 if(!html.includes('>'+pkg.version+'</a>'))errors.push('Visible application footer does not match package version '+pkg.version);
+// The versioned GDD addendum is the release record; avoid requiring a separate notes file.
 const gdd=fs.readFileSync('docs/GAME_DESIGN_DOCUMENT.md','utf8');
 if(!html.includes('docs/GAME_DESIGN_DOCUMENT.md'))errors.push('Missing version-matched Game Design Document link for '+pkg.version);
 if(!gdd.includes('## '+pkg.version+' Addendum'))errors.push('Missing version-matched Game Design Document addendum for '+pkg.version);
