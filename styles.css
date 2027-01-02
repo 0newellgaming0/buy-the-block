@@ -558,3 +558,8 @@ input,select,textarea{font-size:16px}
 .neighborhood-improvement-large-icon .ui-icon{width:58px;height:58px}
 .neighborhood-improvement-benefits{margin:10px 0 0;padding-left:22px;display:grid;gap:7px}
 @media(max-width:640px){.neighborhood-improvement-link{grid-template-columns:48px minmax(0,1fr) auto;gap:10px}.neighborhood-improvement-art{width:48px;height:48px}.neighborhood-improvement-link .stacked-link-status{display:none}}
+
+.satellite-overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:16px}
+.satellite-overview-card{min-width:0}
+.satellite-overview-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#101713;border-radius:12px;border:1px solid var(--border,#303943)}
+.satellite-overview-card h3{margin-top:0}
