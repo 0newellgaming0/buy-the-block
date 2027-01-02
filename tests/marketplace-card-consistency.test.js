@@ -86,3 +86,19 @@ test('forestry cards hide source filenames and open dedicated purchase or instal
  assert.match(app,/data-forestry-asset-back/);
  assert.match(app,/activeForestryAssetProfileId\)\{const asset=FORESTRY_ASSETS/);
 });
+
+test('business directory uses stacked category links and category-specific business cards',async()=>{
+ const app=await read('../src/app.js');
+ assert.match(app,/function renderBusinessDirectory\(s\)/);
+ assert.match(app,/business-category-directory/);
+ assert.match(app,/data-business-category=/);
+ assert.match(app,/business-item-directory/);
+ assert.match(app,/data-business-category-back/);
+ assert.match(app,/data-business-profile=/);
+ assert.match(app,/categoryOf=b=>b\.investmentProperty\?'Investment properties'/);
+});
+test('canonical image request list identifies separate salvage items and verified business artwork',async()=>{
+ const list=await read('../docs/development/STORE_IMAGE_REQUEST_LIST_1.2.51.md');
+ for(const value of ['salvaged-steel-pallet','salvaged-mixed-metal-pallet','salvaged-metal-offcuts-pallet','store_toolBox.png','store_bank.png','store_pharmacy.png'])assert.ok(list.includes(value),value);
+ assert.match(list,/old generic Salvaged Metal Bundle/);
+});
