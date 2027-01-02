@@ -106,5 +106,10 @@ test('canonical image request list reflects the three separate salvaged-metal im
  assert.match(list,/store_toolBox\.png/);
  assert.match(list,/store_bank\.png/);
  assert.match(list,/store_pharmacy\.png/);
+ assert.match(list,/store_smallGroceryStore\.png/);
+ assert.match(list,/store_ironFactory\.png/);
+ assert.match(list,/store_company01_PLACE\.png/);
+ assert.match(list,/store_warehouseShop\.png/);
+ assert.match(list,/store_sawmillUS\.png/);
  assert.match(list,/old generic Salvaged Metal Bundle/);
 });
