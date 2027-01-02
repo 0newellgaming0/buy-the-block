@@ -10,7 +10,7 @@ test('navigation and system icon maps resolve to semantic glyphs or supplied bui
  for(const key of Object.keys(NAVIGATION_ICON_MAP))assert.match(iconMarkup(NAVIGATION_ICON_MAP[key]),/(?:system-image-icon--|building-store-art)/,'Missing navigation artwork '+key);
  for(const key of Object.keys(SYSTEM_ICON_MAP))assert.match(iconMarkup(SYSTEM_ICON_MAP[key]),/(?:system-image-icon--|building-store-art)/,'Missing system artwork '+key);
  assert.match(html,/data-tab="player-profile">👤 Player Profile/);
- assert.match(html,/data-tab="forestry">🌲 Forestry & Lumber/);
+ assert.match(html,/data-tab="forestry">🌲 Forestry/);
 });
 test('player profile sections use dedicated emoji artwork rather than text-only labels',async()=>{
  const app=await read('src/app.js');

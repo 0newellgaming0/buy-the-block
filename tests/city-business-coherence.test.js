@@ -6,6 +6,7 @@ import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
 import {COMMERCIAL_LOCATION_ASSETS} from '../src/content/catalogs/uploaded-assets.js';
 import {generateMission} from '../src/systems/missions.js';
 import {startBusinessProduction,collectBusinessProduction,businessProductionRecipes} from '../src/systems/production.js';
+import {buyBusinessAsset} from '../src/systems/businesses.js';
 
 test('bulk orders use merchandise, appropriate business requesters and retail fulfillment locations',()=>{
  const state=createInitialState();
@@ -41,6 +42,23 @@ test('four dealership-named assets are production factories and dealership04 is 
  assert.equal(BUSINESS_LISTINGS.some(x=>x.assetId===COMMERCIAL_LOCATION_ASSETS.find(a=>a.file==='store_dealership.png')?.id&&x.id!=='factory-smuckers'),false);
 });
 
+test('Newell Lumber Mill is a production factory with a multi-output recipe and no forestry-page purchase state',()=>{
+ const definition=BUSINESS_LISTINGS.find(x=>x.id==='newell-sawmill');
+ assert.equal(definition?.productionType,'lumber');
+ const recipe=businessProductionRecipes(definition)[0];
+ assert.ok(recipe.outputs);
+ assert.deepEqual(recipe.outputs,{'wood-planks':4,'wood-boards':3,firewood:1});
+ const state=createInitialState();state.player.cash=1000000;state.player.progression.level=99;
+ buyBusinessAsset(state,'newell-sawmill');
+ assert.ok(state.businessAssets.some(x=>x.id==='newell-sawmill'));
+ assert.equal(state.forestry.lumberMill,undefined,'commercial ownership belongs to the business portfolio, not Forestry');
+ state.inventory.items=[{id:'wood-logs',qty:2}];
+ assert.match(startBusinessProduction(state,'newell-sawmill',recipe.id,{now:1000}),/started/);
+ assert.match(collectBusinessProduction(state,'newell-sawmill',{now:1000+recipe.seconds*1000+1}),/Finished wood planks/i);
+ assert.equal(state.inventory.items.find(x=>x.id==='wood-planks')?.qty,4);
+ assert.equal(state.inventory.items.find(x=>x.id==='wood-boards')?.qty,3);
+ assert.equal(state.inventory.items.find(x=>x.id==='firewood')?.qty,1);
+});
 test('each branded factory can manufacture and collect its own finished product',()=>{
  const expected=[
   ['factory-smuckers','smuckers-jam-jar'],
@@ -75,19 +93,19 @@ test('requested afterhours, lounge, private lab and laundromat images are assign
  }
 });
 
-test('Search the City is at the top of the City page, shows results there and never redirects search into a fight',()=>{
+test('Search the City costs four stamina and does not display or append search history',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
  const cityStart=html.indexOf('id="panel-city"'),search=html.indexOf('id="city-search-card"'),subsystems=html.indexOf('id="city-subsystems"');
  assert.ok(cityStart>=0&&search>cityStart&&subsystems>search);
  assert.match(html,/data-action="searchCityLoot" data-value="current"/);
- assert.match(html,/id="city-search-results"/);
- assert.match(app,/const citySearchResults=\$\('city-search-results'\)/);
+ assert.match(html,/Search the City · 4 Stamina/);
+ assert.doesNotMatch(html,/city-search-results|city-loot-history|Search history below/i);
+ assert.doesNotMatch(app,/city-search-results|city-loot-history|worldSearch\.history/);
  const actLine=app.split('\n').find(x=>x.startsWith('function act('));
  assert.ok(actLine);
  assert.doesNotMatch(actLine,/\['travel','explore','searchDistrict','searchCityLoot'/);
 });
-
 test('business portfolio uses stacked category cards and category-specific business listings',()=>{
  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
  assert.match(app,/function renderBusinessDirectory\(s\)/);

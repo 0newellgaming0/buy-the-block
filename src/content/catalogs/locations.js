@@ -5,6 +5,7 @@ export const LOCATIONS = [
 ];
 export const CITY_SUBSYSTEMS = [
  {id:'neighborhoods',cityId:'newell-metro',name:'Neighborhoods',icon:'neighborhood',description:'Browse named neighborhoods and enter each one.',page:'neighborhoods'},
+ {id:'satellite-map',cityId:'newell-metro',name:'Satellite Map',icon:'city-map',description:'View the supplied satellite overview maps before adding grounded location markers and interactions.',page:'satellite-map'},
  {id:'community',cityId:'newell-metro',name:'Community',icon:'people-group',description:'Community life, local reputation, investment and resident activity.',page:'community'},
  {id:'districts',cityId:'newell-metro',name:'Districts',icon:'city-map',description:'Travel, exploration, local opportunities and district discovery.',page:'districts'},
  {id:'gangspots',cityId:'newell-metro',name:'Gang Spots',icon:'street-crew',description:'Contested locations, persistent faction territories and takeover progress.',page:'gangspots'},

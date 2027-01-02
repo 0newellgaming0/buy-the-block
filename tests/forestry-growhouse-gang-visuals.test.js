@@ -67,12 +67,15 @@ test('growhouse and forestry catalogs use qualifying source art or emoji fallbac
  assert.doesNotMatch(preview,/\.svg/i,'Forestry preview must not reference SVG artwork');
 });
 
-test('each processed sawmill log produces planks, boards and a firewood stack using supplied product artwork',()=>{
+test('the Home Wood Planer amenity processes stored logs into distinct lumber products',()=>{
  const state=createInitialState();
  state.inventory.items=[{id:'wood-logs',qty:1}];
- state.forestry={rank:1,selectedArea:'pine-ridge',equipment:[],siteAssets:{},lumberMill:{owned:true,tier:1,progressSeconds:600,lastProcessedAt:600000}};
+ state.housing.properties[0].installedBuffs=[{buff:{woodPlaner:1}}];
+ state.housing.woodPlanerProcessing={progressSeconds:1800,lastProcessedAt:600000};
+ state.forestry={rank:1,selectedArea:'pine-ridge',equipment:[],siteAssets:{}};
  const result=processLumber(state,600000);
  assert.equal(result.processed,1);
+ assert.equal(result.secondsPerLog,1800);
  assert.equal(state.inventory.items.find(x=>x.id==='wood-logs')?.qty,undefined);
  assert.equal(state.inventory.items.find(x=>x.id==='wood-planks')?.qty,3);
  assert.equal(state.inventory.items.find(x=>x.id==='wood-boards')?.qty,2);

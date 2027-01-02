@@ -89,3 +89,52 @@ test('new game does not start with Neighborhood Corner Store ownership',()=>{
  assert.equal(fresh.business,null);
  assert.equal(fresh.businessAssets.some(x=>x.id==='corner-store'),false);
 });
+
+test('NGNCM is isolated to the save where cheat mode was enabled and is not imported',()=>{
+ const storage=memoryStorage(),engine=new GameEngine({storage});
+ engine.state.player.progression.level=23;engine.setSetting('cheatMode',true);
+ const exported=encodeSave(engine.state);
+ const imported=decodeSave(exported);
+ assert.equal(imported.settings.cheatMode,false);
+ assert.equal(imported.ngncm.cheatEnabled,false);
+ assert.equal(imported.ngncm.playerLevelAtEnable,null);
+ const secondStorage=memoryStorage(),secondCareer=new GameEngine({storage:secondStorage});
+ assert.equal(secondCareer.state.ngncm.cheatEnabled,false);
+ assert.equal(secondCareer.state.ngncm.playerLevelAtEnable,null);
+ assert.equal(loadGame(storage).ngncm.playerLevelAtEnable,23);
+});
+test('career slots preserve independent progression and NGNCM state',()=>{
+ const storage=memoryStorage(),engine=new GameEngine({storage});
+ engine.state.player.cash=1250;engine.state.player.progression.level=9;engine.setSetting('cheatMode',true);
+ const firstId=engine.listCareerSlots()[0].id;
+ const secondId=engine.createCareerSlot('Second career');
+ assert.notEqual(firstId,secondId);
+ assert.equal(engine.state.ngncm.cheatEnabled,false);
+ assert.equal(engine.state.player.progression.level,1);
+ engine.state.player.cash=8800;engine.save();
+ engine.switchCareerSlot(firstId);
+ assert.equal(engine.state.player.cash,1250);
+ assert.equal(engine.state.ngncm.cheatEnabled,true);
+ assert.equal(engine.state.ngncm.playerLevelAtEnable,9);
+ engine.switchCareerSlot(secondId);
+ assert.equal(engine.state.player.cash,8800);
+ assert.equal(engine.state.ngncm.cheatEnabled,false);
+ assert.equal(engine.listCareerSlots().length,2);
+});
+test('import replaces only the active career and clears NGNCM for the imported save',()=>{
+ const storage=memoryStorage(),engine=new GameEngine({storage});
+ engine.state.player.progression.level=12;engine.setSetting('cheatMode',true);
+ const firstId=engine.listCareerSlots()[0].id;
+ const other=engine.createCareerSlot('Unaffected career');
+ engine.state.player.cash=7777;engine.save();
+ engine.switchCareerSlot(firstId);
+ const incoming=createInitialState();incoming.player.cash=4567;incoming.settings.cheatMode=true;
+ incoming.ngncm={name:'ngncm',cheatEnabled:true,status:'cheat enabled',playerLevelAtEnable:99,enabledAt:'2026-12-01T00:00:00.000Z'};
+ engine.importSave(encodeSave(incoming));
+ assert.equal(engine.state.player.cash,4567);
+ assert.equal(engine.state.settings.cheatMode,false);
+ assert.equal(engine.state.ngncm.cheatEnabled,false);
+ engine.switchCareerSlot(other);
+ assert.equal(engine.state.player.cash,7777);
+ assert.equal(engine.state.ngncm.cheatEnabled,false);
+});
