@@ -120,7 +120,9 @@ The existing development store-image request list remains the single artwork req
 - No original image assets were intentionally modified.
 
 
-## Marketplace navigation and inventory correction — 1.2.73
+## 1.2.73 Addendum
+
+### Marketplace navigation and inventory correction
 
 Marketplace category pages are navigation surfaces only. They must not render available item, vehicle, trailer, machinery, or implement listings alongside the stacked category cards.
 
