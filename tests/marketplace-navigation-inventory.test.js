@@ -19,10 +19,10 @@ test('all Marketplace category pages are sibling destinations in the DOM',async(
  const start=html.indexOf('id="panel-marketplace"'),end=html.indexOf('id="panel-inventory"',start);
  assert.ok(start>=0&&end>start,'Marketplace panel bounds exist');
  const section=html.slice(start,end),stack=[],parents=[];
- for(const match of section.matchAll(/<\\/?div\\b[^>]*>/gi)){
+ for(const match of section.matchAll(/<div[^>]*>|<\\/div>/gi)){
   const tag=match[0];
-  if(/^<\\/div/i.test(tag)){stack.pop();continue;}
-  const id=tag.match(/\\bid="([^"]+)"/)?.[1];
+  if(tag.startsWith('</')){stack.pop();continue;}
+  const id=tag.match(/id="([^"]+)"/)?.[1];
   if(id&&id.startsWith('market-')&&tag.includes('market-category-page'))parents.push(stack.at(-1)||null);
   stack.push(id||null);
  }
