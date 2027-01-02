@@ -154,7 +154,7 @@ Marketplace category pages are navigation surfaces only. They must not render av
 
 The three supplied satellite overview images are presented through one reusable map engine and three geographic configurations: Antelope Valley (map 01), Talladega (map 02) and Transylvania (map 05). Each configuration reflects the broad visible environment while retaining the original source image.
 
-The map interface supports switching source maps, zooming, panning and toggling generic overlays for fields, roads/track, building areas, water/drainage and wooded areas. Generic feature selection emits a map-selection event; the map viewer itself is read-only and does not grant rewards or mutate career progression.
+The map interface supports switching source maps, zooming, panning and toggling generic overlays for fields, roads/track, building areas, water/drainage and wooded areas. Generic feature selection emits a map-selection event. Selecting the Talladega racing-circuit overlay opens the existing car-racing registration workspace; the Talladega Superspeedway entry is part of the existing racing catalog and uses its established vehicle, resource, result and progression rules. The map viewer itself does not grant rewards or mutate career progression.
 
 Map content is restricted to generic geographic areas. It must not identify actual businesses, create business listings, or add business-specific markers. Building areas are generic map regions, not business profiles. Field overlays do not imply ownership, crop type, or an implemented farm lifecycle.
 
