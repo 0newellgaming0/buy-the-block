@@ -117,6 +117,7 @@ The existing development store-image request list remains the single artwork req
 - Generate the monthly code at the next top-of-hour UTC workflow boundary whenever the current calendar month has no code. If the first scheduled run is missed, the next hourly run generates it.
 - The code becomes active at its generated hourly boundary and expires exactly seven days later.
 - The hourly workflow is idempotent and produces no more than one code per calendar month.
+- Updating the monthly catalog forces a new service-worker cache generation so offline players receive the current code.
 
 ### NGNCM save metadata
 - NGNCM silently records when Cheat Mode is first enabled on a save and the player's level at that moment.
