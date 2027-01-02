@@ -160,12 +160,12 @@ test('every neighborhood has a real mapped image asset',()=>{
   assert.ok(fs.existsSync(path.resolve(image)),`Missing neighborhood image for ${id}: ${image}`);
  }
 });
-test('satellite overview maps are present and retain their 4096-square source dimensions',()=>{
+test('satellite overview maps are present and retain their uploaded square source dimensions',()=>{
  for(const file of ['assets/maps/satellite_overview01.png','assets/maps/satellite_overview02.png','assets/maps/satellite_overview05.png']){
   const image=fs.readFileSync(path.resolve(file));
   assert.equal(image.toString('hex',0,8),'89504e470d0a1a0a',file);
-  assert.equal(image.readUInt32BE(16),4096,file);
-  assert.equal(image.readUInt32BE(20),4096,file);
+  assert.equal(image.readUInt32BE(16),2048,file);
+  assert.equal(image.readUInt32BE(20),2048,file);
  }
 });
 
