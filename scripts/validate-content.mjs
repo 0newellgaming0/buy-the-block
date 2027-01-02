@@ -4,6 +4,7 @@ import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {UPLOADED_GAMEPLAY_ASSETS,ASSET_REGISTRY_SUMMARY,COMMERCIAL_PROP_ASSETS,ROAD_VEHICLE_ASSETS,ROAD_VEHICLE_CATALOG,HOUSING_ASSET_LISTINGS,BUSINESS_ASSET_LISTINGS,INDUSTRIAL_BUSINESS_LISTINGS,UPLOADED_INVENTORY_ITEMS,CONSTRUCTION_MATERIAL_ITEMS,WORLD_ASSET_CATALOG} from '../src/content/catalogs/uploaded-assets.js';
 import {ITEMS,VEHICLES} from '../src/content/catalogs/rpg.js';
+import {TRAILER_CATALOG} from '../src/systems/vehicles.js';
 import {HOUSING_CATALOG} from '../src/systems/property.js';
 import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
 const root = process.cwd();
@@ -62,7 +63,7 @@ for(const [folder,count] of Object.entries(ASSET_REGISTRY_SUMMARY.byFolder)){
 const uploadedIds=UPLOADED_GAMEPLAY_ASSETS.map(asset=>asset.id);
 check(new Set(uploadedIds).size===uploadedIds.length,'Uploaded gameplay asset IDs are unique');
 for(const asset of UPLOADED_GAMEPLAY_ASSETS)check(asset.path.startsWith('/assets/')&&existsSync(resolve(root,asset.path.slice(1))),`Uploaded asset exists: ${asset.path}`);
-check(ROAD_VEHICLE_ASSETS.length===170&&ROAD_VEHICLE_CATALOG.length===170&&ROAD_VEHICLE_ASSETS.every(asset=>ROAD_VEHICLE_CATALOG.some(x=>x.id===asset.id&&x.image===asset.path&&VEHICLES.some(v=>v.id===x.id&&v.image===x.image))),'All 170 road-vehicle assets are connected to purchasable vehicle definitions');
+check(ROAD_VEHICLE_ASSETS.length===170&&ROAD_VEHICLE_CATALOG.length===169&&ROAD_VEHICLE_ASSETS.filter(asset=>!/trailer|flatbed|steelDropDeck/i.test(asset.file)).every(asset=>ROAD_VEHICLE_CATALOG.some(x=>x.id===asset.id&&x.image===asset.path&&VEHICLES.some(v=>v.id===x.id&&v.image===x.image)))&&ROAD_VEHICLE_ASSETS.filter(asset=>/trailer|flatbed|steelDropDeck/i.test(asset.file)).every(asset=>TRAILER_CATALOG.some(x=>x.assetId===asset.id)),'169 road vehicles map to purchasable vehicle definitions and the road-vehicle trailer maps to the dedicated trailer catalog');
 check(WORLD_ASSET_CATALOG.some(x=>x.file==='store_steelDropDeck.png'&&x.worldType==='industrial-transport-prop'),'The drop-deck trailer remains an industrial world-placement asset');
 const sawmill=BUSINESS_LISTINGS.find(x=>x.id==='newell-sawmill');
 check(sawmill?.image==='/assets/commercial-property-business-locations/store_carpentry.png','Newell Lumber Mill uses the supplied commercial carpentry storefront artwork');
