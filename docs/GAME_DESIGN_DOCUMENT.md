@@ -21,10 +21,12 @@ Machinery listings use the same card component, spacing, one-column layout and d
 ### Out of scope
 Timber-stand destination cards, residential amenities, commercial lumber businesses, and decorative building artwork are not machinery marketplace listings.
 
-## Business directory navigation
+## 1.2.69 Addendum
+
+### Business directory navigation
 Business portfolio navigation is a two-level directory. The first level presents business categories as vertically stacked, full-card links. Selecting a category opens only that category's business listing cards; selecting a listing opens its existing dedicated business profile. Category assignment follows each listing's existing category metadata. Investment properties are grouped separately so passive property investments are not conflated with operating businesses. Existing business IDs, artwork, purchase values, ownership state, and profile actions remain authoritative.
 
-## Save persistence and overwrite protection
+### Save persistence and overwrite protection
 - Validate the complete save structure and schema version before every write; reject malformed or newer-version data.
 - Preserve the previous known-good save before replacing the current save.
 - Never overwrite a corrupt or incompatible primary save with a newly initialized game state. Keep the original bytes intact and require an explicit recovery, import, or Reset Game action.
