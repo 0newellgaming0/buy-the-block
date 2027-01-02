@@ -27,7 +27,7 @@ const MAPS=Object.freeze({
    {id:'tal-field-west',type:'fields',label:'Field area 01',shape:'rect',x:130,y:340,w:130,h:100},
    {id:'tal-field-north',type:'fields',label:'Field area 02',shape:'rect',x:470,y:90,w:160,h:72},
    {id:'tal-field-east',type:'fields',label:'Field area 03',shape:'rect',x:800,y:420,w:150,h:105},
-   {id:'tal-buildings-infield',type:'buildings',label:'Generic facility area',shape:'rect',x:435,y:410,w:190,h:150},
+   {id:'tal-buildings-infield',type:'buildings',label:'Generic building area',shape:'rect',x:435,y:410,w:190,h:150},
    {id:'tal-buildings-north',type:'buildings',label:'Generic building area',shape:'rect',x:560,y:265,w:105,h:70},
    {id:'tal-water',type:'water',label:'Water feature',shape:'path',d:'M350 820 C420 790 465 830 500 870'},
    {id:'tal-woodland',type:'woodland',label:'Wooded area',shape:'rect',x:0,y:0,w:1000,h:190}
@@ -85,12 +85,12 @@ if(workspace){
   transform();draw();
  }
  workspace.querySelectorAll('[data-satellite-map]').forEach(button=>button.addEventListener('click',()=>setMap(button.dataset.satelliteMap)));
- workspace.querySelectorAll('[data-satellite-zoom]').forEach(button=>button.addEventListener('click',()=>{const action=button.dataset.satelliteZoom;zoom=action==='reset'?1:Math.max(1,Math.min(4,zoom+(action==='in'?.25:-.25)));if(action==='reset'){panX=0;panY=0;}transform();}));
+ workspace.querySelectorAll('[data-satellite-zoom]').forEach(button=>button.addEventListener('click',()=>{const action=button.dataset.satelliteZoom;zoom=action==='reset'?1:Math.max(1,Math.min(4,zoom+(action==='in' ? 0.25 : -0.25)));if(action==='reset'){panX=0;panY=0;}transform();}));
  workspace.querySelectorAll('[data-satellite-layer]').forEach(input=>input.addEventListener('change',()=>{layerState[input.dataset.satelliteLayer]=input.checked;draw();}));
  viewport.addEventListener('pointerdown',event=>{if(event.target.closest('[data-map-feature]'))return;drag={x:event.clientX-panX,y:event.clientY-panY};viewport.setPointerCapture(event.pointerId);viewport.classList.add('is-panning');});
  viewport.addEventListener('pointermove',event=>{if(!drag)return;panX=event.clientX-drag.x;panY=event.clientY-drag.y;transform();});
  const stop=()=>{drag=null;viewport.classList.remove('is-panning');};viewport.addEventListener('pointerup',stop);viewport.addEventListener('pointercancel',stop);
- viewport.addEventListener('wheel',event=>{event.preventDefault();zoom=Math.max(1,Math.min(4,zoom+(event.deltaY<0?.15:-.15)));transform();},{passive:false});
+ viewport.addEventListener('wheel',event=>{event.preventDefault();zoom=Math.max(1,Math.min(4,zoom+(event.deltaY<0 ? 0.15 : -0.15)));transform();},{passive:false});
  setMap(activeMap);
 }
 export {MAPS};
