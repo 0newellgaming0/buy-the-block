@@ -11,7 +11,7 @@ const IDB_NAME='buy-the-block-local-saves',IDB_STORE='saves',IDB_KEY='primary';
 const PREVIOUS_KEY=`${SAVE_KEY}.previous`;
 function openSaveDb(){return new Promise((resolve,reject)=>{if(!globalThis.indexedDB){reject(new Error('IndexedDB unavailable'));return;}const request=indexedDB.open(IDB_NAME,1);request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains(IDB_STORE))request.result.createObjectStore(IDB_STORE)};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error||new Error('Could not open save database'));});}
 function validateSaveCandidate(candidate){
- if(!candidate||typeof candidate!=='object'||Array.isArray(candidate)||!candidate.player||typeof candidate.player!=='object'||!candidate.settings||typeof candidate.settings!=='object')throw new Error('Save integrity check failed: required player or settings data is missing.');
+ if(!candidate||typeof candidate!=='object'||Array.isArray(candidate)||!candidate.player||typeof candidate.player!=='object'||!candidate.settings||typeof candidate.settings!=='object'||!candidate.inventory||!Array.isArray(candidate.inventory.items))throw new Error('Save integrity check failed: required player, settings, or inventory data is missing.');
  if((Number(candidate.schemaVersion)||1)>SAVE_VERSION)throw new Error('This save was created by a newer game version.');
  const normalized=normalizeState(candidate);
  if(!normalized?.player||!normalized?.settings||!Array.isArray(normalized.inventory?.items))throw new Error('Save integrity check failed: normalized game data is incomplete.');
@@ -25,7 +25,7 @@ export async function restoreIndexedDbSave(storage=null){
   db.close();const target=storage||globalThis.localStorage;if(!target)return false;
   let current=null;try{current=target.getItem(SAVE_KEY)}catch{}
   if(current){try{parseValidSave(current);return false}catch(error){if(/newer game version/i.test(error.message))return false;}}
-  for(const value of records){if(!value)continue;try{parseValidSave(value);if(current)target.setItem(PREVIOUS_KEY+'.corrupt',current);target.setItem(SAVE_KEY,value);return true}catch{}}
+  for(const value of records){if(!value)continue;try{parseValidSave(value);if(current)target.setItem(SAVE_KEY+'.corrupt',current);target.setItem(SAVE_KEY,value);return true}catch{}}
   return false;
  }catch{return false;}
 }
