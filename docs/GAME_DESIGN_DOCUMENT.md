@@ -148,3 +148,16 @@ Marketplace category pages are navigation surfaces only. They must not render av
 - The overview is paired with the existing district exploration information and current career state.
 - Do not fabricate building pins, landmark positions or geographic coordinates. Exact overlays require verified source-map anchors and a documented image-coordinate transform.
 - Opening the overview is read-only. Existing gameplay actions remain responsible for any travel, exploration or resource changes.
+
+
+## Satellite map engine foundation
+
+The three supplied satellite overview images are presented through one reusable map engine and three geographic configurations: Antelope Valley (map 01), Talladega (map 02) and Transylvania (map 05). Each configuration reflects the broad visible environment while retaining the original source image.
+
+The map interface supports switching source maps, zooming, panning and toggling generic overlays for fields, roads/track, building areas, water/drainage and wooded areas. Generic feature selection emits a map-selection event; the map viewer itself is read-only and does not grant rewards or mutate career progression.
+
+Map content is restricted to generic geographic areas. It must not identify actual businesses, create business listings, or add business-specific markers. Building areas are generic map regions, not business profiles. Field overlays do not imply ownership, crop type, or an implemented farm lifecycle.
+
+The engine is not a parallel gameplay system. Any future field, loot, mission, transport or racing interaction must route through the existing authoritative game systems and preserve their save, inventory, resource and progression rules. The current source has Forestry timber-stand lifecycle logic and an abstract racing career, but does not yet have a general agricultural field lifecycle or ownership model. Do not present map fields as functioning farms until that integration is implemented and tested.
+
+Normalized overlay shapes are visual interpretations of the supplied images, not surveyed field boundaries, georeferenced coordinates, property boundaries, legal access data or navigation routes. The original satellite image assets must remain unchanged.
