@@ -85,3 +85,19 @@ Cement factories, ironworks, oil plants, refineries, stone quarries, stone crush
 NGNCM silently records Cheat Mode activation, its timestamp and the player's level in the save without imposing gameplay penalties. Monthly promotional codes are scheduled at the next hourly UTC boundary whenever the current month has no code and expire seven days later. New games do not begin with Neighborhood Corner Store ownership.
 
 The existing Game Design Document, in-game Wiki version history, README and canonical store-image request list were updated in place. No additional documentation files were introduced.
+
+
+## 1.2.71 development update
+
+The developer workspace is synchronized with the validated 1.2.71 mainline while retaining the existing development documentation, platform icons, catalog artwork and standalone workspace structure.
+
+- City searches cost 4 Stamina. Search history is removed, while unique location discoveries are migrated into player progression statistics.
+- Up to 10 independent career slots are supported. NGNCM cheat-mode metadata is isolated to the save where it was enabled; new careers and imported saves begin unflagged.
+- Neighborhood improvement projects have stacked directory cards, separate item view and purchase pages, neighborhood-specific effects and prerequisites based on existing Hustle & Opportunity mission mastery.
+- Machinery uses square item cards and dedicated profile/purchase navigation. Factories remain business/production listings, and the Home Wood Planer remains a Home Amenity.
+- Forestry is a timber-stand directory. The Newell Lumber Mill is a production business, with large-scale recipes and facility equipment requirements.
+- Monthly promotions are generated at the top of the hour, run for seven days, and regenerate once per month.
+- Satellite Overview Maps 01, 02 and 05 are preserved and displayed in the city map viewer. The current repository copies are 2048 × 2048; they were not upscaled. Landmark-specific loot and mission coordinates remain unassigned until the map imagery can be visually verified.
+- Image hashes, icon renderer mappings, neighborhood artwork, owned-home artwork and catalog references are covered by regression checks.
+
+The 1.2.40 development archive's docs/library/progression/ and mission progression documentation were reviewed and retained as design references. The separate FS25 Companion source project and a sample FS25 savegame were not present in the accessible uploaded archives. The existing JSON bridge is not a complete FS25 savegame parser; future imports must explicitly exclude vehicles, implements and equipment.
