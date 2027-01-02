@@ -88,3 +88,12 @@ test('timber stand cards open dedicated chopping locations with environment artw
  assert.doesNotMatch(block,/data-forestry-asset-profile|data-forestry-category/);
  assert.match(app,/closest\('\[data-timber-stand\]'\)/);
 });
+
+test('vehicle catalog uses the same compact stacked marketplace cards as other catalogs',async()=>{
+ const [html,app]=await Promise.all([read('../index.html'),read('../src/app.js')]);
+ const vehiclePage=html.slice(html.indexOf('id="market-vehicle-catalog"'),html.indexOf('id="market-trailers-catalog"'));
+ assert.match(vehiclePage,/id="vehicle-shop" class="stacked-link-list vehicle-market-list"/);
+ assert.match(app,/class="stacked-link-card vehicle-market-link"/);
+ assert.match(app,/data-vehicle-profile="\$\{v\.id\}"/);
+ assert.doesNotMatch(app,/data-vehicle-filter/);
+});

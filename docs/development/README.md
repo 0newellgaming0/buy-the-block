@@ -14,6 +14,7 @@ This directory contains implementation-level design notes and the development wo
 - [Bus Token Specialty Store](bus-token-specialty-store.md) — specialty store implementation.
 - [Workflow Testing](workflow-testing.md) — automated validation and release workflow.
 - [Marketplace Navigation and Inventory 1.2.73](marketplace-navigation-inventory-1.2.73.md) — navigation-only category pages, supplied artwork, owned vehicle placement and direct machinery purchase profiles.
+- [Vehicle and Equipment Marketplace 1.2.78](vehicle-equipment-marketplace-1.2.78.md) — unified road-vehicle catalog, compact stacked listings, dedicated trailer catalog and the generic three-map geographic contract.
 - [Satellite Map Engine Foundation](satellite-map-engine-foundation.md) — shared map workspace, geographic configurations, generic overlay boundaries, existing racing integration and map-area loot search.
 - [Satellite Farming Lifecycle Research](satellite-farming-lifecycle-research.md) — regional crop evidence and recommended field/crop lifecycle architecture for Antelope Valley and Transylvania.
 - [Workflow Testing](workflow-testing.md) — includes the Pages service-worker cache refresh requirement and regression check.

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {buyForestryEquipment} from '../src/systems/forestry.js';
-import {MACHINERY_ASSETS,INDUSTRIAL_ASSETS} from '../src/content/catalogs/uploaded-assets.js';
+import {MACHINERY_ASSETS,INDUSTRIAL_ASSETS,UPLOADED_GAMEPLAY_ASSETS} from '../src/content/catalogs/uploaded-assets.js';
 import {TRAILER_CATALOG} from '../src/systems/vehicles.js';
 
 const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
@@ -44,7 +44,7 @@ test('marketplace machinery cards use the complete uploaded work-equipment catal
 });
 
 test('all uploaded trailer assets are ordinary asset-backed trailer listings, not one special case',()=>{
- const assets=[...MACHINERY_ASSETS,...INDUSTRIAL_ASSETS].filter((asset,index,all)=>/trailer|steelDropDeck/i.test(asset.file)&&all.findIndex(x=>x.id===asset.id)===index);
+ const assets=UPLOADED_GAMEPLAY_ASSETS.filter(asset=>['machinery','industrial-construction'].includes(asset.folder)&&/trailer|steelDropDeck/i.test(asset.file));
  assert.ok(assets.length>=10,'at least ten supplied trailer assets are present');
  assert.ok(TRAILER_CATALOG.length>=10,'marketplace exposes all supplied trailer listings');
  for(const asset of assets){
@@ -54,6 +54,14 @@ test('all uploaded trailer assets are ordinary asset-backed trailer listings, no
  assert.ok(steel);
  assert.ok(TRAILER_CATALOG.indexOf(steel)>=0);
  assert.equal(TRAILER_CATALOG.length,assets.length);
+});
+
+test('trailers and cargo attachments are listed only in the dedicated trailer catalog',()=>{
+ assert.ok(MACHINERY_ASSETS.every(asset=>!/trailer|flatbed|steelDropDeck/i.test(asset.file)),'transport attachments are excluded from machinery and implements');
+ assert.match(html,/id="market-trailers-catalog"/);
+ assert.match(html,/id="trailer-shop" class="stacked-link-list trailer-market-list"/);
+ const vehicle=html.slice(html.indexOf('id="market-vehicle-catalog"'),html.indexOf('id="market-trailers-catalog"'));
+ assert.doesNotMatch(vehicle,/trailer-shop|Trailers & cargo attachments/);
 });
 
 test('steel drop-deck is not the sole trailer marketplace listing',()=>{

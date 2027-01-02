@@ -148,3 +148,12 @@ Implementation: `src/systems/satellite-map.js`, `src/systems/racing.js`, `src/ap
 ## Pages service-worker cache refresh
 
 The `build:pages` script now runs `build:pwa -- --force-cache-refresh` before preparing the Pages artifact. This is required even when the precache URL list is unchanged: existing JavaScript or CSS files can change at the same paths, so a path-only cache comparison would otherwise leave deployed clients on stale cached content. Regression coverage: `tests/pwa-cache-refresh.test.js`. Main PR: [#94](https://github.com/0newellgaming0/buy-the-block/pull/94).
+
+
+## 1.2.78 development update
+
+The vehicle and equipment marketplace now presents cars, trucks, motorcycles and bicycles in one compact stacked-card catalog. The empty Trucks destination has been removed. Trailers and cargo attachments have their own catalog and are excluded from Machinery to prevent duplicate listings. Existing artwork, vehicle profiles, purchases, owned-vehicle inventory and trailer cargo-capacity behavior remain intact.
+
+The three-map satellite foundation remains one reusable engine with Antelope Valley, Talladega and Transylvania geographic configurations. The maps use generic fields, roads/access, building areas, open/wooded land and waterways/drainage only. Real-world businesses and business-specific markers are prohibited. Map interactions reuse existing gameplay systems; the general agricultural field lifecycle remains pending until it can be integrated with authoritative save, inventory, machinery, storage, market and progression systems.
+
+Implementation notes: docs/development/vehicle-equipment-marketplace-1.2.78.md. Regression coverage includes vehicle catalog presentation, trailer separation, machinery classification and the satellite-map geographic contract.

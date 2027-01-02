@@ -23,17 +23,18 @@
 - [x] Update the player README, application/package version, visible footer and Game Design Document.
 
 
-## Satellite map engine foundation
+## 1.2.78 Vehicle and equipment marketplace correction
 
-- [x] Replace the three static image cards with one reusable satellite-map workspace.
-- [x] Configure Antelope Valley (01), Talladega (02) and Transylvania (05) against the preserved source images.
-- [x] Add generic fields, roads/track, building areas, water/drainage and wooded-area overlays with independent visibility controls.
-- [x] Add map switching, zoom, pan, keyboard feature selection and browser regression coverage.
-- [x] Connect Talladega circuit selection to the existing racing registration workspace and track catalog.
-- [x] Preserve original satellite image assets and exclude actual businesses, business listings and business-specific markers.
-- [x] Add generic building-area search through existing `searchCityLoot`, preserving its stamina, district-weighted reward, inventory, cash and XP logic; record map/feature context in exploration statistics.
-- [ ] Decide whether map-specific loot weighting is needed; if so, extend the existing loot pool with evidence-based generic feature weights rather than creating a parallel reward system.
-- [x] Research regional agriculture and document a stage-based farming lifecycle recommendation for Antelope Valley and Transylvania (`satellite-farming-lifecycle-research.md`).
-- [ ] Approve and implement the authoritative agricultural field ownership/access model and crop lifecycle, integrating with existing save, inventory, machinery, storage, market and progression systems; do not create a parallel farming simulation.
+- [x] Consolidate cars, trucks, motorcycles and bicycles into one vehicle catalog; remove the unused Trucks destination.
+- [x] Standardize vehicle catalog listings as compact stacked cards using existing artwork and the existing vehicle-profile route.
+- [x] Move trailers and cargo attachments to a dedicated stacked catalog; remove duplicate transport attachments from Machinery and Implements.
+- [x] Preserve existing vehicle purchases, owned-vehicle inventory, trailer purchase and cargo-capacity behavior.
+- [x] Add regression coverage for category routing, stacked-card presentation and trailer/machinery separation.
+- [ ] Complete full content, unit/regression, deterministic simulation, browser, Pages, workspace-package and deployment verification.
 
-- [x] Force a service-worker cache refresh on every Pages build so changed same-path JavaScript/CSS assets are not stranded behind an unchanged precache URL list (PR #94).
+## Satellite map implementation boundary
+
+- [x] Keep one reusable map engine and three geographic configurations for Antelope Valley, Talladega and Transylvania.
+- [x] Restrict overlays to generic fields, roads/access, building-location areas, open/wooded land and waterways/drainage; exclude real-world business listings and business-specific markers.
+- [x] Route currently supported map actions through existing city-loot and racing systems.
+- [ ] Implement an authoritative agricultural field ownership/access model and crop lifecycle by extending existing save, inventory, machinery, storage, market and progression systems; do not create a parallel farming simulation.
