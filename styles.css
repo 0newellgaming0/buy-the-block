@@ -531,3 +531,10 @@ input,select,textarea{font-size:16px}
 .timber-stand-location-shade p{max-width:64ch;margin:0;color:#e0e8dc}
 .timber-stand-detail .chop-wood-button{min-height:54px}
 @media(max-width:560px){.machinery-market-environment{min-height:170px}.machinery-card-art{height:120px}.timber-stand-card{grid-template-columns:92px minmax(0,1fr) 12px;min-height:92px}.timber-stand-art{width:92px;height:68px}.timber-stand-location-hero,.timber-stand-directory-hero{min-height:220px}}
+
+/* v1.2.68: marketplace catalogues use one-column linked item profiles */
+.market-grid{grid-template-columns:minmax(0,1fr)!important;}
+.market-grid>.stacked-link-card,.machinery-market-list>.stacked-link-card{display:grid;width:100%;grid-template-columns:72px minmax(0,1fr) 24px;align-items:center;text-align:left;}
+.market-grid .stacked-link-art,.machinery-market-list .stacked-link-art{width:72px;height:62px;}
+.market-grid .stacked-link-copy,.machinery-market-list .stacked-link-copy{min-width:0;}
+.market-grid .stacked-link-copy small,.machinery-market-list .stacked-link-copy small{overflow-wrap:anywhere;}
