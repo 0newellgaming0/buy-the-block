@@ -79,6 +79,7 @@ export class GameEngine {
   setSetting(key,value) {
     if(!Object.hasOwn(DEFAULT_SETTINGS,key))throw new Error(`Unknown setting: ${key}`);
     const next=normalizeState(structuredClone(this.state)); next.settings[key]=!!value;
+    if(key==='cheatMode'&&value&&!next.ngncm?.cheatEnabled){next.ngncm={name:'ngncm',cheatEnabled:true,status:'cheat enabled',playerLevelAtEnable:Math.max(1,Math.floor(Number(next.player?.progression?.level)||1)),enabledAt:new Date().toISOString()};}
     this.write(next); // Persist the setting itself even when auto-save has just been disabled.
     this.state=next;return this.state.settings[key];
   }
