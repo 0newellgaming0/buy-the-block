@@ -101,3 +101,6 @@ The developer workspace is synchronized with the validated 1.2.71 mainline while
 - Image hashes, icon renderer mappings, neighborhood artwork, owned-home artwork and catalog references are covered by regression checks.
 
 The 1.2.40 development archive's docs/library/progression/ and mission progression documentation were reviewed and retained as design references. The separate FS25 Companion source project and a sample FS25 savegame were not present in the accessible uploaded archives. The existing JSON bridge is not a complete FS25 savegame parser; future imports must explicitly exclude vehicles, implements and equipment.
+
+
+The original 1.2.40 progression and mission references are preserved under docs/development/reference/1.2.40/. The 1.2.43 module-project source is retained in projects/modules/ and validated as part of the developer workspace workflow.
