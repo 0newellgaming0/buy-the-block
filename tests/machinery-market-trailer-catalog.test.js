@@ -13,12 +13,13 @@ test('machinery marketplace is populated when the player opens its category and 
  const start=app.indexOf('function showMarketplaceCategory');
  const end=app.indexOf('function showSubsystemPage',start);
  assert.ok(start>=0&&end>start);
- assert.match(app.slice(start,end),/if\(category==='machinery'\)renderMachineryMarket\(engine\.state\)/);
+ assert.match(app.slice(start,end),/if\(category==='machinery-catalog'\)renderMachineryMarket\(engine\.state,'machinery'\)/);
  const renderStart=app.indexOf('function render(){');
  const renderEnd=app.indexOf('\nfunction ',renderStart+20);
  assert.ok(renderStart>=0&&renderEnd>renderStart);
  assert.match(app.slice(renderStart,renderEnd),/renderMachineryMarket\(s\)/);
  assert.match(html,/id="market-machinery"/);
+ assert.match(html,/id="market-machinery-catalog"/);
  assert.match(html,/id="machinery-market-list"/);
 });
 
@@ -34,7 +35,7 @@ test('marketplace machinery cards use the complete uploaded work-equipment catal
  assert.match(renderer,/listing\.kind/);
  assert.doesNotMatch(renderer,/Player work equipment|Industrial facility equipment/,'each listing uses its actual machinery class');
  assert.doesNotMatch(renderer,/Forestry work machine|Industrial work machine|Forestry machinery for/);
- assert.doesNotMatch(renderer,/data-action="buyForestryEquipment"/,'purchase actions belong on the separate machinery purchase page');
+ assert.doesNotMatch(renderer,/data-action="buyForestryEquipment"/,'purchase actions belong on the dedicated item profile');
  assert.match(renderer,/catalogIcon\(\{name:asset\.name,image:asset\.path\}\)/);
  assert.ok(MACHINERY_ASSETS.some(x=>x.folder==='machinery'));
  assert.ok(MACHINERY_ASSETS.some(x=>x.folder==='forestry-lumber'));
@@ -84,23 +85,17 @@ test('forestry and machinery-directory equipment share one purchase path while i
 });
 
 
-test('all marketplace categories use stacked linked cards and one-column layout',()=>{
- const start=app.indexOf("renderMarketPage('items'"),end=app.indexOf(" $('craft-materials')",start);
- const catalog=app.slice(start,end);
- assert.match(catalog,/class="stacked-link-card marketplace-item-link"/);
- assert.equal((catalog.match(/class="stacked-link-card marketplace-item-link"/g)||[]).length,2,'items and weapons both use the shared linked-card pattern');
+test('marketplace categories use navigation cards and the dedicated machinery profile owns purchase controls',()=>{
  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
  assert.match(css,/\.market-grid\{grid-template-columns:minmax\(0,1fr\)!important;\}/);
  assert.match(css,/\.machinery-market-grid/);
  assert.match(app,/function machineryListing\(asset,s\)/);
- const profile=app.slice(app.indexOf("const itemProfile=event.target.closest('[data-item-profile]')"));
- const purchase=app.slice(app.indexOf('function renderMachineryPurchasePage'),app.indexOf('function renderExpansion'));
- assert.match(profile,/machinery=MACHINERY_ASSETS\.find/);
- assert.match(purchase,/data-action="buyMachinery"/);
- assert.match(purchase,/data-action="buyIndustrialEquipment"/);
  assert.match(app,/function renderMachineryProfile\(/);
- assert.match(app,/data-machinery-purchase-review/);
- assert.match(app,/data-machinery-purchase-back/);
- assert.match(html,/id="machinery-purchase-page"/);
- assert.match(css,/\.machinery-card-art\{[^}]*aspect-ratio:1\/1/);
+ const profile=app.slice(app.indexOf('function renderMachineryProfile('),app.indexOf('function renderExpansion',app.indexOf('function renderMachineryProfile(')));
+ assert.match(profile,/data-action="buyMachinery"/);
+ assert.match(profile,/data-action="buyIndustrialEquipment"/);
+ assert.doesNotMatch(app,/data-machinery-purchase-review/);
+ assert.doesNotMatch(app,/renderMachineryPurchasePage/);
+ assert.match(html,/id="market-machinery-catalog"/);
+ assert.match(html,/id="market-implements-catalog"/);
 });
