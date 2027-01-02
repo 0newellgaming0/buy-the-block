@@ -1,4 +1,4 @@
-# BUY THE BLOCK 1.2.67
+# BUY THE BLOCK 1.2.68
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
@@ -630,7 +630,7 @@ Release history is kept here so the README introduction and player instructions 
 </details>
 
 <details>
-<summary><strong>1.2.67 Unified work-equipment marketplace</strong></summary>
+<summary><strong>1.2.68 Unified work-equipment marketplace</strong></summary>
 
 - Standardized forestry, machinery-directory and industrial work-machine listings on the same marketplace card layout and purchase action.
 - Removed forestry-specific marketplace labels and descriptions; forestry and machinery-directory equipment use the ordinary Work equipment listing and purchase flow; industrial machinery shares the card presentation and retains facility ownership rules.
@@ -797,3 +797,8 @@ Every successful main-branch Pages release also publishes a downloadable `buy-th
 ### Configurable forestry scene artwork
 
 Forestry scene backgrounds are configured in `src/systems/forestry-preview.js`. Add your own WebP artwork under `assets/environments/forestry/` using the documented filenames, then paste its relative path into the Forestry preview's **Adjust scene image** field. The default paths are intentionally blank so the app does not request missing assets before you add them. You can also edit each scene's `focalX`, `focalY`, and `zoom` values to set initial framing. The preview uses a high-DPI canvas and never stretches the source image.
+
+
+## 1.2.68 Marketplace catalogue consistency
+
+Marketplace item and weapon categories now use a consistent single-column stack of linked cards. Each card opens its dedicated item profile; purchasing happens from that profile rather than inline in a multi-column tile. Machinery & Work Equipment uses the same stacked-card navigation and dedicated profile, with work-equipment and industrial-facility purchase rules preserved.
