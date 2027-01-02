@@ -47,7 +47,7 @@ export function buyMachinery(s,assetId,{now=Date.now()}={}){
  if(s.machinery.owned.some(x=>x.assetId===assetId))throw new Error('You already own this machine.');
  spend(s,price,`Machinery purchase: ${asset.name}`);
  s.machinery.owned.push({assetId,price,level,purchasedAt:now});
- if(asset.folder==='forestry-lumber'){
+ if(/fellerBuncher|frontloader|wheelLoader|logFork|circularSaw/i.test(asset.file)){
   s.forestry??={equipment:[]};s.forestry.equipment??=[];
   if(!s.forestry.equipment.some(x=>x.assetId===assetId))s.forestry.equipment.push({assetId,ownedAt:now});
  }
