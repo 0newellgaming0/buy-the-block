@@ -1,85 +1,25 @@
-# BUY THE BLOCK · Game Design Document
+# BUY THE BLOCK — Game Design Document Addendum 1.2.68
 
-## Product vision
+## Marketplace catalogue interaction standard
 
-BUY THE BLOCK is an offline-first urban life and crime role-playing game. The player builds a character, develops skills, earns and manages money, acquires assets, explores Newell Metro, builds relationships and crews, and chooses how to progress through legitimate and underground opportunities.
+### Player-facing presentation
+Every categorized marketplace listing is presented as a vertically stacked linked card. The catalogue is a navigation surface, not a purchase form. A card contains the item's original artwork, name, category, price or ownership state, and level requirement. The full card is the activation target and opens the dedicated item profile.
 
-The browser application is the playable product. Core gameplay and saves run locally; the hosted HTTPS experience supports reliable asset loading, service-worker caching and installation through supported browsers, including iOS Safari.
+### Dedicated item profile
+The item profile is the authoritative purchase surface. It contains the detailed asset presentation, relevant stats and eligibility, quantity controls where supported, and the purchase action. Do not duplicate purchase buttons or quantity inputs in the catalogue list.
 
-## Design pillars
+### Machinery & Work Equipment
+Machinery listings use the same card component, spacing, one-column layout and dedicated-profile navigation as ordinary items and weapons. Work machinery remains purchasable by the player and stored in forestry equipment state. Industrial machinery remains purchasable only for eligible owned Industrial & Logistics facilities and is tracked against that facility. A common presentation must not collapse these distinct ownership rules.
 
-1. **Player-directed progression:** career, education, business, property, racing, exploration and underground paths can develop in parallel.
-2. **Connected simulation:** money, inventory, skills, reputation, heat, stamina, facilities and production have shared consequences.
-3. **Persistent ownership:** owned property, vehicles, businesses, facilities, inventory and production state remain part of the player's save.
-4. **Readable visual language:** catalog items and facilities use actual local artwork, consistent image tiles and meaningful pictograms—not text placeholders.
-5. **Offline-first delivery:** the standalone app, local assets, persistent browser save and service-worker shell support continued play after initial loading.
+### Responsive and accessibility requirements
+- One column at all viewport widths; no auto-fit multi-column marketplace grids.
+- Full-card keyboard-accessible button semantics with visible focus.
+- Original uploaded artwork paths remain canonical; do not replace source assets to solve layout defects.
+- Card copy wraps within its content column without horizontal overflow.
+- Profile back navigation returns to the originating marketplace category.
 
-## Core gameplay loop
-
-1. Explore the city and open a dedicated subsystem.
-2. Choose an activity, contract, purchase, production batch or encounter.
-3. Spend the required time, money, energy, stamina or materials.
-4. Resolve the action and receive items, income, experience, progression or ownership.
-5. Reinvest rewards into skills, equipment, facilities, property, vehicles and new opportunities.
-
-## Player progression
-
-Character attributes and skill points support work, education, crafting, combat, racing and social systems. Street Reputation and Heat are distinct progression tracks. Each has at least ten ranks and five levels per rank; level and rank advances award skill points.
-
-## Employment and career progression
-
-Employment connects named businesses to playable career positions. Each position uses the employer's supplied business-building artwork, has its own entry requirements and shift costs, provides passive income and passive Intelligence, Manual Labor and Endurance XP while employed, and awards immediate gains when the player works an Energy-consuming shift. Promotions can be reached through shift experience or the relevant working-stat milestones. Job points unlock employer-specific buffs that improve pay, Energy efficiency, passive income or working-stat growth.
-
-## Underground market and player sales
-
-The Underground progression path combines tier-gated activities with a player-directed buyer and sale loop. Players source fictional trade goods, find limited-time buyer leads, compare requested quantities and payouts, accept one buyer order, fulfill it from inventory and manage the resulting heat. Successful sales pay cash and award XP and reputation; cancelling an accepted order does not consume stock. Mission and opportunity cards explain their costs, risks, objective sequences and rewards before the player commits.
-
-## Economy, inventory and crafting
-
-The economy connects employment, business income, purchases, trading, production and expenses. Inventory capacity counts **unique item types**, not total units. Copies of the same item stack in one slot. Crafting recipes consume their defined materials and produce their specified outputs; material artwork is displayed in the Marketplace and inventory interfaces through the shared catalog image renderer.
-
-## Forestry and lumber
-
-Forestry is a persistent resource-gathering and processing system. Chopping costs one stamina. Logs are stackable inventory items. Each processed log produces rank-scaled planks and boards plus one stack of firewood. Commercial mill tiers increase processing speed and the plank/board output. Supplied board-stack and firewood-stack PNGs are product artwork only and are not installable world props. Refined lumber is consumed by supported carpentry, furniture, outdoor and tool recipes.
-
-See [Forestry and Lumber](development/forestry-and-lumber.md).
-
-## Labs and fictional cannabis growhouses
-
-Research labs and growhouses are distinct purchasable production facilities. A facility can only start recipes assigned to its facility type. Growhouses produce fictional in-game cultivars through timed batches. Production requires the catalogued seed, grow-medium and nutrient-kit inputs; completed batches add the cultivar output to the player's inventory.
-
-The growhouse progression includes Pine Ridge, Riverfront and Industrial facilities, and the Pine Kush, River Haze, Midnight OG and Citrus Diesel cultivar outputs. Facilities, cultivars and production inputs use their retained local WebP or SVG artwork through the shared catalog image renderer; available artwork is never replaced with emoji or text placeholders.
-
-See [Growhouses and Cultivars](development/growhouses-and-cultivars.md).
-
-## Crews, gangs and combat
-
-Gang members have their own health, recovery, equipment and vehicle assignments. Ready members participate in encounters while injured members recover. Hospital treatment and payment update member health and availability. Equipment and assigned vehicles use the same catalog artwork as the rest of the game.
-
-## Vehicles and racing
-
-Vehicles are owned assets with persistent condition and configuration. Racing and customization are dedicated activities with progression, race records and vehicle-specific attributes. The interface opens subsystem pages rather than nesting unrelated gameplay inside directory cards.
-
-## World exploration and city systems
-
-The city directory provides access to dedicated locations and services. Searching the city can reveal loot and discoveries; rewards are recorded in the save and inventory. Markets, services, businesses, education, housing, racing and other destinations remain separate subsystems connected by player progression.
-
-## Application architecture
-
-- `index.html`, `styles.css`: application shell and presentation.
-- `src/app.js`: interface rendering and event routing.
-- `src/core/`: game engine, state, determinism and shared foundations.
-- `src/content/catalogs/`: data-driven game content and image references.
-- `src/systems/`: gameplay rules and state transitions.
-- `assets/`: local interface, catalog, environment and application artwork.
-- `tests/`: gameplay, content, visual asset, workflow and documentation regression checks.
-- `scripts/`: validation, simulation, PWA, Pages and workspace packaging.
-
-## Quality and release requirements
-
-A request is not ready for release until content validation, unit/regression tests, deterministic simulation, PWA/Pages build, browser smoke tests and complete workspace packaging pass. Documentation must identify the authoritative source files and regression coverage for each changed system.
-
-The request-specific branch is merged into `main` only after the parallel `developer` workspace has also passed its regression, documentation and packaging checks. The `developer` branch itself is never merged into `main`.
+### Out of scope
+Timber-stand destination cards, residential amenities, commercial lumber businesses, and decorative building artwork are not machinery marketplace listings.
 
 ## 1.2.69 Addendum
 
@@ -95,8 +35,7 @@ Business portfolio navigation is a two-level directory. The first level presents
 - Apply the same validation to IndexedDB recovery, save import, and export.
 - Autosave, XP-triggered saves, setting changes, and page lifecycle saves must all pass through the same guarded write path.
 
-### Store artwork request list maintenance
-The existing development store-image request list remains the single artwork request inventory. Update its entries against the current catalog and uploaded asset registry; preserve existing item IDs and original supplied artwork paths. Do not create replacement images or list a mapped asset as missing. Business category cards reuse the artwork already attached to their representative business listing; missing-artwork requests must identify the exact business/item ID and expected store asset.
+## Store artwork request list maintenance
 
 
 ## 1.2.70 Addendum
@@ -130,27 +69,8 @@ The existing development store-image request list remains the single artwork req
 
 ### Catalog copy
 - Item and business descriptions describe the actual product, service, operation or player-facing use. They must not describe the image or artwork used to illustrate the listing.
+The existing development store-image request list remains the single artwork request inventory. Update its entries against the current catalog and uploaded asset registry; preserve existing item IDs and original supplied artwork paths. Do not create replacement images or list a mapped asset as missing. Business category cards reuse the artwork already attached to their representative business listing; missing-artwork requests must identify the exact business/item ID and expected store asset.
 
-## Marketplace catalogue interaction standard
-
-### Player-facing presentation
-Every categorized marketplace listing is presented as a vertically stacked linked card. The catalogue is a navigation surface, not a purchase form. A card contains the item's original artwork, name, category, price or ownership state, and level requirement. The full card is the activation target and opens the dedicated item profile.
-
-### Dedicated item profile
-The item profile is the authoritative purchase surface. It contains the detailed asset presentation, relevant stats and eligibility, quantity controls where supported, and the purchase action. Do not duplicate purchase buttons or quantity inputs in the catalogue list.
-
-### Machinery & Work Equipment
-Machinery listings use the same card component, spacing, one-column layout and dedicated-profile navigation as ordinary items and weapons. Work machinery remains purchasable by the player and stored in forestry equipment state. Industrial machinery remains purchasable only for eligible owned Industrial & Logistics facilities and is tracked against that facility. A common presentation must not collapse these distinct ownership rules.
-
-### Responsive and accessibility requirements
-- One column at all viewport widths; no auto-fit multi-column marketplace grids.
-- Full-card keyboard-accessible button semantics with visible focus.
-- Original uploaded artwork paths remain canonical; do not replace source assets to solve layout defects.
-- Card copy wraps within its content column without horizontal overflow.
-- Profile back navigation returns to the originating marketplace category.
-
-### Out of scope
-Timber-stand destination cards, residential amenities, commercial lumber businesses, and decorative building artwork are not machinery marketplace listings.
 
 ## 1.2.71 Addendum
 
@@ -170,8 +90,13 @@ Timber-stand destination cards, residential amenities, commercial lumber busines
 - The marker remains informational metadata for that save only. It must not affect rewards, access, missions, economy, progression or other gameplay behavior.
 - Disabling Cheat Mode does not erase the marker from the same save. New careers and imported saves begin unflagged.
 
-### Satellite overview maps and asset preservation
-- The three satellite overview maps are displayed in the city as source material for geographic review. The current GitHub PNG copies have been verified as 2048 × 2048; do not upscale or overwrite them. If original 4096 × 4096 files exist, replace the repository copies only after their provenance and dimensions are verified.
+### Satellite overview maps, exploration and asset preservation
+- The three satellite overview maps (`satellite_overview01.png`, `satellite_overview02.png` and `satellite_overview05.png`) remain the original local source imagery. The repository copies are verified as 2048 × 2048; do not upscale or overwrite them to simulate 4096 × 4096 originals.
+- The city satellite page pairs the three images with a live district activity directory. It reflects the six existing progression districts, unlock requirements, current district, unique cache discovery statistics, and existing travel/explore/search actions.
+- Mission destinations are surfaced separately using each mission's recorded `location`, `locationId` and destination-area field. The mission destination-area vocabulary is not silently conflated with the six progression district names.
+- Exact landmark pins and pixel coordinates remain disabled until the source images have verified landmark anchors and a documented image-coordinate transform. Venue names alone are not proof of a visible map position.
+- Opening the map is read-only: it does not grant loot, generate missions, spend resources or mutate a save. Gameplay buttons call the existing action registry and retain existing resource, economy and progression rules.
+- Ordinary city loot may prioritize missing items from offered mission supply requirements, allowing scavenging to support mission preparation without changing mission acceptance or reward rules.
 - A canonical SHA-1 Git-blob baseline records the existing 762 image assets. Tests fail when a baseline image is missing or modified without an intentional baseline update.
 - Navigation, page-section and system icon references must resolve to registered icon assets. Every neighborhood must resolve to its mapped source artwork.
 
@@ -188,6 +113,7 @@ Timber-stand destination cards, residential amenities, commercial lumber busines
 - The Machinery catalog uses square item cards with linked detail and purchase pages. Industrial production factories remain businesses, while only actual powered machines, implements and transport equipment appear in machinery.
 - Large-scale factory recipes can declare required facility equipment. Cement production requires a purchased cement mixer before a batch can start.
 - Monthly promotion generation runs at the hourly boundary when the current UTC month has no code. A manually dispatched generation starts at the next top-of-hour, and each promotion expires exactly seven days after its start.
+
 
 ## 1.2.72 Addendum — Accessibility and marketplace directories
 
