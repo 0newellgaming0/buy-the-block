@@ -82,6 +82,6 @@ Machinery & Work Equipment now contains only actual work machines; building asse
 
 Cement factories, ironworks, oil plants, refineries, stone quarries, stone crushers and debris crushers are production businesses. Their timed recipe batches consume inventory inputs, require appropriate facility equipment, and produce collectable finished goods while retaining the existing business economy, upgrades, repairs and mission operations.
 
-NGNCM silently records Cheat Mode activation, its timestamp and the player's level in the save without imposing gameplay penalties. Monthly promotional codes are scheduled at the first hourly UTC boundary on the first day of each month and expire seven days later. New games do not begin with Neighborhood Corner Store ownership.
+NGNCM silently records Cheat Mode activation, its timestamp and the player's level in the save without imposing gameplay penalties. Monthly promotional codes are scheduled at the next hourly UTC boundary whenever the current month has no code and expire seven days later. New games do not begin with Neighborhood Corner Store ownership.
 
 The existing Game Design Document, in-game Wiki version history, README and canonical store-image request list were updated in place. No additional documentation files were introduced.
