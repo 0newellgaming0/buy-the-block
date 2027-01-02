@@ -38,7 +38,14 @@ export function loadGame(storage=safeStorage()){
  for(const key of [SAVE_KEY,PREVIOUS_KEY,...LEGACY_SAVE_KEYS]){
   let raw=null;try{raw=storage?.getItem(key)}catch(error){firstError??=error;continue}
   if(!raw)continue;
-  try{return parseValidSave(raw)}catch(error){firstError??=error;if(key===SAVE_KEY&&/newer game version/i.test(error.message))return {error:error.message};}
+  try{return parseValidSave(raw)}catch(error){
+   firstError??=error;
+   if(key===SAVE_KEY&&/newer game version/i.test(error.message))return {error:error.message};
+   if(key===SAVE_KEY){
+    const backup=storage?.getItem(PREVIOUS_KEY);
+    if(backup){try{const recovered=parseValidSave(backup);storage.setItem(PREVIOUS_KEY+'.corrupt',raw);storage.setItem(SAVE_KEY,backup);return recovered}catch{}}
+   }
+  }
  }
  return firstError?{error:firstError.message}:null;
 }
