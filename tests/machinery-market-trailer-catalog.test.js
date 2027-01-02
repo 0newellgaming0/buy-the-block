@@ -31,7 +31,8 @@ test('marketplace machinery cards use the complete uploaded work-equipment catal
  assert.match(renderer,/class="stacked-link-card machinery-market-link"/);
  assert.match(renderer,/data-item-profile=/);
  assert.match(renderer,/machineryListing/);
- assert.match(renderer,/work equipment/i);
+ assert.match(renderer,/listing\.kind/);
+ assert.doesNotMatch(renderer,/Player work equipment|Industrial facility equipment/,'each listing uses its actual machinery class');
  assert.doesNotMatch(renderer,/Forestry work machine|Industrial work machine|Forestry machinery for/);
  assert.doesNotMatch(renderer,/data-action="buyForestryEquipment"/,'purchase actions belong on the separate machinery purchase page');
  assert.match(renderer,/catalogIcon\(\{name:asset\.name,image:asset\.path\}\)/);
@@ -95,7 +96,7 @@ test('all marketplace categories use stacked linked cards and one-column layout'
  const profile=app.slice(app.indexOf("const itemProfile=event.target.closest('[data-item-profile]')"));
  const purchase=app.slice(app.indexOf('function renderMachineryPurchasePage'),app.indexOf('function renderExpansion'));
  assert.match(profile,/machinery=MACHINERY_ASSETS\.find/);
- assert.match(purchase,/data-action="buyForestryEquipment"/);
+ assert.match(purchase,/data-action="buyMachinery"/);
  assert.match(purchase,/data-action="buyIndustrialEquipment"/);
  assert.match(app,/function renderMachineryProfile\(/);
  assert.match(app,/data-machinery-purchase-review/);
