@@ -701,7 +701,8 @@ function collapseActionHistories(){
 function renderBusinessDirectory(s){
  const host=$('business-directory');if(!host)return;
  const listings=sortLowestFirst(BUSINESS_LISTINGS);
- const categoryOf=b=>b.investmentProperty?'Investment properties':(b.category||'Other businesses');
+ const productionFactoryTypes=new Set(['cement','metal','oil','refinery','quarry','aggregate','lumber','smuckers','jif-peanut-butter','smart-glass','folgers-coffee']);
+ const categoryOf=b=>b.investmentProperty?'Investment properties':productionFactoryTypes.has(b.productionType)?'Production factories':(b.category||'Other businesses');
  const categories=[...new Set(listings.map(categoryOf))].sort((x,y)=>x.localeCompare(y));
  if(activeBusinessCategory){
   const entries=listings.filter(b=>categoryOf(b)===activeBusinessCategory);
