@@ -44,3 +44,11 @@ The monthly promotional-code workflow runs the existing PWA builder with a force
 
 - Preserved user-provided 1.2.40 progression and mission reference documents: docs/development/reference/1.2.40/README.md. These remain traceable reference sources; current code and tests are authoritative.
 - The 1.2.43 module-project archive is represented by the editable projects/modules workspace and validated by the developer-workspace module test.
+
+
+## 1.2.72 accessibility and marketplace references
+
+- Settings UI and defaults: `src/core/settings.js`, `src/app.js`; visual styles: `styles.css`.
+- Stacked marketplace categories: `index.html`, `src/app.js`; regression coverage: `tests/accessibility-theme-marketplace.test.js`.
+- Immutable original image verification: `docs/development/asset-integrity-baseline.json`, `tests/icon-asset-integrity.test.js`.
+- The image test compares Git blob hashes to the reviewed baseline, not only file existence.
