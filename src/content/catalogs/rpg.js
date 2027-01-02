@@ -163,7 +163,7 @@ const PROGRESSION_UNLOCK_LEVELS = [1, 3, 5, 7, 8, 9, 10, 11, 14, 17, 19, 21, 25,
 const PROGRESSION_ART={
  weapon:[
   {name:'Brass knuckles',category:'Melee weapon',description:'A compact metal knuckle guard for close-range fictional combat encounters.'},
-  {name:'Service revolver',category:'Firearm',description:'A traditional revolver with a balanced frame for the game's firearm progression.'},
+  {name:'Service revolver',category:'Firearm',description:'A traditional revolver with a balanced frame for the player's firearm progression.'},
   {name:'Compact pistol',category:'Firearm',description:'A compact semi-automatic sidearm with a short frame for close-range gameplay.'},
   {name:'Service pistol',category:'Firearm',description:'A full-size duty sidearm with standard controls and a balanced grip.'},
   {name:'Carbine rifle',category:'Firearm',description:'A lightweight carbine platform with a compact stock and general-purpose handling.'},
