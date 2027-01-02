@@ -29,3 +29,12 @@ test('dedicated business profile heroes and catalog thumbnails share the deploym
  assert.match(hero,/resolveAssetPath\(image,document\.baseURI\)/);
  assert.match(icon,/resolveAssetPath\(image,document\.baseURI\)/);
 });
+
+test('business descriptions explain the service and never describe the artwork',()=>{
+ for(const business of BUSINESS_LISTINGS){
+  assert.ok(business.description&&business.description.trim().length>30,business.name+' needs a meaningful business description');
+  assert.doesNotMatch(business.description,/represented by|image|artwork|uploaded asset/i,business.name+' description must describe the business, not its picture');
+ }
+ const cafe=BUSINESS_LISTINGS.find(row=>row.id==='community-cafe');
+ assert.match(cafe.description,/breakfast|lunch|coffee|customer service/i);
+});

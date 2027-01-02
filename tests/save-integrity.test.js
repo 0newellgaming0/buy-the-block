@@ -66,3 +66,26 @@ test('explicit reset prevents stale IndexedDB restoration until a new save is co
  const fresh=createInitialState();saveGame(fresh,storage);
  assert.equal(storage.getItem('buy-the-block.save.v12.reset'),null);
 });
+
+test('NGNCM silently records cheat activation and the player level without changing gameplay state',()=>{
+ const storage=memoryStorage(),engine=new GameEngine({storage});
+ engine.state.player.progression.level=17;engine.state.player.cash=600;
+ engine.setSetting('cheatMode',true);
+ assert.equal(engine.state.ngncm.name,'ngncm');
+ assert.equal(engine.state.ngncm.cheatEnabled,true);
+ assert.equal(engine.state.ngncm.status,'cheat enabled');
+ assert.equal(engine.state.ngncm.playerLevelAtEnable,17);
+ assert.ok(engine.state.ngncm.enabledAt);
+ assert.equal(engine.state.player.progression.level,17);
+ assert.equal(engine.state.player.cash,600);
+ engine.setSetting('cheatMode',false);
+ assert.equal(engine.state.ngncm.cheatEnabled,true);
+ assert.equal(engine.state.ngncm.playerLevelAtEnable,17);
+ const restored=loadGame(storage);assert.equal(restored.ngncm.cheatEnabled,true);assert.equal(restored.ngncm.playerLevelAtEnable,17);
+});
+
+test('new game does not start with Neighborhood Corner Store ownership',()=>{
+ const fresh=createInitialState();
+ assert.equal(fresh.business,null);
+ assert.equal(fresh.businessAssets.some(x=>x.id==='corner-store'),false);
+});

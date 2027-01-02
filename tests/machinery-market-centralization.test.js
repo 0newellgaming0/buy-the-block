@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {MACHINERY_ASSETS,PRODUCTION_FACTORY_ASSETS,INDUSTRIAL_BUSINESS_LISTINGS} from '../src/content/catalogs/uploaded-assets.js';
 
 const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
 const catalog=readFileSync(new URL('../src/content/catalogs/uploaded-assets.js',import.meta.url),'utf8');
@@ -26,8 +27,20 @@ test('the dedicated Items Market machinery page owns industrial machinery purcha
  assert.match(app,/asset\.folder==='machinery'/);
 });
 
-test('machinery catalog includes industrial utility and work-machine families',()=>{
- assert.match(catalog,/electricBox\|electricConnection\|electricalOutside\|electricityHouse/);
- assert.match(catalog,/cementMixer\|crane\|debrisCrusher\|stoneCrusher/);
- assert.match(catalog,/frontloader\|wheelLoader\|circularSaw\|tableSaw/);
+test('machinery catalog includes only actual forestry and industrial work machines',()=>{
+ assert.match(catalog,/FORESTRY_MACHINE_FILE/);
+ assert.match(catalog,/INDUSTRIAL_MACHINE_FILE/);
+ assert.ok(MACHINERY_ASSETS.some(x=>x.folder==='forestry-lumber'));
+ assert.ok(MACHINERY_ASSETS.some(x=>x.folder==='industrial-construction'));
+ assert.equal(MACHINERY_ASSETS.some(x=>['commercial-property-business-locations','property-housing','road-vehicles','tools-furniture-auto-parts'].includes(x.folder)),false);
+ assert.equal(MACHINERY_ASSETS.some(x=>/electricBox|electricConnection|electricalOutside|electricityHouse|waterTank|garageContractor|trailerHouse|yamahaTrailer/i.test(x.file)),false);
+});
+
+test('production factories are excluded from machinery and remain dedicated business listings',()=>{
+ const factoryFiles=['store_cementFactory.png','store_ironFactory.png','store_oilPlantAS.png','store_oilPlantUS.png','store_refinery.png','store_stoneCrusher.png','store_debrisCrusher.png','store_stoneQuarry.png'];
+ for(const file of factoryFiles){
+  const asset=PRODUCTION_FACTORY_ASSETS.find(x=>x.file===file);assert.ok(asset,file+' is classified as a production factory');
+  assert.equal(MACHINERY_ASSETS.some(x=>x.id===asset.id),false,file+' is not work equipment');
+  assert.ok(INDUSTRIAL_BUSINESS_LISTINGS.some(x=>x.assetId===asset.id&&x.productionType),file+' has a production business listing');
+ }
 });

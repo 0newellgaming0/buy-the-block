@@ -10,7 +10,7 @@ const byId=new Map(WORLD_ASSET_CATALOG.map(asset=>[asset.id,asset]));
 const cityLocation=value=>CITY_NEIGHBORHOODS.find(x=>x.id===value||x.name.toLowerCase()===String(value||'').toLowerCase()||x.districtId===value);
 const ensureWorld=s=>{s.worldAssets??={placements:[],history:[]};s.worldAssets.placements??=[];s.worldAssets.history??=[];return s.worldAssets;};
 const ensureForestry=s=>{s.forestry??={selectedArea:FORESTRY_AREAS[0]?.id||'pine-ridge'};s.forestry.siteAssets??={};return s.forestry;};
-const industrialEquipmentRole=file=>/crane|steelDropDeck|excavator|fork|loader/i.test(file)?'handling':/cementMixer|debrisCrusher|stoneCrusher|stoneQuarry|cementFactory|ironFactory|refinery|oilPlant/i.test(file)?'processing':/powerDistributor|electricBox|electricConnection|electricalOutside|electricityHouse|waterPump|waterTank/i.test(file)?'utilities':/warehouse|container|coveredStorage|metalShelves|storageEarthworks|cageContainer|containerPallet|waterBarrelRack|constructionMaterial/i.test(file)?'storage':'site-fixture';
+const industrialEquipmentRole=file=>/crane|steelDropDeck|excavator|fork|loader/i.test(file)?'handling':/cementMixer/i.test(file)?'processing':/waterPump|generator|compressor/i.test(file)?'utilities':/warehouse|container|coveredStorage|metalShelves|storageEarthworks|cageContainer|containerPallet|waterBarrelRack|constructionMaterial/i.test(file)?'storage':'site-fixture';
 const commercialFixtureProfile=file=>/bankATM/i.test(file)?{role:'financial-service',efficiency:2}:/arcade/i.test(file)?{role:'entertainment',efficiency:3}:/foodPantry/i.test(file)?{role:'food-storage',efficiency:2}:{role:'site-fixture',efficiency:0};
 const EXCLUDED_FIXTURE_BUSINESS=/company01|community-bank|bank|4bayGarage|garage|pharmacy|property-group|research-lab/i;
 export function canInstallCommercialFixture(assetId,businessId){
@@ -42,7 +42,7 @@ export function getWorldAsset(assetId){return byId.get(assetId)||null;}
 export function getWorldAssetPlacements(s,locationId=null){const rows=s.worldAssets?.placements||[];return locationId?rows.filter(x=>x.locationId===locationId):rows.slice();}
 export function buyIndustrialEquipment(s,assetId,businessId){
  const asset=getWorldAsset(assetId),definition=BUSINESS_LISTINGS.find(x=>x.id===businessId),owned=(s.businessAssets||[]).find(x=>x.id===businessId);
- if(!asset||asset.folder!=='industrial-construction'||!owned||!definition||definition.category!=='Industrial & logistics')throw new Error('Select industrial work equipment and an owned industrial facility.');
+ if(!asset||asset.folder!=='industrial-construction'||/cementFactory|ironFactory|oilPlant|refinery|stoneCrusher|debrisCrusher|stoneQuarry/i.test(asset.file)||!owned||!definition||definition.category!=='Industrial & logistics')throw new Error('Select actual industrial work equipment and an owned industrial facility. Production factories are purchased as businesses, not equipment.');
  const role=industrialEquipmentRole(asset.file);
  if(!['processing','handling','utilities'].includes(role))throw new Error('This uploaded asset is a storage or site fixture, not powered work machinery.');
  owned.equipment??=[];if(owned.equipment.some(x=>x.assetId===assetId))throw new Error('This work machine is already owned by the facility.');

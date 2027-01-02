@@ -55,6 +55,13 @@ const BASE_ITEMS = [
  {id:'raw-peanuts',name:'Shelled peanut stock',type:'material',category:'Materials',price:11,level:4,description:'Food-grade peanuts supplied to commercial peanut-butter production.'},
  {id:'raw-glass-sheets',name:'Processed glass sheets',type:'material',category:'Construction Materials',price:28,level:6,description:'Clean processed glass sheets used in smart-glass manufacturing.'},
  {id:'raw-coffee-beans',name:'Green coffee beans',type:'material',category:'Materials',price:12,level:4,description:'Unroasted coffee beans ready for commercial roasting and packaging.'},
+ {id:'raw-crude-oil',name:'Crude oil stock',type:'material',category:'Industrial materials',price:34,level:10,description:'Unrefined petroleum stock delivered in sealed industrial containers for refinery processing.'},
+ {id:'raw-stone',name:'Quarried raw stone',type:'material',category:'Construction materials',price:16,level:8,description:'Unprocessed stone stock extracted from a commercial quarry and ready for grading or crushing.'},
+ {id:'crushed-aggregate',name:'Graded crushed aggregate',type:'material',category:'Construction materials',price:28,level:10,description:'Graded stone aggregate used in concrete batches, road foundations and commercial construction.'},
+ {id:'concrete-mix',name:'Ready-mix concrete batch',type:'material',category:'Construction materials',price:72,level:12,description:'A prepared concrete batch for commercial building, drainage and infrastructure work.'},
+ {id:'refined-fuel',name:'Refined fuel drums',type:'supply',category:'Industrial supplies',price:96,level:13,description:'Sealed drums of refined fuel supplied to commercial transport, equipment fleets and service stations.'},
+ {id:'industrial-lubricant',name:'Industrial lubricant drums',type:'supply',category:'Industrial supplies',price:58,level:13,description:'Bulk industrial lubricant for machinery maintenance and commercial service operations.'},
+ {id:'steel-beams',name:'Fabricated steel beams',type:'material',category:'Construction materials',price:88,level:14,description:'Fabricated structural steel beams prepared for commercial buildings and infrastructure projects.'},
  {id:'smuckers-jam-jar',name:'Smucker’s fruit jam jar',type:'consumable',category:'Food',price:16,level:4,description:'A sealed retail jar of fruit jam from the Smucker’s production facility.',effect:{hunger:12}},
  {id:'jif-peanut-butter-jar',name:'Jif peanut butter jar',type:'consumable',category:'Food',price:18,level:4,description:'A retail jar of creamy peanut butter from the Jif factory.',effect:{hunger:14}},
  {id:'smart-glass-panel',name:'Smart glass panel',type:'material',category:'Construction Materials',price:145,level:8,description:'A finished switchable smart-glass panel for commercial building projects.'},
@@ -155,12 +162,12 @@ export const WEAPONS = [
 const PROGRESSION_UNLOCK_LEVELS = [1, 3, 5, 7, 8, 9, 10, 11, 14, 17, 19, 21, 25, 29, 32, 35, 40, 43, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 220, 240, 260, 280, 300, 350, 400, 450, 500];
 const PROGRESSION_ART={
  weapon:[
-  {name:'Brass knuckles',category:'Melee weapon',description:'A brass knuckle item represented by its matching catalog artwork.'},
-  {name:'Service revolver',category:'Firearm',description:'A revolver-style sidearm represented by its matching catalog artwork.'},
-  {name:'Compact pistol',category:'Firearm',description:'A compact pistol represented by its matching catalog artwork.'},
-  {name:'Service pistol',category:'Firearm',description:'A full-size service pistol represented by its matching catalog artwork.'},
-  {name:'Carbine rifle',category:'Firearm',description:'A rifle-style item represented by its matching catalog artwork.'},
-  {name:'Steel baton',category:'Melee weapon',description:'A straight steel baton represented by its matching catalog artwork.'}
+  {name:'Brass knuckles',category:'Melee weapon',description:'A compact metal knuckle guard for close-range fictional combat encounters.'},
+  {name:'Service revolver',category:'Firearm',description:'A traditional revolver with a balanced frame for standard firearm progression.'},
+  {name:'Compact pistol',category:'Firearm',description:'A compact semi-automatic sidearm with a short frame for close-range gameplay.'},
+  {name:'Service pistol',category:'Firearm',description:'A full-size duty sidearm with standard controls and a balanced grip.'},
+  {name:'Carbine rifle',category:'Firearm',description:'A lightweight carbine platform with a compact stock and general-purpose handling.'},
+  {name:'Steel baton',category:'Melee weapon',description:'A straight steel baton built for controlled close-range encounters.'}
  ],
  protection:[
   {name:'Ballistic vest',category:'Body armor',slot:'armor',description:'A protective ballistic vest.'},

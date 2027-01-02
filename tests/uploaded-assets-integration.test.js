@@ -340,7 +340,7 @@ test('industrial excavators, quarries and storage assets receive operational fac
  const excavator=INDUSTRIAL_ASSETS.find(x=>x.file==='store_excavator.png'),container=INDUSTRIAL_ASSETS.find(x=>x.file==='store_container.png');
  assert.ok(quarryDef&&dump&&excavator&&container);
  buyBusinessAsset(state,quarryDef.id);buyVehicle(state,dump.id);
- assert.throws(()=>orderQuarryMaterials(state,CONSTRUCTION_MATERIAL_ITEMS[0].id,1),/excavator or stone crusher/);
+ assert.throws(()=>orderQuarryMaterials(state,CONSTRUCTION_MATERIAL_ITEMS[0].id,1),/excavator or loader/);
  buyIndustrialEquipment(state,excavator.id,quarryDef.id);
  assert.throws(()=>orderQuarryMaterials(state,CONSTRUCTION_MATERIAL_ITEMS[0].id,1),/Install enough containers/);
  placeWorldAsset(state,container.id,quarryDef.id);
@@ -482,19 +482,44 @@ test('vehicle tire pressure depletes over elapsed time and reduces race readines
 });
 
 
-test('industrial factory production requires owned work machinery and creates construction outputs',()=>{
+test('industrial cement factory runs its large-scale concrete recipe after required mixer purchase',()=>{
  const state=createInitialState();state.player.cash=100000000;state.player.progression.level=99;
  const factory=INDUSTRIAL_BUSINESS_LISTINGS.find(x=>x.productionType==='cement');
  const mixer=INDUSTRIAL_ASSETS.find(x=>x.file==='store_cementMixer.png');
- const culvert=CONSTRUCTION_MATERIAL_ITEMS.find(x=>x.name==='Concrete culvert ring');
- assert.ok(factory&&mixer&&culvert);
+ assert.ok(factory&&mixer);
  buyBusinessAsset(state,factory.id);
- state.inventory.items.push({id:'salvaged-metal-offcuts-pallet',qty:10},{id:'packaging',qty:10});
- assert.throws(()=>startBusinessProduction(state,factory.id,'concrete-culvert',{now:1000}),/cement mixer/);
+ state.inventory.items.push({id:'crushed-aggregate',qty:10},{id:'salvaged-metal-offcuts-pallet',qty:10},{id:'packaging',qty:10});
+ assert.throws(()=>startBusinessProduction(state,factory.id,'concrete-mix-batch',{now:1000}),/cement mixer/);
  buyIndustrialEquipment(state,mixer.id,factory.id);
- assert.match(startBusinessProduction(state,factory.id,'concrete-culvert',{now:1000}),/started/);
- assert.match(collectBusinessProduction(state,factory.id,{now:1000+1801000}),/Concrete culvert ring/);
- assert.ok(state.inventory.items.some(x=>x.id===culvert.id&&x.qty===2));
+ assert.match(startBusinessProduction(state,factory.id,'concrete-mix-batch',{now:1000}),/started/);
+ assert.match(collectBusinessProduction(state,factory.id,{now:1000+1801000}),/Ready-mix concrete batch/);
+ assert.ok(state.inventory.items.some(x=>x.id==='concrete-mix'&&x.qty===8));
+});
+
+test('oil plants, refineries, quarries and stone crushers run timed large-scale factory recipes',()=>{
+ const state=createInitialState();state.player.cash=100000000;state.player.progression.level=99;
+ const findFactory=type=>INDUSTRIAL_BUSINESS_LISTINGS.find(x=>x.productionType===type);
+ const findMachine=file=>INDUSTRIAL_ASSETS.find(x=>x.file===file);
+ const oil=findFactory('oil'),refinery=findFactory('refinery'),quarry=findFactory('quarry'),crusher=findFactory('aggregate');
+ const pump=findMachine('store_waterPumpMedium.png'),crane=findMachine('store_craneSmall01.png'),excavator=findMachine('store_excavator.png');
+ assert.ok(oil&&refinery&&quarry&&crusher&&pump&&crane&&excavator);
+ buyBusinessAsset(state,oil.id);state.inventory.items.push({id:'repair-parts',qty:10},{id:'fastener-kit',qty:10});buyIndustrialEquipment(state,pump.id,oil.id);
+ assert.match(startBusinessProduction(state,oil.id,'crude-oil-extraction',{now:1000}),/started/);
+ assert.match(collectBusinessProduction(state,oil.id,{now:1000+1801000}),/Crude oil stock/);
+ assert.ok(state.inventory.items.some(x=>x.id==='raw-crude-oil'&&x.qty===8));
+ buyBusinessAsset(state,refinery.id);state.inventory.items.find(x=>x.id==='raw-crude-oil').qty+=4;state.inventory.items.push({id:'packaging',qty:6},{id:'repair-parts',qty:2});buyIndustrialEquipment(state,crane.id,refinery.id);
+ assert.match(startBusinessProduction(state,refinery.id,'refined-fuel-batch',{now:3000000}),/started/);
+ assert.match(startBusinessProduction(state,refinery.id,'industrial-lubricant-batch',{now:3000001}),/started/);
+ assert.match(collectBusinessProduction(state,refinery.id,{now:3000000+2401000}),/Refined fuel drums/);
+ assert.ok(state.inventory.items.some(x=>x.id==='refined-fuel'&&x.qty===6));
+ assert.ok(state.inventory.items.some(x=>x.id==='industrial-lubricant'&&x.qty===4));
+ buyBusinessAsset(state,quarry.id);state.inventory.items.push({id:'repair-parts',qty:5},{id:'fastener-kit',qty:5});buyIndustrialEquipment(state,excavator.id,quarry.id);
+ assert.match(startBusinessProduction(state,quarry.id,'quarry-stone-extraction',{now:6000000}),/started/);
+ assert.match(collectBusinessProduction(state,quarry.id,{now:6000000+1201000}),/Quarried raw stone/);
+ buyBusinessAsset(state,crusher.id);state.inventory.items.push({id:'raw-stone',qty:6},{id:'packaging',qty:2});buyIndustrialEquipment(state,excavator.id,crusher.id);
+ assert.match(startBusinessProduction(state,crusher.id,'graded-aggregate-batch',{now:8000000}),/started/);
+ assert.match(collectBusinessProduction(state,crusher.id,{now:8000000+1501000}),/Graded crushed aggregate/);
+ assert.ok(state.inventory.items.some(x=>x.id==='crushed-aggregate'&&x.qty===8));
 });
 
 
