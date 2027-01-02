@@ -18,6 +18,8 @@ import { ITEMS, VEHICLES, PROGRESSION_VEHICLE_ART } from '../../src/content/cata
 import { createInitialState } from '../../src/core/state.js';
 import { buyItem } from '../../src/systems/inventory.js';
 import { buyVehicle } from '../../src/systems/vehicles.js';
+import {NAVIGATION_ICON_MAP,PAGE_SECTION_ICON_MAP,SYSTEM_ICON_MAP,hasIcon} from '../../src/ui/icons.js';
+import {NEIGHBORHOOD_ARTWORK} from '../../src/content/catalogs/location-artwork.js';
 import { validateImportedAssetRegistry, getImportedAssetFolders, resolveImportedAssetPath } from '../../src/systems/imported-assets.js';
 
 const localAssetExists = imagePath => {
@@ -144,4 +146,24 @@ test('uploaded catalog entries are connected to playable purchase systems', () =
   assert.ok(item);
   buyItem(state, item.id);
   assert.ok(state.inventory.items.some(x => x.id === item.id && x.qty === 1));
+});
+
+test('all navigation, page-section and system icon references resolve to registered assets',()=>{
+ for(const [group,icons] of Object.entries({navigation:NAVIGATION_ICON_MAP,sections:PAGE_SECTION_ICON_MAP,systems:SYSTEM_ICON_MAP})){
+  for(const [label,id] of Object.entries(icons))assert.equal(hasIcon(id),true,`Missing ${group} icon ${label}: ${id}`);
+ }
+});
+test('every neighborhood has a real mapped image asset',()=>{
+ assert.equal(Object.keys(NEIGHBORHOOD_ARTWORK).length,6);
+ for(const [id,image] of Object.entries(NEIGHBORHOOD_ARTWORK)){
+  assert.ok(fs.existsSync(path.resolve(image)),`Missing neighborhood image for ${id}: ${image}`);
+ }
+});
+test('satellite overview maps are present and retain their 4096-square source dimensions',()=>{
+ for(const file of ['assets/maps/satellite_overview01.png','assets/maps/satellite_overview02.png','assets/maps/satellite_overview05.png']){
+  const image=fs.readFileSync(path.resolve(file));
+  assert.equal(image.toString('hex',0,8),'89504e470d0a1a0a',file);
+  assert.equal(image.readUInt32BE(16),4096,file);
+  assert.equal(image.readUInt32BE(20),4096,file);
+ }
 });
