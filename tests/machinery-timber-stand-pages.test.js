@@ -24,7 +24,7 @@ test('machinery marketplace renders large actual machine images and the correct 
  assert.ok(start>=0&&end>start);
  const renderer=app.slice(start,end);
  assert.match(renderer,/MACHINERY_ASSETS/);
- assert.match(renderer,/machinery-card-art/);
+ assert.match(renderer,/stacked-link-card machinery-market-link/);
  assert.match(html,/assets\/machinery\/store_fellerBuncher843L\.png/);
  assert.match(html,/assets\/environments\/forest\.webp/);
  assert.match(css,/\.machinery-card-art \.catalog-item-image/);
