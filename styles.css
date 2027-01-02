@@ -631,3 +631,6 @@ body{background:radial-gradient(ellipse at top,color-mix(in srgb,var(--theme-col
 .panel>.section-head{padding:15px 16px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,color-mix(in srgb,var(--theme-color) 12%,#202d25),color-mix(in srgb,var(--theme-color) 5%,#19231d));}
 .panel>.section-head .eyebrow{color:var(--theme-color)}
 .panel>.section-head h2{margin-top:4px}
+
+.satellite-map-fullsize{display:inline-block;margin-top:10px;color:var(--theme-color,#b5e48c);font-size:.88rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.satellite-map-fullsize:focus-visible{outline:2px solid var(--theme-color,#b5e48c);outline-offset:3px;border-radius:3px}
