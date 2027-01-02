@@ -81,10 +81,12 @@ A request is not ready for release until content validation, unit/regression tes
 
 The request-specific branch is merged into `main` only after the parallel `developer` workspace has also passed its regression, documentation and packaging checks. The `developer` branch itself is never merged into `main`.
 
-## Business directory navigation
+## 1.2.69 Addendum
+
+### Business directory navigation
 Business portfolio navigation is a two-level directory. The first level presents business categories as vertically stacked, full-card links. Selecting a category opens only that category's business listing cards; selecting a listing opens its existing dedicated business profile. Category assignment follows each listing's existing category metadata. Investment properties are grouped separately so passive property investments are not conflated with operating businesses. Existing business IDs, artwork, purchase values, ownership state, and profile actions remain authoritative.
 
-## Save persistence and overwrite protection
+### Save persistence and overwrite protection
 - Validate the complete save structure and schema version before every write; reject malformed or newer-version data.
 - Preserve the previous known-good save before replacing the current save.
 - Never overwrite a corrupt or incompatible primary save with a newly initialized game state. Keep the original bytes intact and require an explicit recovery, import, or Reset Game action.
@@ -93,5 +95,5 @@ Business portfolio navigation is a two-level directory. The first level presents
 - Apply the same validation to IndexedDB recovery, save import, and export.
 - Autosave, XP-triggered saves, setting changes, and page lifecycle saves must all pass through the same guarded write path.
 
-## Store artwork request list maintenance
+### Store artwork request list maintenance
 The existing development store-image request list remains the single artwork request inventory. Update its entries against the current catalog and uploaded asset registry; preserve existing item IDs and original supplied artwork paths. Do not create replacement images or list a mapped asset as missing. Business category cards reuse the artwork already attached to their representative business listing; missing-artwork requests must identify the exact business/item ID and expected store asset.
