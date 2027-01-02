@@ -95,6 +95,12 @@ The existing development store-image request list remains the single artwork req
 - A canonical SHA-1 Git-blob baseline records the existing 762 image assets. Tests fail when a baseline image is missing or modified without an intentional baseline update.
 - Navigation, page-section and system icon references must resolve to registered icon assets. Every neighborhood must resolve to its mapped source artwork.
 
+### FS25 Companion interoperability contract (future integration)
+- The planned Companion reads an offline complete FS25 savegame folder together with the associated map and mod metadata; an in-game mod is not required for the first offline-reader stage.
+- The reader should resolve career, farm, placeable, item, farmland, field, economy and player data from the savegame XML and associated map/mod files.
+- BUY THE BLOCK imports only explicitly supported career, progression, farm/business, production and financial context. Vehicle, implement and equipment ownership or state must never be connected or transferred.
+- The future FS25-compatible BUY THE BLOCK mod is a separate coordinated deliverable. The current browser game's JSON bridge is not represented as a complete FS25 savegame parser.
+
 ### Forestry and neighborhood destinations
 - Forestry is a timber-stand directory with separate destination cards and dedicated harvesting pages. Commercial lumber production belongs in Businesses and Factories; the residential Wood Planer belongs in Home Amenities.
 - Neighborhood cards use their mapped neighborhood artwork. Neighborhood improvements must be presented as a separate destination with linked item cards and dedicated item viewing and purchasing surfaces, including benefits that apply in the selected neighborhood.
