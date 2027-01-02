@@ -17,7 +17,7 @@ test('monthly workflow uses valid token expressions and resumes an existing mont
  assert.match(workflow,/steps\.window\.outputs\.due == 'true'/);
 });
 
-test('monthly promotion generator is idempotent and uses a seven-day first-of-month window',()=>{
+test('monthly promotion generator is idempotent and uses a seven-day current-month window',()=>{
  const directory=mkdtempSync(join(tmpdir(),'btb-promo-'));
  try{
   const path=join(directory,'monthly-promotions.js');writeFileSync(path,'export const MONTHLY_PROMOTIONS = [];\n');
