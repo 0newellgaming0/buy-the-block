@@ -7,7 +7,20 @@ const read=path=>readFile(new URL(path,import.meta.url),'utf8');
 test('direct Marketplace shortcuts reset nested navigation before opening the panel',async()=>{
  const app=await read('../src/app.js');
  assert.ok(app.includes("const openTab=event.target.closest('[data-open-tab]');if(openTab){if(openTab.dataset.openTab==='marketplace')showMarketplaceDirectory();showTab(openTab.dataset.openTab);"));
- assert.ok(app.includes("if(tab.dataset.tab==='marketplace')showMarketplaceDirectory();showTab(tab.dataset.tab)"));
+});
+
+test('primary Marketplace tab route also clears nested navigation state',async()=>{
+ const app=await read('../src/app.js');
+ assert.ok(app.includes("const tab=event.target.closest('[data-tab]');if(tab){if(tab.dataset.tab==='marketplace')showMarketplaceDirectory();showTab(tab.dataset.tab);"));
+});
+
+test('catalog back links restore their parent marketplace category',async()=>{
+ const html=await read('../index.html');
+ const app=await read('../src/app.js');
+ assert.ok(html.includes('data-market-back="items">Back to item categories'));
+ assert.ok(html.includes('data-market-back="vehicles"'));
+ assert.equal((html.match(/data-market-back="machinery"/g)||[]).length,2);
+ assert.ok(app.includes("const marketBack=event.target.closest('[data-market-back]');if(marketBack){if(marketBack.dataset.marketBack)showMarketplaceCategory(marketBack.dataset.marketBack);else showMarketplaceDirectory();return;}"));
 });
 
 test('marketplace category landing pages contain navigation cards only',async()=>{
