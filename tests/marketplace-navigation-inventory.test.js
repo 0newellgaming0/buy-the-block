@@ -9,6 +9,11 @@ test('direct Marketplace shortcuts reset nested navigation before opening the pa
  assert.ok(app.includes("const openTab=event.target.closest('[data-open-tab]');if(openTab){if(openTab.dataset.openTab==='marketplace')showMarketplaceDirectory();showTab(openTab.dataset.openTab);"));
 });
 
+test('primary Marketplace tab route also clears nested navigation state',async()=>{
+ const app=await read('../src/app.js');
+ assert.ok(app.includes("const tab=event.target.closest('[data-tab]');if(tab){if(tab.dataset.tab==='marketplace')showMarketplaceDirectory();showTab(tab.dataset.tab);"));
+});
+
 test('catalog back links restore their parent marketplace category',async()=>{
  const html=await read('../index.html');
  const app=await read('../src/app.js');
