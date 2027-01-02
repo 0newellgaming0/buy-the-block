@@ -21,3 +21,20 @@
 - [x] Add full-size viewing links and connect the overview to the existing district exploration directory.
 - [x] Document source-image resolution and the restriction against fabricated landmark coordinates.
 - [x] Update the player README, application/package version, visible footer and Game Design Document.
+
+
+## 1.2.78 Vehicle and equipment marketplace correction
+
+- [x] Consolidate cars, trucks, motorcycles and bicycles into one vehicle catalog; remove the unused Trucks destination.
+- [x] Standardize vehicle catalog listings as compact stacked cards using existing artwork and the existing vehicle-profile route.
+- [x] Move trailers and cargo attachments to a dedicated stacked catalog; remove duplicate transport attachments from Machinery and Implements.
+- [x] Preserve existing vehicle purchases, owned-vehicle inventory, trailer purchase and cargo-capacity behavior.
+- [x] Add regression coverage for category routing, stacked-card presentation and trailer/machinery separation.
+- [ ] Complete full content, unit/regression, deterministic simulation, browser, Pages, workspace-package and deployment verification.
+
+## Satellite map implementation boundary
+
+- [x] Keep one reusable map engine and three geographic configurations for Antelope Valley, Talladega and Transylvania.
+- [x] Restrict overlays to generic fields, roads/access, building-location areas, open/wooded land and waterways/drainage; exclude real-world business listings and business-specific markers.
+- [x] Route currently supported map actions through existing city-loot and racing systems.
+- [ ] Implement an authoritative agricultural field ownership/access model and crop lifecycle by extending existing save, inventory, machinery, storage, market and progression systems; do not create a parallel farming simulation.
