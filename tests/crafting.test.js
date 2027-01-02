@@ -136,7 +136,7 @@ test('forestry separates machinery and assets while the Lumber Mill is purchased
  assert.match(app,/data-timber-stand=/,'Timber stands are separate destination cards');
  assert.match(app,/data-timber-stands-back/,'each chopping location has a back navigation control');
  assert.doesNotMatch(app,/data-forestry-category|data-forestry-asset-profile/,'forestry machinery and site assets are not listed on Forestry & Lumber');
- assert.match(app,/data-business-profile="newell-sawmill"/,'Forestry links to the business purchase profile');
+ assert.doesNotMatch(app,/data-business-profile="newell-sawmill"/,'the commercial Lumber Mill is not presented as a Forestry destination');
  assert.match(businesses,/id:'newell-sawmill',name:'Newell Lumber Mill'/);
  assert.match(businesses,/store_carpentry\.png/,'the business keeps its supplied commercial carpentry artwork');
  assert.match(businessSystem,/id==='newell-sawmill'/);
@@ -150,5 +150,5 @@ test('the Home Wood Planer remains a dedicated home-improvement amenity',()=>{
  const property=readFileSync(resolve(process.cwd(),'src/systems/property.js'),'utf8');
  assert.match(property,/id:'wood-planer',tier:1,name:'Home wood planer'/);
  assert.match(app,/item\.id==='wood-planer'\?'Woodworking & carpentry'/);
- assert.match(app,/data-open-home-item="\$\{def\.id\}"/);
+ assert.match(app,/data-open-home-item="'\+esc\(item\.id\)\+'"/);
 });
