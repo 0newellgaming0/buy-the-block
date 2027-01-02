@@ -53,3 +53,10 @@ The monthly promotional-code workflow runs the existing PWA builder with a force
 - Stacked marketplace categories: `index.html`, `src/app.js`; regression coverage: `tests/accessibility-theme-marketplace.test.js`.
 - Immutable original image verification: `docs/development/asset-integrity-baseline.json`, `tests/icon-asset-integrity.test.js`.
 - The image test compares Git blob hashes to the reviewed baseline, not only file existence.
+
+## 1.2.77 satellite overview cleanup
+
+- The satellite overview page in `index.html` contains only the three preserved source maps (01, 02 and 05) with their full-size links. The added district activity and mission destination cards were removed; no new map-page cards or unverified map pins were introduced.
+- The unused satellite directory renderer and invocation were removed from `src/app.js`.
+- Regression coverage: `tests/satellite-map-gameplay.test.js` verifies all three source images remain linked and the removed directory-card hosts/renderer do not return.
+- Main merge: PR [#89](https://github.com/0newellgaming0/buy-the-block/pull/89), commit `13d1e05603141b1435e5dfdf02037fe48b48031d`.
