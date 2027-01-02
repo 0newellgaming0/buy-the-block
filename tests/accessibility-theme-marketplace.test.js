@@ -61,4 +61,19 @@ test('marketplace root directory uses stacked category cards with visible gamepl
  assert.match(directory,/id="market-category-grid"/);assert.match(directory,/class="stacked-link-card"/);
  for(const category of ['items','vehicles','machinery','weapons','specialty'])assert.match(directory,new RegExp('data-market-category="'+category+'"'));
  assert.match(directory,/Effects include/);
+});test('machinery profile is the dedicated view and purchase page without an intermediate review',async()=>{
+ const app=await read('../src/app.js');
+ assert.match(app,/function renderMachineryProfile/);
+ assert.match(app,/data-action="buyMachinery"/);
+ assert.doesNotMatch(app,/data-machinery-purchase-review|renderMachineryPurchasePage/);
+});
+
+test('marketplace root directory uses stacked category cards with visible gameplay effects',async()=>{
+ const html=await read('../index.html');
+ const start=html.indexOf('id="market-category-grid"');
+ const end=html.indexOf('id="market-items"',start);
+ const directory=html.slice(start,end);
+ assert.match(directory,/id="market-category-grid"/);assert.match(directory,/class="stacked-link-card"/);
+ for(const category of ['items','vehicles','machinery','weapons','specialty'])assert.match(directory,new RegExp('data-market-category="'+category+'"'));
+ assert.match(directory,/Effects include/);
 });
