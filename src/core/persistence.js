@@ -9,6 +9,7 @@ export class FallbackStorage {
 }
 const IDB_NAME='buy-the-block-local-saves',IDB_STORE='saves',IDB_KEY='primary';
 const PREVIOUS_KEY=`${SAVE_KEY}.previous`;
+const RESET_MARKER_KEY=`${SAVE_KEY}.reset`;
 function openSaveDb(){return new Promise((resolve,reject)=>{if(!globalThis.indexedDB){reject(new Error('IndexedDB unavailable'));return;}const request=indexedDB.open(IDB_NAME,1);request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains(IDB_STORE))request.result.createObjectStore(IDB_STORE)};request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error||new Error('Could not open save database'));});}
 function validateSaveCandidate(candidate){
  if(!candidate||typeof candidate!=='object'||Array.isArray(candidate)||!candidate.player||typeof candidate.player!=='object'||!candidate.settings||typeof candidate.settings!=='object'||!candidate.inventory||!Array.isArray(candidate.inventory.items))throw new Error('Save integrity check failed: required player, settings, or inventory data is missing.');
@@ -23,6 +24,7 @@ export async function restoreIndexedDbSave(storage=null){
   const db=await openSaveDb();
   const records=await new Promise((resolve,reject)=>{const tx=db.transaction(IDB_STORE,'readonly'),store=tx.objectStore(IDB_STORE),primary=store.get(IDB_KEY),backup=store.get('previous');let a=null,b=null;primary.onsuccess=()=>{a=primary.result||null};backup.onsuccess=()=>{b=backup.result||null};tx.oncomplete=()=>resolve([a,b]);tx.onerror=()=>reject(tx.error)});
   db.close();const target=storage||globalThis.localStorage;if(!target)return false;
+  try{if(target.getItem(RESET_MARKER_KEY)==='1')return false}catch{return false}
   let current=null;try{current=target.getItem(SAVE_KEY)}catch{}
   if(current){try{parseValidSave(current);return false}catch(error){if(/newer game version/i.test(error.message))return false;}}
   for(const value of records){if(!value)continue;try{parseValidSave(value);if(current)target.setItem(SAVE_KEY+'.corrupt',current);target.setItem(SAVE_KEY,value);return true}catch{}}
@@ -58,11 +60,11 @@ export function saveGame(state,storage=safeStorage()){
   try{parseValidSave(current);storage.setItem(PREVIOUS_KEY,current)}
   catch(error){throw new Error('Save protection stopped an overwrite because the existing save is damaged or incompatible. Export or recover the existing save, or use the explicit Reset Game action before starting over. Original data was preserved. '+error.message)}
  }
- storage.setItem(SAVE_KEY,serialized);mirrorSaveToIndexedDb(serialized);
+ storage.setItem(SAVE_KEY,serialized);try{storage.removeItem(RESET_MARKER_KEY)}catch{}mirrorSaveToIndexedDb(serialized);
  try{new OfflineMultiplayerPersistence({storage}).queueSnapshot(normalized)}catch{}
  return true;
 }
-export function deleteSave(storage=safeStorage()){for(const key of [SAVE_KEY,PREVIOUS_KEY,'buy-the-block.save.v12',...LEGACY_SAVE_KEYS])storage?.removeItem(key);}
+export function deleteSave(storage=safeStorage()){for(const key of [SAVE_KEY,PREVIOUS_KEY,'buy-the-block.save.v12',...LEGACY_SAVE_KEYS])storage?.removeItem(key);try{storage?.setItem(RESET_MARKER_KEY,'1')}catch{}}
 export function encodeSave(state){return JSON.stringify({app:'BUY_THE_BLOCK',formatVersion:1,exportedAt:new Date().toISOString(),save:validateSaveCandidate(state)},null,2);}
 export function decodeSave(text){
  let data;try{data=JSON.parse(String(text))}catch{throw new Error('The selected file is not valid JSON.')}
