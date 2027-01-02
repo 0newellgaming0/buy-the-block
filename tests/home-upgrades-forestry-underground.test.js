@@ -29,7 +29,8 @@ test('Newell Lumber Mill is a business and Forestry remains a timber-stand direc
  const app=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
  const businesses=await readFile(new URL('../src/content/catalogs/businesses.js',import.meta.url),'utf8');
  const forestryStart=app.indexOf('function renderForestry(s)');
- const forestryEnd=app.indexOf('\nfunction ',forestryStart+1);\n const forestry=app.slice(forestryStart,forestryEnd>0?forestryEnd:app.length);
+ const forestryEnd=app.indexOf('\nfunction ',forestryStart+1);
+ const forestry=app.slice(forestryStart,forestryEnd>0?forestryEnd:app.length);
  assert.match(businesses,/id:'newell-sawmill',name:'Newell Lumber Mill'/);
  assert.match(businesses,/'newell-sawmill':'store_carpentry\.png'/);
  assert.doesNotMatch(forestry,/Lumber processing|Commercial Lumber Mill|store_tableSaw_PREFAB|newell-sawmill/i);
