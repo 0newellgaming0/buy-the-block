@@ -38,19 +38,19 @@ test('vehicle market has separate cars, trucks, trailers, machinery and implemen
  const html=await read('../index.html');
  const app=await read('../src/app.js');
  for(const category of ['cars','trucks','trailers'])assert.match(html,new RegExp('data-vehicle-filter="'+category+'"'));
- assert.match(html,/data-market-category="machinery"/);
- assert.match(html,/data-machinery-category="implements"/);
+ assert.match(html,/data-market-category="machinery-catalog"/);
+ assert.match(html,/data-market-category="implements-catalog"/);
  assert.match(app,/function vehicleMarketClass/);
  assert.match(app,/data-vehicle-class="\$\{vehicleMarketClass\(v\)\}"/);
  assert.match(app,/data-machinery-kind=/);
 });
 
-test('machinery item profile goes directly to its dedicated purchase page without a review step',async()=>{
+test('machinery item profile owns the dedicated view and purchase action without a review step',async()=>{
  const app=await read('../src/app.js');
- assert.match(app,/Open purchase page/);
- assert.doesNotMatch(app,/Review purchase options/);
- assert.match(app,/data-machinery-purchase-review/);
- assert.match(app,/function renderMachineryPurchasePage/);
+ assert.match(app,/function renderMachineryProfile/);
+ assert.match(app,/data-action="buyMachinery"/);
+ assert.doesNotMatch(app,/data-machinery-purchase-review/);
+ assert.doesNotMatch(app,/renderMachineryPurchasePage/);
 });
 
 test('marketplace root directory uses stacked category cards with visible gameplay effects',async()=>{
