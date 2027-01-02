@@ -65,9 +65,9 @@ test('forestry and machinery-directory equipment share one purchase path while i
  const end=forestry.indexOf('\nfunction siteEquipmentProfile',start);
  assert.ok(start>=0&&end>start);
  const purchase=forestry.slice(start,end);
- assert.match(purchase,/MACHINERY_ASSETS\.find/);
- assert.match(purchase,/asset\.folder==='forestry-lumber'/);
- assert.match(purchase,/sawmill/i,'building artwork is excluded from machinery purchases');
+ assert.match(purchase,/FORESTRY_WORK_EQUIPMENT\.find/);
+ assert.match(forestry,/FORESTRY_WORK_EQUIPMENT=Object\.freeze\(MACHINERY_ASSETS\.filter/);
+ assert.doesNotMatch(purchase,/sawmill/i,'building artwork is excluded from machinery purchases');
  assert.match(purchase,/f\.equipment\.push\(\{assetId,ownedAt:Date\.now\(\)\}\)/);
  const folders=new Set(MACHINERY_ASSETS.map(x=>x.folder));
  for(const folder of ['machinery','forestry-lumber','industrial-construction'])assert.ok(folders.has(folder),folder+' source folder is represented');
