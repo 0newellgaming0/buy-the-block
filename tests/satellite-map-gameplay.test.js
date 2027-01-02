@@ -54,7 +54,7 @@ test('satellite viewer preserves all three source maps and provides live distric
  const end=html.indexOf('id="city-neighborhood"',start);
  assert.ok(start>=0&&end>start);
  const page=html.slice(start,end);
- for(const file of ['satellite_overview01.png','satellite_overview02.png','satellite_overview05.png'])assert.ok(page.includes('assets/maps/'+file));
+ for(const file of ['satellite_overview01.png','satellite_overview02.png','satellite_overview05.png']){assert.ok(page.includes('assets/maps/'+file));assert.ok(page.includes('class=\"satellite-map-fullsize\" href=\"assets/maps/'+file+'\"'));}
  assert.match(page,/id="satellite-district-directory"/);
  assert.match(page,/id="satellite-mission-destinations"/);
  assert.match(page,/landmark pins are withheld|not drawn as map pins/i);
