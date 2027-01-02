@@ -16,7 +16,7 @@ test('monthly promotion generator publishes at the top of the first UTC-hour bou
   const first=read();assert.equal(first.length,1);
   assert.match(first[0].code,/^Jan\.2027\.[A-Z][a-z]+$/);assert.equal(first[0].rewardTokens,8);
   assert.equal(first[0].startsAt,'2027-01-02T10:00:00.000Z');
-  assert.equal(first[0].createdAt,'2027-01-01T10:00:00.000Z');
+  assert.equal(first[0].createdAt,'2027-01-02T10:00:00.000Z');
   assert.equal(first[0].expiresAt,'2027-01-09T10:00:00.000Z');
   execFileSync(process.execPath,[script],{env,stdio:'pipe'});assert.equal(read().length,1);
  }finally{rmSync(dir,{recursive:true,force:true});}
