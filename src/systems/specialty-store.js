@@ -24,16 +24,16 @@ export function purchaseSpecialtyItem(s,itemId){
   const row=s.inventory.items.find(x=>x.id===item.itemId);
   if(row)row.qty=(Number(row.qty)||0)+1;else s.inventory.items.push({id:item.itemId,qty:1});
  }
- s.player.busTokens-=item.cost;store.purchases.unshift({id:item.id,name:item.name,cost:item.cost,at:Date.now()});
+ s.player.busTokens-=item.cost;store.purchases.unshift({id:item.id,name:item.name,cost:item.cost,at:now});
  return item.name+' acquired for '+item.cost+' Bus Tokens.';
 }
-export function redeemMonthlyPromoCode(s,rawCode){
+export function redeemMonthlyPromoCode(s,rawCode,{now=Date.now()}={}){
  const store=ensure(s),code=String(rawCode||'').trim();
  if(!/^[A-Za-z]{3}\.\d{4}\.[A-Za-z]+$/.test(code))throw new Error('Use the format Month.Year.RandomWord (example: Dec.2026.Cinder).');
  const promo=MONTHLY_PROMOTIONS.find(x=>x.code.toLowerCase()===code.toLowerCase());
  if(!promo)throw new Error('That promotional code is not active in this game version.');
- if(promo.startsAt&&Date.now()<Date.parse(promo.startsAt))throw new Error('That monthly promotional code is not active yet.');
- if(Date.now()>Date.parse(promo.expiresAt))throw new Error('That monthly promotional code has expired.');
+ if(promo.startsAt&&now<Date.parse(promo.startsAt))throw new Error('That monthly promotional code is not active yet.');
+ if(now>Date.parse(promo.expiresAt))throw new Error('That monthly promotional code has expired.');
  if(store.redeemedCodes.includes(promo.code.toLowerCase()))throw new Error('This promotional code has already been redeemed on this save.');
  const reward=Math.max(1,Math.floor(Number(promo.rewardTokens)||5));
  s.player.busTokens+=reward;store.redeemedCodes.push(promo.code.toLowerCase());
