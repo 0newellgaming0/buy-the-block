@@ -50,3 +50,12 @@ test('machinery profiles own the purchase action without an intermediate review 
  assert.match(app,/data-action="buyMachinery"/);
  assert.doesNotMatch(app,/data-machinery-purchase-review/);
 });
+
+test('in-game Wiki documents the 1.2.73 marketplace navigation and inventory rules',async()=>{
+ const [market,inventory,vehicles]=await Promise.all([read('../wiki/guides/item-market.html'),read('../wiki/guides/inventory.html'),read('../wiki/guides/vehicles.html')]);
+ assert.match(market,/Marketplace navigation · 1\.2\.73/);
+ assert.match(market,/no extra purchase-review screen/);
+ assert.match(inventory,/owned player vehicles appear in the Vehicles &amp; Equipment card in Inventory &amp; Equipment/);
+ assert.match(vehicles,/Cement factories, oil plants, refineries, stone crushers and similar production facilities remain businesses/);
+ for(const page of [market,inventory,vehicles])assert.match(page,/Version 1\.2\.73/);
+});
