@@ -661,3 +661,5 @@ body{background:radial-gradient(ellipse at top,color-mix(in srgb,var(--theme-col
 .satellite-map-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.84rem;color:var(--muted)}
 @media(max-width:620px){.satellite-map-toolbar{align-items:stretch}.satellite-map-switcher{display:grid;grid-template-columns:1fr}.satellite-map-choice{text-align:left}.satellite-map-zoom{justify-content:flex-end}.satellite-map-viewport{height:calc(100vw - 42px);min-height:280px}.satellite-map-stage{width:100%}.satellite-map-layerbar{gap:7px 12px}}
 @media(prefers-reduced-motion:reduce){.satellite-feature{transition:none}}
+
+.satellite-map-entry{margin:0 0 12px}
