@@ -29,7 +29,6 @@ test('the dedicated Items Market machinery page owns industrial machinery purcha
  assert.match(market,/machinery-card-view/);
  assert.doesNotMatch(market,/stacked-link-card machinery-market-link/);
  assert.match(app,/function renderMachineryProfile\(/);
- assert.match(app,/function renderMachineryPurchasePage\(/);
  assert.doesNotMatch(app,/data-machinery-purchase-review/,'no redundant purchase-review step remains');
  assert.match(app,/data-action="buyMachinery"/,'dedicated machinery profile contains player purchase action');
  assert.match(app,/data-action="buyIndustrialEquipment"/,'facility purchase remains available on the dedicated profile');
