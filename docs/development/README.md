@@ -14,6 +14,7 @@ This directory contains implementation-level design notes and the development wo
 - [Bus Token Specialty Store](bus-token-specialty-store.md) — specialty store implementation.
 - [Workflow Testing](workflow-testing.md) — automated validation and release workflow.
 - [Marketplace Navigation and Inventory 1.2.73](marketplace-navigation-inventory-1.2.73.md) — navigation-only category pages, supplied artwork, owned vehicle placement and direct machinery purchase profiles.
+- [Satellite Map Engine Foundation](satellite-map-engine-foundation.md) — shared map workspace, geographic configurations, generic overlay boundaries and existing racing integration.
 
 The top-level [Development README](../../DEVELOPMENT_README.md) explains the complete workspace, local build commands and the no-developer-merge rule. The [Game Design Document](../GAME_DESIGN_DOCUMENT.md) describes the overall product and gameplay systems.
 
@@ -60,3 +61,14 @@ The monthly promotional-code workflow runs the existing PWA builder with a force
 - The unused satellite directory renderer and invocation were removed from `src/app.js`.
 - Regression coverage: `tests/satellite-map-gameplay.test.js` verifies all three source images remain linked and the removed directory-card hosts/renderer do not return.
 - Main merge: PR [#89](https://github.com/0newellgaming0/buy-the-block/pull/89), commit `13d1e05603141b1435e5dfdf02037fe48b48031d`.
+
+
+## Satellite map engine foundation
+
+- Shared map engine and geographic configurations: `src/systems/satellite-map.js`; UI and controls: `index.html`, `styles.css`.
+- Talladega circuit integration: `src/app.js`, `src/systems/racing.js`; regression: `tests/satellite-map-gameplay.test.js`.
+- Original image preservation and viewer source references: `tests/qa/content-integrity.test.js`.
+- Browser interaction coverage: `scripts/browser-smoke.mjs`.
+- Map overlays are generic image-space geographic features only. No real businesses, business listings, commercial profiles, ownership claims or business-specific map markers.
+- The current general farming-field lifecycle and map-aware loot interaction are not implemented. Future work must extend existing authoritative systems rather than create parallel gameplay systems.
+- Main implementation: PR [#90](https://github.com/0newellgaming0/buy-the-block/pull/90), merge commit `f00eba963d9597158c8fe19fae438d41bdbd179b`.
