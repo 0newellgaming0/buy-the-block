@@ -44,3 +44,33 @@ test('locked districts cannot expose travel, scavenging or unique-cache actions'
  assert.equal(railYards.canSearch,false);
  assert.equal(railYards.canDiscoverUnique,false);
 });
+
+import {readFileSync} from 'node:fs';
+const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+
+test('satellite viewer preserves all three source maps and provides live district and mission hosts',()=>{
+ const start=html.indexOf('id="city-satellite-map"');
+ const end=html.indexOf('</section>',start);
+ assert.ok(start>=0&&end>start);
+ const page=html.slice(start,end);
+ for(const file of ['satellite_overview01.png','satellite_overview02.png','satellite_overview05.png'])assert.ok(page.includes('assets/maps/'+file));
+ assert.match(page,/id="satellite-district-directory"/);
+ assert.match(page,/id="satellite-mission-destinations"/);
+ assert.match(page,/landmark pins are withheld|not drawn as map pins/i);
+});
+
+test('satellite viewer renders existing travel, explore, loot and mission actions from career state',()=>{
+ assert.match(app,/function renderSatelliteDistrictDirectory\(s\)/);
+ assert.match(app,/getCityExplorationOverview\(s\)/);
+ assert.match(app,/data-action="travel"/);
+ assert.match(app,/data-action="explore"/);
+ assert.match(app,/data-action="searchCityLoot"/);
+ assert.match(app,/data-action="acceptMission"/);
+ assert.match(app,/renderSatelliteDistrictDirectory\(s\);/);
+});
+
+test('satellite map presentation does not invent image-relative landmark coordinates',()=>{
+ assert.doesNotMatch(html,/data-map-(?:x|y|lng|lat)=/i);
+ assert.doesNotMatch(app,/mapAnchor|pixelCoordinate|normalizedMapPosition/);
+});
