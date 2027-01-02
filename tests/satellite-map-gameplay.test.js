@@ -75,9 +75,9 @@ test('satellite map presentation does not invent image-relative landmark coordin
 });
 
 test('player README and application metadata identify satellite overview version 1.2.77',async()=>{
- const readme=await read('../README.md');
- const pkg=JSON.parse(await read('../package.json'));
- const lock=JSON.parse(await read('../package-lock.json'));
+ const readme=readFileSync(new URL('../README.md',import.meta.url),'utf8');
+ const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
+ const lock=JSON.parse(readFileSync(new URL('../package-lock.json',import.meta.url),'utf8'));
  assert.match(readme,/^# BUY THE BLOCK 1\.2\.77/m);
  assert.match(readme,/Satellite overview maps/);
  assert.equal(pkg.version,'1.2.77');
