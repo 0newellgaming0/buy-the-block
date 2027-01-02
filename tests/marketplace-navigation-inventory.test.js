@@ -4,6 +4,12 @@ import {readFile} from 'node:fs/promises';
 
 const read=path=>readFile(new URL(path,import.meta.url),'utf8');
 
+test('direct Marketplace shortcuts reset nested navigation before opening the panel',async()=>{
+ const app=await read('../src/app.js');
+ assert.ok(app.includes("const openTab=event.target.closest('[data-open-tab]');if(openTab){if(openTab.dataset.openTab==='marketplace')showMarketplaceDirectory();showTab(openTab.dataset.openTab);"));
+ assert.ok(app.includes("if(tab.dataset.tab==='marketplace')showMarketplaceDirectory();showTab(tab.dataset.tab)"));
+});
+
 test('marketplace category landing pages contain navigation cards only',async()=>{
  const html=await read('../index.html');
  const section=id=>{const start=html.indexOf('id="'+id+'"');assert.ok(start>=0,id+' exists');const next=html.indexOf('<div class="market-category-page hidden"',start+1);return html.slice(start,next<0?html.length:next);};
