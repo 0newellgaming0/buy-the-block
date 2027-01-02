@@ -15,3 +15,10 @@ This directory contains implementation-level design notes and the development wo
 - [Workflow Testing](workflow-testing.md) — automated validation and release workflow.
 
 The top-level [Development README](../../DEVELOPMENT_README.md) explains the complete workspace, local build commands and the no-developer-merge rule. The [Game Design Document](../GAME_DESIGN_DOCUMENT.md) describes the overall product and gameplay systems.
+
+## Business directory and save protection
+
+- Business directory implementation: src/app.js. The directory is a two-level stack: category cards open category-specific business listing cards; each listing opens the existing business profile.
+- Save validation and recovery: src/core/persistence.js. Save state transitions and fail-closed behavior: src/core/game.js.
+- Regression coverage: tests/save-integrity.test.js and tests/marketplace-card-consistency.test.js.
+- Artwork request inventory: docs/development/STORE_IMAGE_REQUEST_LIST_1.2.51.md. This remains the canonical list; do not create another versioned copy.
