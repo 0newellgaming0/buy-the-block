@@ -74,3 +74,14 @@ The dedicated developer workspace is synchronized with the tested 1.2.55 main re
 The business directory now uses two-level stacked-card navigation: category cards open category-specific business listings, and listing cards open existing dedicated business profiles. The core persistence layer validates save structure and schema versions, preserves previous known-good saves, recovers validated backups, blocks destructive overwrites, and uses a reset tombstone to prevent stale IndexedDB snapshots from restoring deleted progress.
 
 Authoritative implementation: src/app.js, src/core/persistence.js and src/core/game.js. Regression coverage: tests/save-integrity.test.js plus the existing business/catalog tests. The canonical artwork inventory remains docs/development/STORE_IMAGE_REQUEST_LIST_1.2.51.md.
+
+
+## 1.2.70 development update
+
+Machinery & Work Equipment now contains only actual work machines; building assets, road vehicles, utility fixtures, storage structures and production factories are excluded. Machinery cards use square artwork frames and open separate equipment detail and purchase pages.
+
+Cement factories, ironworks, oil plants, refineries, stone quarries, stone crushers and debris crushers are production businesses. Their timed recipe batches consume inventory inputs, require appropriate facility equipment, and produce collectable finished goods while retaining the existing business economy, upgrades, repairs and mission operations.
+
+NGNCM silently records Cheat Mode activation, its timestamp and the player's level in the save without imposing gameplay penalties. Monthly promotional codes are scheduled at the first hourly UTC boundary on the first day of each month and expire seven days later. New games do not begin with Neighborhood Corner Store ownership.
+
+The existing Game Design Document, in-game Wiki version history, README and canonical store-image request list were updated in place. No additional documentation files were introduced.
