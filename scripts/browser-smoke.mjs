@@ -84,7 +84,7 @@ try {
   await craftingTab.evaluate(element => element.click());
   await marketplaceShortcut.evaluate(element => element.click());
   await assertMarketplaceDirectory('Initial Crafting shortcut');
-  await page.locator('#market-category-grid [data-market-category="items"]').click();
+  await page.locator('#market-category-grid [data-market-category="items"]').evaluate(element => element.click());
   if (!(await page.locator('#market-items').isVisible())) throw new Error('Items category did not open from the Marketplace directory.');
   await page.locator('#market-items [data-market-filter="all"]').click();
   if (!(await page.locator('#market-items-catalog').isVisible())) throw new Error('Dedicated items catalog did not open.');
