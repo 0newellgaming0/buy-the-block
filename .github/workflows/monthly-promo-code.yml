@@ -1,7 +1,7 @@
 name: Monthly promotional code
 on:
   schedule:
-    - cron: '0 9 1 * *'
+    - cron: '0 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,8 +20,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Prepare monthly branch and generate one code
+      - name: Check the monthly generation window
+        id: window
         run: |
+          if [ "$(date -u +%d)" = "01" ]; then echo "due=true" >> "$GITHUB_OUTPUT"; else echo "due=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Prepare monthly branch and generate one code
+        if: steps.window.outputs.due == 'true'
+        run: |
+          # Scheduled at minute zero: generate once on the first hourly boundary of each UTC month.
           MONTH="$(date -u +%Y-%m)"
           BRANCH="automation/monthly-promo-$MONTH"
           git config user.name "github-actions[bot]"
@@ -37,8 +43,10 @@ jobs:
           echo "MONTH=$MONTH" >> "$GITHUB_ENV"
           echo "BRANCH=$BRANCH" >> "$GITHUB_ENV"
       - name: Validate generated promotion and gameplay
+        if: steps.window.outputs.due == 'true'
         run: npm install --no-audit --no-fund && npm run validate:content && npm test
       - name: Open or update monthly promotion pull request
+        if: steps.window.outputs.due == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
