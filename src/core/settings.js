@@ -17,5 +17,5 @@ export const SETTING_DEFINITIONS = [
 ];
 export const DEFAULT_SETTINGS = Object.freeze({
   autoSave: true, notifications: true, tutorialHints: true,
-  activityFeed: true, compactMode: false, reducedMotion: false, colorSafeMode: false, largeText: false, largeTouchTargets: false, lowPerformanceMode: false, adaptiveDifficulty: true, neighborhoodSimulation: true, showRiskDetails: true, confirmHighRisk: false, cheatMode:false, cheats:{infiniteMoney:false,unlockAll:false,infiniteEnergy:false,infiniteStamina:false,noHeat:false,invincible:false,maxCombatStats:false}
+  activityFeed: true, compactMode: false, reducedMotion: false, colorSafeMode: false, largeText: false, largeTouchTargets: false, fontScale:100, colorVision:'none', themeColor:'#b5e48c', lowPerformanceMode: false, adaptiveDifficulty: true, neighborhoodSimulation: true, showRiskDetails: true, confirmHighRisk: false, cheatMode:false, cheats:{infiniteMoney:false,unlockAll:false,infiniteEnergy:false,infiniteStamina:false,noHeat:false,invincible:false,maxCombatStats:false}
 });
