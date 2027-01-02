@@ -177,7 +177,7 @@ test('canonical image baseline detects missing or unnecessarily changed source a
   const file=path.resolve(asset.path);
   assert.ok(fs.existsSync(file),`Missing canonical image asset: ${asset.path}`);
   const bytes=fs.readFileSync(file);
-  const hash=createHash('sha1').update(Buffer.concat([Buffer.from(`blob ${bytes.length}\\0`),bytes])).digest('hex');
+  const hash=createHash('sha1').update(Buffer.concat([Buffer.from(`blob ${bytes.length}\0`),bytes])).digest('hex');
   assert.equal(hash,asset.sha,`Image asset changed without an explicit baseline update: ${asset.path}`);
  }
 });
