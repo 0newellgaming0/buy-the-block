@@ -37,7 +37,7 @@ test('machinery catalog includes only actual forestry and industrial work machin
 });
 
 test('production factories are excluded from machinery and remain dedicated business listings',()=>{
- const factoryFiles=['store_cementFactory.png','store_ironFactory.png','store_oilPlantUS.png','store_refinery.png','store_stoneCrusher.png','store_debrisCrusher.png','store_stoneQuarry.png'];
+ const factoryFiles=['store_cementFactory.png','store_ironFactory.png','store_oilPlantAS.png','store_oilPlantUS.png','store_refinery.png','store_stoneCrusher.png','store_debrisCrusher.png','store_stoneQuarry.png'];
  for(const file of factoryFiles){
   const asset=PRODUCTION_FACTORY_ASSETS.find(x=>x.file===file);assert.ok(asset,file+' is classified as a production factory');
   assert.equal(MACHINERY_ASSETS.some(x=>x.id===asset.id),false,file+' is not work equipment');
