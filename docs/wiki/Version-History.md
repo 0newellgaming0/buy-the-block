@@ -36,6 +36,13 @@
 - Added Library seed documentation for the asset registry and Wiki publishing process.
 
 
+## 1.2.69 — Business categories and save integrity
+
+- Replaced the flat business portfolio list with vertically stacked category cards that open category-specific business listings; each listing opens its existing business profile.
+- Grouped passive investment properties separately from operating businesses while retaining original business IDs, artwork, ownership and pricing.
+- Added save structure/schema validation, previous-known-good save preservation, validated backup recovery, fail-closed protection for damaged or newer saves, and a reset tombstone to prevent stale IndexedDB restoration.
+- Updated the existing Game Design Document addendum and canonical store-image request inventory. The three salvaged-metal pallets remain distinct catalog items with separate supplied images.
+
 ## 1.2.68 — Marketplace catalogue cards
 
 All categorized item and weapon listings use vertically stacked linked cards that open dedicated item profiles. Machinery & Work Equipment follows the same standard; purchase actions remain on the profile and preserve work-equipment versus industrial-facility ownership rules.
