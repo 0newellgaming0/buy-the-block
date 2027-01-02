@@ -21,13 +21,14 @@ test('all uploaded machinery PNGs are present in the marketplace catalog with re
 });
 
 test('machinery marketplace renders large actual machine images and the correct environment artwork',()=>{
- const start=app.indexOf('function renderMachineryMarket(s)'),end=app.indexOf('\nfunction renderExpansion',start);
+ const start=app.indexOf('function renderMachineryMarket(s,category='),end=app.indexOf('\nfunction renderMachineryProfile',start);
  assert.ok(start>=0&&end>start);
  const renderer=app.slice(start,end);
  assert.match(renderer,/MACHINERY_ASSETS/);
  assert.match(renderer,/market-grid machinery-market-grid/);
  assert.match(html,/assets\/machinery\/store_fellerBuncher843L\.png/);
- assert.match(html,/assets\/environments\/forest\.webp/);
+ assert.match(html,/id="market-machinery-catalog"/);
+ assert.doesNotMatch(html,/id="market-machinery"[^]*?assets\/environments\/forest\.webp/);
  assert.match(css,/\.machinery-card-art \.catalog-item-image/);
  assert.match(css,/\.city-directory-icon--image img/);
 });
