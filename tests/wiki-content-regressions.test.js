@@ -47,9 +47,10 @@ test('player Wiki documents Night Dust as bulk merchandise in addition to Sealed
  assert.match(module.body,/Sealed Cases/);
 });
 
-test('player Wiki records all 170 purchasable road-vehicle image mappings',()=>{
- assert.match(page('vehicles').body,/170 image-backed assets/);
- assert.match(page('module-content-catalogs-rpg').body,/all 170 road-vehicle images/);
+test('player Wiki records all 169 road-vehicle images and separates the trailer attachment',()=>{
+ assert.match(page('vehicles').body,/169 image-backed assets/);
+ assert.match(page('vehicles').body,/dedicated trailer and cargo-attachment catalog/);
+ assert.match(page('module-content-catalogs-rpg').body,/all 169 road-vehicle images/);
 });
 
 test('updated Wiki guide pages carry 1.2.66 and use Newell Lumber Mill artwork',()=>{
@@ -57,11 +58,12 @@ test('updated Wiki guide pages carry 1.2.66 and use Newell Lumber Mill artwork',
   'wiki/guides/housing.html','wiki/guides/businesses.html',
   'wiki/guides/module-systems-property.html','wiki/guides/module-systems-businesses.html',
   'wiki/guides/module-systems-underground-market.html','wiki/guides/module-content-catalogs-underground-market.html',
-  'wiki/guides/module-content-catalogs-rpg.html','wiki/guides/module-systems-employment.html','wiki/index.html'
+  'wiki/guides/module-systems-employment.html','wiki/index.html'
  ]){
   assert.match(readFileSync(resolve(process.cwd(),path),'utf8'),/Version 1\.2\.67/,path+' version');
  }
  for(const path of ['wiki/guides/item-market.html','wiki/guides/inventory.html','wiki/guides/vehicles.html'])assert.match(readFileSync(resolve(process.cwd(),path),'utf8'),/Version 1\.2\.78/,path+' version');
+ assert.match(readFileSync(resolve(process.cwd(),'wiki/guides/module-content-catalogs-rpg.html'),'utf8'),/Version 1\.2\.78/,'road-vehicle catalog module Wiki version');
  const employment=readFileSync(resolve(process.cwd(),'wiki/guides/module-systems-employment.html'),'utf8');
  assert.match(employment,/Newell Lumber Mill/);
  assert.match(employment,/store_carpentry\.png/);
