@@ -16,6 +16,7 @@ This directory contains implementation-level design notes and the development wo
 - [Marketplace Navigation and Inventory 1.2.73](marketplace-navigation-inventory-1.2.73.md) — navigation-only category pages, supplied artwork, owned vehicle placement and direct machinery purchase profiles.
 - [Satellite Map Engine Foundation](satellite-map-engine-foundation.md) — shared map workspace, geographic configurations, generic overlay boundaries, existing racing integration and map-area loot search.
 - [Satellite Farming Lifecycle Research](satellite-farming-lifecycle-research.md) — regional crop evidence and recommended field/crop lifecycle architecture for Antelope Valley and Transylvania.
+- [Workflow Testing](workflow-testing.md) — includes the Pages service-worker cache refresh requirement and regression check.
 
 The top-level [Development README](../../DEVELOPMENT_README.md) explains the complete workspace, local build commands and the no-developer-merge rule. The [Game Design Document](../GAME_DESIGN_DOCUMENT.md) describes the overall product and gameplay systems.
 
@@ -74,3 +75,10 @@ The monthly promotional-code workflow runs the existing PWA builder with a force
 - Generic building-area loot search is implemented through the existing loot/inventory/progression action; it uses the current district-weighted pool and records map/feature context. No map-specific reward table or parallel loot system exists.
 - Regional farming research is documented. The general farming-field lifecycle and ownership/access model are not implemented; future work must extend the existing authoritative game architecture rather than create a parallel farming simulation.
 - Main implementation: PR [#90](https://github.com/0newellgaming0/buy-the-block/pull/90), merge commit `f00eba963d9597158c8fe19fae438d41bdbd179b`.
+
+
+## Pages cache refresh
+
+- `package.json` `build:pages` runs `npm run build:pwa -- --force-cache-refresh` before `scripts/prepare-pages.mjs`.
+- The force flag rotates the service-worker shell cache version even when the precache URL paths are unchanged but their contents have changed.
+- Regression: `tests/pwa-cache-refresh.test.js`; implementation: `scripts/build-pwa.mjs`; main PR: [#94](https://github.com/0newellgaming0/buy-the-block/pull/94).
