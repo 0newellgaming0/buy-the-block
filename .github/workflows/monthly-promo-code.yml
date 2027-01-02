@@ -1,5 +1,7 @@
 name: Monthly promotional code
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: '0 * * * *'
   workflow_dispatch:
@@ -33,7 +35,7 @@ jobs:
       - name: Prepare monthly branch and generate one code
         if: steps.window.outputs.due == 'true'
         run: |
-          # Scheduled at minute zero: generate once on the first hourly boundary when the current UTC month has no code.
+          # Scheduled at minute zero: generate once at the scheduled hourly boundary when the current UTC month has no code.
           MONTH="$(date -u +%Y-%m)"
           BRANCH="automation/monthly-promo-$MONTH"
           git config user.name "github-actions[bot]"
@@ -50,13 +52,13 @@ jobs:
           echo "BRANCH=$BRANCH" >> "$GITHUB_ENV"
       - name: Validate generated promotion and gameplay
         if: steps.window.outputs.due == 'true'
-        run: npm install --no-audit --no-fund && npm run validate:content && npm test
+        run: npm install --no-audit --no-fund && npm run build:pwa -- --force-cache-refresh && npm run validate:content && npm test
       - name: Open or update monthly promotion pull request
         if: steps.window.outputs.due == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git add src/content/catalogs/monthly-promotions.js
+          git add src/content/catalogs/monthly-promotions.js sw.js
           if ! git diff --cached --quiet; then
             git commit -m "Add $MONTH monthly promotional code"
             git push origin "$BRANCH"
