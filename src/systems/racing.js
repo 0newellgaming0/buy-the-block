@@ -9,7 +9,7 @@ export const RACE_TRACKS=[
  {id:'industrial-loop',name:'Industrial Loop',class:'D',surface:'asphalt',length:5,difficulty:2,purse:780,description:'A mixed industrial circuit with long straights and heavy braking.'},
  {id:'mudpit-run',name:'Mudpit Run',class:'C',surface:'dirt',length:4,difficulty:3,purse:1050,description:'Loose dirt, uneven ground and traction-sensitive turns.'},
  {id:'grand-prix',name:'Grand District Grand Prix',class:'A',surface:'asphalt',length:8,difficulty:5,purse:2200,description:'A demanding multi-sector circuit for prepared vehicles.'},
- {id:'talladega-superspeedway',name:'Talladega Superspeedway',class:'A',surface:'asphalt',length:2.66,difficulty:5,purse:6500,description:'A high-speed oval event with sustained pace, precise traffic management and demanding vehicle preparation.'},
+ {id:'talladega-superspeedway',name:'Talladega Superspeedway',class:'A',surface:'asphalt',length:4.28,difficulty:5,purse:2200,description:'A 2.66-mile high-speed tri-oval event with sustained pace, precise traffic management and demanding vehicle preparation.'},
  {id:'night-circuit',name:'Midnight Circuit',class:'B',surface:'street',length:6,difficulty:4,purse:1650,description:'A technical night race with narrow lines and punishing corners.'}
 ];
 export const CAR_UPGRADES=[
