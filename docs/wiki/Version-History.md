@@ -53,3 +53,11 @@
 ## 1.2.68 — Marketplace catalogue cards
 
 All categorized item and weapon listings use vertically stacked linked cards that open dedicated item profiles. Machinery & Work Equipment follows the same standard; purchase actions remain on the profile and preserve work-equipment versus industrial-facility ownership rules.
+
+
+## 1.2.72 — Visual accessibility and marketplace navigation
+
+- Added adjustable interface font size, color-vision support profiles and a theme color picker that updates the two-color palette and card/panel surfaces.
+- Rebuilt marketplace root and Items & Supplies categories as stacked linked cards with gameplay-effect summaries; added Cars, Trucks, Trailers, Machinery and Implements entry cards to Vehicles.
+- Removed the redundant machinery purchase-review wording while preserving dedicated detail and purchase pages.
+- Changed image integrity regression checks to compare tracked image bytes against the immutable Git blob baseline.
