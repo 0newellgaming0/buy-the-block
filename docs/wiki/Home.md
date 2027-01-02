@@ -1,6 +1,6 @@
 # Buy the Block
 
-**Current game version: 1.2.55**
+**Current game version: 1.2.67**
 
 Buy the Block is an offline-first urban life and crime simulator. This Wiki documents player-facing systems, gameplay rules, content catalogs and current implementation behavior.
 
