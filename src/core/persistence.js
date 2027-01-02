@@ -25,7 +25,7 @@ export async function restoreIndexedDbSave(storage=null){
   db.close();const target=storage||globalThis.localStorage;if(!target)return false;
   let current=null;try{current=target.getItem(SAVE_KEY)}catch{}
   if(current){try{parseValidSave(current);return false}catch(error){if(/newer game version/i.test(error.message))return false;}}
-  for(const value of records){if(!value)continue;try{parseValidSave(value);target.setItem(SAVE_KEY,value);return true}catch{}}
+  for(const value of records){if(!value)continue;try{parseValidSave(value);if(current)target.setItem(PREVIOUS_KEY+'.corrupt',current);target.setItem(SAVE_KEY,value);return true}catch{}}
   return false;
  }catch{return false;}
 }
@@ -44,6 +44,7 @@ export function loadGame(storage=safeStorage()){
    if(key===SAVE_KEY){
     const backup=storage?.getItem(PREVIOUS_KEY);
     if(backup){try{const recovered=parseValidSave(backup);storage.setItem(PREVIOUS_KEY+'.corrupt',raw);storage.setItem(SAVE_KEY,backup);return recovered}catch{}}
+    return {error:error.message};
    }
   }
  }
