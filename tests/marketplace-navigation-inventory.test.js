@@ -49,6 +49,15 @@ test('machinery category navigation wrapper closes before catalog destination pa
  assert.match(section,/data-market-category="implements-catalog"/);
  assert.ok(section.endsWith('</div></div>'),'machinery category closes both the navigation stack and its page wrapper');
 });
+test('machinery category navigation wrapper closes before catalog destination pages',async()=>{
+ const html=await read('../index.html');
+ const start=html.indexOf('id="market-machinery"'),end=html.lastIndexOf('<div class="market-category-page hidden" id="market-machinery-catalog"',html.indexOf('id="market-machinery-catalog"',start));
+ assert.ok(start>=0&&end>start);
+ const section=html.slice(start,end);
+ assert.match(section,/data-market-category="machinery-catalog"/);
+ assert.match(section,/data-market-category="implements-catalog"/);
+ assert.ok(section.endsWith('</div></div>'),'machinery category closes both the navigation stack and its page wrapper');
+});
 test('marketplace category landing pages contain navigation cards only',async()=>{
  const html=await read('../index.html');
  const section=id=>{const start=html.indexOf('id="'+id+'"');assert.ok(start>=0,id+' exists');const next=html.indexOf('<div class="market-category-page hidden"',start+1);return html.slice(start,next<0?html.length:next);};
