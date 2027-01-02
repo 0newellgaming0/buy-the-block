@@ -3117,7 +3117,7 @@ export const TOOL_FURNITURE_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filt
 export const PRODUCTION_FACTORY_ASSETS = Object.freeze(INDUSTRIAL_ASSETS.filter(asset=>/cementFactory|ironFactory|oilPlant|refinery|stoneCrusher|debrisCrusher|stoneQuarry/i.test(asset.file)));
 // Machinery contains actual mobile, powered and workshop equipment only. Factories, quarries and crushers are excluded.
 const PRODUCTION_FACTORY_FILE = /cementFactory|ironFactory|oilPlant|refinery|stoneCrusher|debrisCrusher|stoneQuarry/i;
-const FORESTRY_MACHINE_FILE = /albuttFrontloaderLogFork|circularSaw|tableSaw_PREFAB|wheelLoaderLogFork/i;
+const FORESTRY_MACHINE_FILE = /albuttFrontloaderLogFork|circularSaw|wheelLoaderLogFork/i;
 const INDUSTRIAL_MACHINE_FILE = /cementMixer|craneSmall|excavator|steelDropDeck|waterPump/i;
 export const MACHINERY_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(asset=>!PRODUCTION_FACTORY_FILE.test(asset.file)&&(
  asset.folder==='machinery'&&/\.png$/i.test(asset.file)||
