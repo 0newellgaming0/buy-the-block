@@ -35,9 +35,11 @@ try {
   if (await page.locator('footer #reset-game').count() !== 0) throw new Error('Save reset must not appear in the global footer.');
   if (await page.locator('#specialty-store-listings').count() !== 1) throw new Error('Bus Token specialty store is missing from the marketplace.');
   if (await page.locator('#gang-vehicle-management').count() !== 0) throw new Error('Gang vehicle assignment must not appear on the fighting characters page.');
-  // Exercise Marketplace navigation in Chromium, not just source-text assertions.
-  const marketplaceTab = page.locator('[data-tab="marketplace"]').first();
-  if (!(await marketplaceTab.count())) throw new Error('The Marketplace navigation entry is missing or duplicated.');
+  // Exercise real Marketplace entry links and nested navigation in Chromium.
+  const craftingTab = page.locator('[data-tab="crafting"]').first();
+  if (!(await craftingTab.count())) throw new Error('Crafting navigation entry is missing.');
+  const marketplaceShortcut = page.locator('#panel-crafting [data-open-tab="marketplace"]').first();
+  if (!(await marketplaceShortcut.count())) throw new Error('The Crafting-to-Marketplace shortcut is missing.');
   const assertMarketplaceDirectory = async label => {
     await page.waitForFunction(() => {
       const panel = document.querySelector('#panel-marketplace');
@@ -47,8 +49,9 @@ try {
     if (await page.locator('#market-items').isVisible()) throw new Error(label + ': stale item category remained visible.');
     if (await page.locator('#market-machinery').isVisible()) throw new Error(label + ': stale machinery category remained visible.');
   };
-  await marketplaceTab.evaluate(element => element.click());
-  await assertMarketplaceDirectory('Primary navigation entry');
+  await craftingTab.evaluate(element => element.click());
+  await marketplaceShortcut.evaluate(element => element.click());
+  await assertMarketplaceDirectory('Initial Crafting shortcut');
   await page.locator('#market-category-grid [data-market-category="items"]').click();
   if (!(await page.locator('#market-items').isVisible())) throw new Error('Items category did not open from the Marketplace directory.');
   await page.locator('#market-items [data-market-filter="all"]').click();
@@ -73,14 +76,11 @@ try {
   if (!(await page.locator('#market-machinery').isVisible())) throw new Error('Machinery catalog did not return to its parent category.');
   await page.locator('#market-machinery [data-market-back]').first().click();
   await assertMarketplaceDirectory('Machinery category back navigation');
-  // The Crafting shortcut uses data-open-tab, a separate event path from the top navigation.
-  const craftingTab = page.locator('[data-tab="crafting"]').first();
-  if (!(await craftingTab.count())) throw new Error('Crafting navigation entry is missing.');
+  // Leave Marketplace in a nested state and re-enter through a different subsystem shortcut.
+  await page.locator('#market-category-grid [data-market-category="items"]').click();
   await craftingTab.evaluate(element => element.click());
-  const marketplaceShortcut = page.locator('#panel-crafting [data-open-tab="marketplace"]').first();
-  if (!(await marketplaceShortcut.count())) throw new Error('The Crafting-to-Marketplace shortcut is missing.');
   await marketplaceShortcut.evaluate(element => element.click());
-  await assertMarketplaceDirectory('Direct Crafting shortcut');
+  await assertMarketplaceDirectory('Direct Crafting shortcut after nested navigation');
   const artwork = await page.evaluate(async () => {
     const paths = [
       '/assets/catalog/phone-basic.webp',
