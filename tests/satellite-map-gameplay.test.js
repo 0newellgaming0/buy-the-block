@@ -124,17 +124,17 @@ test('satellite map selection emits a stable generic feature event without chang
  assert.doesNotMatch(source,/engine\.state|localStorage|indexedDB|fetch\(/);
 });
 
-test('player README and application metadata identify satellite overview version 1.2.77',async()=>{
+test('player README and application metadata identify satellite overview version 1.2.78',async()=>{
  const readme=readFileSync(new URL('../README.md',import.meta.url),'utf8');
  const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
  const lock=JSON.parse(readFileSync(new URL('../package-lock.json',import.meta.url),'utf8'));
- assert.match(readme,/^# BUY THE BLOCK 1\.2\.77/m);
+ assert.match(readme,/^# BUY THE BLOCK 1\.2\.78/m);
  assert.match(readme,/Satellite overview maps/);
- assert.equal(pkg.version,'1.2.77');
- assert.equal(lock.version,'1.2.77');
- assert.equal(lock.packages[''].version,'1.2.77');
- assert.match(html,/<title>BUY THE BLOCK 1\.2\.77<\/title>/);
- assert.match(html,/BUY THE BLOCK · <a[^>]*>1\.2\.77<\/a>/);
+ assert.equal(pkg.version,'1.2.78');
+ assert.equal(lock.version,'1.2.78');
+ assert.equal(lock.packages[''].version,'1.2.78');
+ assert.match(html,/<title>BUY THE BLOCK 1\.2\.78<\/title>/);
+ assert.match(html,/BUY THE BLOCK · <a[^>]*>1\.2\.78<\/a>/);
 });
 
 
