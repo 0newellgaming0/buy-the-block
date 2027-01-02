@@ -30,3 +30,14 @@ The top-level [Development README](../../DEVELOPMENT_README.md) explains the com
 - `../wiki/Version-History.md` — player-facing release record for the same implementation.
 
 The monthly promotional-code workflow runs the existing PWA builder with a forced cache refresh whenever the monthly catalog changes, so offline clients receive the active code after deployment.
+
+## 1.2.71 implementation references
+
+- City search and unique discovery: src/systems/world-progression.js, src/core/state.js; regression: tests/city-search-progression.test.js.
+- Independent career slots and NGNCM save isolation: src/core/persistence.js, src/core/game.js, src/core/state.js; regression: tests/career-save-isolation.test.js.
+- Neighborhood projects: src/systems/community.js, src/systems/neighborhood-improvements.js, src/systems/districts.js; regression: tests/neighborhood-improvements.test.js.
+- Machinery/factory boundaries and production recipes: src/systems/machinery.js, src/systems/production.js, src/systems/businesses.js; regressions: tests/machinery-market-centralization.test.js, tests/machinery-timber-stand-pages.test.js, tests/city-business-coherence.test.js.
+- Monthly promotions: .github/workflows/monthly-promo-code.yml, scripts/generate-monthly-promo.mjs; regression: tests/monthly-promotion-schedule.test.js.
+- Artwork and icon integrity: docs/development/asset-integrity-baseline.json, tests/icon-asset-integrity.test.js, tests/qa/content-integrity.test.js.
+- Satellite overview source images: assets/maps/satellite_overview01.png, satellite_overview02.png, satellite_overview05.png; viewer: index.html.
+- Full FS25 savegame parsing remains a future integration until the actual Companion source and sample savegame are available. The existing JSON bridge does not transfer vehicle, implement or equipment state.
