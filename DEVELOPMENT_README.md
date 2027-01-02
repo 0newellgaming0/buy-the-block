@@ -50,6 +50,7 @@ The build scripts and tests use local project assets. Do not replace original ar
 - [Employment, Underground and Mission Engagement](docs/development/employment-underground-mission-engagement-1.2.55.md)
 - [Forestry and Lumber](docs/development/forestry-and-lumber.md)
 - [Satellite Map Engine Foundation](docs/development/satellite-map-engine-foundation.md)
+- [Satellite Farming Lifecycle Research](docs/development/satellite-farming-lifecycle-research.md)
 - [Branch and delivery workflow](docs/development/branch-and-delivery-workflow.md)
 - [Player-facing project README](README.md)
 
@@ -139,6 +140,6 @@ PR #90 adds one reusable satellite map workspace for the three preserved 2048 ×
 
 Map content is limited to fields, roads/track, generic building areas, water/drainage and wooded areas. No actual business names, business profiles, commercial listings, ownership claims or business-specific markers are used. Overlay geometry is approximate image-space interpretation, not georeferenced survey data.
 
-The current source does not contain a general agricultural field lifecycle/ownership model. The map engine does not invent one or create a parallel farming simulator. Map-specific loot searches also remain a follow-on integration: they must reuse the existing loot/inventory/progression system rather than introduce another reward system.
+The current source does not contain a general agricultural field lifecycle/ownership model. The map engine does not invent one or create a parallel farming simulator. Generic building areas now expose a map-area search action that reuses the existing `searchCityLoot` stamina, district-weighted loot, inventory, cash and XP behavior and records map/feature context in exploration statistics. It does not introduce a second loot system or map-specific reward tables. Field lifecycle implementation remains pending; regional research and the proposed stage-based architecture are documented in `docs/development/satellite-farming-lifecycle-research.md`.
 
-Implementation: `src/systems/satellite-map.js`, `src/systems/racing.js`, `src/app.js`, `index.html`, `styles.css`. Regression coverage: `tests/satellite-map-gameplay.test.js`, `tests/qa/content-integrity.test.js`, and `scripts/browser-smoke.mjs`. Main PR: [#90](https://github.com/0newellgaming0/buy-the-block/pull/90).
+Implementation: `src/systems/satellite-map.js`, `src/systems/racing.js`, `src/app.js`, `index.html`, `styles.css`. Regression coverage: `tests/satellite-map-gameplay.test.js`, `tests/qa/content-integrity.test.js`, and `scripts/browser-smoke.mjs`. Main PRs: [#90](https://github.com/0newellgaming0/buy-the-block/pull/90) and [#92](https://github.com/0newellgaming0/buy-the-block/pull/92).
