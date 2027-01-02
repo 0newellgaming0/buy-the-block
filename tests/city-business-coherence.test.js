@@ -106,5 +106,5 @@ test('canonical image request list reflects the three separate salvaged-metal im
  assert.match(list,/store_toolBox\.png/);
  assert.match(list,/store_bank\.png/);
  assert.match(list,/store_pharmacy\.png/);
- assert.doesNotMatch(list,/Salvaged metal bundle \(\x60scrap-metal\x60\)/);
+ assert.match(list,/old generic Salvaged Metal Bundle/);
 });
