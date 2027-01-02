@@ -130,8 +130,8 @@ test('monthly promotion generator creates one formatted random-word code per mon
     const generated=read();assert.equal(generated.length,1);
     assert.match(generated[0].code,/^[A-Z][a-z]{2}\.\d{4}\.[A-Za-z]+$/);
     assert.equal(generated[0].rewardTokens,8);
-    assert.equal(generated[0].startsAt,'2027-03-02T09:00:00.000Z');
-    assert.equal(generated[0].expiresAt,'2027-03-09T09:00:00.000Z');
+    assert.equal(generated[0].startsAt,'2027-03-02T10:00:00.000Z');
+    assert.equal(generated[0].expiresAt,'2027-03-09T10:00:00.000Z');
     const second=run();assert.equal(second.status,0,second.stderr||second.stdout);
     assert.equal(read().length,1);
   }finally{rmSync(directory,{recursive:true,force:true});}
