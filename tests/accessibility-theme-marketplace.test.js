@@ -52,3 +52,13 @@ test('machinery item profile goes directly to its dedicated purchase page withou
  assert.match(app,/data-machinery-purchase-review/);
  assert.match(app,/function renderMachineryPurchasePage/);
 });
+
+test('marketplace root directory uses stacked category cards with visible gameplay effects',async()=>{
+ const html=await read('../index.html');
+ const start=html.indexOf('id="market-category-grid"');
+ const end=html.indexOf('id="market-items"',start);
+ const directory=html.slice(start,end);
+ assert.match(directory,/class="market-stacked-categories"/);
+ for(const category of ['items','vehicles','machinery','weapons','specialty'])assert.match(directory,new RegExp('data-market-category="'+category+'"'));
+ assert.match(directory,/Effects include/);
+});
