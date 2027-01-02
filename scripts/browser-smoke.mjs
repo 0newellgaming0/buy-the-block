@@ -90,6 +90,10 @@ try {
     panel: document.querySelector('#panel-marketplace')?.className,
     directory: document.querySelector('#market-category-grid')?.className,
     items: document.querySelector('#market-items')?.className,
+    itemsDisplay: getComputedStyle(document.querySelector('#market-items')).display,
+    itemsVisibility: getComputedStyle(document.querySelector('#market-items')).visibility,
+    itemsRect: (() => { const r=document.querySelector('#market-items').getBoundingClientRect(); return {width:r.width,height:r.height}; })(),
+    parentDisplay: getComputedStyle(document.querySelector('#market-items').parentElement).display,
     itemButtonDisabled: document.querySelector('#market-category-grid [data-market-category="items"]')?.disabled,
     activePanels: [...document.querySelectorAll('.panel.active')].map(node => node.id)
   }));
