@@ -22,3 +22,9 @@ The top-level [Development README](../../DEVELOPMENT_README.md) explains the com
 - Save validation and recovery: src/core/persistence.js. Save state transitions and fail-closed behavior: src/core/game.js.
 - Regression coverage: tests/save-integrity.test.js and tests/marketplace-card-consistency.test.js.
 - Artwork request inventory: docs/development/STORE_IMAGE_REQUEST_LIST_1.2.51.md. This remains the canonical list; do not create another versioned copy.
+
+## 1.2.70 implementation references
+
+- `../GAME_DESIGN_DOCUMENT.md` — machinery detail/purchase structure, large-scale factory recipes, NGNCM save metadata and monthly promotion schedule.
+- `STORE_IMAGE_REQUEST_LIST_1.2.51.md` — current factory artwork mappings and the seven new industrial production goods requiring dedicated imagery only if no matching supplied product asset exists.
+- `../wiki/Version-History.md` — player-facing release record for the same implementation.
