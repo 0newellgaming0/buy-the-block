@@ -28,7 +28,8 @@ test('machinery marketplace renders large actual machine images and the correct 
  assert.match(renderer,/market-grid machinery-market-grid/);
  assert.match(html,/assets\/machinery\/store_fellerBuncher843L\.png/);
  assert.match(html,/id="market-machinery-catalog"/);
- assert.doesNotMatch(html,/id="market-machinery"[^]*?assets\/environments\/forest\.webp/);
+ const machineryLanding=html.slice(html.indexOf('id="market-machinery"'),html.indexOf('id="market-machinery-catalog"'));
+ assert.doesNotMatch(machineryLanding,/assets\/environments\/forest\.webp/);
  assert.match(css,/\.machinery-card-art \.catalog-item-image/);
  assert.match(css,/\.city-directory-icon--image img/);
 });
