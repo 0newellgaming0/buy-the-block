@@ -68,3 +68,9 @@ The dedicated developer workspace is synchronized with the tested 1.2.54 main re
 ## 1.2.55 workspace synchronization
 
 The dedicated developer workspace is synchronized with the tested 1.2.55 main release. It includes business-linked employment for named businesses, passive employment income and working-stat XP, Energy-consuming shifts, stat-based promotions and employer-specific job-point buffs. The Underground system now includes time-limited buyer leads and player-initiated sales, and the mission/opportunity screens include clearer briefings, dedicated help cards and retained resource emojis. All static and generated page back controls use the dedicated aligned row structure. Versioned in-game Library seed guides and the version-controlled player Wiki now document the employment, passive progression, buyer-sale, opportunity and mission loops; new Library seed IDs preserve player-authored edits to older documents. The complete source, standalone app, release documentation, player Wiki, GDD, original supplied PNG artwork and platform icons remain preserved. No SVG artwork was added.
+
+## 1.2.69 development update
+
+The business directory now uses two-level stacked-card navigation: category cards open category-specific business listings, and listing cards open existing dedicated business profiles. The core persistence layer validates save structure and schema versions, preserves previous known-good saves, recovers validated backups, blocks destructive overwrites, and uses a reset tombstone to prevent stale IndexedDB snapshots from restoring deleted progress.
+
+Authoritative implementation: src/app.js, src/core/persistence.js and src/core/game.js. Regression coverage: tests/save-integrity.test.js plus the existing business/catalog tests. The canonical artwork inventory remains docs/development/STORE_IMAGE_REQUEST_LIST_1.2.51.md.
