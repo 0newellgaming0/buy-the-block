@@ -31,9 +31,13 @@ try {
   // Start a clean game so the creation dialog does not intercept Marketplace clicks.
   const creationDialog = page.locator('#character-creation');
   if (await creationDialog.isVisible()) {
-    await page.locator('#creation-name').fill('Marketplace Regression');
-    await page.locator('[data-create-class]').first().click();
-    await page.locator('[data-create-next="2"]').click();
+    await page.locator('#creation-name').evaluate(element => {
+      element.value = 'Marketplace Regression';
+      element.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await page.locator('[data-create-class]').first().evaluate(element => element.click());
+    await page.locator('[data-create-next="2"]').evaluate(element => element.click());
+    await page.waitForFunction(() => !!document.querySelector('[data-create-trait]'), null, { timeout: 5000 });
     await page.locator('[data-create-trait]').first().click();
     const skillCount = await page.locator('.creation-skill').count();
     let allocationAttempts = 0;
