@@ -1,4 +1,4 @@
-# BUY THE BLOCK 1.2.66
+# BUY THE BLOCK 1.2.67
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
@@ -619,6 +619,17 @@ Release history is kept here so the README introduction and player instructions 
 
 <details>
 <summary><strong>1.2.66 Home upgrade navigation, forestry artwork & underground bulk products</strong></summary>
+
+<details>
+<summary><strong>1.2.67 Unified work-equipment marketplace</strong></summary>
+
+- Standardized forestry, machinery-directory and industrial work-machine listings on the same marketplace card layout and purchase action.
+- Removed forestry-specific marketplace labels and descriptions; all registered work equipment is presented as ordinary Work equipment listings.
+- Aligned the equipment purchase validation and pricing rules across the registered machinery catalog.
+- Kept timber-stand destinations, chopping actions, commercial lumber businesses and home improvements separate from marketplace machinery.
+- Preserved original uploaded artwork paths and added regression coverage for cross-directory equipment listing and ownership.
+
+</details>
 
 - Rebuilt Home Upgrades as vertically stacked linked category cards. Each category opens its own item-and-upgrade page, with the existing item profiles, installation actions, tier requirements and property-specific ownership preserved.
 - Mapped the supplied `store_tableSaw_PREFAB.png` woodworking-machine artwork to the Home Wood Planer and `store_carpentry.png` commercial storefront artwork to Newell Lumber Mill.
