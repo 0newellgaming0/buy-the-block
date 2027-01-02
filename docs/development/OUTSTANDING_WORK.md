@@ -31,5 +31,7 @@
 - [x] Add map switching, zoom, pan, keyboard feature selection and browser regression coverage.
 - [x] Connect Talladega circuit selection to the existing racing registration workspace and track catalog.
 - [x] Preserve original satellite image assets and exclude actual businesses, business listings and business-specific markers.
-- [ ] Define and implement map-aware loot interactions by extending the existing loot/inventory/progression system; do not create a parallel reward system.
-- [ ] Research and design a general agricultural field lifecycle and ownership model before enabling field actions; integrate it with existing game systems and avoid a separate farming simulation.
+- [x] Add generic building-area search through existing `searchCityLoot`, preserving its stamina, district-weighted reward, inventory, cash and XP logic; record map/feature context in exploration statistics.
+- [ ] Decide whether map-specific loot weighting is needed; if so, extend the existing loot pool with evidence-based generic feature weights rather than creating a parallel reward system.
+- [x] Research regional agriculture and document a stage-based farming lifecycle recommendation for Antelope Valley and Transylvania (`satellite-farming-lifecycle-research.md`).
+- [ ] Approve and implement the authoritative agricultural field ownership/access model and crop lifecycle, integrating with existing save, inventory, machinery, storage, market and progression systems; do not create a parallel farming simulation.
