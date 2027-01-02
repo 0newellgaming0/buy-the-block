@@ -1,6 +1,6 @@
 # Forestry and Lumber
 
-**Game version: 1.2.66**
+**Game version: 1.2.67**
 
 Forestry gameplay is implemented in `src/systems/forestry.js`, with uploaded scene artwork in `src/systems/forestry-preview.js` and source assets in `assets/forestry-lumber/`.
 
@@ -15,7 +15,7 @@ Forestry gameplay is implemented in `src/systems/forestry.js`, with uploaded sce
 - The Newell Lumber Mill business card uses `assets/commercial-property-business-locations/store_carpentry.png`.
 - The Home Wood Planer uses `assets/forestry-lumber/store_tableSaw_PREFAB.png` on the Home Upgrades item and category presentation.
 - Recent harvests is a collapsed disclosure on both the timber-stand directory and individual timber-stand pages.
-- Forestry help and Lumber processing help are separate collapsed disclosures. Timber stand cards remain stacked location links; machinery remains in the dedicated Machinery & Work Equipment marketplace.
+- Forestry help and Lumber processing help are separate collapsed disclosures. Timber stand cards remain stacked location links. Every work machine uses the same Work equipment card, price, level gate, purchase action and owned state in Items Market → Machinery & Work Equipment, regardless of whether its source artwork is in machinery, forestry-lumber or industrial-construction.
 
 
-Do not use a building image as a log product or a stack image as a building. Keep every supplied asset at its original path.
+Do not use a building image as a log product or a stack image as a building. Keep every supplied asset at its original path. Machinery is not a separate forestry product class: forestry machines are ordinary work-equipment listings in the shared marketplace.
