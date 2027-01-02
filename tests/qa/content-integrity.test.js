@@ -181,3 +181,9 @@ test('canonical image baseline detects missing or unnecessarily changed source a
   assert.equal(hash,asset.sha,`Image asset changed without an explicit baseline update: ${asset.path}`);
  }
 });
+
+test('the city satellite viewer exposes all three preserved overview maps',()=>{
+ const html=fs.readFileSync(path.resolve('index.html'),'utf8');
+ assert.match(html,/id="city-satellite-map" data-city-page="satellite-map"/);
+ for(const file of ['satellite_overview01.png','satellite_overview02.png','satellite_overview05.png'])assert.match(html,new RegExp('assets/maps/'+file.replace('.','\\\\.')));
+});
