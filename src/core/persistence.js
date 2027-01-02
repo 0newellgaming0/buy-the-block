@@ -67,7 +67,7 @@ export function loadGame(storage=safeStorage()){
    if(key===SAVE_KEY&&/newer game version/i.test(error.message))return {error:error.message};
    if(key===SAVE_KEY){
     const backup=storage?.getItem(PREVIOUS_KEY);
-    if(backup){try{const recovered=parseValidSave(backup);storage.setItem(SAVE_KEY+'.corrupt',raw);storage.setItem(SAVE_KEY,backup);return recovered}catch{}}
+    if(backup){try{const recovered=parseValidSave(backup);storage.setItem(SAVE_KEY+'.corrupt',raw);storage.setItem(slotSaveKey(activeId)+'.corrupt',storage.getItem(slotSaveKey(activeId))||raw);storage.setItem(slotSaveKey(activeId),backup);storage.setItem(SAVE_KEY,backup);return recovered}catch{}}
     return {error:error.message};
    }
   }
