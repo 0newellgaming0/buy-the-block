@@ -30,7 +30,8 @@
 - [x] Move trailers and cargo attachments to a dedicated stacked catalog; remove duplicate transport attachments from Machinery and Implements.
 - [x] Preserve existing vehicle purchases, owned-vehicle inventory, trailer purchase and cargo-capacity behavior.
 - [x] Add regression coverage for category routing, stacked-card presentation and trailer/machinery separation.
-- [ ] Complete full content, unit/regression, deterministic simulation, browser, Pages, workspace-package and deployment verification.
+- [x] Complete content validation, full Node regression suite, 30-day deterministic simulation, browser/offline-shell smoke tests, Pages build, workspace build, standalone Chromium verification and developer workspace packaging (GitHub Actions run 53276917041).
+- [x] Deploy GitHub Pages from main and confirm successful deployment (GitHub Actions run 53277310806; https://0newellgaming0.github.io/buy-the-block/).
 
 ## Satellite map implementation boundary
 
