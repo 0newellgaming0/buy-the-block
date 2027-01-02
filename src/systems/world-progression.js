@@ -43,7 +43,9 @@ export function searchCityLoot(s,locationId='current',method='local',random=Math
   exploration.uniqueLocations=[...new Set(exploration.uniqueLocations)];
   exploration.uniqueDiscoveries=exploration.uniqueLocations.length;
  }else{
-  const missionNeeds=(s.labContracts?.active||[]).flatMap(contract=>Object.entries(contract.outputs||{}).flatMap(([id,qty])=>{const owned=s.inventory.items.find(row=>row.id===id)?.qty||0;return owned<qty?[{id,remaining:qty-owned}]:[]}));
+  const labNeeds=(s.labContracts?.active||[]).flatMap(contract=>Object.entries(contract.outputs||{}).flatMap(([id,qty])=>{const owned=s.inventory.items.find(row=>row.id===id)?.qty||0;return owned<qty?[{id,remaining:qty-owned}]:[]}));
+  const offeredMissionNeeds=(s.missions?.offers||[]).flatMap(mission=>(mission.requiredItems||[]).flatMap(requirement=>{const id=requirement.id,quantity=Math.max(0,Number(requirement.quantity)||0),owned=s.inventory.items.find(row=>row.id===id)?.qty||0;return id&&owned<quantity?[{id,remaining:quantity-owned}]:[]}));
+  const missionNeeds=[...new Map([...labNeeds,...offeredMissionNeeds].map(row=>[row.id,row])).values()];
   const pool=TRADE_GOODS.filter(x=>s.player.progression.level>=x.unlock);
   const materialPool=['scrap-metal','heavy-fabric','fastener-kit','foam-padding','medical-supplies','repair-parts'].map(id=>ITEMS.find(x=>x.id===id)).filter(Boolean);
   const fallbackPool=pool.length?pool:materialPool;
