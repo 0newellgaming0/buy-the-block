@@ -97,3 +97,35 @@ Business portfolio navigation is a two-level directory. The first level presents
 
 ### Store artwork request list maintenance
 The existing development store-image request list remains the single artwork request inventory. Update its entries against the current catalog and uploaded asset registry; preserve existing item IDs and original supplied artwork paths. Do not create replacement images or list a mapped asset as missing. Business category cards reuse the artwork already attached to their representative business listing; missing-artwork requests must identify the exact business/item ID and expected store asset.
+
+
+## 1.2.70 Addendum
+
+### Machinery marketplace consistency
+- Machinery cards retain the existing one-column linked-card navigation pattern, but their original artwork is displayed in a full square image frame matching the standard item artwork proportions.
+- Selecting a machine opens its dedicated equipment profile. The profile links to a separate purchase page that shows the purchase type, price, level requirement and the correct player-equipment or owned-facility purchase action.
+- Forestry/work machines are player-owned equipment. Industrial facility equipment is purchased for an owned industrial business. Neither flow may classify a factory building as a machine.
+- Cement factories, ironworks, oil plants, refineries, quarries and stone/debris crushers are production businesses. They appear in the Business directory, never in Machinery & Work Equipment.
+
+### Large-scale factory production
+- Production factories use timed, recipe-based batches analogous to crafting, but operate at business scale and consume actual inventory inputs.
+- Factory recipes specify inputs, quantities, outputs, batch duration and required facility equipment. Completed goods are collected into player inventory.
+- Factory ownership also uses the existing business economy, income collection, repairs, upgrades, staffing/protection and business-mission systems.
+- Oil plants produce crude-oil stock; refineries convert crude oil into fuel and industrial lubricant; quarries extract raw stone; crushers grade aggregate; cement plants produce concrete batches; and ironworks fabricate structural steel.
+
+### Monthly promotional code schedule
+- Generate the monthly code at the first top-of-hour UTC workflow boundary on the first day of each month.
+- The code becomes active at its generated hourly boundary and expires exactly seven days later.
+- The hourly workflow is idempotent and produces no more than one code per calendar month.
+
+### NGNCM save metadata
+- NGNCM silently records when Cheat Mode is first enabled on a save and the player's level at that moment.
+- The record is stored with the save and remains available after Cheat Mode is disabled.
+- NGNCM is informational only. It does not alter progression, rewards, access, missions, economy or any other gameplay behavior.
+
+### Starting business ownership
+- A new game begins without ownership of Neighborhood Corner Store. The store remains available as a business listing and must be purchased before its stock, pricing, operations and income controls become active.
+- Previously purchased legacy businesses remain preserved by the existing save migration.
+
+### Catalog copy
+- Item and business descriptions describe the actual product, service, operation or player-facing use. They must not describe the image or artwork used to illustrate the listing.
