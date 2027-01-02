@@ -1,4 +1,4 @@
-# Forestry and Lumber · Version 1.2.67
+# Forestry and Lumber · Version 1.2.68
 
 ## Player navigation
 
@@ -69,7 +69,7 @@ Finished planks and boards remain the inputs for supported furniture, camping an
 
 Run `npm test`, `npm run validate:content`, `npm run simulate -- --seed 20261231 --days 30`, and `npm run build:pages` after changes to inventory or forestry.
 
-## Artwork and page presentation · 1.2.67
+## Artwork and page presentation · 1.2.68
 
 The Commercial Lumber Mill card uses `assets/commercial-property-business-locations/store_carpentry.png`. The Home Wood Planer uses `assets/forestry-lumber/store_tableSaw_PREFAB.png` on its home-upgrade category and item presentation; it remains a home improvement, not a forestry machine listing.
 
@@ -78,3 +78,8 @@ The Forestry workspace presents Recent harvests in a collapsed disclosure. Fores
 ## Forestry scene artwork
 
 The five timber-stand previews are composed from the supplied `assets/forestry-lumber/` PNG artwork. Each stand uses its own uploaded tree, stump, timber-stack, shed or sawmill composition, and installed site assets are drawn into the same live scene. The renderer does not substitute vehicle garages, showrooms, streets or racing environments for forest artwork. Source PNGs remain unchanged and are loaded at their committed paths; the canvas scales them responsively at up to 2× device pixel ratio.
+
+
+## Marketplace card and profile standard · 1.2.68
+
+Machinery & Work Equipment follows the marketplace catalogue navigation standard: one vertically stacked linked card per listing, with original asset artwork, name, price/ownership summary and level requirement. Selecting a card opens its dedicated item profile. The profile owns the purchase action; work machinery uses the forestry equipment purchase action, while industrial machinery remains tied to an owned Industrial & Logistics facility. Do not place purchase buttons inside catalogue cards or create a separate multi-column machinery layout.
