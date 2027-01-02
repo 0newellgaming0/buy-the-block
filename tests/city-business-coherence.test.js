@@ -54,7 +54,7 @@ test('Newell Lumber Mill is a production factory with a multi-output recipe and 
  assert.equal(state.forestry.lumberMill,undefined,'commercial ownership belongs to the business portfolio, not Forestry');
  state.inventory.items=[{id:'wood-logs',qty:2}];
  assert.match(startBusinessProduction(state,'newell-sawmill',recipe.id,{now:1000}),/started/);
- assert.match(collectBusinessProduction(state,'newell-sawmill',{now:1000+recipe.seconds*1000+1}),/wood-planks/i);
+ assert.match(collectBusinessProduction(state,'newell-sawmill',{now:1000+recipe.seconds*1000+1}),/Finished wood planks/i);
  assert.equal(state.inventory.items.find(x=>x.id==='wood-planks')?.qty,4);
  assert.equal(state.inventory.items.find(x=>x.id==='wood-boards')?.qty,3);
  assert.equal(state.inventory.items.find(x=>x.id==='firewood')?.qty,1);
