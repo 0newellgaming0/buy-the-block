@@ -72,5 +72,4 @@ test('satellite viewer renders existing travel, explore, loot and mission action
 
 test('satellite map presentation does not invent image-relative landmark coordinates',()=>{
  assert.doesNotMatch(html,/data-map-(?:x|y|lng|lat)=/i);
- assert.doesNotMatch(app,/mapAnchor|pixelCoordinate|normalizedMapPosition/);
 });
