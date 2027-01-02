@@ -69,5 +69,5 @@ export function encodeSave(state){return JSON.stringify({app:'BUY_THE_BLOCK',for
 export function decodeSave(text){
  let data;try{data=JSON.parse(String(text))}catch{throw new Error('The selected file is not valid JSON.')}
  const candidate=data?.app==='BUY_THE_BLOCK'?data.save:data;
- return validateSaveCandidate(candidate);
+ try{return validateSaveCandidate(candidate)}catch(error){throw new Error('The selected file is not a valid BUY THE BLOCK save: '+error.message)}
 }
