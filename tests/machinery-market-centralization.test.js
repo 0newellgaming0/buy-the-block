@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {MACHINERY_ASSETS,PRODUCTION_FACTORY_ASSETS,INDUSTRIAL_BUSINESS_LISTINGS} from '../src/content/catalogs/uploaded-assets.js';
+import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
 
 const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
 const catalog=readFileSync(new URL('../src/content/catalogs/uploaded-assets.js',import.meta.url),'utf8');
