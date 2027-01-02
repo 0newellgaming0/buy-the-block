@@ -124,15 +124,42 @@ test('satellite map selection emits a stable generic feature event without chang
  assert.doesNotMatch(source,/engine\.state|localStorage|indexedDB|fetch\(/);
 });
 
-test('player README and application metadata identify satellite overview version 1.2.77',async()=>{
+test('player README and application metadata identify satellite overview version 1.2.78',async()=>{
  const readme=readFileSync(new URL('../README.md',import.meta.url),'utf8');
  const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
  const lock=JSON.parse(readFileSync(new URL('../package-lock.json',import.meta.url),'utf8'));
- assert.match(readme,/^# BUY THE BLOCK 1\.2\.77/m);
+ assert.match(readme,/^# BUY THE BLOCK 1\.2\.78/m);
  assert.match(readme,/Satellite overview maps/);
- assert.equal(pkg.version,'1.2.77');
- assert.equal(lock.version,'1.2.77');
- assert.equal(lock.packages[''].version,'1.2.77');
- assert.match(html,/<title>BUY THE BLOCK 1\.2\.77<\/title>/);
- assert.match(html,/BUY THE BLOCK · <a[^>]*>1\.2\.77<\/a>/);
+ assert.equal(pkg.version,'1.2.78');
+ assert.equal(lock.version,'1.2.78');
+ assert.equal(lock.packages[''].version,'1.2.78');
+ assert.match(html,/<title>BUY THE BLOCK 1\.2\.78<\/title>/);
+ assert.match(html,/BUY THE BLOCK · <a[^>]*>1\.2\.78<\/a>/);
+});
+
+
+test('regional map configurations preserve their distinct terrain and geographic emphasis',()=>{
+ const av=MAPS['antelope-valley'],tal=MAPS.talladega,tr=MAPS.transylvania;
+ assert.match(av.alt,/irrigated fields.*desert terrain.*roads.*development areas/i);
+ assert.ok(av.features.some(x=>x.type==='water'),'Antelope Valley exposes water management geography');
+ assert.ok(av.features.some(x=>x.type==='fields'),'Antelope Valley exposes irrigated field areas');
+ assert.ok(av.features.some(x=>x.type==='buildings'),'Antelope Valley exposes generic development areas');
+ assert.ok(tal.features.some(x=>x.type==='roads'&&x.label==='Racing circuit'),'Talladega retains the circuit as a road/track feature');
+ assert.ok(tal.features.some(x=>x.type==='buildings'),'Talladega uses generic facility areas');
+ assert.ok(tal.features.some(x=>x.type==='woodland'),'Talladega includes wooded terrain');
+ assert.ok(tr.features.some(x=>x.type==='water'&&/river|drainage/i.test(x.label)),'Transylvania includes river and drainage features');
+ assert.ok(tr.features.some(x=>x.type==='fields'),'Transylvania exposes agricultural field areas');
+ assert.ok(tr.features.some(x=>x.type==='woodland'),'Transylvania includes wooded river margins');
+});
+
+test('generic field and building overlays do not imply farms, ownership or real-world businesses',()=>{
+ for(const map of Object.values(MAPS)){
+  for(const feature of map.features){
+   assert.equal(feature.businessId,undefined);
+   assert.equal(feature.ownerId,undefined);
+   assert.equal(feature.cropId,undefined);
+   if(feature.type==='fields')assert.equal(feature.interaction,undefined,'field overlays do not invent a farm lifecycle');
+   if(feature.type==='buildings')assert.match(feature.label,/building area/i,'building areas remain generic geographic regions');
+  }
+ }
 });

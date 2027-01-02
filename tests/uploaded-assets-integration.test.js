@@ -14,7 +14,7 @@ import {ITEMS,VEHICLES} from '../src/content/catalogs/rpg.js';
 import {HOUSING_CATALOG,buyHome,ensureHousing} from '../src/systems/property.js';
 import {BUSINESS_LISTINGS} from '../src/content/catalogs/businesses.js';
 import {buyBusinessAsset,accrueBusinessIncome} from '../src/systems/businesses.js';
-import {buyVehicle} from '../src/systems/vehicles.js';
+import {buyVehicle,TRAILER_CATALOG} from '../src/systems/vehicles.js';
 import {processLumber,buyForestryEquipment} from '../src/systems/forestry.js';
 import {buyMachinery} from '../src/systems/machinery.js';
 import {buyIndustrialEquipment} from '../src/systems/world-assets.js';
@@ -70,6 +70,7 @@ test('every uploaded category is connected to its gameplay catalog or world asse
   ...MACHINERY_ASSETS.map(x=>x.id),
   ...HOUSING_ASSET_LISTINGS.map(x=>x.assetId),
   ...ROAD_VEHICLE_CATALOG.map(x=>x.assetId),
+  ...TRAILER_CATALOG.map(x=>x.assetId),
   ...UPLOADED_INVENTORY_ITEMS.map(x=>x.assetId),
   ...CONSTRUCTION_MATERIAL_ITEMS.map(x=>x.assetId),
   ...WORLD_ASSET_CATALOG.map(x=>x.id)
@@ -81,13 +82,18 @@ test('every uploaded category is connected to its gameplay catalog or world asse
  assert.ok(COMMERCIAL_LOCATION_ASSETS.every(asset=>BUSINESS_ASSET_LISTINGS.some(listing=>listing.assetId===asset.id)||COMMERCIAL_PROP_ASSETS.some(prop=>prop.id===asset.id)),'Every commercial asset is either a business listing or an installable business fixture');
  assert.equal(FORESTRY_ASSETS.length,30);
  assert.equal(INDUSTRIAL_ASSETS.length,63);
- assert.equal(MACHINERY_ASSETS.filter(x=>x.folder==='machinery').length,55);
+ const machinerySource=UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='machinery'&&!/trailer|flatbed|steelDropDeck/i.test(x.file));
+ assert.equal(MACHINERY_ASSETS.filter(x=>x.folder==='machinery').length,machinerySource.length);
+ assert.ok(machinerySource.every(asset=>MACHINERY_ASSETS.some(x=>x.id===asset.id)));
+ const trailerSource=UPLOADED_GAMEPLAY_ASSETS.filter(x=>['machinery','industrial-construction','road-vehicles'].includes(x.folder)&&/trailer|flatbed|steelDropDeck/i.test(x.file));
+ assert.equal(TRAILER_CATALOG.length,trailerSource.length);
+ assert.ok(trailerSource.every(asset=>TRAILER_CATALOG.some(x=>x.assetId===asset.id)),'all transport attachments route through the dedicated trailer catalog');
  assert.equal(HOUSING_ASSETS.length,97);
  assert.equal(ROAD_VEHICLE_ASSETS.length,170);
  assert.equal(TOOL_FURNITURE_ASSETS.length,60);
  assert.ok(UPLOADED_INVENTORY_ITEMS.some(item=>item.assetId===TOOL_FURNITURE_ASSETS.find(asset=>asset.file==='store_toolBox.png')?.id),'the supplied toolbox is connected to the inventory catalog');
  assert.ok(TOOL_FURNITURE_ASSETS.every(asset=>WORLD_ASSET_CATALOG.some(item=>item.id===asset.id)),'every uploaded tools/furniture asset is routed through the world-asset catalog');
- assert.equal(ROAD_VEHICLE_CATALOG.length,170);
+ assert.equal(ROAD_VEHICLE_CATALOG.length,ROAD_VEHICLE_ASSETS.length-1,'the road-vehicle trailer is listed in the dedicated trailer catalog');
  assert.equal(HOUSING_ASSET_LISTINGS.length,97);
  assert.ok(BUSINESS_ASSET_LISTINGS.length>30);
  assert.ok(INDUSTRIAL_BUSINESS_LISTINGS.length>=8);

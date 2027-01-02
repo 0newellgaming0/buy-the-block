@@ -11,9 +11,9 @@ const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
 
-test('all uploaded machinery PNGs are present in the marketplace catalog with resolvable source images',()=>{
- const uploaded=MACHINERY_ASSETS.filter(x=>x.folder==='machinery');
- assert.ok(uploaded.length>=50,'the complete supplied machinery directory is catalogued');
+test('all non-trailer uploaded machinery PNGs are present in the marketplace catalog with resolvable source images',()=>{
+ const uploaded=MACHINERY_ASSETS.filter(x=>x.folder==='machinery'&&!/trailer|flatbed|steelDropDeck/i.test(x.file));
+ assert.ok(uploaded.length>=40,'the complete non-transport machinery directory is catalogued');
  for(const asset of uploaded){
   assert.ok(asset.path.startsWith('/assets/machinery/'),asset.file+' path');
   assert.ok(existsSync(new URL('..'+asset.path,import.meta.url)),asset.file+' source image exists');

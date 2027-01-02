@@ -1,7 +1,7 @@
 import {VEHICLES} from '../content/catalogs/rpg.js';
 import {spend} from './economy.js';
 import {BUSINESS_LISTINGS} from '../content/catalogs/businesses.js';
-import {INDUSTRIAL_ASSETS,MACHINERY_ASSETS} from '../content/catalogs/uploaded-assets.js';
+import {UPLOADED_GAMEPLAY_ASSETS} from '../content/catalogs/uploaded-assets.js';
 const TRAILER_PROFILES=Object.freeze({
  'store_gasTrailer.png':{id:'gas-trailer',name:'Fuel Tank Trailer',price:6200,level:5,capacity:120,description:'A towable fuel tank for moving fuel between work sites and service locations.'},
  'store_semiTrailer.png':{id:'semi-trailer',name:'Semi Trailer',price:11800,level:10,capacity:260,description:'A standard semi trailer for general freight and commercial hauling.'},
@@ -15,7 +15,7 @@ const TRAILER_PROFILES=Object.freeze({
  'store_wilsoncarTrailer.png':{id:'wilson-car-trailer',name:'Wilson Car Hauler',price:10500,level:9,capacity:220,description:'A dedicated vehicle hauler for transporting road vehicles.'},
  'store_steelDropDeck.png':{id:'steel-drop-deck-trailer',name:'Steel Drop-Deck Trailer',price:9800,level:9,capacity:240,description:'A drop-deck cargo trailer for hauling machinery and oversized work equipment.'}
 });
-const TRAILER_ASSETS=[...MACHINERY_ASSETS,...INDUSTRIAL_ASSETS].filter((asset,index,all)=>/trailer|steelDropDeck/i.test(asset.file)&&all.findIndex(x=>x.id===asset.id)===index);
+const TRAILER_ASSETS=UPLOADED_GAMEPLAY_ASSETS.filter(asset=>['machinery','industrial-construction','road-vehicles'].includes(asset.folder)&&/trailer|flatbed|steelDropDeck/i.test(asset.file));
 export const TRAILER_CATALOG=Object.freeze(TRAILER_ASSETS.map(asset=>{
  const profile=TRAILER_PROFILES[asset.file]||{id:asset.id,name:asset.name,price:6800,level:5,capacity:120,description:'A towable cargo trailer for compatible work vehicles.'};
  return Object.freeze({...profile,assetId:asset.id,image:asset.path});

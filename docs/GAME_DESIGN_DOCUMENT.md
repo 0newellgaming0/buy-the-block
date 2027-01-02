@@ -161,3 +161,28 @@ Map content is restricted to generic geographic areas. It must not identify actu
 The engine is not a parallel gameplay system. Any future field, loot, mission, transport or racing interaction must route through the existing authoritative game systems and preserve their save, inventory, resource and progression rules. The current source has Forestry timber-stand lifecycle logic and an abstract racing career, but does not yet have a general agricultural field lifecycle or ownership model. Do not present map fields as functioning farms until that integration is implemented and tested.
 
 Normalized overlay shapes are visual interpretations of the supplied images, not surveyed field boundaries, georeferenced coordinates, property boundaries, legal access data or navigation routes. The original satellite image assets must remain unchanged.
+
+
+## 1.2.78 Addendum — Vehicle and equipment marketplace consistency
+
+### Vehicles
+- Cars, trucks, vans, motorcycles and bicycles are presented together in one vehicle catalog. Do not create a separate Trucks destination when it contains no distinct catalog or behavior.
+- Vehicle listings use the same compact, vertically stacked, one-column linked-card presentation as the other marketplace catalogs. Use the existing source artwork and preserve the dedicated vehicle profile/customization route.
+- Keep owned vehicles in Inventory & Equipment; the Marketplace lists purchasable vehicles only.
+
+### Trailers and cargo attachments
+- Trailers and cargo attachments have one dedicated catalog, separate from road vehicles, machinery and implements.
+- Do not append trailer listings or trailer headings to the bottom of vehicle, machinery, implements or unrelated catalog pages.
+- Transport trailers and cargo attachments are excluded from MACHINERY_ASSETS so the same asset is not duplicated in Machinery and the trailer catalog. Their original artwork remains unchanged and their purchase/capacity behavior continues through the existing trailer system.
+
+### Machinery and implements
+- Machinery and Implements remain separate catalog destinations with their existing item-profile and purchase rules.
+- Production facilities remain businesses. Transport attachments are not reclassified as powered work machinery or agricultural implements.
+
+### Satellite-map geographic contract
+- One reusable satellite-map engine serves Antelope Valley, Talladega and Transylvania through three geographic configurations over the preserved source images.
+- Represent only generic fields/field areas, roads/intersections/access routes, generic building-location areas, open land, wooded areas and relevant waterways/drainage.
+- Antelope Valley emphasizes irrigated fields, desert terrain, roads, generic development areas and water management. Talladega emphasizes the racing circuit, surrounding roads, generic facility areas, fields and woodland. Transylvania emphasizes agricultural fields, river/drainage features, rural roads and woodland.
+- Do not add real-world businesses, business names, listings, commercial profiles or business-specific map markers. A building-location area is a generic geographic interaction area, not a business. A field is not automatically a farm business.
+- Map interactions must call existing farming, loot, mission, exploration, transport, inventory and progression systems. Do not add a parallel gameplay system. Until an authoritative agricultural field ownership/access and crop lifecycle is implemented, field overlays remain geographic features rather than functioning farm entities.
+- Preserve all three original satellite images byte-for-byte. Overlay geometry remains approximate image-space interpretation, not surveyed or georeferenced property boundaries or navigation routes.

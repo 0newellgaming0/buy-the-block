@@ -94,13 +94,19 @@ try {
   await assertMarketplaceDirectory('Items category back navigation');
   await page.locator('#market-category-grid [data-market-category="vehicles"]').evaluate(element => element.click());
   if (await page.locator('#market-vehicles').evaluate(element => element.classList.contains('hidden'))) throw new Error('Vehicle category did not open from the Marketplace directory.');
-  await page.locator('#market-vehicles [data-vehicle-filter="cars"]').evaluate(element => element.click());
+  await page.locator('#market-vehicles [data-market-category="vehicle-catalog"]').evaluate(element => element.click());
+  if (await page.locator('#vehicle-shop .vehicle-market-link').count() === 0) throw new Error('Vehicle catalog did not render stacked vehicle cards.');
+  if (await page.locator('#market-vehicles [data-vehicle-filter]').count() !== 0) throw new Error('Obsolete vehicle subcategory filters remain in the unified vehicle category.');
   await page.waitForFunction(() => { const panel = document.querySelector('#market-vehicle-catalog'); return panel && !panel.classList.contains('hidden'); }, null, { timeout: 3000 }).catch(async () => {
     const state = await page.evaluate(() => ({ marketplace: document.querySelector('#panel-marketplace')?.className, vehicles: document.querySelector('#market-vehicles')?.className, catalog: document.querySelector('#market-vehicle-catalog')?.className, title: document.querySelector('#vehicle-catalog-title')?.textContent }));
     throw new Error('Dedicated vehicle catalog did not open: ' + JSON.stringify(state));
   });
   await page.locator('#market-vehicle-catalog [data-market-back]').evaluate(element => element.click());
   if (await page.locator('#market-vehicles').evaluate(element => element.classList.contains('hidden'))) throw new Error('Vehicle catalog did not return to its parent category.');
+  await page.locator('#market-vehicles [data-market-category="trailers-catalog"]').evaluate(element => element.click());
+  await page.waitForFunction(() => { const panel = document.querySelector('#market-trailers-catalog'); return panel && !panel.classList.contains('hidden'); }, null, { timeout: 3000 });
+  if (await page.locator('#trailer-shop .trailer-market-link').count() === 0) throw new Error('Dedicated trailer catalog did not render stacked trailer cards.');
+  await page.locator('#market-trailers-catalog [data-market-back]').evaluate(element => element.click());
   await page.locator('#market-vehicles [data-market-back]').first().evaluate(element => element.click());
   await assertMarketplaceDirectory('Vehicle category back navigation');
   await page.locator('#market-category-grid [data-market-category="machinery"]').evaluate(element => element.click());

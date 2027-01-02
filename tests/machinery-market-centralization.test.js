@@ -44,6 +44,7 @@ test('machinery catalog includes player machines and facility machinery but excl
  assert.ok(MACHINERY_ASSETS.some(x=>x.folder==='forestry-lumber'));
  assert.ok(MACHINERY_ASSETS.some(x=>x.folder==='industrial-construction'));
  assert.equal(MACHINERY_ASSETS.some(x=>['commercial-property-business-locations','property-housing','road-vehicles','tools-furniture-auto-parts'].includes(x.folder)),false);
+ assert.equal(MACHINERY_ASSETS.some(x=>/trailer|flatbed|steelDropDeck/i.test(x.file)),false,'trailers and cargo attachments belong only in their dedicated catalog');
  assert.equal(MACHINERY_ASSETS.some(x=>/electricBox|electricConnection|electricalOutside|electricityHouse|waterTank|garageContractor|trailerHouse|yamahaTrailer/i.test(x.file)),false);
 });
 

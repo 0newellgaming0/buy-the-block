@@ -3118,8 +3118,9 @@ export const PRODUCTION_FACTORY_ASSETS = Object.freeze(INDUSTRIAL_ASSETS.filter(
 // Machinery contains actual mobile, powered and workshop equipment only. Factories, quarries and crushers are excluded.
 const PRODUCTION_FACTORY_FILE = /cementFactory|ironFactory|oilPlant|refinery|stoneCrusher|debrisCrusher|stoneQuarry/i;
 const FORESTRY_MACHINE_FILE = /albuttFrontloaderLogFork|circularSaw|wheelLoaderLogFork/i;
-const INDUSTRIAL_MACHINE_FILE = /cementMixer|craneSmall|excavator|steelDropDeck|waterPump/i;
-export const MACHINERY_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(asset=>!PRODUCTION_FACTORY_FILE.test(asset.file)&&(
+const INDUSTRIAL_MACHINE_FILE = /cementMixer|craneSmall|excavator|waterPump/i;
+const TRANSPORT_ATTACHMENT_FILE = /trailer|flatbed|steelDropDeck/i;
+export const MACHINERY_ASSETS = Object.freeze(UPLOADED_GAMEPLAY_ASSETS.filter(asset=>!PRODUCTION_FACTORY_FILE.test(asset.file)&&!TRANSPORT_ATTACHMENT_FILE.test(asset.file)&&(
  asset.folder==='machinery'&&/\.png$/i.test(asset.file)||
  asset.folder==='forestry-lumber'&&FORESTRY_MACHINE_FILE.test(asset.file)||
  asset.folder==='industrial-construction'&&INDUSTRIAL_MACHINE_FILE.test(asset.file)
@@ -3153,7 +3154,7 @@ const VEHICLE_PROFILE_OVERRIDES = Object.freeze({
  'store_suzukiClean.png': {name:'Suzuki compact sedan — clean trim',category:'Passenger vehicle'},
  'store_rx125.png': {name:'RX125 dual-sport motorcycle',category:'Dual-sport motorcycle'}
 });
-export const ROAD_VEHICLE_CATALOG = Object.freeze(ROAD_VEHICLE_ASSETS.map(asset=>{
+export const ROAD_VEHICLE_CATALOG = Object.freeze(ROAD_VEHICLE_ASSETS.filter(asset=>!TRANSPORT_ATTACHMENT_FILE.test(asset.file)).map(asset=>{
  const profile=VEHICLE_PROFILE_OVERRIDES[asset.file]||{};
  const kind=profile.category||vehicleClass(asset.file),stats=vehicleStats(kind,asset.file);
  const description=kind==='Dual-sport motorcycle'?'A dual-sport motorcycle built for mixed paved and unpaved riding.':kind==='Police pursuit sedan'?'A police-spec pursuit sedan with a reinforced front push bar.':kind==='Truck'?'A road truck configured for hauling cargo, towing equipment and supporting commercial transport.':'A '+kind.toLowerCase()+' configured for dependable everyday travel and city transport.';
