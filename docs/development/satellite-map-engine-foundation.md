@@ -16,7 +16,8 @@ This implementation replaces the three static image cards with one reusable map 
 - Map switching updates the source image, descriptive alt text, caption and full-size source link.
 - Zoom controls and wheel zoom support 1×–4×; drag/pointer interaction pans the map; Reset restores the default view.
 - Independent overlay toggles show or hide fields, roads/track, generic building areas, water/drainage and wooded areas.
-- Generic map features are keyboard-selectable. Selection emits the `btb:satellite-map-select` custom event with map ID, feature ID and generic feature type.
+- Generic map features are keyboard-selectable. Selection emits the `btb:satellite-map-select` custom event with map ID, feature ID, generic feature type and an optional existing-system interaction.
+- Selecting the Talladega racing-circuit overlay opens the existing car-racing registration workspace. `Talladega Superspeedway` is registered in the existing `RACE_TRACKS` catalog and uses the existing vehicle eligibility, stamina/fuel, result and progression rules.
 - Viewing or selecting map features does not mutate career state, grant loot, spend resources or create missions.
 - All overlays use normalized image-space geometry. The current shapes are visual interpretation aids traced from the supplied overview images, not surveyed parcel boundaries, georeferenced coordinates, property ownership claims or navigational routing data.
 
@@ -26,7 +27,7 @@ The map contains only generic geographic feature classes: fields, roads/track, b
 
 The map engine is presentation and interaction infrastructure. It does not introduce a second economy, loot system, mission director, farming simulation or racing simulator. Future actions must call existing authoritative gameplay systems and preserve their save/progression/resource contracts. A selected map feature is not permission to infer a business, property owner, public access right, crop species or available loot.
 
-The current repository contains a Forestry/timber-stand lifecycle and a separate abstract racing career, but no general agricultural field lifecycle or field-ownership model. Agricultural lifecycle interactions therefore remain an integration gap; do not label the visual field overlays as owned or playable farms until an authoritative game-system model exists and is approved.
+The current repository contains a Forestry/timber-stand lifecycle and a separate racing career; the Talladega circuit uses that existing racing system. The repository does not yet contain a general agricultural field lifecycle or field-ownership model. Agricultural lifecycle interactions therefore remain an integration gap; do not label the visual field overlays as owned or playable farms until an authoritative game-system model exists and is approved.
 
 ## Validation
 
