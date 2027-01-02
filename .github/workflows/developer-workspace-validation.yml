@@ -4,6 +4,7 @@ name: BUY THE BLOCK — Complete Developer Workspace Verification
 on:
   push:
     branches: [developer]
+  workflow_dispatch:
 
 permissions:
   contents: read
