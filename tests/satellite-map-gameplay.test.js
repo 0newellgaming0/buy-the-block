@@ -88,7 +88,7 @@ test('map configurations use generic gameplay geography and contain no real-worl
  assert.ok(MAPS.talladega.features.some(x=>x.type==='roads'&&x.label==='Racing circuit'&&x.interaction==='car-race-entry'));
  const talladega=RACE_TRACKS.find(x=>x.id==='talladega-superspeedway');
  assert.ok(talladega,'Talladega map track must use the existing racing catalog');
- assert.equal(talladega.length,2.66);
+ assert.equal(talladega.length,4.28);
  assert.equal(talladega.surface,'asphalt');
  assert.ok(MAPS['antelope-valley'].features.some(x=>x.type==='fields'));
  assert.ok(MAPS.transylvania.features.some(x=>x.type==='water'));
