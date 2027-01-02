@@ -6,8 +6,8 @@ const read=path=>readFile(new URL(path,import.meta.url),'utf8');
 
 test('direct Marketplace shortcuts reset nested navigation before opening the panel',async()=>{
  const app=await read('../src/app.js');
- assert.match(app,/const openTab=event\\.target\\.closest\\('\\[data-open-tab\\]'\\);if\\(openTab\\)\\{if\\(openTab\\.dataset\\.openTab==='marketplace'\\)showMarketplaceDirectory\\(\\);showTab\\(openTab\\.dataset\\.openTab\\);/);
- assert.match(app,/if\\(tab\\.dataset\\.tab==='marketplace'\\)showMarketplaceDirectory\\(\\);showTab\\(tab\\.dataset\\.tab\\)/);
+ assert.ok(app.includes("const openTab=event.target.closest('[data-open-tab]');if(openTab){if(openTab.dataset.openTab==='marketplace')showMarketplaceDirectory();showTab(openTab.dataset.openTab);"));
+ assert.ok(app.includes("if(tab.dataset.tab==='marketplace')showMarketplaceDirectory();showTab(tab.dataset.tab)"));
 });
 
 test('marketplace category landing pages contain navigation cards only',async()=>{
