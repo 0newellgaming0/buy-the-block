@@ -49,5 +49,6 @@ export function purchaseNeighborhoodImprovement(s,value,{now=Date.now()}={}){
  spend(s,item.price,'Neighborhood improvement: '+item.name);
  owned.push(item.id);
  s.events??=[];s.events.unshift({at:now,text:item.name+' completed in '+neighborhood.name+'. '+item.benefit});
- const localBenefit=getNeighborhoodImprovementCatalog(s,neighborhoodId).find(x=>x.id===item.id)?.localBenefit||item.benefit;\n return item.name+' installed in '+neighborhood.name+'. '+localBenefit;
+ const localBenefit=getNeighborhoodImprovementCatalog(s,neighborhoodId).find(x=>x.id===item.id)?.localBenefit||item.benefit;
+ return item.name+' installed in '+neighborhood.name+'. '+localBenefit;
 }
