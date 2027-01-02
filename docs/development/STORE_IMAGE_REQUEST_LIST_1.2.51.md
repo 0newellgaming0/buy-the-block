@@ -1,4 +1,4 @@
-# BUY THE BLOCK — Store Image Request List (maintained through 1.2.69)
+# BUY THE BLOCK — Store Image Request List (maintained through 1.2.70)
 
 This is an artwork mapping inventory, not a request to generate replacement art. Please provide matching supplied `store_` images for the item IDs below. Preserve each item ID; new image mappings should change artwork only, not gameplay identity or stats. The sections below have been reconciled against the current catalog definitions and confirmed asset mappings through 1.2.69.
 
@@ -125,6 +125,18 @@ These currently use semantic icon fallbacks rather than a dedicated item image. 
 - Recovered tool roll (`tool-roll-cache`)
 - Vehicle parts cache (`vehicle-parts-cache`)
 
+## D2. New industrial factory production goods with no dedicated image path
+
+These are real inventory inputs or outputs in the large-scale factory recipe system. They currently use semantic catalog fallbacks; matching individual `store_` artwork can be supplied if dedicated product imagery is desired.
+
+- Crude oil stock (`raw-crude-oil`)
+- Quarried raw stone (`raw-stone`)
+- Graded crushed aggregate (`crushed-aggregate`)
+- Ready-mix concrete batch (`concrete-mix`)
+- Refined fuel drums (`refined-fuel`)
+- Industrial lubricant drums (`industrial-lubricant`)
+- Fabricated steel beams (`steel-beams`)
+
 ## E. Trade goods with no dedicated image path
 
 - Street Supply (`street-supply`)
@@ -176,6 +188,24 @@ The following mappings are confirmed and are not image requests:
 
 Uploaded inventory items, construction materials and uploaded road-vehicle catalog entries already use their exact registered `store_` paths. They are excluded from the replacement request list.
 
+## H. Factory and machinery artwork audit
+
+The following production buildings already have dedicated supplied building artwork and are not requests for replacement images. They are business/factory listings, not machinery cards:
+
+| Production business | Existing artwork |
+|---|---|
+| Cement Factory | `assets/industrial-construction/store_cementFactory.png` |
+| Cement Factory Placeable | `assets/industrial-construction/store_cementFactoryPlaceable.png` |
+| Cement Factory US | `assets/industrial-construction/store_cementFactoryUS.png` |
+| Iron Factory | `assets/industrial-construction/store_ironFactory.png` |
+| Oil Plant AS / US | `assets/industrial-construction/store_oilPlantAS.png` / `store_oilPlantUS.png` |
+| Refinery | `assets/industrial-construction/store_refinery.png` |
+| Stone Crusher | `assets/industrial-construction/store_stoneCrusher.png` |
+| Debris Crusher | `assets/industrial-construction/store_debrisCrusher.png` |
+| Stone Quarry | `assets/industrial-construction/store_stoneQuarry.png` |
+
+The machinery marketplace uses actual equipment assets only. Commercial buildings, homes, road vehicles, electrical cabinets, water tanks, storage structures and production factories must not be presented as work machinery. Machinery artwork uses a square image frame consistent with the standard item catalog, and each machinery listing opens a dedicated detail page followed by a separate purchase page.
+
 ## Supplying the files
 
 When you send the artwork, include the item ID shown above or a filename-to-item mapping. The implementation will point the existing catalog entry at the supplied file; it will not rename, redraw or replace your source image.
@@ -188,3 +218,12 @@ When you send the artwork, include the item ID shown above or a filename-to-item
 - Do not request replacement artwork for the Bank, Pharmacy, Small Grocery Store, Neighborhood Corner Store, Newell Lumber Mill, or other business listings already mapped to supplied building artwork. Their existing supplied assets must remain in use.
 - Investment properties and operating businesses remain separate listing types even when their category cards share the same stacked-link presentation.
 - This update does not claim that the historic 1.2.51 entries have all been remapped. Each entry must be checked against the current asset registry before it is marked fulfilled.
+
+
+## 1.2.70 audit and maintenance notes
+- Factory building artwork is mapped to production-business listings. Cement plants, ironworks, oil plants, refineries, stone crushers, debris crushers and quarries are not machinery or work-equipment listings.
+- The seven new industrial production goods are listed in section D2; request artwork only if a matching individual product image is not supplied elsewhere in the canonical registry.
+- Do not request duplicate artwork for any factory building listed in section H. Preserve each original supplied asset path and use it as the dedicated business profile image.
+- Machinery directory artwork must remain square and use the full source image. The dedicated machinery detail and purchase pages are navigation/commerce behavior, not new artwork requests.
+- Item and business descriptions must explain the product, service, factory operation or player-facing use. They must not mention that a description is based on an image, artwork, uploaded asset or placeholder.
+- NGNCM save metadata and the monthly promotional schedule do not require new store artwork.
