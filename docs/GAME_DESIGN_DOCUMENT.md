@@ -118,3 +118,18 @@ The existing development store-image request list remains the single artwork req
 - Removed the redundant machinery purchase-review step label while retaining the dedicated item profile and purchase page.
 - Strengthened image integrity validation to compare every tracked image's Git blob hash against the reviewed immutable asset baseline. Image filenames merely being present no longer satisfies the integrity test.
 - No original image assets were intentionally modified.
+
+
+## 1.2.73 Addendum
+
+### Marketplace navigation and inventory correction
+
+Marketplace category pages are navigation surfaces only. They must not render available item, vehicle, trailer, machinery, or implement listings alongside the stacked category cards.
+
+- Marketplace root cards use the matching, already-committed store/catalog artwork. Do not substitute CSS icon glyphs, emoji, or newly invented icons.
+- Items & Supplies, Vehicles, and Machinery landing pages contain only their stacked category navigation. Listings appear on their separate catalog destinations.
+- Cars, trucks, and trailers open their own vehicle catalog views. Machinery and Implements open separate catalogs.
+- Owned player vehicles are shown only in the Inventory & Equipment panel, never in Marketplace.
+- A machinery catalog card opens its dedicated item view-and-purchase profile. The profile includes the correct player or facility purchase action. There is no separate intermediate purchase-review page.
+- Cement factories, oil plants, refineries, stone crushers, and other production facilities remain production businesses and are not reclassified as machinery.
+- Preserve source artwork files and paths byte-for-byte. Layout corrections must not alter asset binaries.

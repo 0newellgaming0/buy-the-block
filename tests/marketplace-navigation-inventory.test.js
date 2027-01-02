@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+
+const read=path=>readFile(new URL(path,import.meta.url),'utf8');
+
+test('marketplace category landing pages contain navigation cards only',async()=>{
+ const html=await read('../index.html');
+ const section=id=>{const start=html.indexOf('id="'+id+'"');assert.ok(start>=0,id+' exists');const next=html.indexOf('<div class="market-category-page hidden"',start+1);return html.slice(start,next<0?html.length:next);};
+ const items=section('market-items'),vehicles=section('market-vehicles'),machinery=section('market-machinery');
+ assert.match(items,/class="market-stacked-categories"/);
+ assert.doesNotMatch(items,/id="item-shop"/);
+ assert.doesNotMatch(vehicles,/id="vehicle-shop"|id="trailer-shop"|id="owned-vehicles"/);
+ assert.doesNotMatch(machinery,/id="machinery-market-list"|machinery-market-environment/);
+});
+
+test('vehicle, item, machinery and implements listings have separate catalog destinations',async()=>{
+ const html=await read('../index.html');
+ for(const id of ['market-items-catalog','market-vehicle-catalog','market-machinery-catalog','market-implements-catalog'])assert.match(html,new RegExp('id="'+id+'"'));
+ const app=await read('../src/app.js');
+ assert.match(app,/showMarketplaceCategory\('vehicle-catalog'\)/);
+ assert.match(app,/showMarketplaceCategory\('items-catalog'\)/);
+ assert.match(app,/renderMachineryMarket\(engine\.state,'machinery'\)/);
+ assert.match(app,/renderMachineryMarket\(engine\.state,'implements'\)/);
+});
+
+test('owned player vehicles are rendered only in Inventory and Equipment',async()=>{
+ const html=await read('../index.html');
+ assert.equal((html.match(/id="owned-vehicles"/g)||[]).length,1);
+ const inventory=html.slice(html.indexOf('id="panel-inventory"'),html.indexOf('id="panel-crafting"'));
+ assert.match(inventory,/id="owned-vehicles"/);
+ const marketplace=html.slice(html.indexOf('id="panel-marketplace"'),html.indexOf('id="panel-inventory"'));
+ assert.doesNotMatch(marketplace,/id="owned-vehicles"/);
+});
+
+test('stacked marketplace navigation uses existing image assets, not generated icon glyphs',async()=>{
+ const html=await read('../index.html');
+ const start=html.indexOf('id="market-category-grid"'),end=html.indexOf('id="market-items"');
+ const root=html.slice(start,end);
+ assert.ok(root.includes('assets/road-vehicles/store_camaro.png'));
+ assert.ok(root.includes('assets/machinery/store_fellerBuncher843L.png'));
+ assert.ok(root.includes('assets/items/ar15-rifle.webp'));
+ assert.doesNotMatch(root,/<span class="stacked-link-art">[^<]/);
+ for(const src of [...html.matchAll(/<span class="stacked-link-art"><img src="([^"]+)"/g)].map(x=>x[1]))assert.ok(src.startsWith('assets/'),'navigation artwork uses repository assets');
+});
+
+test('machinery profiles own the purchase action without an intermediate review page',async()=>{
+ const app=await read('../src/app.js');
+ assert.match(app,/function renderMachineryProfile\(/);
+ assert.match(app,/data-action="buyMachinery"/);
+ assert.doesNotMatch(app,/data-machinery-purchase-review/);
+});
