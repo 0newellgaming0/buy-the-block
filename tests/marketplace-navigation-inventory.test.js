@@ -32,7 +32,7 @@ test('all Marketplace category pages are sibling destinations in the DOM',async(
   if(id&&id.startsWith('market-')&&tag.includes('market-category-page'))parents.push(stack.at(-1)||null);
   stack.push(id||null);
  }
- assert.ok(parents.length>=8,'Marketplace category destinations are present');
+ assert.ok(parents.length>=9,'Marketplace category destinations are present, including the dedicated trailer catalog');
  assert.equal(new Set(parents).size,1,'Marketplace category pages must not be nested under another category page');
 });
 
@@ -66,7 +66,7 @@ test('marketplace category landing pages contain navigation cards only',async()=
 
 test('vehicle, item, machinery and implements listings have separate catalog destinations',async()=>{
  const html=await read('../index.html');
- for(const id of ['market-items-catalog','market-vehicle-catalog','market-machinery-catalog','market-implements-catalog'])assert.match(html,new RegExp('id="'+id+'"'));
+ for(const id of ['market-items-catalog','market-vehicle-catalog','market-trailers-catalog','market-machinery-catalog','market-implements-catalog'])assert.match(html,new RegExp('id="'+id+'"'));
  const app=await read('../src/app.js');
  assert.match(app,/showMarketplaceCategory\('vehicle-catalog'\)/);
  assert.match(app,/showMarketplaceCategory\('items-catalog'\)/);
@@ -108,4 +108,28 @@ test('in-game Wiki documents the 1.2.73 marketplace navigation and inventory rul
  assert.match(inventory,/owned player vehicles appear in the Vehicles &amp; Equipment card in Inventory &amp; Equipment/);
  assert.match(vehicles,/Cement factories, oil plants, refineries, stone crushers and similar production facilities remain businesses/);
  for(const page of [market,inventory,vehicles])assert.match(page,/Version 1\.2\.73/);
+});
+
+
+test('cars, trucks, motorcycles and bicycles share one vehicle catalog with no empty Trucks destination',async()=>{
+ const html=await read('../index.html');
+ const category=html.slice(html.indexOf('id="market-vehicles"'),html.indexOf('id="market-vehicle-catalog"'));
+ assert.match(category,/Cars, trucks &amp; bikes|Cars, trucks & bikes/);
+ assert.match(category,/data-market-category="vehicle-catalog"/);
+ assert.doesNotMatch(category,/data-vehicle-filter="trucks"|<strong>Trucks<\/strong>/);
+ const app=await read('../src/app.js');
+ assert.match(app,/function vehicleMarketClass\(\)\{return 'vehicles';\}/);
+ assert.match(app,/class="stacked-link-card vehicle-market-link"/);
+});
+
+test('vehicle and trailer listings are separate stacked catalogs, not appended sections',async()=>{
+ const html=await read('../index.html');
+ const vehicle=html.slice(html.indexOf('id="market-vehicle-catalog"'),html.indexOf('id="market-trailers-catalog"'));
+ const trailers=html.slice(html.indexOf('id="market-trailers-catalog"'),html.indexOf('id="market-machinery"'));
+ assert.match(vehicle,/id="vehicle-shop" class="stacked-link-list vehicle-market-list"/);
+ assert.doesNotMatch(vehicle,/trailer-shop|Trailers & cargo attachments/);
+ assert.match(trailers,/id="trailer-shop" class="stacked-link-list trailer-market-list"/);
+ const app=await read('../src/app.js');
+ assert.match(app,/renderMarketPage\('trailers',[\s\S]*?'trailer-shop'/);
+ assert.doesNotMatch(app,/\$\('trailer-shop'\)\.innerHTML/);
 });
