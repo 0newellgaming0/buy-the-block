@@ -82,9 +82,10 @@ test('monthly promotion codes validate format, expiry and one-time redemption',t
   const promo=MONTHLY_PROMOTIONS.find(x=>Date.parse(x.expiresAt)>=Date.now());
   if(!promo){t.skip('Published monthly promotions are expired.');return;}
   const before=s.player.busTokens;
-  redeemMonthlyPromoCode(s,promo.code);
+  const redeemAt=Math.max(Date.now(),Date.parse(promo.startsAt||0)+1);
+  redeemMonthlyPromoCode(s,promo.code,{now:redeemAt});
   assert.equal(s.player.busTokens,before+(promo.rewardTokens||5));
-  assert.throws(()=>redeemMonthlyPromoCode(s,promo.code),/already been redeemed/);
+  assert.throws(()=>redeemMonthlyPromoCode(s,promo.code,{now:redeemAt}),/already been redeemed/);
 });
 
 function combatState(speed,roll=.5){
