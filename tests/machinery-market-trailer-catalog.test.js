@@ -28,10 +28,12 @@ test('marketplace machinery cards use the complete uploaded work-equipment catal
  assert.ok(start>=0&&end>start);
  const renderer=app.slice(start,end);
  assert.match(renderer,/\[\.\.\.MACHINERY_ASSETS\]/);
- assert.match(renderer,/class="market-card machinery-market-card"/);
+ assert.match(renderer,/class="stacked-link-card machinery-market-link"/);
+ assert.match(renderer,/data-item-profile=/);
+ assert.match(renderer,/machineryListing/);
  assert.match(renderer,/Work equipment/);
  assert.doesNotMatch(renderer,/Forestry work machine|Industrial work machine|Forestry machinery for/);
- assert.match(renderer,/data-action="buyForestryEquipment"/);
+ assert.doesNotMatch(renderer,/data-action="buyForestryEquipment"/,'purchase actions belong on the dedicated machinery profile');
  assert.match(renderer,/catalogIcon\(\{name:asset\.name,image:asset\.path\}\)/);
  assert.ok(MACHINERY_ASSETS.some(x=>x.folder==='machinery'));
  assert.ok(MACHINERY_ASSETS.some(x=>x.folder==='forestry-lumber'));
@@ -78,4 +80,20 @@ test('forestry and machinery-directory equipment share one purchase path while i
  assert.match(result,/purchased/i);
  assert.ok(state.forestry.equipment.some(x=>x.assetId===asset.id),'purchase is persisted in owned equipment');
  assert.throws(()=>buyForestryEquipment(state,asset.id),/already own/i);
+});
+
+
+test('all marketplace categories use stacked linked cards and one-column layout',()=>{
+ const start=app.indexOf("renderMarketPage('items'"),end=app.indexOf(" $('craft-materials')",start);
+ const catalog=app.slice(start,end);
+ assert.match(catalog,/class="stacked-link-card marketplace-item-link"/);
+ assert.equal((catalog.match(/class="stacked-link-card marketplace-item-link"/g)||[]).length,2,'items and weapons both use the shared linked-card pattern');
+ const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
+ assert.match(css,/\.market-grid\{grid-template-columns:minmax\(0,1fr\)!important;\}/);
+ assert.match(css,/\.machinery-market-list/);
+ assert.match(app,/function machineryListing\(asset,s\)/);
+ const profile=app.slice(app.indexOf("const itemProfile=event.target.closest('[data-item-profile]')"));
+ assert.match(profile,/machinery=MACHINERY_ASSETS\.find/);
+ assert.match(profile,/data-action="buyForestryEquipment"/);
+ assert.match(profile,/data-action="buyIndustrialEquipment"/);
 });
