@@ -618,6 +618,17 @@ Release history is kept here so the README introduction and player instructions 
 <summary><strong>Version history</strong></summary>
 
 <details>
+<summary><strong>1.2.68 Consistent Marketplace Catalogue Cards</strong></summary>
+
+- Standardized categorized item and weapon listings as one-column stacked linked cards.
+- Moved purchase and quantity controls to each item's dedicated profile page.
+- Applied the same stacked-card and dedicated-profile navigation to Machinery & Work Equipment, preserving player work-equipment and industrial-facility ownership rules.
+- Updated in-game System Library and Wiki guidance, developer documentation and the Game Design Document.
+
+</details>
+
+
+<details>
 <summary><strong>1.2.66 Home upgrade navigation, forestry artwork & underground bulk products</strong></summary>
 
 - Rebuilt Home Upgrades as vertically stacked linked category cards. Each category opens its own item-and-upgrade page, with the existing item profiles, installation actions, tier requirements and property-specific ownership preserved.
@@ -630,7 +641,7 @@ Release history is kept here so the README introduction and player instructions 
 </details>
 
 <details>
-<summary><strong>1.2.68 Unified work-equipment marketplace</strong></summary>
+<summary><strong>1.2.67 Unified work-equipment marketplace</strong></summary>
 
 - Standardized forestry, machinery-directory and industrial work-machine listings on the same marketplace card layout and purchase action.
 - Removed forestry-specific marketplace labels and descriptions; forestry and machinery-directory equipment use the ordinary Work equipment listing and purchase flow; industrial machinery shares the card presentation and retains facility ownership rules.
