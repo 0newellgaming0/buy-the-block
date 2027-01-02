@@ -1,4 +1,4 @@
-# BUY THE BLOCK 1.2.73
+# BUY THE BLOCK 1.2.77
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
@@ -130,6 +130,10 @@ Locations include areas associated with:
 - Labs and specialized activities.
 
 Explore the available locations to discover the systems and opportunities they provide.
+
+### Satellite overview maps
+
+Open **Scope the Scene** to view the Newell Metro satellite overview imagery. The overview retains the three supplied map images and provides full-size viewing links. Use the district directory alongside the imagery to review current district access and exploration progress. The overview does not claim unverified building-level pins or exact map coordinates.
 
 </details>
 
