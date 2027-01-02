@@ -30,11 +30,9 @@ test('the dedicated Items Market machinery page owns industrial machinery purcha
  assert.doesNotMatch(market,/stacked-link-card machinery-market-link/);
  assert.match(app,/function renderMachineryProfile\(/);
  assert.match(app,/function renderMachineryPurchasePage\(/);
- assert.match(app,/data-machinery-purchase-review/);
- assert.match(app,/data-machinery-purchase-back/);
- assert.match(app,/const machineryPurchaseReview=event\.target\.closest/);
- assert.match(app,/const machineryPurchaseBack=event\.target\.closest/);
- assert.match(app,/renderMachineryPurchasePage\(\);marketplaceScreen='machinery-purchase'/);
+ assert.doesNotMatch(app,/data-machinery-purchase-review/,'no redundant purchase-review step remains');
+ assert.match(app,/data-action="buyMachinery"/,'dedicated machinery profile contains player purchase action');
+ assert.match(app,/data-action="buyIndustrialEquipment"/,'facility purchase remains available on the dedicated profile');
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.equal((html.match(/id="machinery-purchase-page"/g)||[]).length,1,'there is exactly one dedicated purchase-page host');
  assert.match(app,/asset\.folder==='machinery'/);
