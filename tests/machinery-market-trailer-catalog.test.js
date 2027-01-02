@@ -71,7 +71,7 @@ test('forestry and machinery-directory equipment share one purchase path while i
  assert.match(purchase,/f\.equipment\.push\(\{assetId,ownedAt:Date\.now\(\)\}\)/);
  const folders=new Set(MACHINERY_ASSETS.map(x=>x.folder));
  for(const folder of ['machinery','forestry-lumber','industrial-construction'])assert.ok(folders.has(folder),folder+' source folder is represented');
- for(const asset of MACHINERY_ASSETS)assert.ok(existsSync(resolve(process.cwd(),asset.path.replace(/^\\//,''))),asset.path+' resolves to original artwork');
+ for(const asset of MACHINERY_ASSETS)assert.ok(existsSync(resolve(process.cwd(),(asset.path.startsWith('/')?asset.path.slice(1):asset.path))),asset.path+' resolves to original artwork');
  const state={player:{progression:{level:99},cash:100000,bank:0},inventory:{items:[]},events:[],ledger:[],assets:[],settings:{}};
  const asset=MACHINERY_ASSETS.find(x=>x.folder==='forestry-lumber'&&!/sawmill/i.test(x.file));
  const result=buyForestryEquipment(state,asset.id);
