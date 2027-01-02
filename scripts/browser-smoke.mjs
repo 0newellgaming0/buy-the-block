@@ -63,6 +63,32 @@ try {
   const title = await page.title();
   const bodyText = await page.locator('body').innerText();
   if (!title || !bodyText.trim()) throw new Error('Application shell did not render meaningful content.');
+  // Exercise the shared satellite map engine through the existing Locations navigation.
+  await page.locator('[data-open-tab="locations"]').first().evaluate(element => element.click());
+  await page.locator('#locations-directory button').first().click();
+  await page.locator('#city-home [data-city-open="satellite-map"]').click();
+  await page.waitForFunction(() => document.querySelector('#city-satellite-map')?.classList.contains('active'), null, { timeout: 5000 });
+  const mapImage = page.locator('[data-satellite-image]');
+  if (!(await mapImage.getAttribute('src')).endsWith('satellite_overview01.png')) throw new Error('Satellite map 01 did not load.');
+  await page.locator('[data-satellite-map="talladega"]').click();
+  if (!(await mapImage.getAttribute('src')).endsWith('satellite_overview02.png')) throw new Error('Talladega map configuration did not switch the source image.');
+  if (!(await mapImage.getAttribute('alt')).includes('oval motorsports circuit')) throw new Error('Talladega map alt text was not updated.');
+  await page.locator('[data-satellite-layer="fields"]').uncheck();
+  if (await page.locator('[data-map-layer="fields"]').count() !== 0) throw new Error('Field overlay visibility did not respond to its layer control.');
+  await page.locator('[data-satellite-layer="fields"]').check();
+  if (await page.locator('[data-map-layer="fields"]').count() === 0) throw new Error('Field overlay did not return when its layer was re-enabled.');
+  const mapStage = page.locator('[data-satellite-stage]');
+  await page.locator('[data-satellite-zoom="in"]').click();
+  if (!(await mapStage.getAttribute('style')).includes('scale(1.25)')) throw new Error('Satellite map zoom control did not scale the map stage.');
+  await page.locator('[data-satellite-zoom="reset"]').click();
+  if (!(await mapStage.getAttribute('style')).includes('scale(1)')) throw new Error('Satellite map reset did not restore the default zoom.');
+  await page.locator('[data-map-feature="tal-track"]').focus();
+  await page.keyboard.press('Enter');
+  if (!(await page.locator('[data-satellite-selection]').innerText()).includes('Racing circuit')) throw new Error('Keyboard selection did not activate the generic Talladega track feature.');
+  await page.locator('[data-satellite-map="transylvania"]').click();
+  if (!(await mapImage.getAttribute('src')).endsWith('satellite_overview05.png')) throw new Error('Transylvania map configuration did not switch the source image.');
+  await page.locator('[data-city-back="home"]').click();
+
   if (await page.locator('#panel-settings #reset-game').count() !== 1) throw new Error('Save reset must exist inside Settings.');
   if (await page.locator('footer #reset-game').count() !== 0) throw new Error('Save reset must not appear in the global footer.');
   if (await page.locator('#specialty-store-listings').count() !== 1) throw new Error('Bus Token specialty store is missing from the marketplace.');
