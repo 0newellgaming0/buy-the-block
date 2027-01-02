@@ -13,8 +13,12 @@ const RECIPES=Object.freeze({
   {id:'fruit-cup',name:'Fresh fruit cups',output:'fruit-cup',quantity:3,seconds:600,inputs:{apple:2,'food-stock':1,packaging:1}},
   {id:'family-meal',name:'Chilled family meal packs',output:'family-meal',quantity:2,seconds:1200,inputs:{'food-stock':4,packaging:2}}
  ],
- cement:[{id:'concrete-culvert',name:'Concrete culvert batch',output:CONSTRUCTION_MATERIAL_ITEMS.find(x=>x.name==='Concrete culvert ring')?.id,quantity:2,seconds:1800,inputs:{'salvaged-metal-offcuts-pallet':2,packaging:1}}],
- metal:[{id:'repair-parts',name:'Fabricated repair-parts batch',output:'repair-parts',quantity:4,seconds:1500,inputs:{'salvaged-steel-pallet':3,'fastener-kit':1}}],
+ cement:[{id:'concrete-mix-batch',name:'Ready-mix concrete batch',output:'concrete-mix',quantity:8,seconds:1800,inputs:{'crushed-aggregate':5,'salvaged-metal-offcuts-pallet':2,packaging:2}}],
+ metal:[{id:'steel-beam-batch',name:'Fabricated steel beam batch',output:'steel-beams',quantity:6,seconds:2100,inputs:{'salvaged-steel-pallet':3,'fastener-kit':2}}],
+ oil:[{id:'crude-oil-extraction',name:'Crude oil extraction run',output:'raw-crude-oil',quantity:8,seconds:1800,inputs:{'repair-parts':2,'fastener-kit':1}}],
+ refinery:[{id:'refined-fuel-batch',name:'Refined fuel batch',output:'refined-fuel',quantity:6,seconds:2400,inputs:{'raw-crude-oil':6,packaging:2}},{id:'industrial-lubricant-batch',name:'Industrial lubricant batch',output:'industrial-lubricant',quantity:4,seconds:1800,inputs:{'raw-crude-oil':3,'repair-parts':1,packaging:1}}],
+ quarry:[{id:'quarry-stone-extraction',name:'Quarried stone extraction',output:'raw-stone',quantity:10,seconds:1200,inputs:{'repair-parts':1,'fastener-kit':1}}],
+ aggregate:[{id:'graded-aggregate-batch',name:'Graded crushed aggregate',output:'crushed-aggregate',quantity:8,seconds:1500,inputs:{'raw-stone':6,packaging:1}}],
  parts:[
   {id:'racing-engine-pallet',name:'Racing engine parts pallet',output:'asset-item-enginepallet',quantity:1,seconds:1800,inputs:{'salvaged-steel-pallet':4,'repair-parts':2,'fastener-kit':2}},
   {id:'performance-engine-pallet',name:'Performance engine parts pallet',output:'asset-item-enginepallet01',quantity:1,seconds:2400,inputs:{'salvaged-steel-pallet':4,'salvaged-metal-offcuts-pallet':2,'repair-parts':3,'fastener-kit':3}},
@@ -38,8 +42,9 @@ export function startBusinessProduction(s,businessId,recipeId,{now=Date.now()}={
  const {owned,definition}=ownedBusiness(s,businessId),recipe=businessProductionRecipes(definition).find(x=>x.id===recipeId);
  if(!recipe)throw new Error('This business does not offer that production recipe.');
  const machineAssets=(owned.equipment||[]).map(row=>INDUSTRIAL_ASSETS.find(asset=>asset.id===row.assetId)).filter(Boolean);
- if(definition.productionType==='cement'&&!machineAssets.some(asset=>/cementMixer/i.test(asset.file)))throw new Error('Cement production requires an owned cement mixer work machine at this facility.');
- if(definition.productionType==='metal'&&!machineAssets.some(asset=>/crane|powerDistributor/i.test(asset.file)))throw new Error('Metal fabrication requires an owned crane or powered handling machine at this facility.');
+ const productionMachineRequirements={cement:{pattern:/cementMixer/i,message:'Cement production requires an owned cement mixer at this facility.'},metal:{pattern:/crane/i,message:'Metal fabrication requires an owned crane or powered handling machine at this facility.'},oil:{pattern:/waterPump/i,message:'Oil extraction requires an owned industrial pump at this facility.'},refinery:{pattern:/waterPump|crane/i,message:'Refining requires an owned pump or industrial handling machine at this facility.'},quarry:{pattern:/excavator|frontloader|wheelLoader/i,message:'Quarry production requires an owned excavator or loader at this facility.'},aggregate:{pattern:/excavator|frontloader|wheelLoader/i,message:'Aggregate production requires an owned excavator or loader at this facility.'}};
+ const machineRequirement=productionMachineRequirements[definition.productionType];
+ if(machineRequirement&&!machineAssets.some(asset=>machineRequirement.pattern.test(asset.file)))throw new Error(machineRequirement.message);
  owned.productionBatches??=[];
  if(owned.productionBatches.some(x=>x.recipeId===recipeId&&x.status==='running'))throw new Error('That recipe is already running at this production point.');
  const rows=ensureInventory(s);
@@ -72,10 +77,10 @@ export function collectBusinessProduction(s,businessId,{now=Date.now()}={}){
 export function orderQuarryMaterials(s,materialId,quantity=1){
  const amount=Math.max(1,Math.min(25,Math.floor(Number(quantity)||1))),material=CONSTRUCTION_MATERIAL_ITEMS.find(x=>x.id===materialId);
  if(!material)throw new Error('Choose a material sold by the quarry.');
- const quarry=(s.businessAssets||[]).find(row=>{const def=BUSINESS_LISTINGS.find(x=>x.id===row.id);const asset=INDUSTRIAL_ASSETS.find(x=>x.id===def?.assetId);return !!asset&&/stoneQuarry|debrisCrusher/i.test(asset.file);});
+ const quarry=(s.businessAssets||[]).find(row=>{const def=BUSINESS_LISTINGS.find(x=>x.id===row.id);const asset=INDUSTRIAL_ASSETS.find(x=>x.id===def?.assetId);return !!asset&&/stoneQuarry|stoneCrusher|debrisCrusher/i.test(asset.file);});
  if(!quarry)throw new Error('Acquire a quarry or aggregate-processing business before ordering bulk materials.');
  const quarryEquipment=(quarry.equipment||[]).map(row=>INDUSTRIAL_ASSETS.find(asset=>asset.id===row.assetId));
- if(!quarryEquipment.some(asset=>asset&&/excavator|stoneCrusher|debrisCrusher/i.test(asset.file)))throw new Error('Quarry extraction requires an owned excavator or stone crusher work machine at the quarry.');
+ if(!quarryEquipment.some(asset=>asset&&/excavator|frontloader|wheelLoader/i.test(asset.file)))throw new Error('Quarry extraction requires an owned excavator or loader at the quarry.');
  if((Number(quarry.storageCapacity)||0)<amount)throw new Error('Install enough containers, covered storage or a warehouse at the quarry before staging this delivery.');
  const dumpTruck=(s.vehicles?.owned||[]).some(row=>{const def=VEHICLES.find(x=>x.id===row.id)||row,asset=ROAD_VEHICLE_ASSETS.find(x=>x.id===def.assetId);return /dump|tipper/i.test(`${def.name||''} ${asset?.file||''}`);});
  if(!dumpTruck)throw new Error('A dump truck is required to collect and deliver quarry materials.');

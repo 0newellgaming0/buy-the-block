@@ -1,7 +1,5 @@
 # Version History
 
-# Version History
-
 ## 1.2.67
 
 - Unified machinery, forestry-lumber and industrial-construction work equipment under one standard Items Market card and purchase flow; removed forestry-specific marketplace labels and copy.
@@ -35,6 +33,15 @@
 - Corrected Newell Timber & Sawmill to use `store_sawmillUS.png`; `store_sawmill.png` is stack-of-logs artwork.
 - Added Library seed documentation for the asset registry and Wiki publishing process.
 
+
+## 1.2.70 — Machinery, production factories and save metadata
+
+- Standardized machinery card artwork as full square images and added separate dedicated equipment detail and purchase pages.
+- Classified cement factories, ironworks, oil plants, refineries, quarries and stone/debris crushers as production businesses rather than machinery.
+- Added timed factory recipes for oil extraction, refining, quarrying, aggregate crushing, cement batches and fabricated steel.
+- Added silent NGNCM save metadata recording cheat activation and the player level at activation without gameplay penalties.
+- Scheduled monthly promotional generation at the next top-of-hour UTC boundary whenever the current month has no code, with a seven-day validity period.
+- Updated business descriptions and ensured new saves do not grant ownership of Neighborhood Corner Store.
 
 ## 1.2.69 — Business categories and save integrity
 

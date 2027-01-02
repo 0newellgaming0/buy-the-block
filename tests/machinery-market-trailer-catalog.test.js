@@ -24,16 +24,16 @@ test('machinery marketplace is populated when the player opens its category and 
 
 test('marketplace machinery cards use the complete uploaded work-equipment catalog',()=>{
  const start=app.indexOf('function renderMachineryMarket');
- const end=app.indexOf('function renderExpansion',start);
+ const end=app.indexOf('function renderMachineryProfile',start);
  assert.ok(start>=0&&end>start);
  const renderer=app.slice(start,end);
  assert.match(renderer,/\[\.\.\.MACHINERY_ASSETS\]/);
  assert.match(renderer,/class="stacked-link-card machinery-market-link"/);
  assert.match(renderer,/data-item-profile=/);
  assert.match(renderer,/machineryListing/);
- assert.match(renderer,/Work equipment/);
+ assert.match(renderer,/work equipment/i);
  assert.doesNotMatch(renderer,/Forestry work machine|Industrial work machine|Forestry machinery for/);
- assert.doesNotMatch(renderer,/data-action="buyForestryEquipment"/,'purchase actions belong on the dedicated machinery profile');
+ assert.doesNotMatch(renderer,/data-action="buyForestryEquipment"/,'purchase actions belong on the separate machinery purchase page');
  assert.match(renderer,/catalogIcon\(\{name:asset\.name,image:asset\.path\}\)/);
  assert.ok(MACHINERY_ASSETS.some(x=>x.folder==='machinery'));
  assert.ok(MACHINERY_ASSETS.some(x=>x.folder==='forestry-lumber'));
@@ -93,7 +93,13 @@ test('all marketplace categories use stacked linked cards and one-column layout'
  assert.match(css,/\.machinery-market-list/);
  assert.match(app,/function machineryListing\(asset,s\)/);
  const profile=app.slice(app.indexOf("const itemProfile=event.target.closest('[data-item-profile]')"));
+ const purchase=app.slice(app.indexOf('function renderMachineryPurchasePage'),app.indexOf('function renderExpansion'));
  assert.match(profile,/machinery=MACHINERY_ASSETS\.find/);
- assert.match(profile,/data-action="buyForestryEquipment"/);
- assert.match(profile,/data-action="buyIndustrialEquipment"/);
+ assert.match(purchase,/data-action="buyForestryEquipment"/);
+ assert.match(purchase,/data-action="buyIndustrialEquipment"/);
+ assert.match(app,/function renderMachineryProfile\(/);
+ assert.match(app,/data-machinery-purchase-review/);
+ assert.match(app,/data-machinery-purchase-back/);
+ assert.match(html,/id="machinery-purchase-page"/);
+ assert.match(css,/machinery-link-art\{[^}]*aspect-ratio:1\/1/);
 });
