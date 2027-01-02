@@ -93,19 +93,19 @@ test('requested afterhours, lounge, private lab and laundromat images are assign
  }
 });
 
-test('Search the City is at the top of the City page, shows results there and never redirects search into a fight',()=>{
+test('Search the City costs four stamina and does not display or append search history',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
  const cityStart=html.indexOf('id="panel-city"'),search=html.indexOf('id="city-search-card"'),subsystems=html.indexOf('id="city-subsystems"');
  assert.ok(cityStart>=0&&search>cityStart&&subsystems>search);
  assert.match(html,/data-action="searchCityLoot" data-value="current"/);
- assert.match(html,/id="city-search-results"/);
- assert.match(app,/const citySearchResults=\$\('city-search-results'\)/);
- const actLine=app.split('\n').find(x=>x.startsWith('function act('));
+ assert.match(html,/Search the City · 4 Stamina/);
+ assert.doesNotMatch(html,/city-search-results|city-loot-history|Search history below/i);
+ assert.doesNotMatch(app,/city-search-results|city-loot-history|worldSearch\.history/);
+ const actLine=app.split('\\n').find(x=>x.startsWith('function act('));
  assert.ok(actLine);
- assert.doesNotMatch(actLine,/\['travel','explore','searchDistrict','searchCityLoot'/);
+ assert.doesNotMatch(actLine,/\\['travel','explore','searchDistrict','searchCityLoot'/);
 });
-
 test('business portfolio uses stacked category cards and category-specific business listings',()=>{
  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
  assert.match(app,/function renderBusinessDirectory\(s\)/);
