@@ -13,6 +13,7 @@ This directory contains implementation-level design notes and the development wo
 - [Gameplay Intelligence](gameplay-intelligence.md) — simulation and gameplay intelligence architecture.
 - [Bus Token Specialty Store](bus-token-specialty-store.md) — specialty store implementation.
 - [Workflow Testing](workflow-testing.md) — automated validation and release workflow.
+- [Marketplace Navigation and Inventory 1.2.73](marketplace-navigation-inventory-1.2.73.md) — navigation-only category pages, supplied artwork, owned vehicle placement and direct machinery purchase profiles.
 
 The top-level [Development README](../../DEVELOPMENT_README.md) explains the complete workspace, local build commands and the no-developer-merge rule. The [Game Design Document](../GAME_DESIGN_DOCUMENT.md) describes the overall product and gameplay systems.
 
