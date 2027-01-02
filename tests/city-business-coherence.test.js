@@ -104,7 +104,7 @@ test('Search the City costs four stamina and does not display or append search h
  assert.doesNotMatch(app,/city-search-results|city-loot-history|worldSearch\.history/);
  const actLine=app.split('\n').find(x=>x.startsWith('function act('));
  assert.ok(actLine);
- assert.doesNotMatch(actLine,/\\['travel','explore','searchDistrict','searchCityLoot'/);
+ assert.doesNotMatch(actLine,/\['travel','explore','searchDistrict','searchCityLoot'/);
 });
 test('business portfolio uses stacked category cards and category-specific business listings',()=>{
  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
