@@ -33,7 +33,7 @@ try {
   if (await creationDialog.isVisible()) {
     await page.locator('#creation-name').evaluate(element => {
       element.value = 'Marketplace Regression';
-      element.dispatchEvent(new Event('input', { bubbles: true }));
+      element.dispatchEvent(new Event('change', { bubbles: true }));
     });
     await page.locator('[data-create-class]').first().evaluate(element => element.click());
     await page.locator('[data-create-next="2"]').evaluate(element => element.click());
