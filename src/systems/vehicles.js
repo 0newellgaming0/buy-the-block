@@ -15,7 +15,7 @@ const TRAILER_PROFILES=Object.freeze({
  'store_wilsoncarTrailer.png':{id:'wilson-car-trailer',name:'Wilson Car Hauler',price:10500,level:9,capacity:220,description:'A dedicated vehicle hauler for transporting road vehicles.'},
  'store_steelDropDeck.png':{id:'steel-drop-deck-trailer',name:'Steel Drop-Deck Trailer',price:9800,level:9,capacity:240,description:'A drop-deck cargo trailer for hauling machinery and oversized work equipment.'}
 });
-const TRAILER_ASSETS=UPLOADED_GAMEPLAY_ASSETS.filter(asset=>['machinery','industrial-construction'].includes(asset.folder)&&/trailer|steelDropDeck/i.test(asset.file));
+const TRAILER_ASSETS=UPLOADED_GAMEPLAY_ASSETS.filter(asset=>['machinery','industrial-construction','road-vehicles'].includes(asset.folder)&&/trailer|flatbed|steelDropDeck/i.test(asset.file));
 export const TRAILER_CATALOG=Object.freeze(TRAILER_ASSETS.map(asset=>{
  const profile=TRAILER_PROFILES[asset.file]||{id:asset.id,name:asset.name,price:6800,level:5,capacity:120,description:'A towable cargo trailer for compatible work vehicles.'};
  return Object.freeze({...profile,assetId:asset.id,image:asset.path});
