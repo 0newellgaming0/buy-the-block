@@ -1,6 +1,13 @@
-# BUY THE BLOCK 1.2.68
+# BUY THE BLOCK 1.2.69
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
+
+## 1.2.69 Business directory and save protection
+
+- Business browsing now starts with categorized, vertically stacked linked cards. Each category opens its own business listing cards, and each listing opens its existing dedicated business profile.
+- Player saves are validated before writes, protected by a previous known-good copy, recovered only from validated backups, and protected from automatic overwrite when the primary save is damaged or incompatible.
+- Explicit game reset uses a persistence tombstone to prevent stale IndexedDB snapshots from restoring deleted progress.
+- The existing Game Design Document and canonical store-image request list contain the design and artwork details for this update.
 
 BUY THE BLOCK is an offline-first, modular browser RPG where your decisions shape your character, finances, businesses, properties, crew, reputation, and future in a living city.
 
