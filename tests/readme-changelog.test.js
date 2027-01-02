@@ -9,7 +9,7 @@ test('README keeps version history out of the opening section', () => {
   assert.ok(gettingStarted > 0, 'Getting Started section exists');
   const opening = readme.slice(0, gettingStarted);
   assert.doesNotMatch(opening, /^## (?:1\.2\.\d+|Uploaded asset gameplay integration)/m);
-  assert.match(opening, /^# BUY THE BLOCK 1\.2\.67$/m);
+  assert.match(opening, /^# BUY THE BLOCK 1\.2\.68$/m);
   assert.match(opening, /BUY THE BLOCK is an offline-first/);
 });
 
