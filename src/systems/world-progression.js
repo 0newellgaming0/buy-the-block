@@ -15,14 +15,17 @@ export function searchCityLoot(s,locationId='current',method='local',random=Math
  ensure(s);
  if(locationId==='unique'){method='unique';locationId='current';}
  if(locationId&&typeof locationId==='object'){method=locationId.method||'local';locationId=locationId.locationId||'current';}
- const district=DISTRICTS.find(d=>d.id===locationId||d.name===locationId)||DISTRICTS.find(d=>d.name===s.player.district)||DISTRICTS[0];
+ const requestedDistrict=locationId==='current'?null:DISTRICTS.find(d=>d.id===locationId||d.name===locationId);
+ if(locationId!=='current'&&!requestedDistrict)throw new Error('District not found.');
+ const district=requestedDistrict||DISTRICTS.find(d=>d.name===s.player.district)||DISTRICTS[0];
+ const level=Number(s.player.progression?.level)||1,streetRep=Number(s.player.progression?.streetRep)||0;
+ if(level<district.unlockLevel||streetRep<district.unlockRep)throw new Error(`You must unlock ${district.name} before searching it.`);
  if(s.player.stamina<4)throw new Error('Searching the city requires 4 stamina.');
  s.player.stamina-=4;
  const stats=s.player.statistics||(s.player.statistics={}),exploration=stats.exploration||(stats.exploration={uniqueLocations:[],uniqueDiscoveries:0});
  exploration.uniqueLocations=Array.isArray(exploration.uniqueLocations)?exploration.uniqueLocations:[];
  for(const prior of s.worldSearch.history||[]){if(prior.method!=='unique')continue;const priorDistrict=DISTRICTS.find(x=>x.name===prior.district);const id=priorDistrict?.id||prior.district;if(!exploration.uniqueLocations.includes(id))exploration.uniqueLocations.push(id);}
  exploration.uniqueDiscoveries=exploration.uniqueLocations.length;
- s.worldSearch.history=[];
  s.worldSearch.history=[];
  const unique=[
   {id:'market-row-cache',district:'Market Row',items:[['phone-charger',1],['collectible-pin',2]],cash:45,xp:6},
@@ -40,11 +43,16 @@ export function searchCityLoot(s,locationId='current',method='local',random=Math
   exploration.uniqueLocations=[...new Set(exploration.uniqueLocations)];
   exploration.uniqueDiscoveries=exploration.uniqueLocations.length;
  }else{
-  const missionNeeds=(s.labContracts?.active||[]).flatMap(contract=>Object.entries(contract.outputs||{}).flatMap(([id,qty])=>{const owned=s.inventory.items.find(row=>row.id===id)?.qty||0;return owned<qty?[{id,remaining:qty-owned}]:[]}));
+  const lootableIds=new Set([...ITEMS,...TRADE_GOODS].map(item=>item.id));
+  const labNeeds=(s.labContracts?.active||[]).flatMap(contract=>Object.entries(contract.outputs||{}).flatMap(([id,qty])=>{const owned=s.inventory.items.find(row=>row.id===id)?.qty||0;return lootableIds.has(id)&&owned<qty?[{id,remaining:qty-owned}]:[]}));
+  const offeredMissionNeeds=(s.missions?.offers||[]).flatMap(mission=>(mission.requiredItems||[]).flatMap(requirement=>{const id=requirement.id,quantity=Math.max(0,Number(requirement.quantity)||0),owned=s.inventory.items.find(row=>row.id===id)?.qty||0;return lootableIds.has(id)&&owned<quantity?[{id,remaining:quantity-owned}]:[]}));
+  const missionNeeds=[...new Map([...labNeeds,...offeredMissionNeeds].map(row=>[row.id,row])).values()];
   const pool=TRADE_GOODS.filter(x=>s.player.progression.level>=x.unlock);
   const materialPool=['scrap-metal','heavy-fabric','fastener-kit','foam-padding','medical-supplies','repair-parts'].map(id=>ITEMS.find(x=>x.id===id)).filter(Boolean);
+  const fallbackPool=pool.length?pool:materialPool;
   const needed=missionNeeds.length&&random()<.65?missionNeeds[Math.floor(random()*missionNeeds.length)]:null;
-  const item=needed?[...ITEMS,...TRADE_GOODS].find(x=>x.id===needed.id):(random()<.48?materialPool[Math.floor(random()*materialPool.length)]:pool[Math.floor(random()*pool.length)]);
+  const item=needed?[...ITEMS,...TRADE_GOODS].find(x=>x.id===needed.id):(random()<.48&&materialPool.length?materialPool[Math.floor(random()*materialPool.length)]:fallbackPool[Math.floor(random()*fallbackPool.length)]);
+  if(!item)throw new Error('No eligible city loot is available for this search.');
   reward={id:`random-${Date.now()}`,items:[[item.id,needed?Math.min(needed.remaining,1+Math.floor(random()*2)):1+Math.floor(random()*2)]],cash:Math.floor(10+random()*65),xp:3};
  }
  for(const [id,qty] of reward.items){const row=s.inventory.items.find(x=>x.id===id);if(row)row.qty+=qty;else s.inventory.items.push({id,qty,foundAt:district.name});}

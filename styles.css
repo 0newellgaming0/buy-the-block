@@ -563,6 +563,20 @@ input,select,textarea{font-size:16px}
 .satellite-overview-card{min-width:0}
 .satellite-overview-card img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;background:#101713;border-radius:12px;border:1px solid var(--border,#303943)}
 .satellite-overview-card h3{margin-top:0}
+.satellite-exploration-panel{margin-top:18px}
+.satellite-district-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.satellite-district-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:14px;border:1px solid var(--border,#303943);border-radius:12px;background:color-mix(in srgb,var(--theme-color) 5%,#101713)}
+.satellite-district-card h4,.satellite-mission-area h4{margin:0}
+.satellite-district-card .button-row{margin-top:auto;align-items:stretch}
+.satellite-district-card .button-row button{flex:1}
+.satellite-district-progress{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.satellite-mission-area-list{display:grid;gap:12px}
+.satellite-mission-area{padding:14px;border:1px solid var(--border,#303943);border-radius:12px}
+.satellite-mission-leads{display:grid;gap:10px;margin-top:10px}
+.satellite-mission-lead{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;border-top:1px solid var(--border,#303943)}
+.satellite-mission-lead>div{min-width:0}
+.satellite-mission-lead p{margin:4px 0}
+@media(max-width:560px){.satellite-mission-lead{align-items:stretch;flex-direction:column}.satellite-mission-lead button{width:100%}}
 
 .machinery-market-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px}
 .machinery-market-card{padding:0;overflow:hidden}
@@ -617,3 +631,6 @@ body{background:radial-gradient(ellipse at top,color-mix(in srgb,var(--theme-col
 .panel>.section-head{padding:15px 16px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,color-mix(in srgb,var(--theme-color) 12%,#202d25),color-mix(in srgb,var(--theme-color) 5%,#19231d));}
 .panel>.section-head .eyebrow{color:var(--theme-color)}
 .panel>.section-head h2{margin-top:4px}
+
+.satellite-map-fullsize{display:inline-block;margin-top:10px;color:var(--theme-color,#b5e48c);font-size:.88rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.satellite-map-fullsize:focus-visible{outline:2px solid var(--theme-color,#b5e48c);outline-offset:3px;border-radius:3px}
