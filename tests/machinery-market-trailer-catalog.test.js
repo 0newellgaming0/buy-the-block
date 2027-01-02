@@ -28,7 +28,7 @@ test('marketplace machinery cards use the complete uploaded work-equipment catal
  assert.ok(start>=0&&end>start);
  const renderer=app.slice(start,end);
  assert.match(renderer,/\[\.\.\.MACHINERY_ASSETS\]/);
- assert.match(renderer,/class="stacked-link-card machinery-market-link"/);
+ assert.match(renderer,/class="market-grid machinery-market-grid"/);
  assert.match(renderer,/data-item-profile=/);
  assert.match(renderer,/machineryListing/);
  assert.match(renderer,/listing\.kind/);
@@ -91,7 +91,7 @@ test('all marketplace categories use stacked linked cards and one-column layout'
  assert.equal((catalog.match(/class="stacked-link-card marketplace-item-link"/g)||[]).length,2,'items and weapons both use the shared linked-card pattern');
  const css=readFileSync(new URL('../styles.css',import.meta.url),'utf8');
  assert.match(css,/\.market-grid\{grid-template-columns:minmax\(0,1fr\)!important;\}/);
- assert.match(css,/\.machinery-market-list/);
+ assert.match(css,/\.machinery-market-grid/);
  assert.match(app,/function machineryListing\(asset,s\)/);
  const profile=app.slice(app.indexOf("const itemProfile=event.target.closest('[data-item-profile]')"));
  const purchase=app.slice(app.indexOf('function renderMachineryPurchasePage'),app.indexOf('function renderExpansion'));
@@ -102,5 +102,5 @@ test('all marketplace categories use stacked linked cards and one-column layout'
  assert.match(app,/data-machinery-purchase-review/);
  assert.match(app,/data-machinery-purchase-back/);
  assert.match(html,/id="machinery-purchase-page"/);
- assert.match(css,/machinery-link-art\{[^}]*aspect-ratio:1\/1/);
+ assert.match(css,/\.machinery-card-art\{[^}]*aspect-ratio:1\/1/);
 });
