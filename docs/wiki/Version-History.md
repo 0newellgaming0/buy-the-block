@@ -40,7 +40,7 @@
 - Classified cement factories, ironworks, oil plants, refineries, quarries and stone/debris crushers as production businesses rather than machinery.
 - Added timed factory recipes for oil extraction, refining, quarrying, aggregate crushing, cement batches and fabricated steel.
 - Added silent NGNCM save metadata recording cheat activation and the player level at activation without gameplay penalties.
-- Scheduled monthly promotional generation at the next top-of-hour UTC boundary whenever the current month has no code, with a seven-day validity period.
+- Scheduled monthly promotional generation at the next top-of-hour UTC boundary whenever the current month has no code, with a seven-day validity period and a service-worker cache refresh for offline players.
 - Updated business descriptions and ensured new saves do not grant ownership of Neighborhood Corner Store.
 
 ## 1.2.69 — Business categories and save integrity

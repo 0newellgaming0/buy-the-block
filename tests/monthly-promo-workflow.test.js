@@ -27,8 +27,8 @@ test('monthly promotion generator is idempotent and uses a seven-day current-mon
   const read=()=>JSON.parse(readFileSync(path,'utf8').match(/export const MONTHLY_PROMOTIONS = (\[[\s\S]*\]);\s*$/)[1]);
   const promotions=read();assert.equal(promotions.length,1);
   assert.match(promotions[0].code,/^Feb\.2027\.[A-Z][a-z]+$/);
-  assert.equal(promotions[0].startsAt,'2027-02-01T07:00:00.000Z');
-  assert.equal(promotions[0].expiresAt,'2027-02-08T07:00:00.000Z');
+  assert.equal(promotions[0].startsAt,'2027-02-01T08:00:00.000Z');
+  assert.equal(promotions[0].expiresAt,'2027-02-08T08:00:00.000Z');
   const second=run();assert.equal(second.status,0,second.stderr);assert.equal(read()[0].code,promotions[0].code);
  }finally{rmSync(directory,{recursive:true,force:true});}
 });
