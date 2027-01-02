@@ -44,7 +44,7 @@ test('marketplace machinery cards use the complete uploaded work-equipment catal
 });
 
 test('all uploaded trailer assets are ordinary asset-backed trailer listings, not one special case',()=>{
- const assets=UPLOADED_GAMEPLAY_ASSETS.filter(asset=>['machinery','industrial-construction'].includes(asset.folder)&&/trailer|steelDropDeck/i.test(asset.file));
+ const assets=UPLOADED_GAMEPLAY_ASSETS.filter(asset=>['machinery','industrial-construction','road-vehicles'].includes(asset.folder)&&/trailer|flatbed|steelDropDeck/i.test(asset.file));
  assert.ok(assets.length>=10,'at least ten supplied trailer assets are present');
  assert.ok(TRAILER_CATALOG.length>=10,'marketplace exposes all supplied trailer listings');
  for(const asset of assets){

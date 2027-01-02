@@ -85,7 +85,7 @@ test('every uploaded category is connected to its gameplay catalog or world asse
  const machinerySource=UPLOADED_GAMEPLAY_ASSETS.filter(x=>x.folder==='machinery'&&!/trailer|flatbed|steelDropDeck/i.test(x.file));
  assert.equal(MACHINERY_ASSETS.filter(x=>x.folder==='machinery').length,machinerySource.length);
  assert.ok(machinerySource.every(asset=>MACHINERY_ASSETS.some(x=>x.id===asset.id)));
- const trailerSource=UPLOADED_GAMEPLAY_ASSETS.filter(x=>['machinery','industrial-construction'].includes(x.folder)&&/trailer|steelDropDeck/i.test(x.file));
+ const trailerSource=UPLOADED_GAMEPLAY_ASSETS.filter(x=>['machinery','industrial-construction','road-vehicles'].includes(x.folder)&&/trailer|flatbed|steelDropDeck/i.test(x.file));
  assert.equal(TRAILER_CATALOG.length,trailerSource.length);
  assert.ok(trailerSource.every(asset=>TRAILER_CATALOG.some(x=>x.assetId===asset.id)),'all transport attachments route through the dedicated trailer catalog');
  assert.equal(HOUSING_ASSETS.length,97);
@@ -93,7 +93,7 @@ test('every uploaded category is connected to its gameplay catalog or world asse
  assert.equal(TOOL_FURNITURE_ASSETS.length,60);
  assert.ok(UPLOADED_INVENTORY_ITEMS.some(item=>item.assetId===TOOL_FURNITURE_ASSETS.find(asset=>asset.file==='store_toolBox.png')?.id),'the supplied toolbox is connected to the inventory catalog');
  assert.ok(TOOL_FURNITURE_ASSETS.every(asset=>WORLD_ASSET_CATALOG.some(item=>item.id===asset.id)),'every uploaded tools/furniture asset is routed through the world-asset catalog');
- assert.equal(ROAD_VEHICLE_CATALOG.length,170);
+ assert.equal(ROAD_VEHICLE_CATALOG.length,ROAD_VEHICLE_ASSETS.length-1,'the road-vehicle trailer is listed in the dedicated trailer catalog');
  assert.equal(HOUSING_ASSET_LISTINGS.length,97);
  assert.ok(BUSINESS_ASSET_LISTINGS.length>30);
  assert.ok(INDUSTRIAL_BUSINESS_LISTINGS.length>=8);
