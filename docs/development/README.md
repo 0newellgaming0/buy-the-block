@@ -28,3 +28,5 @@ The top-level [Development README](../../DEVELOPMENT_README.md) explains the com
 - `../GAME_DESIGN_DOCUMENT.md` — machinery detail/purchase structure, large-scale factory recipes, NGNCM save metadata and monthly promotion schedule.
 - `STORE_IMAGE_REQUEST_LIST_1.2.51.md` — current factory artwork mappings and the seven new industrial production goods requiring dedicated imagery only if no matching supplied product asset exists.
 - `../wiki/Version-History.md` — player-facing release record for the same implementation.
+
+The monthly promotional-code workflow runs the existing PWA builder with a forced cache refresh whenever the monthly catalog changes, so offline clients receive the active code after deployment.
