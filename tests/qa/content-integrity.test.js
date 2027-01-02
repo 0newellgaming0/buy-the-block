@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import {
   WORLD_ASSET_CATALOG,
   CITY_PROP_ASSETS,
@@ -165,5 +166,18 @@ test('satellite overview maps are present and retain their 4096-square source di
   assert.equal(image.toString('hex',0,8),'89504e470d0a1a0a',file);
   assert.equal(image.readUInt32BE(16),4096,file);
   assert.equal(image.readUInt32BE(20),4096,file);
+ }
+});
+
+test('canonical image baseline detects missing or unnecessarily changed source assets',()=>{
+ const baseline=JSON.parse(fs.readFileSync('docs/development/asset-integrity-baseline.json','utf8'));
+ assert.equal(baseline.schema,'buy-the-block.asset-integrity-baseline');
+ assert.ok(baseline.assets.length>=700);
+ for(const asset of baseline.assets){
+  const file=path.resolve(asset.path);
+  assert.ok(fs.existsSync(file),`Missing canonical image asset: ${asset.path}`);
+  const bytes=fs.readFileSync(file);
+  const hash=createHash('sha1').update(Buffer.concat([Buffer.from(`blob ${bytes.length}\\0`),bytes])).digest('hex');
+  assert.equal(hash,asset.sha,`Image asset changed without an explicit baseline update: ${asset.path}`);
  }
 });
