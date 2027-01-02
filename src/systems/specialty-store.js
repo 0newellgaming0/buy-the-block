@@ -32,6 +32,7 @@ export function redeemMonthlyPromoCode(s,rawCode){
  if(!/^[A-Za-z]{3}\.\d{4}\.[A-Za-z]+$/.test(code))throw new Error('Use the format Month.Year.RandomWord (example: Dec.2026.Cinder).');
  const promo=MONTHLY_PROMOTIONS.find(x=>x.code.toLowerCase()===code.toLowerCase());
  if(!promo)throw new Error('That promotional code is not active in this game version.');
+ if(promo.startsAt&&Date.now()<Date.parse(promo.startsAt))throw new Error('That monthly promotional code is not active yet.');
  if(Date.now()>Date.parse(promo.expiresAt))throw new Error('That monthly promotional code has expired.');
  if(store.redeemedCodes.includes(promo.code.toLowerCase()))throw new Error('This promotional code has already been redeemed on this save.');
  const reward=Math.max(1,Math.floor(Number(promo.rewardTokens)||5));
