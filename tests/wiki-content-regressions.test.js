@@ -61,7 +61,7 @@ test('updated Wiki guide pages carry 1.2.66 and use Newell Lumber Mill artwork',
  ]){
   assert.match(readFileSync(resolve(process.cwd(),path),'utf8'),/Version 1\.2\.67/,path+' version');
  }
- for(const path of ['wiki/guides/item-market.html','wiki/guides/inventory.html','wiki/guides/vehicles.html'])assert.match(readFileSync(resolve(process.cwd(),path),'utf8'),/Version 1\.2\.73/,path+' version');
+ for(const path of ['wiki/guides/item-market.html','wiki/guides/inventory.html','wiki/guides/vehicles.html'])assert.match(readFileSync(resolve(process.cwd(),path),'utf8'),/Version 1\.2\.78/,path+' version');
  const employment=readFileSync(resolve(process.cwd(),'wiki/guides/module-systems-employment.html'),'utf8');
  assert.match(employment,/Newell Lumber Mill/);
  assert.match(employment,/store_carpentry\.png/);

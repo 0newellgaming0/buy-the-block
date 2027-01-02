@@ -68,7 +68,8 @@ test('vehicle, item, machinery and implements listings have separate catalog des
  const html=await read('../index.html');
  for(const id of ['market-items-catalog','market-vehicle-catalog','market-trailers-catalog','market-machinery-catalog','market-implements-catalog'])assert.match(html,new RegExp('id="'+id+'"'));
  const app=await read('../src/app.js');
- assert.match(app,/showMarketplaceCategory\('vehicle-catalog'\)/);
+ assert.match(app,/renderMarketPage\('vehicles'/);
+ assert.match(app,/renderMarketPage\('trailers'/);
  assert.match(app,/showMarketplaceCategory\('items-catalog'\)/);
  assert.match(app,/renderMachineryMarket\(engine\.state,'machinery'\)/);
  assert.match(app,/renderMachineryMarket\(engine\.state,'implements'\)/);
