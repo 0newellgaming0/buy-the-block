@@ -53,14 +53,16 @@ export class GameEngine {
     const loaded=loadGame(storage);
     this.state=loaded&&!loaded.error?loaded:createInitialState();
     this.lastError=loaded?.error||null;
+    this.saveBlocked=!!loaded?.error;
     // Recover level from accumulated XP in saves affected by the former UI rollback.
     // This is a non-destructive migration: it never changes XP or skill points.
     const levelReconciled=!this.state.settings?.cheatMode&&reconcilePlayerLevelFromXp(this.state);
-    if(levelReconciled&&this.state.settings.autoSave)saveGame(this.state,storage);
+    if(levelReconciled&&this.state.settings.autoSave)this.write(this.state);
     regenerateResources(this.state);
     if(autoSave!==null)this.state.settings.autoSave=!!autoSave;
   }
-  persist() { if(this.state.settings.autoSave) saveGame(this.state,this.storage); }
+  write(state) { if(this.saveBlocked)throw new Error('Save protection is active because existing save data could not be loaded. Export or recover it, or explicitly reset the game before overwriting it.');return saveGame(state,this.storage); }
+  persist() { if(this.state.settings.autoSave)return this.write(this.state);return false; }
   act(name,...args) {
     const fn=ACTION_REGISTRY[name];
     if(!fn)throw new Error(`Unknown action: ${name}`);
@@ -71,18 +73,18 @@ export class GameEngine {
     updatePlayerStatistics(before,draft,name,visibleMessage,resourceBaseline);
     const next=normalizeState(draft);
     const xpChanged=Number(next.player.progression.xp)!==Number(before.player.progression.xp);
-    if(next.settings.autoSave||xpChanged||['advanceMissionStage','selectCharacterClass','startTraining','updateCharacterDraft','createCharacter','trainGangMember','renameGang','purchaseSpecialtyItem','redeemMonthlyPromoCode'].includes(name))saveGame(next,this.storage);
+    if(next.settings.autoSave||xpChanged||['advanceMissionStage','selectCharacterClass','startTraining','updateCharacterDraft','createCharacter','trainGangMember','renameGang','purchaseSpecialtyItem','redeemMonthlyPromoCode'].includes(name))this.write(next);
     this.state=next; return visibleMessage;
   }
   setSetting(key,value) {
     if(!Object.hasOwn(DEFAULT_SETTINGS,key))throw new Error(`Unknown setting: ${key}`);
-    const next=normalizeState(structuredClone(this.state)); next.settings[key]=!!value; this.state=next;
-    saveGame(this.state,this.storage); // Persist the setting itself even when auto-save has just been disabled.
-    return this.state.settings[key];
+    const next=normalizeState(structuredClone(this.state)); next.settings[key]=!!value;
+    this.write(next); // Persist the setting itself even when auto-save has just been disabled.
+    this.state=next;return this.state.settings[key];
   }
-  syncResources(now=Date.now()){const before=`${this.state.player.energy}:${this.state.player.stamina}:${this.state.player.hunger}:${this.state.player.training?.type||''}`;const crewBefore=(this.state.gangs?.roster||[]).map(m=>`${m.id}:${m.currentHealth??m.health??100}:${m.status||''}`).join('|');regenerateResources(this.state,now);const after=`${this.state.player.energy}:${this.state.player.stamina}:${this.state.player.hunger}:${this.state.player.training?.type||''}`;const crewAfter=(this.state.gangs?.roster||[]).map(m=>`${m.id}:${m.currentHealth??m.health??100}:${m.status||''}`).join('|');const changed=after!==before||crewAfter!==crewBefore;if(changed&&this.state.settings.autoSave)saveGame(this.state,this.storage);return changed}
-  save(){return saveGame(this.state,this.storage)}
-  importSave(text){const next=decodeSave(text);saveGame(next,this.storage);this.state=next;this.lastError=null;return true;}
-  reset(){deleteSave(this.storage);this.state=createInitialState();if(this.state.settings.autoSave)this.save();return this.state}
+  syncResources(now=Date.now()){const before=`${this.state.player.energy}:${this.state.player.stamina}:${this.state.player.hunger}:${this.state.player.training?.type||''}`;const crewBefore=(this.state.gangs?.roster||[]).map(m=>`${m.id}:${m.currentHealth??m.health??100}:${m.status||''}`).join('|');regenerateResources(this.state,now);const after=`${this.state.player.energy}:${this.state.player.stamina}:${this.state.player.hunger}:${this.state.player.training?.type||''}`;const crewAfter=(this.state.gangs?.roster||[]).map(m=>`${m.id}:${m.currentHealth??m.health??100}:${m.status||''}`).join('|');const changed=after!==before||crewAfter!==crewBefore;if(changed&&this.state.settings.autoSave)this.write(this.state);return changed}
+  save(){return this.write(this.state)}
+  importSave(text){const next=decodeSave(text);deleteSave(this.storage);this.saveBlocked=false;try{this.write(next)}catch(error){this.saveBlocked=true;throw error}this.state=next;this.lastError=null;return true;}
+  reset(){deleteSave(this.storage);this.saveBlocked=false;this.lastError=null;this.state=createInitialState();if(this.state.settings.autoSave)this.save();return this.state}
   snapshot(){return structuredClone(this.state)}
 }

@@ -1,39 +1,26 @@
-# BUY THE BLOCK 1.2.51 — Store Image Request List
+# BUY THE BLOCK — Store Image Request List (maintained through 1.2.69)
 
-This is an artwork mapping inventory, not a request to generate replacement art. Please provide matching supplied `store_` images for the item IDs below. Preserve each item ID; new image mappings should change artwork only, not gameplay identity or stats.
+This is an artwork mapping inventory, not a request to generate replacement art. Please provide matching supplied `store_` images for the item IDs below. Preserve each item ID; new image mappings should change artwork only, not gameplay identity or stats. The sections below have been reconciled against the current catalog definitions and confirmed asset mappings through 1.2.69.
 
 **Temporary fallback:** items whose catalog definition used `iconEmoji` now display `assets/forestry-lumber/store_woodenCrate04.png`. Packaging Supplies uses that same file as its explicit image. The crate is temporary for emoji-backed items until matching artwork is supplied.
 
-## A. Emoji-backed items currently using the temporary crate
+## A. Current emoji-backed items using the temporary crate
+
+These are the current catalog entries still declared with emoji-only artwork and therefore using the temporary crate fallback:
 
 - Training shoes (`training-shoes`)
-- Salvaged metal bundle (`scrap-metal`)
 - Training gloves (`training-gloves`)
 - Focus mitts (`focus-mitts`)
 - Training shield (`training-shield`)
 - Practice staff (`practice-staff`)
 - Competition training gloves (`advanced-training-gloves`)
 - Performance footwear (`advanced-footwear`)
-- Breakfast sandwich (`breakfast-sandwich`)
-- Baked goods box (`baked-goods-box`)
-- Compact bedroll (`bedroll`)
-- Claw hammer (`hammer`)
-- Adjustable wrench (`wrench`)
-- Screwdriver set (`screwdriver`)
-- Cordless drill (`cordless-drill`)
-- Rechargeable flashlight (`flashlight`)
-- Portable tool chest (`tool-chest`)
-- Basic camping kit (`camp-kit`)
-- Grow medium supply (`grow-medium`)
-- Cultivar seed packet (`strain-seeds`)
-- Growhouse supply kit (`nutrient-kit`)
-- Steel stock bundle (`steel-stock`)
-- Tanned leather hide (`leather-hide`)
-- Heavy-duty thread spool (`thread-spool`)
 - Pine Kush (`pine-kush`)
 - River Haze (`river-haze`)
 - Midnight OG (`midnight-og`)
 - Citrus Diesel (`citrus-diesel`)
+
+The old generic Salvaged Metal Bundle (`scrap-metal`) is no longer a catalog item. It has been replaced by three independent single-image materials; see section G. Items that no longer exist in the current catalog are not artwork requests.
 
 ## B. Items with existing non-store raster artwork
 
@@ -127,6 +114,11 @@ These currently use semantic icon fallbacks rather than a dedicated item image. 
 
 - Food preparation stock (`food-stock`)
 - Electronic components (`electronic-components`)
+- Fruit preserve ingredients (`raw-fruit-preserves`)
+- Shelled peanut stock (`raw-peanuts`)
+- Processed glass sheets (`raw-glass-sheets`)
+- Green coffee beans (`raw-coffee-beans`)
+- Smart glass panel (`smart-glass-panel`)
 - Salvage tool crate (`salvage-crate`)
 - Recovered lumber offcuts (`lumber-offcuts`)
 - Sorted steel scrap cache (`steel-scrap-cache`)
@@ -141,6 +133,9 @@ These currently use semantic icon fallbacks rather than a dedicated item image. 
 - Red Crystal (`red-crystal`)
 - Lab Catalyst (`lab-catalyst`)
 - Sealed Cases (`sealed-cases`)
+- Smucker’s fruit jam jar (`smuckers-jam-jar`)
+- Jif peanut butter jar (`jif-peanut-butter-jar`)
+- Folgers ground coffee bag (`folgers-ground-coffee`)
 
 The four fictional cultivar outputs listed in section A currently use the temporary crate fallback.
 
@@ -156,8 +151,40 @@ Uploaded road vehicles already mapped from the `store_` collection do not need r
 
 ## G. Already mapped to supplied `store_` artwork
 
-Packaging Supplies is mapped to `assets/forestry-lumber/store_woodenCrate04.png`. Uploaded inventory items, construction materials and uploaded road-vehicle catalog entries already use their exact registered `store_` paths. They are excluded from the replacement request list.
+The following mappings are confirmed and are not image requests:
+
+| Catalog entry | ID | Supplied artwork |
+|---|---|---|
+| Sorted steel scrap pallet | `salvaged-steel-pallet` | `assets/industrial-construction/store_scrapPallet.png` |
+| Mixed-metal salvage pallet | `salvaged-mixed-metal-pallet` | `assets/industrial-construction/store_scrapPallet1.png` |
+| Heavy metal offcuts pallet | `salvaged-metal-offcuts-pallet` | `assets/industrial-construction/store_scrapPallet2.png` |
+| Workshop toolbox supply | registered uploaded inventory item | `assets/tools-furniture-auto-parts/store_toolBox.png` |
+| Packaging Supplies | existing catalog mapping | `assets/forestry-lumber/store_woodenCrate04.png` |
+| Newell Community Bank | `community-bank` | `assets/commercial-property-business-locations/store_bank.png` |
+| Newell Community Pharmacy | `community-pharmacy` | `assets/commercial-property-business-locations/store_pharmacy.png` |
+| Neighborhood Corner Store | `corner-store` | `assets/commercial-property-business-locations/store_convenStore.png` |
+| Small Grocery Store | existing business catalog entry | `assets/commercial-property-business-locations/store_smallGroceryStore.png` |
+| Newell General Hospital destination | `city-hospital` | `assets/commercial-property-business-locations/store_pharmacy.png` |
+| Labs destination | `labs` | `assets/industrial-construction/store_ironFactory.png` |
+| Business directory destination | `businesses` | `assets/commercial-property-business-locations/store_company01_PLACE.png` |
+| Street Market destination | `streetmarket` | `assets/commercial-property-business-locations/store_smallGroceryStore.png` |
+| Items Market destination | `marketplace` | `assets/commercial-property-business-locations/store_convenStore.png` |
+| Player Exchange destination | `itemmarket` | `assets/commercial-property-business-locations/store_warehouseShop.png` |
+| Forestry & Lumber destination | `forestry` | `assets/forestry-lumber/store_sawmillUS.png` |
+| Newell Lumber Mill | `newell-sawmill` | `assets/commercial-property-business-locations/store_carpentry.png` |
+| Newell Timber & Sawmill | existing business catalog entry | `assets/forestry-lumber/store_sawmillUS.png` |
+
+Uploaded inventory items, construction materials and uploaded road-vehicle catalog entries already use their exact registered `store_` paths. They are excluded from the replacement request list.
 
 ## Supplying the files
 
 When you send the artwork, include the item ID shown above or a filename-to-item mapping. The implementation will point the existing catalog entry at the supplied file; it will not rename, redraw or replace your source image.
+
+## 1.2.69 audit and maintenance notes
+- This file remains the canonical request list; do not create a parallel versioned copy for subsequent releases.
+- Preserve all existing item IDs and source artwork paths while reconciling the list against the current catalog and uploaded asset registry.
+- Remove an entry only after its exact supplied store artwork is confirmed in the asset registry and the item/business mapping is verified in the game.
+- Add newly introduced business, property-investment, machinery, vehicle, inventory, and trade-good entries only when the exact listing has no valid dedicated image mapping. Include the catalog ID, display name, and current fallback path (or state that no dedicated path exists).
+- Do not request replacement artwork for the Bank, Pharmacy, Small Grocery Store, Neighborhood Corner Store, Newell Lumber Mill, or other business listings already mapped to supplied building artwork. Their existing supplied assets must remain in use.
+- Investment properties and operating businesses remain separate listing types even when their category cards share the same stacked-link presentation.
+- This update does not claim that the historic 1.2.51 entries have all been remapped. Each entry must be checked against the current asset registry before it is marked fulfilled.
