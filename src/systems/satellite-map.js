@@ -20,7 +20,7 @@ const MAPS=Object.freeze({
   alt:'Large oval motorsports circuit with infield, access roads, wooded land and surrounding fields',
   caption:'Motorsports circuit · infield · access roads · surrounding woodland',
   features:[
-   {id:'tal-track',type:'roads',label:'Racing circuit',shape:'path',d:'M315 510 C315 300 405 205 535 205 C690 205 760 320 760 500 C760 685 675 785 535 785 C400 785 315 680 315 510 Z',wide:28},
+   {id:'tal-track',type:'roads',label:'Racing circuit',interaction:'car-race-entry',shape:'path',d:'M315 510 C315 300 405 205 535 205 C690 205 760 320 760 500 C760 685 675 785 535 785 C400 785 315 680 315 510 Z',wide:28},
    {id:'tal-inner-road',type:'roads',label:'Infield access route',shape:'path',d:'M380 500 C390 365 450 290 535 290 C630 290 695 365 695 500 C695 625 630 700 535 700 C445 700 380 625 380 500 Z',wide:13},
    {id:'tal-north-road',type:'roads',label:'Road corridor',shape:'path',d:'M0 235 L250 260 L520 265 L770 255 L1000 240'},
    {id:'tal-east-road',type:'roads',label:'Road corridor',shape:'path',d:'M850 0 L850 260 L900 470 L900 700 L1000 850'},
@@ -75,7 +75,7 @@ if(workspace){
  }
  function select(feature){
   selected=feature;selection.textContent=`${feature.label} · ${MAPS[activeMap].name}`;
-  workspace.dispatchEvent(new CustomEvent('btb:satellite-map-select',{bubbles:true,detail:{mapId:activeMap,featureId:feature.id,featureType:feature.type,label:feature.label}}));
+  workspace.dispatchEvent(new CustomEvent('btb:satellite-map-select',{bubbles:true,detail:{mapId:activeMap,featureId:feature.id,featureType:feature.type,label:feature.label,interaction:feature.interaction||null}}));
   overlay.querySelectorAll('[data-map-feature]').forEach(node=>node.classList.toggle('is-selected',node.dataset.mapFeature===feature.id));
  }
  function setMap(id){
