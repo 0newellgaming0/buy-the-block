@@ -3156,7 +3156,7 @@ const VEHICLE_PROFILE_OVERRIDES = Object.freeze({
 export const ROAD_VEHICLE_CATALOG = Object.freeze(ROAD_VEHICLE_ASSETS.map(asset=>{
  const profile=VEHICLE_PROFILE_OVERRIDES[asset.file]||{};
  const kind=profile.category||vehicleClass(asset.file),stats=vehicleStats(kind,asset.file);
- const description=kind==='Dual-sport motorcycle'?'A dual-sport motorcycle built for mixed paved and unpaved riding.':kind==='Police pursuit sedan'?'A police-spec pursuit sedan with a reinforced front push bar.':'A '+kind.toLowerCase()+' available through the vehicle marketplace. Its image and base specifications are tied to the uploaded model asset.';
+ const description=kind==='Dual-sport motorcycle'?'A dual-sport motorcycle built for mixed paved and unpaved riding.':kind==='Police pursuit sedan'?'A police-spec pursuit sedan with a reinforced front push bar.':kind==='Truck'?'A road truck configured for hauling cargo, towing equipment and supporting commercial transport.':'A '+kind.toLowerCase()+' configured for dependable everyday travel and city transport.';
  return Object.freeze({id:asset.id,name:profile.name||asset.name,image:asset.path,category:kind,vehicleClass:kind,assetId:asset.id,price:stats.price,level:stats.level,speed:stats.speed,attack:stats.attack,defense:stats.defense,capacity:stats.capacity,description});
 }));
 
