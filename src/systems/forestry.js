@@ -55,10 +55,10 @@ export function buyForestryEquipment(s,assetId){
 }
 function siteEquipmentProfile(s,areaId){
  const rows=ensure(s).equipment||[];
- const owned=rows.map(row=>FORESTRY_ASSETS.find(asset=>asset.id===row.assetId)).filter(Boolean);
+ const owned=rows.map(row=>FORESTRY_ASSETS.find(asset=>asset.id===row.assetId)||MACHINERY_ASSETS.find(asset=>asset.id===row.assetId)).filter(Boolean);
  const has=pattern=>owned.some(asset=>pattern.test(asset.file));
- const sawmill=has(/^store_sawmill(?:AS|US)\.png$/i),tableSaw=has(/tableSaw|circularSaw/i),handSaw=has(/handSaw/i),loader=has(/frontloader|wheelLoader|logFork/i),storage=(ensure(s).siteAssets?.[areaId]||[]).some(row=>/woodBarrel|woodBox|woodenCrate|smallWoodDeposit|sawmillContainer|firewoodShed/i.test(FORESTRY_ASSETS.find(asset=>asset.id===row.assetId)?.file||''));
- return {sawmill,tableSaw,handSaw,loader,storage,rateMultiplier:(sawmill?1.35:1)*(tableSaw?1.2:1)*(handSaw?1.08:1),outputBonus:(tableSaw?1:0)+(sawmill?1:0),storageBonus:storage?20:0,handlingBonus:loader?1:0};
+ const sawmill=has(/^store_sawmill(?:AS|US)\.png$/i),tableSaw=has(/circularSaw/i),handSaw=has(/handSaw/i),loader=has(/frontloader|wheelLoader|logFork/i),fellerBuncher=has(/fellerBuncher/i),storage=(ensure(s).siteAssets?.[areaId]||[]).some(row=>/woodBarrel|woodBox|woodenCrate|smallWoodDeposit|sawmillContainer|firewoodShed/i.test(FORESTRY_ASSETS.find(asset=>asset.id===row.assetId)?.file||''));
+ return {sawmill,tableSaw,handSaw,loader,storage,rateMultiplier:(sawmill?1.35:1)*(tableSaw?1.2:1)*(handSaw?1.08:1)*(fellerBuncher?1.2:1),outputBonus:(tableSaw?1:0)+(sawmill?1:0)+(fellerBuncher?4:0),storageBonus:storage?20:0,handlingBonus:loader?1:0};
 }
 export function processLumber(s,now=Date.now()){
  const f=ensure(s),homePlaner=Number(activeHomeBuffs(s).woodPlaner)||0;
