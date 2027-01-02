@@ -39,7 +39,7 @@ test('visible application version matches package version and forces a new PWA c
  assert.match(html,new RegExp('BUY THE BLOCK '+pkg.version));
  assert.match(html,new RegExp('>'+pkg.version+'</a>'));
  assert.match(html,/docs\/GAME_DESIGN_DOCUMENT\.md/);
- assert.match(builder,/const expected='buy-the-block-'\+packageInfo\.version\+'-shell-v'\+version/,'build:pages derives cache name from package version');
+ assert.match(builder,/const expected='buy-the-block-'\+packageInfo\.version\+'-shell-v'\+targetVersion/,'build:pages derives cache name from package version and explicit refresh version');
  assert.ok(sw.includes('buy-the-block-'+pkg.version+'-shell-v'),'service-worker cache name matches package version');
  for(const asset of ['assets/environments/street.webp','assets/environments/underground.webp','src/content/catalogs/location-artwork.js','docs/releases/v1.2.50.md'])assert.ok(sw.includes(asset),'service worker precaches '+asset);
 });
