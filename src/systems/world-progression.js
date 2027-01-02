@@ -23,6 +23,7 @@ export function searchCityLoot(s,locationId='current',method='local',random=Math
  for(const prior of s.worldSearch.history||[]){if(prior.method!=='unique')continue;const priorDistrict=DISTRICTS.find(x=>x.name===prior.district);const id=priorDistrict?.id||prior.district;if(!exploration.uniqueLocations.includes(id))exploration.uniqueLocations.push(id);}
  exploration.uniqueDiscoveries=exploration.uniqueLocations.length;
  s.worldSearch.history=[];
+ s.worldSearch.history=[];
  const unique=[
   {id:'market-row-cache',district:'Market Row',items:[['phone-charger',1],['collectible-pin',2]],cash:45,xp:6},
   {id:'rail-yard-toolbox',district:'Rail Yards',items:[['toolkit',1],['scrap-metal',3],['fastener-kit',1]],cash:20,xp:8},
