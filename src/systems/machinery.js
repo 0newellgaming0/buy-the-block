@@ -1,16 +1,20 @@
 import {MACHINERY_ASSETS} from '../content/catalogs/uploaded-assets.js';
 import {spend} from './economy.js';
+import {getWorldAssetCost} from './world-assets.js';
 
 export function machineryPrice(asset){
  const file=String(asset?.file||'');
+ if(asset?.folder==='industrial-construction')return Math.max(1,Number(getWorldAssetCost(asset.id))||0)*10;
  return /fellerBuncher/i.test(file)?14500:/frontloader|wheelLoader/i.test(file)?5200:/tableSaw/i.test(file)?1450:/circularSaw/i.test(file)?950:/trailer|flatbed/i.test(file)?Math.max(3200,Math.round(3800+(file.length%7)*450)):Math.max(850,Math.round(1800+(file.length%9)*275));
 }
 export function machineryLevel(asset){
  const file=String(asset?.file||'');
+ if(asset?.folder==='industrial-construction')return /excavator|crane/i.test(file)?12:/cementMixer|waterPump|steelDropDeck/i.test(file)?8:5;
  return /fellerBuncher|excavator/i.test(file)?12:/frontloader|wheelLoader|crane/i.test(file)?8:/trailer|flatbed|header/i.test(file)?6:3;
 }
 export function machineryKind(asset){
  const file=String(asset?.file||'');
+ if(asset?.folder==='industrial-construction')return /cementMixer/i.test(file)?'Concrete mixer':/crane/i.test(file)?'Industrial crane':/excavator/i.test(file)?'Excavator':/waterPump/i.test(file)?'Industrial pump':/steelDropDeck/i.test(file)?'Equipment transport trailer':'Industrial machinery';
  if(/fellerBuncher|frontloader|wheelLoader|logFork/i.test(file))return 'Forestry machinery';
  if(/gasTrailer|gooseneckFlatbed|macFlatbed|semiTrailer|tractorTrailer|trailer|waterTrailer|wilsoncarTrailer/i.test(file))return 'Transport trailer';
  if(/header/i.test(file))return 'Harvester header';
@@ -22,6 +26,7 @@ export function machineryKind(asset){
 }
 export function machineryDescription(asset){
  const file=String(asset?.file||'');
+ if(asset?.folder==='industrial-construction')return /cementMixer/i.test(file)?'A powered mixer for preparing concrete and mortar batches at an owned industrial production site.':/crane/i.test(file)?'A compact lifting machine for moving heavy materials around an industrial work site.':/excavator/i.test(file)?'A tracked excavator for digging, loading and moving bulk materials at a production or construction site.':/waterPump/i.test(file)?'An industrial pump for transferring water and process fluids at a production facility.':/steelDropDeck/i.test(file)?'A heavy low-deck trailer for transporting industrial machinery and oversized equipment.':'Industrial machinery supporting production-site operations.';
  if(/fellerBuncher/i.test(file))return 'A dedicated forestry machine for cutting and preparing standing timber during managed woodland operations.';
  if(/frontloader|wheelLoader|logFork/i.test(file))return 'A powered loader configured for lifting, stacking and moving timber or heavy materials around a work site.';
  if(/tableSaw|circularSaw/i.test(file))return 'A powered workshop saw for preparing timber and producing accurately cut components.';
