@@ -847,6 +847,10 @@ function render(){
 document.addEventListener('change',event=>{const select=event.target.closest('[data-studio-vehicle]');if(select){engine.state.vehicles.active=select.value;engine.persist();renderSubsystemWorkspace();return;}});
 document.addEventListener('input',event=>{const input=event.target.closest('[data-studio-input]');if(input){const v=engine.state.vehicles.owned.find(x=>x.id===engine.state.vehicles.active)||engine.state.vehicles.owned[0]||demoRide;if(v){ensureVehicleBuild(v)[input.dataset.studioInput]=input.dataset.studioInput==='plate'?input.value.toUpperCase().replace(/[^A-Z0-9 ]/g,'').slice(0,8):input.value;if(v!==demoRide)engine.persist();const canvas=$('ride-preview-canvas');if(canvas)drawRidePreview(canvas,v.customization,{scene:rideScene,camera:rideCamera,angle:rideAngle,zoom:rideZoom,vehicleId:v.id});}} collapseActionHistories();
 });
+document.addEventListener('btb:satellite-map-select',event=>{
+ const detail=event.detail||{};
+ if(detail.mapId==='talladega'&&detail.interaction==='car-race-entry')showSubsystemPage('car-race-entry');
+});
 document.addEventListener('click',event=>{
  const themeReset=event.target.closest('[data-theme-reset]');if(themeReset){for(const key of ['fontScale','colorVision','themeColor'])engine.state.settings[key]=DEFAULT_SETTINGS[key];engine.persist();render();toast('Theme restored to default settings.');return;}
  const studioTab=event.target.closest('[data-studio-tab]');if(studioTab){renderRideEditor(studioTab.dataset.studioTab);return;}
