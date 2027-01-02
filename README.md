@@ -633,7 +633,7 @@ Release history is kept here so the README introduction and player instructions 
 <summary><strong>1.2.67 Unified work-equipment marketplace</strong></summary>
 
 - Standardized forestry, machinery-directory and industrial work-machine listings on the same marketplace card layout and purchase action.
-- Removed forestry-specific marketplace labels and descriptions; all registered work equipment is presented as ordinary Work equipment listings.
+- Removed forestry-specific marketplace labels and descriptions; forestry and machinery-directory equipment use the ordinary Work equipment listing and purchase flow; industrial machinery shares the card presentation and retains facility ownership rules.
 - Aligned the equipment purchase validation and pricing rules across the registered machinery catalog.
 - Kept timber-stand destinations, chopping actions, commercial lumber businesses and home improvements separate from marketplace machinery.
 - Preserved original uploaded artwork paths and added regression coverage for cross-directory equipment listing and ownership.
