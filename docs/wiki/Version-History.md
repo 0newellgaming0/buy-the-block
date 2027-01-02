@@ -1,12 +1,5 @@
 # Version History
 
-## 1.2.77 — Satellite overview maps
-
-- Updated the player README and in-game version history for the satellite overview.
-- Preserved the three Newell Metro satellite source images and added full-size viewing links.
-- Connected the overview to existing district exploration information without inventing landmark coordinates or altering the original image files.
-
-
 ## 1.2.67
 
 - Unified machinery, forestry-lumber and industrial-construction work equipment under one standard Items Market card and purchase flow; removed forestry-specific marketplace labels and copy.

@@ -12,12 +12,6 @@
 - [x] Use existing supplied artwork for stacked marketplace cards.
 - [x] Separate machinery and implements catalog routes.
 - [x] Remove the redundant machinery purchase-review transition; the dedicated machinery profile owns the purchase action.
-- [x] Run full test, content, deterministic simulation, browser and packaging verification; deployment completed.
-
-
-## 1.2.77 Satellite overview maps
-
-- [x] Preserve all three supplied Newell Metro satellite overview images.
-- [x] Add full-size viewing links and connect the overview to the existing district exploration directory.
-- [x] Document source-image resolution and the restriction against fabricated landmark coordinates.
-- [x] Update the player README, application/package version, visible footer and Game Design Document.
+- [x] Run content validation, complete test suite, deterministic simulation, browser smoke test, Pages build, workspace build and packaged standalone Chromium verification.
+- [x] Merge validated request changes into main and synchronize the complete developer workspace.
+- [x] Update the in-game Player Wiki for Marketplace, Inventory and Vehicles; validate the new guide rules in regression tests.
