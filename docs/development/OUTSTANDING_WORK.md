@@ -12,4 +12,5 @@
 - [x] Use existing supplied artwork for stacked marketplace cards.
 - [x] Separate machinery and implements catalog routes.
 - [x] Remove the redundant machinery purchase-review transition; the dedicated machinery profile owns the purchase action.
-- [ ] Run full local test, content, simulation, browser and packaging verification before merge/deployment.
+- [x] Run content validation, complete test suite, deterministic simulation, browser smoke test, Pages build, workspace build and packaged standalone Chromium verification.
+- [x] Merge validated request changes into main and synchronize the complete developer workspace.
