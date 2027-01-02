@@ -55,7 +55,7 @@ test('purchased machinery-directory equipment persists and contributes its confi
  const asset=MACHINERY_ASSETS.find(x=>x.folder==='machinery'&&/fellerBuncher/i.test(x.file));
  assert.ok(asset);
  const state=createInitialState();state.player.cash=50000;state.player.stamina=100;
- assert.match(buyForestryEquipment(state,asset.id),/purchased as forestry work equipment/);
+ assert.match(buyForestryEquipment(state,asset.id),/purchased as work equipment/);
  assert.ok(state.forestry.equipment.some(x=>x.assetId===asset.id));
  const result=chopWood(state,'pine-ridge',()=>0);
  assert.match(result,/\+4 logs/);
