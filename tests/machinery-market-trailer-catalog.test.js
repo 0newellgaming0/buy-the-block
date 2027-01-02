@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,existsSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {buyForestryEquipment} from '../src/systems/forestry.js';
 import {MACHINERY_ASSETS,INDUSTRIAL_ASSETS} from '../src/content/catalogs/uploaded-assets.js';
 import {TRAILER_CATALOG} from '../src/systems/vehicles.js';
 
@@ -26,7 +28,10 @@ test('marketplace machinery cards use the complete uploaded work-equipment catal
  assert.ok(start>=0&&end>start);
  const renderer=app.slice(start,end);
  assert.match(renderer,/\[\.\.\.MACHINERY_ASSETS\]/);
- assert.match(renderer,/machinery-market-card/);
+ assert.match(renderer,/class="market-card machinery-market-card"/);
+ assert.match(renderer,/Work equipment/);
+ assert.doesNotMatch(renderer,/Forestry work machine|Industrial work machine|Forestry machinery for/);
+ assert.match(renderer,/data-action="buyForestryEquipment"/);
  assert.match(renderer,/catalogIcon\(\{name:asset\.name,image:asset\.path\}\)/);
  assert.ok(MACHINERY_ASSETS.some(x=>x.folder==='machinery'));
  assert.ok(MACHINERY_ASSETS.some(x=>x.folder==='forestry-lumber'));
@@ -51,4 +56,26 @@ test('steel drop-deck is not the sole trailer marketplace listing',()=>{
  assert.ok(TRAILER_CATALOG.some(x=>x.id==='semi-trailer'));
  assert.ok(TRAILER_CATALOG.some(x=>x.id==='wilson-car-trailer'));
  assert.ok(TRAILER_CATALOG.some(x=>x.id==='steel-drop-deck-trailer'));
+});
+
+
+test('forestry and machinery-directory equipment share one purchase path while industrial assets retain facility ownership',()=>{
+ const forestry=readFileSync(new URL('../src/systems/forestry.js',import.meta.url),'utf8');
+ const start=forestry.indexOf('export function buyForestryEquipment');
+ const end=forestry.indexOf('\nfunction siteEquipmentProfile',start);
+ assert.ok(start>=0&&end>start);
+ const purchase=forestry.slice(start,end);
+ assert.match(purchase,/FORESTRY_WORK_EQUIPMENT\.find/);
+ assert.match(forestry,/FORESTRY_WORK_EQUIPMENT=Object\.freeze\(MACHINERY_ASSETS\.filter/);
+ assert.doesNotMatch(purchase,/sawmill/i,'building artwork is excluded from machinery purchases');
+ assert.match(purchase,/f\.equipment\.push\(\{assetId,ownedAt:Date\.now\(\)\}\)/);
+ const folders=new Set(MACHINERY_ASSETS.map(x=>x.folder));
+ for(const folder of ['machinery','forestry-lumber','industrial-construction'])assert.ok(folders.has(folder),folder+' source folder is represented');
+ for(const asset of MACHINERY_ASSETS)assert.ok(existsSync(resolve(process.cwd(),(asset.path.startsWith('/')?asset.path.slice(1):asset.path))),asset.path+' resolves to original artwork');
+ const state={player:{progression:{level:99},cash:100000,bank:0},inventory:{items:[]},events:[],ledger:[],assets:[],settings:{}};
+ const asset=MACHINERY_ASSETS.find(x=>x.folder==='forestry-lumber'&&!/sawmill/i.test(x.file));
+ const result=buyForestryEquipment(state,asset.id);
+ assert.match(result,/purchased/i);
+ assert.ok(state.forestry.equipment.some(x=>x.assetId===asset.id),'purchase is persisted in owned equipment');
+ assert.throws(()=>buyForestryEquipment(state,asset.id),/already own/i);
 });

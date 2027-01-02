@@ -222,7 +222,7 @@ test('forestry props and industrial equipment install only in their supported ga
  assert.equal(BUSINESS_ASSET_LISTINGS.some(x=>x.assetId===barrel.id),false,'barrels never become businesses');
  const forestryAsset=FORESTRY_ASSETS.find(x=>/frontloaderLogFork/i.test(x.file));
  assert.throws(()=>placeWorldAsset(state,forestryAsset.id),/purchased as owned work equipment/);
- assert.match(buyForestryEquipment(state,forestryAsset.id),/purchased as forestry work equipment/);
+ assert.match(buyForestryEquipment(state,forestryAsset.id),/purchased as work equipment/);
  assert.ok(state.forestry.equipment.some(x=>x.assetId===forestryAsset.id));
  for(const file of ['store_arcadeGames.png','store_arcadepacmanGame.png','store_gasstationTank.png','store_shopBarberSet02.png']){
   const asset=COMMERCIAL_LOCATION_ASSETS.find(x=>x.file===file);

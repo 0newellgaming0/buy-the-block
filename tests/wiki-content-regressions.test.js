@@ -59,7 +59,7 @@ test('updated Wiki guide pages carry 1.2.66 and use Newell Lumber Mill artwork',
   'wiki/guides/module-systems-underground-market.html','wiki/guides/module-content-catalogs-underground-market.html',
   'wiki/guides/module-content-catalogs-rpg.html','wiki/guides/module-systems-employment.html','wiki/index.html'
  ]){
-  assert.match(readFileSync(resolve(process.cwd(),path),'utf8'),/Version 1\.2\.66/,path+' version');
+  assert.match(readFileSync(resolve(process.cwd(),path),'utf8'),/Version 1\.2\.67/,path+' version');
  }
  const employment=readFileSync(resolve(process.cwd(),'wiki/guides/module-systems-employment.html'),'utf8');
  assert.match(employment,/Newell Lumber Mill/);

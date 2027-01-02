@@ -2,6 +2,14 @@
 
 # Version History
 
+## 1.2.67
+
+- Unified machinery, forestry-lumber and industrial-construction work equipment under one standard Items Market card and purchase flow; removed forestry-specific marketplace labels and copy.
+- Expanded work-equipment purchase validation and aligned price calculations across the registered machinery catalog.
+- Updated the application and package-lock versions, README, in-game Library asset-registry guidance, Forestry development guide and player Wiki.
+- Preserved timber-stand harvesting, commercial Newell Lumber Mill ownership and Home Wood Planer upgrades as separate gameplay systems.
+- Added regression coverage for common machinery presentation, cross-folder purchase eligibility, asset-backed artwork and persistent ownership.
+
 ## 1.2.66
 
 - Rebuilt Home Upgrades as stacked linked category cards that open dedicated item-and-upgrade views while preserving item profiles, tier gating and installation actions.

@@ -1,4 +1,4 @@
-# Forestry and Lumber · Version 1.2.66
+# Forestry and Lumber · Version 1.2.67
 
 ## Player navigation
 
@@ -17,7 +17,7 @@ Every successful chop costs exactly **1 stamina**, regardless of stand. The play
 
 ## Machinery marketplace and harvest bonuses
 
-Forestry machinery is purchased from the dedicated **Items Market → Machinery & Work Equipment** page. The Forestry workspace links to this page instead of duplicating a machinery purchase catalog. Owned Forestry loaders increase each chop by two logs; owned circular/table saw machinery increases each chop by one log. Bonuses stack with the selected timber stand's normal random yield. Machinery does not replace stamina costs or player-level/Forestry-rank access checks.
+All work machinery is purchased from the shared **Items Market → Machinery & Work Equipment** catalog. Forestry-lumber, machinery and industrial-construction source folders do not create separate marketplace item types: every machine uses the same Work equipment card, price and level gate, purchase action and owned state. The Forestry workspace links to this shared page rather than duplicating machinery listings. Owned loaders increase each chop by two logs; owned circular/table saw machinery increases each chop by one log. These gameplay bonuses do not change the common marketplace listing or ownership behavior. Bonuses stack with the selected timber stand's normal random yield. Machinery does not replace stamina costs or player-level/Forestry-rank access checks.
 
 The commercial Newell Lumber Mill remains a separate business acquisition. Sawmill buildings and log-stack product artwork are not sold as Forestry work machines. The Home Wood Planer remains a Home Improvement amenity.
 
@@ -69,7 +69,7 @@ Finished planks and boards remain the inputs for supported furniture, camping an
 
 Run `npm test`, `npm run validate:content`, `npm run simulate -- --seed 20261231 --days 30`, and `npm run build:pages` after changes to inventory or forestry.
 
-## Artwork and page presentation · 1.2.66
+## Artwork and page presentation · 1.2.67
 
 The Commercial Lumber Mill card uses `assets/commercial-property-business-locations/store_carpentry.png`. The Home Wood Planer uses `assets/forestry-lumber/store_tableSaw_PREFAB.png` on its home-upgrade category and item presentation; it remains a home improvement, not a forestry machine listing.
 

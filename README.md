@@ -1,4 +1,4 @@
-# BUY THE BLOCK 1.2.66
+# BUY THE BLOCK 1.2.67
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
@@ -626,6 +626,17 @@ Release history is kept here so the README introduction and player instructions 
 - Made Recent harvests, Forestry help and Lumber processing help collapsible and collapsed by default.
 - Corrected bulk-order lab product requirements so every bulk order requests two Sealed Cases **and** one Night Dust. Night Dust remains a sellable underground-market product.
 - Added regression coverage for home category navigation, supplied artwork, collapsed forestry disclosures, bulk-order requirements and Night Dust sales.
+
+</details>
+
+<details>
+<summary><strong>1.2.67 Unified work-equipment marketplace</strong></summary>
+
+- Standardized forestry, machinery-directory and industrial work-machine listings on the same marketplace card layout and purchase action.
+- Removed forestry-specific marketplace labels and descriptions; forestry and machinery-directory equipment use the ordinary Work equipment listing and purchase flow; industrial machinery shares the card presentation and retains facility ownership rules.
+- Aligned the equipment purchase validation and pricing rules across the registered machinery catalog.
+- Kept timber-stand destinations, chopping actions, commercial lumber businesses and home improvements separate from marketplace machinery.
+- Preserved original uploaded artwork paths and added regression coverage for cross-directory equipment listing and ownership.
 
 </details>
 
