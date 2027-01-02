@@ -91,10 +91,14 @@ The existing development store-image request list remains the single artwork req
 - Disabling Cheat Mode does not erase the marker from the same save. New careers and imported saves begin unflagged.
 
 ### Satellite overview maps and asset preservation
-- The three source satellite overview maps remain at their original 4096 × 4096 dimensions and are used as source material for world geography and location design.
+- The three satellite overview maps are displayed in the city as source material for geographic review. The current GitHub PNG copies have been verified as 2048 × 2048; do not upscale or overwrite them. If original 4096 × 4096 files exist, replace the repository copies only after their provenance and dimensions are verified.
 - A canonical SHA-1 Git-blob baseline records the existing 762 image assets. Tests fail when a baseline image is missing or modified without an intentional baseline update.
 - Navigation, page-section and system icon references must resolve to registered icon assets. Every neighborhood must resolve to its mapped source artwork.
 
 ### Forestry and neighborhood destinations
 - Forestry is a timber-stand directory with separate destination cards and dedicated harvesting pages. Commercial lumber production belongs in Businesses and Factories; the residential Wood Planer belongs in Home Amenities.
 - Neighborhood cards use their mapped neighborhood artwork. Neighborhood improvements must be presented as a separate destination with linked item cards and dedicated item viewing and purchasing surfaces, including benefits that apply in the selected neighborhood.
+- Neighborhood improvements are stored independently by neighborhood. Players browse stacked project cards, view a dedicated project profile, review a separate purchase page, and see the local benefit before purchase. Purchased projects affect only their selected neighborhood; transit access, exploration foot traffic, green space and resident engagement contribute to local gameplay.
+- The Machinery catalog uses square item cards with linked detail and purchase pages. Industrial production factories remain businesses, while only actual powered machines, implements and transport equipment appear in machinery.
+- Large-scale factory recipes can declare required facility equipment. Cement production requires a purchased cement mixer before a batch can start.
+- Monthly promotion generation runs at the hourly boundary when the current UTC month has no code. A manually dispatched generation starts at the next top-of-hour, and each promotion expires exactly seven days after its start.
