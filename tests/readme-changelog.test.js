@@ -21,7 +21,7 @@ test('all README changelog entries are inside collapsed version disclosures', ()
   const changelog = readme.slice(changelogStart, developmentStart);
   assert.match(changelog, /<details>\s*<summary><strong>Version history<\/strong><\/summary>/);
   const entries = [...changelog.matchAll(/<details>\s*<summary><strong>(?:1\.2\.\d+|Uploaded asset gameplay integration)/g)];
-  assert.equal(entries.length, 18, 'all 18 version entries are retained as individual disclosures');
+  assert.equal(entries.length, 19, 'all 18 version entries are retained as individual disclosures');
   assert.doesNotMatch(changelog, /<details open>/, 'version history is collapsed by default');
   assert.equal((changelog.match(/<details>/g) || []).length, (changelog.match(/<\/details>/g) || []).length);
 });
