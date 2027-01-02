@@ -19,7 +19,7 @@ export function switchSaveSlot(id,storage=safeStorage()){
  const slots=readSlotIndex(storage);if(!slots.some(x=>x.id===id))throw new Error('Career slot not found.');const raw=storage.getItem(slotSaveKey(id))||null;if(!raw)throw new Error('This career slot has no saved progress yet.');storage.setItem(ACTIVE_SLOT_KEY,id);storage.setItem(SAVE_KEY,raw);const previous=storage.getItem(slotPreviousKey(id));if(previous)storage.setItem(PREVIOUS_KEY,previous);else storage.removeItem(PREVIOUS_KEY);return loadGame(storage);
 }
 export function deleteSaveSlot(id,storage=safeStorage()){
- const slots=readSlotIndex(storage);if(slots.length<=1)throw new Error('Keep at least one career slot.');if(!slots.some(x=>x.id===id))throw new Error('Career slot not found.');storage.removeItem(slotSaveKey(id));storage.removeItem(slotPreviousKey(id));const remaining=slots.filter(x=>x.id!==id);storage.setItem(SLOT_INDEX_KEY,JSON.stringify(remaining));if(getActiveSaveSlotId(storage)===id){const next=remaining[0];storage.setItem(ACTIVE_SLOT_KEY,next.id);const raw=storage.getItem(slotSaveKey(next.id));if(raw)storage.setItem(SAVE_KEY,raw);else storage.removeItem(SAVE_KEY);const previous=storage.getItem(slotPreviousKey(next.id));if(previous)storage.setItem(PREVIOUS_KEY,previous);else storage.removeItem(PREVIOUS_KEY);}return getActiveSaveSlotId(storage);
+ const slots=readSlotIndex(storage);if(slots.length<=1)throw new Error('Keep at least one career slot.');if(!slots.some(x=>x.id===id))throw new Error('Career slot not found.');const wasActive=getActiveSaveSlotId(storage)===id;storage.removeItem(slotSaveKey(id));storage.removeItem(slotPreviousKey(id));const remaining=slots.filter(x=>x.id!==id);storage.setItem(SLOT_INDEX_KEY,JSON.stringify(remaining));if(wasActive){const next=remaining[0];storage.setItem(ACTIVE_SLOT_KEY,next.id);const raw=storage.getItem(slotSaveKey(next.id));if(raw)storage.setItem(SAVE_KEY,raw);else storage.removeItem(SAVE_KEY);const previous=storage.getItem(slotPreviousKey(next.id));if(previous)storage.setItem(PREVIOUS_KEY,previous);else storage.removeItem(PREVIOUS_KEY);}return getActiveSaveSlotId(storage);
 }
 export class FallbackStorage {
   constructor(primary = null) { this.primary = primary; this.memory = new Map(); }
@@ -62,7 +62,7 @@ export function loadGame(storage=safeStorage()){
  for(const key of [slotSaveKey(activeId),slotPreviousKey(activeId),SAVE_KEY,PREVIOUS_KEY,...LEGACY_SAVE_KEYS]){
   let raw=null;try{raw=storage?.getItem(key)}catch(error){firstError??=error;continue}
   if(!raw)continue;
-  try{return parseValidSave(raw)}catch(error){
+  try{const parsed=parseValidSave(raw);if(key===slotPreviousKey(activeId)||key===PREVIOUS_KEY){const primaryKey=slotSaveKey(activeId),damaged=storage?.getItem(primaryKey);if(damaged){storage.setItem(primaryKey+'.corrupt',damaged);storage.setItem(SAVE_KEY+'.corrupt',damaged);}storage?.setItem(primaryKey,raw);storage?.setItem(SAVE_KEY,raw);storage?.setItem(PREVIOUS_KEY,raw);}else if(key===SAVE_KEY&&!storage?.getItem(slotSaveKey(activeId)))storage?.setItem(slotSaveKey(activeId),raw);return parsed}catch(error){
    firstError??=error;
    if(key===SAVE_KEY&&/newer game version/i.test(error.message))return {error:error.message};
    if(key===SAVE_KEY){
