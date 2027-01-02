@@ -53,7 +53,7 @@ Business portfolio navigation is a two-level directory. The first level presents
 - Oil plants produce crude-oil stock; refineries convert crude oil into fuel and industrial lubricant; quarries extract raw stone; crushers grade aggregate; cement plants produce concrete batches; and ironworks fabricate structural steel.
 
 ### Monthly promotional code schedule
-- Generate the monthly code at the first top-of-hour UTC workflow boundary on the first day of each month.
+- Generate the monthly code at the next top-of-hour UTC workflow boundary whenever the current calendar month has no code. If the first scheduled run is missed, the next hourly run generates it.
 - The code becomes active at its generated hourly boundary and expires exactly seven days later.
 - The hourly workflow is idempotent and produces no more than one code per calendar month.
 
