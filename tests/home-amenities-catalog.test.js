@@ -85,8 +85,15 @@ test('automotive production exposes palletized racing parts as inventory outputs
 test('home amenity UI uses categorized cards and does not expose every uploaded tool as an installable item',async()=>{
  const app=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
  const css=await readFile(new URL('../styles.css',import.meta.url),'utf8');
- assert.match(app,/HOME_ADDITION_ASSETS,HOME_FURNITURE_ASSETS,UPLOADED_INVENTORY_ITEMS/);
+ assert.match(app,/function renderAmenityGroups\(items\)/);
+ assert.match(app,/installedAmenities=amenities\.filter\(x=>x\.installed\)/);
+ assert.match(app,/availableAmenities=amenities\.filter\(x=>!x\.installed\)/);
+ assert.match(app,/data-open-home-item=/);
+ assert.match(app,/function homeAmenityDescription\(asset\)/);
+ assert.match(app,/Home Wood Planer is a residential amenity/);
  assert.match(app,/home-amenity-category/);
+ assert.match(app,/Installed & active amenities/);
+ assert.match(app,/Available amenities/);
  assert.match(app,/Gang gathering table & chairs/);
  assert.match(app,/Computer station/);
  assert.match(app,/Carpentry crafting station/);
