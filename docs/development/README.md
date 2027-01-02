@@ -41,3 +41,6 @@ The monthly promotional-code workflow runs the existing PWA builder with a force
 - Artwork and icon integrity: docs/development/asset-integrity-baseline.json, tests/icon-asset-integrity.test.js, tests/qa/content-integrity.test.js.
 - Satellite overview source images: assets/maps/satellite_overview01.png, satellite_overview02.png, satellite_overview05.png; viewer: index.html.
 - Full FS25 savegame parsing remains a future integration until the actual Companion source and sample savegame are available. The existing JSON bridge does not transfer vehicle, implement or equipment state.
+
+- Preserved user-provided 1.2.40 progression and mission reference documents: docs/development/reference/1.2.40/README.md. These remain traceable reference sources; current code and tests are authoritative.
+- The 1.2.43 module-project archive is represented by the editable projects/modules workspace and validated by the developer-workspace module test.
