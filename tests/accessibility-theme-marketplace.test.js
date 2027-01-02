@@ -37,10 +37,15 @@ test('items and supplies use stacked category cards instead of a category dropdo
 test('vehicle and machinery categories navigate to separate catalog destinations',async()=>{
  const html=await read('../index.html');
  const app=await read('../src/app.js');
- for(const category of ['cars','trucks','trailers'])assert.match(html,new RegExp('data-vehicle-filter="'+category+'"'));
+ const vehicleCategories=html.slice(html.indexOf('id="market-vehicles"'),html.indexOf('id="market-vehicle-catalog"'));
+ assert.match(vehicleCategories,/Cars, trucks & bikes/);
+ assert.match(vehicleCategories,/data-market-category="vehicle-catalog"/);
+ assert.match(vehicleCategories,/data-market-category="trailers-catalog"/);
+ assert.doesNotMatch(html,/data-vehicle-filter/);
  assert.match(html,/data-market-category="machinery-catalog"/);
  assert.match(html,/data-market-category="implements-catalog"/);
- assert.match(app,/showMarketplaceCategory\('vehicle-catalog'\)/);
+ assert.match(app,/renderMarketPage\('vehicles'/);
+ assert.match(app,/renderMarketPage\('trailers'/);
  assert.match(app,/function vehicleMarketClass/);
  assert.match(app,/data-vehicle-class="\$\{vehicleMarketClass\(v\)\}"/);
 });
