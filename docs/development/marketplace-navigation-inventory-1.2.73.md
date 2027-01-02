@@ -31,3 +31,8 @@ Navigation cards use existing matching catalog and `store_` images. No source as
 ## Validation
 
 The release workflow passed content validation, the complete Node test suite, deterministic simulation, browser smoke testing, Pages build, workspace build and packaged standalone Chromium verification. The GitHub Pages release and complete development workspace archive were successfully generated.
+
+
+## In-game Player Wiki
+
+Updated the in-game player Wiki in the same release. The guides `wiki/guides/item-market.html`, `wiki/guides/inventory.html` and `wiki/guides/vehicles.html` now document the navigation-only category pages, separate catalogs, owned-vehicle placement, direct machinery view-and-purchase profile and production-factory boundary. The regression suite checks these guide statements and their 1.2.73 version labels. No separate public Wiki was created.
