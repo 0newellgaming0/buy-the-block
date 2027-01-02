@@ -133,7 +133,7 @@ Explore the available locations to discover the systems and opportunities they p
 
 ### Satellite overview maps
 
-Open **Scope the Scene** to view the Newell Metro satellite overview imagery. The overview retains the three supplied map images and provides full-size viewing links. Use the district directory alongside the imagery to review current district access and exploration progress. The overview does not claim unverified building-level pins or exact map coordinates.
+Open **Locations → Newell Metro → Satellite overview maps** to use one interactive map workspace for the three supplied environments: Antelope Valley, Talladega and Transylvania. Switch between the original satellite images, zoom and pan, and toggle generic field, road/track, building-area, water/drainage and wooded-area overlays. Selecting the Talladega circuit opens the existing car-racing registration workspace. Map areas are generic geographic features, not real-world business listings or ownership claims.
 
 </details>
 
