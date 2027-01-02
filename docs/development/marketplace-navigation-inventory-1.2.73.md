@@ -56,3 +56,5 @@ Every `data-open-tab="marketplace"` route now calls `showMarketplaceDirectory()`
 - The full developer-workspace workflow must finish its complete verification, module tests, browser tests and workspace artifact generation. A missing or delayed workflow run is not a passing result.
 
 No artwork, product data, purchase flow, factory classification or owned-inventory behavior is changed by this correction.
+
+Catalog back links now carry an explicit parent category: item catalog returns to Items & supplies, vehicle catalog returns to Vehicles, and machinery/implements catalogs return to Machinery & work equipment. Chromium and Node regression coverage verify those destinations.
