@@ -35,7 +35,7 @@ The developer branch exists alongside `main` and is the cumulative development w
 
 Run content validation, the complete test suite (including documentation tests), deterministic simulation, PWA and Pages builds, workspace packaging, source browser smoke tests and standalone-package browser smoke tests.
 
-Documentation tests must verify that referenced source files, test files, artwork and local documentation links exist. Feature documentation must agree with the source catalogs and production rules.
+Documentation tests must verify that referenced source files, test files, artwork and local documentation links exist. Feature documentation must agree with the source catalogs and production rules. Browser regression tests must exercise real user navigation paths in Chromium, including entry from every distinct delegated navigation handler, return from nested pages, reload/session recovery where relevant, and visibility of the intended destination. Static source assertions do not replace browser interaction tests. Wait for all required GitHub Actions jobs to reach a terminal state; inspect failed logs, repair the cause, and rerun the affected checks plus the full suite. A missing, queued or still-running workflow is not a pass.
 
 If a defect or documentation gap is found, update the request-specific branch and developer workspace, then rerun the affected checks and full regression suite.
 
