@@ -87,3 +87,24 @@ test('Search the City is at the top of the City page, shows results there and ne
  assert.ok(actLine);
  assert.doesNotMatch(actLine,/\['travel','explore','searchDistrict','searchCityLoot'/);
 });
+
+test('business portfolio uses stacked category cards and category-specific business listings',()=>{
+ const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+ assert.match(app,/function renderBusinessDirectory\(s\)/);
+ assert.match(app,/business-category-directory/);
+ assert.match(app,/data-business-category=/);
+ assert.match(app,/business-item-directory/);
+ assert.match(app,/data-business-category-back/);
+ assert.match(app,/data-business-profile=/);
+ assert.match(app,/categoryOf=b=>b\.investmentProperty\?'Investment properties'/);
+});
+test('canonical image request list reflects the three separate salvaged-metal images and current requests',()=>{
+ const list=readFileSync(new URL('../docs/development/STORE_IMAGE_REQUEST_LIST_1.2.51.md',import.meta.url),'utf8');
+ assert.match(list,/salvaged-steel-pallet/);
+ assert.match(list,/salvaged-mixed-metal-pallet/);
+ assert.match(list,/salvaged-metal-offcuts-pallet/);
+ assert.match(list,/store_toolBox\.png/);
+ assert.match(list,/store_bank\.png/);
+ assert.match(list,/store_pharmacy\.png/);
+ assert.doesNotMatch(list,/Salvaged metal bundle \(\x60scrap-metal\x60\)/);
+});
