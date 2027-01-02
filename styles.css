@@ -545,3 +545,16 @@ input,select,textarea{font-size:16px}
 .machinery-market-list .machinery-link-art>.catalog-icon-wrap{display:grid;width:100%;height:100%;min-width:0;min-height:0;place-items:center}
 .machinery-market-list .machinery-link-art .catalog-item-image{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center}
 @media(max-width:560px){.machinery-market-list>.stacked-link-card{grid-template-columns:88px minmax(0,1fr) 20px!important;min-height:112px}.machinery-market-list .machinery-link-art{width:88px!important;height:88px!important;min-width:88px;min-height:88px;aspect-ratio:1/1}}
+
+/* Neighborhood improvement navigation and dedicated purchase surfaces. */
+.neighborhood-improvement-directory{display:grid;gap:12px;margin-top:16px}
+.neighborhood-improvement-link{width:100%;min-height:92px;text-align:left;display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;align-items:center;gap:14px}
+.neighborhood-improvement-art{width:64px;height:64px;display:grid;place-items:center;border-radius:12px;background:var(--surface-raised,#20262d)}
+.neighborhood-improvement-art .ui-icon{width:30px;height:30px}
+.neighborhood-improvement-link .stacked-link-copy{min-width:0;display:grid;gap:5px}
+.neighborhood-improvement-link .stacked-link-copy small{white-space:normal}
+.neighborhood-improvement-link .stacked-link-status{font-size:.68rem;font-weight:800;letter-spacing:.06em;color:var(--muted,#9ba8b4)}
+.neighborhood-improvement-large-icon{width:120px;height:120px;display:grid;place-items:center;border-radius:18px;background:var(--surface-raised,#20262d)}
+.neighborhood-improvement-large-icon .ui-icon{width:58px;height:58px}
+.neighborhood-improvement-benefits{margin:10px 0 0;padding-left:22px;display:grid;gap:7px}
+@media(max-width:640px){.neighborhood-improvement-link{grid-template-columns:48px minmax(0,1fr) auto;gap:10px}.neighborhood-improvement-art{width:48px;height:48px}.neighborhood-improvement-link .stacked-link-status{display:none}}
