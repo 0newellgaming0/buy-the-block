@@ -39,8 +39,8 @@ test('local improvement effects affect exploration and destination travel',()=>{
  assert.equal(improved.player.hunger,75);
  const baselineFare=travel(baseline,'market-row');
  const improvedFare=travel(improved,'market-row');
- const baselineFareAmount=Number(baselineFare.match(/\\((\\d+) fare\\)/)?.[1]||0);
- const improvedFareAmount=Number(improvedFare.match(/\\((\\d+) fare\\)/)?.[1]||0);
+ const baselineFareAmount=Number(baselineFare.match(/\((\d+) fare\)/)?.[1]||0);
+ const improvedFareAmount=Number(improvedFare.match(/\((\d+) fare\)/)?.[1]||0);
  assert.ok(improvedFareAmount<baselineFareAmount,`transit-stop improvement should reduce the local fare: ${baselineFare} vs ${improvedFare}`);
 });
 test('locked neighborhoods cannot receive improvements before their progression requirements',()=>{
