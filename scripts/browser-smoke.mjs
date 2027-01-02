@@ -28,6 +28,32 @@ try {
   const response = await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle' });
   if (!response?.ok()) throw new Error(`Homepage returned HTTP ${response?.status()}`);
   await page.waitForTimeout(800);
+  // Start a clean game so the creation dialog does not intercept Marketplace clicks.
+  const creationDialog = page.locator('#character-creation');
+  if (await creationDialog.isVisible()) {
+    await page.locator('#creation-name').fill('Marketplace Regression');
+    await page.locator('[data-create-class]').first().click();
+    await page.locator('[data-create-next="2"]').click();
+    await page.locator('[data-create-trait]').first().click();
+    const skillCount = await page.locator('.creation-skill').count();
+    let allocationAttempts = 0;
+    while (true) {
+      const remainingText = await page.locator('.creation-skill-head strong').innerText();
+      const remaining = Number.parseInt(remainingText, 10);
+      if (remaining === 0) break;
+      if (!Number.isFinite(remaining) || allocationAttempts++ > 40) throw new Error('Could not allocate all starting skill points for browser smoke test.');
+      let allocated = false;
+      for (let i = 0; i < skillCount; i++) {
+        const plus = page.locator('.creation-skill').nth(i).locator('[data-skill-adjust][data-delta="1"]');
+        if (await plus.isEnabled()) { await plus.click(); allocated = true; break; }
+      }
+      if (!allocated) throw new Error('Starting skill allocation has no enabled increment controls.');
+    }
+    await page.locator('[data-create-next="3"]').click();
+    await page.locator('[data-create-difficulty]').first().click();
+    await page.locator('[data-create-finish]').click();
+    await page.waitForFunction(() => document.querySelector('#character-creation')?.classList.contains('hidden'), null, { timeout: 5000 });
+  }
   const title = await page.title();
   const bodyText = await page.locator('body').innerText();
   if (!title || !bodyText.trim()) throw new Error('Application shell did not render meaningful content.');
