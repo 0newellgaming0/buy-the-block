@@ -163,6 +163,14 @@ The following mappings are confirmed and are not image requests:
 | Newell Community Bank | `community-bank` | `assets/commercial-property-business-locations/store_bank.png` |
 | Newell Community Pharmacy | `community-pharmacy` | `assets/commercial-property-business-locations/store_pharmacy.png` |
 | Neighborhood Corner Store | `corner-store` | `assets/commercial-property-business-locations/store_convenStore.png` |
+| Small Grocery Store | existing business catalog entry | `assets/commercial-property-business-locations/store_smallGroceryStore.png` |
+| Newell General Hospital destination | `city-hospital` | `assets/commercial-property-business-locations/store_pharmacy.png` |
+| Labs destination | `labs` | `assets/industrial-construction/store_ironFactory.png` |
+| Business directory destination | `businesses` | `assets/commercial-property-business-locations/store_company01_PLACE.png` |
+| Street Market destination | `streetmarket` | `assets/commercial-property-business-locations/store_smallGroceryStore.png` |
+| Items Market destination | `marketplace` | `assets/commercial-property-business-locations/store_convenStore.png` |
+| Player Exchange destination | `itemmarket` | `assets/commercial-property-business-locations/store_warehouseShop.png` |
+| Forestry & Lumber destination | `forestry` | `assets/forestry-lumber/store_sawmillUS.png` |
 | Newell Lumber Mill | `newell-sawmill` | `assets/commercial-property-business-locations/store_carpentry.png` |
 | Newell Timber & Sawmill | existing business catalog entry | `assets/forestry-lumber/store_sawmillUS.png` |
 
