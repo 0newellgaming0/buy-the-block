@@ -35,3 +35,5 @@
 - [ ] Decide whether map-specific loot weighting is needed; if so, extend the existing loot pool with evidence-based generic feature weights rather than creating a parallel reward system.
 - [x] Research regional agriculture and document a stage-based farming lifecycle recommendation for Antelope Valley and Transylvania (`satellite-farming-lifecycle-research.md`).
 - [ ] Approve and implement the authoritative agricultural field ownership/access model and crop lifecycle, integrating with existing save, inventory, machinery, storage, market and progression systems; do not create a parallel farming simulation.
+
+- [x] Force a service-worker cache refresh on every Pages build so changed same-path JavaScript/CSS assets are not stranded behind an unchanged precache URL list (PR #94).
