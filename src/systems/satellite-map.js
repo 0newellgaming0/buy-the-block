@@ -51,6 +51,7 @@ const MAPS=Object.freeze({
  }
 });
 const SVG='http://www.w3.org/2000/svg';
+if(typeof document!=='undefined'){
 const workspace=document.querySelector('#satellite-map-workspace');
 if(workspace){
  const viewport=workspace.querySelector('[data-satellite-viewport]'),stage=workspace.querySelector('[data-satellite-stage]'),image=workspace.querySelector('[data-satellite-image]'),overlay=workspace.querySelector('[data-satellite-overlay]'),selection=workspace.querySelector('[data-satellite-selection]'),caption=workspace.querySelector('[data-satellite-map-caption]'),fullsize=workspace.querySelector('[data-satellite-fullsize]');
@@ -92,5 +93,6 @@ if(workspace){
  const stop=()=>{drag=null;viewport.classList.remove('is-panning');};viewport.addEventListener('pointerup',stop);viewport.addEventListener('pointercancel',stop);
  viewport.addEventListener('wheel',event=>{event.preventDefault();zoom=Math.max(1,Math.min(4,zoom+(event.deltaY<0 ? 0.15 : -0.15)));transform();},{passive:false});
  setMap(activeMap);
+}
 }
 export {MAPS};
