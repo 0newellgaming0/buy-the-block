@@ -4,6 +4,11 @@ import {readFile} from 'node:fs/promises';
 
 const read=path=>readFile(new URL(path,import.meta.url),'utf8');
 
+test('every direct Marketplace entry restores the root directory before showing the panel',async()=>{
+ const app=await read('../src/app.js');
+ assert.match(app,/const openTab=event\.target\.closest\('\[data-open-tab\]'\);if\(openTab\)\{if\(openTab\.dataset\.openTab==='marketplace'\)showMarketplaceDirectory\(\);showTab\(openTab\.dataset\.openTab\);/);
+});
+
 test('direct Marketplace shortcuts reset nested navigation before opening the panel',async()=>{
  const app=await read('../src/app.js');
  assert.ok(app.includes("const openTab=event.target.closest('[data-open-tab]');if(openTab){if(openTab.dataset.openTab==='marketplace')showMarketplaceDirectory();showTab(openTab.dataset.openTab);"));
@@ -40,15 +45,6 @@ test('catalog back links restore their parent marketplace category',async()=>{
  assert.ok(app.includes("const marketBack=event.target.closest('[data-market-back]');if(marketBack){if(marketBack.dataset.marketBack)showMarketplaceCategory(marketBack.dataset.marketBack);else showMarketplaceDirectory();return;}"));
 });
 
-test('machinery category navigation wrapper closes before catalog destination pages',async()=>{
- const html=await read('../index.html');
- const start=html.indexOf('id="market-machinery"'),end=html.lastIndexOf('<div class="market-category-page hidden" id="market-machinery-catalog"',html.indexOf('id="market-machinery-catalog"',start));
- assert.ok(start>=0&&end>start);
- const section=html.slice(start,end);
- assert.match(section,/data-market-category="machinery-catalog"/);
- assert.match(section,/data-market-category="implements-catalog"/);
- assert.ok(section.endsWith('</div></div>'),'machinery category closes both the navigation stack and its page wrapper');
-});
 test('machinery category navigation wrapper closes before catalog destination pages',async()=>{
  const html=await read('../index.html');
  const start=html.indexOf('id="market-machinery"'),end=html.lastIndexOf('<div class="market-category-page hidden" id="market-machinery-catalog"',html.indexOf('id="market-machinery-catalog"',start));
