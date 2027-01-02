@@ -353,6 +353,12 @@ function renderSettings(){
     const input=document.createElement('input');input.type='checkbox';input.dataset.setting=def.key;input.checked=!!engine.state.settings[def.key];input.setAttribute('aria-label',def.label);
     const visual=document.createElement('span');label.append(input,visual);row.append(copy,label);host.append(row);
   }
+  const preferences=engine.state.settings;
+  const accessibility=$('settings-interface');
+  if(accessibility){
+    const visual=document.createElement('section');visual.className='settings-visual-preferences';visual.innerHTML=`<h3>Visual accessibility</h3><p class="muted">Adjust text size, color-vision support and the game's two-color theme palette.</p><div class="setting-row setting-range-row"><label class="setting-copy" for="setting-font-scale"><b>Interface font size</b><small>100% is the standard size. Increase up to 160%.</small></label><div class="setting-control"><input id="setting-font-scale" data-setting-value="fontScale" type="range" min="100" max="160" step="5" value="${Math.max(100,Math.min(160,Number(preferences.fontScale)||100))}" aria-label="Interface font size"><output for="setting-font-scale">${Math.max(100,Math.min(160,Number(preferences.fontScale)||100))}%</output></div></div><div class="setting-row"><label class="setting-copy" for="setting-color-vision"><b>Color-vision support</b><small>Choose a color-vision profile. Labels, outlines and status symbols remain available as additional cues.</small></label><select id="setting-color-vision" data-setting-value="colorVision" aria-label="Color-vision support"><option value="none">Standard colors</option><option value="protanopia" ${preferences.colorVision==='protanopia'?'selected':''}>Protanopia support</option><option value="deuteranopia" ${preferences.colorVision==='deuteranopia'?'selected':''}>Deuteranopia support</option><option value="tritanopia" ${preferences.colorVision==='tritanopia'?'selected':''}>Tritanopia support</option><option value="high-contrast">High-contrast indicators</option></select></div><div class="setting-row"><label class="setting-copy" for="setting-theme-color"><b>Theme color</b><small>Choose the main theme color. Both green palette variants, card surfaces and accent text update together.</small></label><div class="setting-control"><input id="setting-theme-color" data-setting-value="themeColor" type="color" value="${/^#[0-9a-f]{6}$/i.test(preferences.themeColor||'')?preferences.themeColor:'#b5e48c'}" aria-label="Choose theme color"><output id="setting-theme-color-value">${preferences.themeColor||'#b5e48c'}</output></div></div>`;
+    accessibility.append(visual);
+  }
   const settingsPanel=$('panel-settings');let cheat=$('cheat-mode-menu');
   if(!cheat){cheat=document.createElement('div');cheat.id='cheat-mode-menu';cheat.className='card hidden';settingsPanel.insertBefore(cheat,settingsPanel.lastElementChild);}
   cheat.classList.toggle('hidden',!engine.state.settings.cheatMode);
@@ -772,7 +778,12 @@ function render(){
  document.body.classList.toggle('pref-large-text',!!s.settings.largeText);
  document.body.classList.toggle('pref-large-touch',!!s.settings.largeTouchTargets);
  document.body.classList.toggle('pref-performance',!!s.settings.lowPerformanceMode);
- document.body.classList.toggle('pref-reduced-motion',!!s.settings.reducedMotion);const displayLevel=s.settings.cheatMode&&s.settings.cheats?.unlockAll?999999:s.player.progression.level;
+ document.body.classList.toggle('pref-reduced-motion',!!s.settings.reducedMotion);
+ document.body.classList.remove('pref-color-vision-protanopia','pref-color-vision-deuteranopia','pref-color-vision-tritanopia','pref-color-vision-high-contrast');
+ if(['protanopia','deuteranopia','tritanopia','high-contrast'].includes(s.settings.colorVision))document.body.classList.add('pref-color-vision-'+s.settings.colorVision);
+ const fontScale=Math.max(100,Math.min(160,Number(s.settings.fontScale)||100));document.documentElement.style.setProperty('--font-scale',String(fontScale/100));
+ const themeColor=/^#[0-9a-f]{6}$/i.test(s.settings.themeColor||'')?s.settings.themeColor:'#b5e48c';document.documentElement.style.setProperty('--theme-color',themeColor);document.documentElement.style.setProperty('--green',themeColor);document.documentElement.style.setProperty('--green2','color-mix(in srgb, '+themeColor+' 68%, #101713)');
+ const displayLevel=s.settings.cheatMode&&s.settings.cheats?.unlockAll?999999:s.player.progression.level;
  const employmentAccrual=accrueEmployment(s);const businessAccrual=accrueBusinessIncome(s);const residentialAccrual=accrueResidentialRent(s);const lumberAccrual=processLumber(s);const marketShift=shiftMarket(s);if(employmentAccrual>0||businessAccrual>0||residentialAccrual>0||lumberAccrual.processed>0||marketShift.startsWith('The street market shifted'))engine.persist();
  renderFS25CompanionPanel(s);
  renderCharacterCreation();
@@ -955,6 +966,8 @@ document.addEventListener('change',event=>{
  const cheatToggle=event.target.closest?.('[data-cheat-toggle]');if(cheatToggle){if(!engine.state.settings.cheatMode){cheatToggle.checked=false;return;}const key=cheatToggle.dataset.cheatToggle;engine.state.settings.cheats={...(engine.state.settings.cheats||{}),[key]:cheatToggle.checked};if(key==='noHeat'&&cheatToggle.checked)engine.state.player.progression.heat=0;engine.persist();render();return;}
  if(event.target.id==='cheat-cash-input'||event.target.id==='cheat-level-input')return;
  if(event.target.id==='creation-name'){ try{engine.act('updateCharacterDraft',{name:event.target.value});renderCharacterCreation();}catch(e){toast(e.message,true)}return;}
+ const valueInput=event.target.closest?.('[data-setting-value]');
+ if(valueInput){const key=valueInput.dataset.settingValue;let value=valueInput.value;if(key==='fontScale')value=Math.max(100,Math.min(160,Number(value)||100));if(key==='colorVision'&&!['none','protanopia','deuteranopia','tritanopia','high-contrast'].includes(value))return;if(key==='themeColor'&&!/^#[0-9a-f]{6}$/i.test(value))return;engine.state.settings[key]=value;engine.persist();render();const output=valueInput.parentElement?.querySelector('output');if(output&&key==='fontScale')output.textContent=value+'%';const themeOutput=$('setting-theme-color-value');if(themeOutput&&key==='themeColor')themeOutput.textContent=value.toUpperCase();toast('Visual accessibility settings updated.');return;}
  const input=event.target.closest?.('[data-setting]');if(!input)return;
  try{engine.setSetting(input.dataset.setting,input.checked);render();toast(`${SETTING_DEFINITIONS.find(x=>x.key===input.dataset.setting)?.label||'Setting'} updated.`)}
  catch(e){toast(e.message,true)}
