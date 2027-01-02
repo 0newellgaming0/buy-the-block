@@ -143,3 +143,8 @@ Map content is limited to fields, roads/track, generic building areas, water/dra
 The current source does not contain a general agricultural field lifecycle/ownership model. The map engine does not invent one or create a parallel farming simulator. Generic building areas now expose a map-area search action that reuses the existing `searchCityLoot` stamina, district-weighted loot, inventory, cash and XP behavior and records map/feature context in exploration statistics. It does not introduce a second loot system or map-specific reward tables. Field lifecycle implementation remains pending; regional research and the proposed stage-based architecture are documented in `docs/development/satellite-farming-lifecycle-research.md`.
 
 Implementation: `src/systems/satellite-map.js`, `src/systems/racing.js`, `src/app.js`, `index.html`, `styles.css`. Regression coverage: `tests/satellite-map-gameplay.test.js`, `tests/qa/content-integrity.test.js`, and `scripts/browser-smoke.mjs`. Main PRs: [#90](https://github.com/0newellgaming0/buy-the-block/pull/90) and [#92](https://github.com/0newellgaming0/buy-the-block/pull/92).
+
+
+## Pages service-worker cache refresh
+
+The `build:pages` script now runs `build:pwa -- --force-cache-refresh` before preparing the Pages artifact. This is required even when the precache URL list is unchanged: existing JavaScript or CSS files can change at the same paths, so a path-only cache comparison would otherwise leave deployed clients on stale cached content. Regression coverage: `tests/pwa-cache-refresh.test.js`. Main PR: [#94](https://github.com/0newellgaming0/buy-the-block/pull/94).
