@@ -108,3 +108,13 @@ The existing development store-image request list remains the single artwork req
 - The Machinery catalog uses square item cards with linked detail and purchase pages. Industrial production factories remain businesses, while only actual powered machines, implements and transport equipment appear in machinery.
 - Large-scale factory recipes can declare required facility equipment. Cement production requires a purchased cement mixer before a batch can start.
 - Monthly promotion generation runs at the hourly boundary when the current UTC month has no code. A manually dispatched generation starts at the next top-of-hour, and each promotion expires exactly seven days after its start.
+
+
+## 1.2.72 Addendum — Accessibility and marketplace directories
+
+- Added persistent visual accessibility controls: interface font scaling from 100% to 160%, color-vision support profiles, and a user-selected theme color. The chosen color drives both primary and secondary theme variants and updates page backgrounds, cards, panel surfaces, borders and accent text.
+- Standardized top-level page headers and converted the marketplace root into stacked category cards with gameplay-effect summaries.
+- Replaced the Items & Supplies category dropdown with stacked linked cards and added Cars, Trucks, Trailers, Machinery and Implements entry cards to the Vehicles market.
+- Removed the redundant machinery purchase-review step label while retaining the dedicated item profile and purchase page.
+- Strengthened image integrity validation to compare every tracked image's Git blob hash against the reviewed immutable asset baseline. Image filenames merely being present no longer satisfies the integrity test.
+- No original image assets were intentionally modified.
