@@ -82,11 +82,14 @@ try {
   if (!(await mapStage.getAttribute('style')).includes('scale(1.25)')) throw new Error('Satellite map zoom control did not scale the map stage.');
   await page.locator('[data-satellite-zoom="reset"]').click();
   if (!(await mapStage.getAttribute('style')).includes('scale(1)')) throw new Error('Satellite map reset did not restore the default zoom.');
+  await page.locator('[data-satellite-map="transylvania"]').click();
+  if (!(await mapImage.getAttribute('src')).endsWith('satellite_overview05.png')) throw new Error('Transylvania map configuration did not switch the source image.');
+  await page.locator('[data-satellite-map="talladega"]').click();
   await page.locator('[data-map-feature="tal-track"]').focus();
   await page.keyboard.press('Enter');
   if (!(await page.locator('[data-satellite-selection]').innerText()).includes('Racing circuit')) throw new Error('Keyboard selection did not activate the generic Talladega track feature.');
-  await page.locator('[data-satellite-map="transylvania"]').click();
-  if (!(await mapImage.getAttribute('src')).endsWith('satellite_overview05.png')) throw new Error('Transylvania map configuration did not switch the source image.');
+  await page.waitForFunction(() => document.querySelector('#panel-car-racing')?.classList.contains('active') && document.querySelector('#car-racing-workspace') && !document.querySelector('#car-racing-workspace').classList.contains('hidden'), null, { timeout: 5000 });
+  if (!(await page.locator('#car-racing-workspace').innerText()).includes('Talladega Superspeedway')) throw new Error('Talladega map selection did not open the existing racing entry for the mapped circuit.');
   await page.locator('[data-city-back="home"]').click();
 
   if (await page.locator('#panel-settings #reset-game').count() !== 1) throw new Error('Save reset must exist inside Settings.');
