@@ -52,6 +52,8 @@ export function startBusinessProduction(s,businessId,recipeId,{now=Date.now()}={
  const outputs=recipe.outputs?Object.entries(recipe.outputs).map(([id,quantity])=>({id,quantity:Math.max(1,Math.floor(Number(quantity)||1))})):[{id:recipe.output,quantity:Math.max(1,Math.floor(Number(recipe.quantity)||1))}];
  if(!outputs.length||outputs.some(row=>!itemById(row.id)))throw new Error('One or more production outputs are missing from the item catalog.');
  const projected=new Map(rows.filter(x=>Number(x.qty)>0).map(x=>[x.id,Number(x.qty)||0]));
+ for(const [id,qty] of Object.entries(recipe.inputs))projected.set(id,Math.max(0,(projected.get(id)||0)-qty));
+ for(const [id,qty] of [...projected])if(qty<=0)projected.delete(id);
  for(const output of outputs)projected.set(output.id,(projected.get(output.id)||0)+output.quantity);
  if(projected.size>inventoryCapacity(s))throw new Error('Free inventory slots before starting this production batch.');
  for(const [id,qty] of Object.entries(recipe.inputs)){const row=rows.find(x=>x.id===id);row.qty-=qty;}
