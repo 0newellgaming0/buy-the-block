@@ -14,7 +14,7 @@ test('neighborhood improvements are listed as separate items with neighborhood-s
  assert.ok(bottom.every(x=>x.category&&x.description&&x.benefit));
 });
 test('purchasing an improvement records it only for the selected neighborhood',()=>{
- const state=createInitialState();state.player.cash=100000;state.player.progression.level=99;state.player.progression.streetRep=100;
+ const state=createInitialState();state.player.cash=100000;state.player.progression.level=99;state.player.progression.streetRep=100;state.missions.mastery.community_contract.completed=1;
  const before=state.player.cash;
  const result=purchaseNeighborhoodImprovement(state,'the-bottom|street-lighting',{now:1000});
  assert.match(result,/installed in The Bottom/i);
@@ -27,7 +27,7 @@ test('purchasing an improvement records it only for the selected neighborhood',(
 });
 test('local improvement effects affect exploration and destination travel',()=>{
  const baseline=createInitialState();baseline.player.cash=100000;baseline.player.progression.level=99;baseline.player.progression.streetRep=100;
- const improved=createInitialState();improved.player.cash=100000;improved.player.progression.level=99;improved.player.progression.streetRep=100;
+ const improved=createInitialState();improved.player.cash=100000;improved.player.progression.level=99;improved.player.progression.streetRep=100;improved.missions.mastery.community_contract.completed=3;improved.missions.mastery.logistics_run.completed=3;
  purchaseNeighborhoodImprovement(improved,'the-bottom|community-garden');
  purchaseNeighborhoodImprovement(improved,'market-row|transit-stop');
  assert.equal(getNeighborhoodImprovementEffects(improved,'the-bottom').greenSpace,10);
@@ -60,4 +60,12 @@ test('neighborhood improvements use separate stacked directory, item view and pu
  assert.match(app,/data-neighborhood-improvement-purchase/);
  assert.match(app,/data-action="purchaseNeighborhoodImprovement"/);
  assert.doesNotMatch(html,/id="neighborhood-improvement-directory"[^>]*><details/);
+});
+
+test('neighborhood projects are mission-first and cannot be purchased before existing assignment mastery',()=>{
+ const state=createInitialState();state.player.cash=100000;state.player.progression.level=99;state.player.progression.streetRep=100;
+ assert.throws(()=>purchaseNeighborhoodImprovement(state,'the-bottom|street-lighting'),/Hustle & Opportunity/i);
+ assert.equal(state.player.cash,100000);
+ state.missions.mastery.community_contract.completed=1;
+ assert.match(purchaseNeighborhoodImprovement(state,'the-bottom|street-lighting'),/installed/i);
 });
