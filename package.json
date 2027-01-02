@@ -13,7 +13,7 @@
     "simulate": "node scripts/run-simulations.mjs",
     "verify": "npm run audit:images && npm run validate:content && npm test && npm run simulate -- --seed 20261231 --days 30 && npm run build:pages && npm run build:workspace && npm run test:progressive-qa",
     "test:browser": "node scripts/browser-smoke.mjs",
-    "build:pages": "npm run build:pwa && node scripts/prepare-pages.mjs",
+    "build:pages": "npm run build:pwa -- --force-cache-refresh && node scripts/prepare-pages.mjs",
     "build:pwa": "node scripts/build-pwa.mjs",
     "build:workspace": "node scripts/package-workspace.mjs",
     "test:modules": "node --test tests/module-projects.test.js",
