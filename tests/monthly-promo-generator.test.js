@@ -57,7 +57,7 @@ test('scheduled monthly workflow uses its current top-of-hour boundary when GitH
 
 test('the canonical monthly promotion catalog is parseable by the generator',()=>{
  const source=readFileSync(resolve(process.cwd(),'src/content/catalogs/monthly-promotions.js'),'utf8');
- const match=source.match(/export const MONTHLY_PROMOTIONS = (\\[[\\s\\S]*\\]);\\s*$/);
+ const match=source.match(/export const MONTHLY_PROMOTIONS = (\[[\s\S]*\]);\s*$/);
  assert.ok(match,'monthly promotion catalog export exists');
  assert.doesNotThrow(()=>JSON.parse(match[1]));
 });
