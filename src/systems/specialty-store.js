@@ -24,7 +24,7 @@ export function purchaseSpecialtyItem(s,itemId){
   const row=s.inventory.items.find(x=>x.id===item.itemId);
   if(row)row.qty=(Number(row.qty)||0)+1;else s.inventory.items.push({id:item.itemId,qty:1});
  }
- s.player.busTokens-=item.cost;store.purchases.unshift({id:item.id,name:item.name,cost:item.cost,at:now});
+ s.player.busTokens-=item.cost;store.purchases.unshift({id:item.id,name:item.name,cost:item.cost,at:Date.now()});
  return item.name+' acquired for '+item.cost+' Bus Tokens.';
 }
 export function redeemMonthlyPromoCode(s,rawCode,{now=Date.now()}={}){
