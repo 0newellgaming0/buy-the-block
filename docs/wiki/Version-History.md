@@ -1,14 +1,5 @@
 # Version History
 
-## 1.2.78 — Vehicle and equipment catalog consistency
-
-- Consolidated cars, trucks, motorcycles and bicycles into one vehicle catalog; removed the redundant Trucks destination.
-- Standardized vehicle listing cards to the compact stacked marketplace presentation using the existing supplied artwork.
-- Moved trailers and cargo attachments into a dedicated catalog and removed their duplicate machinery classification.
-- Preserved existing vehicle profiles, purchase actions, owned-vehicle inventory and trailer capacity behavior.
-- Documented the reusable satellite-map engine contract: three geographic configurations, generic geographic locations only, and gameplay actions routed through existing systems.
-
-
 ## 1.2.77 — Satellite overview maps
 
 - Updated the player README and in-game version history for the satellite overview.
