@@ -1,4 +1,4 @@
-# BUY THE BLOCK 1.2.51 — Store Image Request List
+# BUY THE BLOCK — Store Image Request List (maintained through 1.2.69)
 
 This is an artwork mapping inventory, not a request to generate replacement art. Please provide matching supplied `store_` images for the item IDs below. Preserve each item ID; new image mappings should change artwork only, not gameplay identity or stats.
 
@@ -161,3 +161,12 @@ Packaging Supplies is mapped to `assets/forestry-lumber/store_woodenCrate04.png`
 ## Supplying the files
 
 When you send the artwork, include the item ID shown above or a filename-to-item mapping. The implementation will point the existing catalog entry at the supplied file; it will not rename, redraw or replace your source image.
+
+## 1.2.69 audit and maintenance notes
+- This file remains the canonical request list; do not create a parallel versioned copy for subsequent releases.
+- Preserve all existing item IDs and source artwork paths while reconciling the list against the current catalog and uploaded asset registry.
+- Remove an entry only after its exact supplied store artwork is confirmed in the asset registry and the item/business mapping is verified in the game.
+- Add newly introduced business, property-investment, machinery, vehicle, inventory, and trade-good entries only when the exact listing has no valid dedicated image mapping. Include the catalog ID, display name, and current fallback path (or state that no dedicated path exists).
+- Do not request replacement artwork for the Bank, Pharmacy, Small Grocery Store, Neighborhood Corner Store, Newell Lumber Mill, or other business listings already mapped to supplied building artwork. Their existing supplied assets must remain in use.
+- Investment properties and operating businesses remain separate listing types even when their category cards share the same stacked-link presentation.
+- This update does not claim that the historic 1.2.51 entries have all been remapped. Each entry must be checked against the current asset registry before it is marked fulfilled.
