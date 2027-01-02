@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createInitialState} from '../src/core/state.js';
+import {searchCityLoot} from '../src/systems/world-progression.js';
+
+test('city searches cost exactly four stamina and do not retain a search history',()=>{
+ const state=createInitialState();state.player.stamina=20;
+ const message=searchCityLoot(state,'the-bottom','local',()=>.4);
+ assert.equal(state.player.stamina,16);
+ assert.match(message,/City search in The Bottom/);
+ assert.deepEqual(state.worldSearch.history,[]);
+});
+test('unique city discoveries use player progression statistics and are not duplicated',()=>{
+ const state=createInitialState();state.player.stamina=20;
+ searchCityLoot(state,'the-bottom','unique',()=>.4);
+ assert.equal(state.player.stamina,16);
+ assert.deepEqual(state.player.statistics.exploration.uniqueLocations,['the-bottom']);
+ assert.equal(state.player.statistics.exploration.uniqueDiscoveries,1);
+ searchCityLoot(state,'the-bottom','unique',()=>.4);
+ assert.equal(state.player.stamina,12);
+ assert.deepEqual(state.player.statistics.exploration.uniqueLocations,['the-bottom']);
+ assert.equal(state.player.statistics.exploration.uniqueDiscoveries,1);
+ assert.deepEqual(state.worldSearch.history,[]);
+});
+test('city search refuses to run when the player cannot pay four stamina',()=>{
+ const state=createInitialState();state.player.stamina=3;
+ assert.throws(()=>searchCityLoot(state,'the-bottom','local'),/requires 4 stamina/i);
+ assert.equal(state.player.stamina,3);
+});
