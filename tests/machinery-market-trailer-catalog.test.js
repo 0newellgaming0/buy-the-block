@@ -59,7 +59,7 @@ test('steel drop-deck is not the sole trailer marketplace listing',()=>{
 });
 
 
-test('every machinery source folder uses one purchase path and persists owned equipment',()=>{
+test('forestry and machinery-directory equipment share one purchase path while industrial assets retain facility ownership',()=>{
  const forestry=readFileSync(new URL('../src/systems/forestry.js',import.meta.url),'utf8');
  const start=forestry.indexOf('export function buyForestryEquipment');
  const end=forestry.indexOf('\nfunction siteEquipmentProfile',start);
