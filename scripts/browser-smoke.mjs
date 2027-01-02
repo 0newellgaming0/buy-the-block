@@ -58,6 +58,8 @@ try {
     await page.locator('[data-create-finish]').click();
     await page.waitForFunction(() => document.querySelector('#character-creation')?.classList.contains('hidden'), null, { timeout: 5000 });
   }
+  const categoryParentCount = await page.locator('.market-category-page').evaluateAll(pages => new Set(pages.map(page => page.parentElement)).size);
+  if (categoryParentCount !== 1) throw new Error('Marketplace category pages must be sibling destinations, not nested inside one another.');
   const title = await page.title();
   const bodyText = await page.locator('body').innerText();
   if (!title || !bodyText.trim()) throw new Error('Application shell did not render meaningful content.');
