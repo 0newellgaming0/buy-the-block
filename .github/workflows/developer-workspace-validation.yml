@@ -1,4 +1,5 @@
 name: BUY THE BLOCK — Complete Developer Workspace Verification
+# The version-matched GDD addendum is the release record; no separate release-notes file is required.
 
 on:
   push:
