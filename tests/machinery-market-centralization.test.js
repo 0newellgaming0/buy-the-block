@@ -34,7 +34,8 @@ test('the dedicated Items Market machinery page owns industrial machinery purcha
  assert.match(app,/data-action="buyMachinery"/,'dedicated machinery profile contains player purchase action');
  assert.match(app,/data-action="buyIndustrialEquipment"/,'facility purchase remains available on the dedicated profile');
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.equal((html.match(/id="machinery-purchase-page"/g)||[]).length,1,'there is exactly one dedicated purchase-page host');
+ assert.match(html,/id="item-profile-page"/,'machinery view and purchase share the dedicated item profile host');
+ assert.doesNotMatch(html,/machinery-purchase-page/,'no intermediate machinery purchase page remains');
  assert.match(app,/asset\.folder==='machinery'/);
 });
 
