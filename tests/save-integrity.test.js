@@ -54,6 +54,8 @@ test('load recovers a valid previous save without accepting malformed or newer-v
  const state=createInitialState();state.player.cash=7654;
  const storage=memoryStorage({'buy-the-block.save.v12':'{bad','buy-the-block.save.v12.previous':JSON.stringify(state)});
  assert.equal(loadGame(storage).player.cash,7654);
+ assert.equal(storage.getItem('buy-the-block.save.v12'),storage.getItem('buy-the-block.save.v12.previous'));
+ assert.equal(storage.getItem('buy-the-block.save.v12.corrupt'),'{bad');
  const future=memoryStorage({'buy-the-block.save.v12':JSON.stringify({...state,schemaVersion:SAVE_VERSION+1})});
  assert.match(loadGame(future).error,/newer game version/i);
 });
