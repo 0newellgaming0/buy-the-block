@@ -63,10 +63,10 @@ function siteEquipmentProfile(s,areaId){
 export function processLumber(s,now=Date.now()){
  const f=ensure(s),homePlaner=Number(activeHomeBuffs(s).woodPlaner)||0;
  const areaId=f.selectedArea||'pine-ridge',equipment=siteEquipmentProfile(s,areaId);
- const ownedMill=!!f.lumberMill?.owned,millTier=ownedMill?(LUMBER_MILL_TIERS.find(x=>x.tier===Math.max(1,Math.min(5,Number(f.lumberMill.tier)||1)))||LUMBER_MILL_TIERS[0]):null;
- const baseSeconds=ownedMill?millTier.secondsPerLog:(homePlaner||equipment.handSaw||equipment.tableSaw||equipment.sawmill?1800:0);
+ // The Home Wood Planer is a residence amenity; commercial mills now use business production recipes.
+ const baseSeconds=homePlaner||equipment.handSaw||equipment.tableSaw||equipment.sawmill?1800:0;
  const secondsPerLog=baseSeconds?Math.max(180,Math.floor(baseSeconds/equipment.rateMultiplier)):0;
- const millBonus=(millTier?.bonus||0)+equipment.outputBonus;
+ const millBonus=equipment.outputBonus;
  if(!secondsPerLog)return {processed:0,progressSeconds:0,secondsPerLog:0};
  const last=Number(f.lumberMill?.lastProcessedAt)||now,elapsed=Math.max(0,Math.min(86400000,now-last));
  f.lumberMill??={owned:false,progressSeconds:0,lastProcessedAt:now};
