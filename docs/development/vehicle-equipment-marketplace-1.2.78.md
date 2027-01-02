@@ -52,6 +52,4 @@ Map interactions extend existing gameplay systems only. The existing building-ar
 
 ## Validation status
 
-Verified in GitHub Actions: content validation, the complete Node regression suite, 30-day deterministic simulation, browser/offline-shell smoke tests, Pages build, workspace build, packaged standalone Chromium verification and deployment all passed. Developer workspace verification also passed and the workspace/Pages ZIP packages were generated and integrity-checked. GitHub Pages deployment completed successfully at https://0newellgaming0.github.io/buy-the-block/.
-
-The agricultural field ownership/access and crop lifecycle remains an explicit future integration task because the current repository does not yet provide an authoritative farming lifecycle; fields remain generic geographic overlays until that existing-system integration is available.
+Source changes and regression assertions have been added. Full local test, deterministic simulation, browser, Pages, workspace packaging and deployment verification remain required before merge.
