@@ -10,6 +10,15 @@ test('direct Marketplace shortcuts reset nested navigation before opening the pa
  assert.ok(app.includes("if(tab.dataset.tab==='marketplace')showMarketplaceDirectory();showTab(tab.dataset.tab)"));
 });
 
+test('catalog back links restore their parent marketplace category',async()=>{
+ const html=await read('../index.html');
+ const app=await read('../src/app.js');
+ assert.ok(html.includes('data-market-back="items">Back to item categories'));
+ assert.ok(html.includes('data-market-back="vehicles"'));
+ assert.equal((html.match(/data-market-back="machinery"/g)||[]).length,2);
+ assert.ok(app.includes("const marketBack=event.target.closest('[data-market-back]');if(marketBack){if(marketBack.dataset.marketBack)showMarketplaceCategory(marketBack.dataset.marketBack);else showMarketplaceDirectory();return;}"));
+});
+
 test('marketplace category landing pages contain navigation cards only',async()=>{
  const html=await read('../index.html');
  const section=id=>{const start=html.indexOf('id="'+id+'"');assert.ok(start>=0,id+' exists');const next=html.indexOf('<div class="market-category-page hidden"',start+1);return html.slice(start,next<0?html.length:next);};
