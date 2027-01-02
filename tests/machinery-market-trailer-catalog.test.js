@@ -24,7 +24,7 @@ test('machinery marketplace is populated when the player opens its category and 
 
 test('marketplace machinery cards use the complete uploaded work-equipment catalog',()=>{
  const start=app.indexOf('function renderMachineryMarket');
- const end=app.indexOf('function renderExpansion',start);
+ const end=app.indexOf('function renderMachineryProfile',start);
  assert.ok(start>=0&&end>start);
  const renderer=app.slice(start,end);
  assert.match(renderer,/\[\.\.\.MACHINERY_ASSETS\]/);
