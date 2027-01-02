@@ -54,3 +54,10 @@ test('scheduled monthly workflow uses its current top-of-hour boundary when GitH
   assert.equal(promo.expiresAt,'2027-01-09T10:00:00.000Z');
  }finally{rmSync(dir,{recursive:true,force:true});}
 });
+
+test('the canonical monthly promotion catalog is parseable by the generator',()=>{
+ const source=readFileSync(resolve(process.cwd(),'src/content/catalogs/monthly-promotions.js'),'utf8');
+ const match=source.match(/export const MONTHLY_PROMOTIONS = (\\[[\\s\\S]*\\]);\\s*$/);
+ assert.ok(match,'monthly promotion catalog export exists');
+ assert.doesNotThrow(()=>JSON.parse(match[1]));
+});
