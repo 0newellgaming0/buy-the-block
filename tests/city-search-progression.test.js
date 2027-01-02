@@ -30,7 +30,7 @@ test('city search refuses to run when the player cannot pay four stamina',()=>{
 
 test('legacy unique discoveries migrate to player progression and legacy search history is cleared',()=>{
  const state=createInitialState();state.player.stamina=20;
- state.worldSearch.history=[{method:'unique',district:'The Bottom'},{method:'local',district:'The Bottom'}];
+ state.worldSearch={history:[{method:'unique',district:'The Bottom'},{method:'local',district:'The Bottom'}]};
  searchCityLoot(state,'the-bottom','local',()=>.4);
  assert.deepEqual(state.player.statistics.exploration.uniqueLocations,['the-bottom']);
  assert.equal(state.player.statistics.exploration.uniqueDiscoveries,1);
