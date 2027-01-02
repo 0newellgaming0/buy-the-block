@@ -94,6 +94,7 @@ try {
     itemsVisibility: getComputedStyle(document.querySelector('#market-items')).visibility,
     itemsRect: (() => { const r=document.querySelector('#market-items').getBoundingClientRect(); return {width:r.width,height:r.height}; })(),
     parentDisplay: getComputedStyle(document.querySelector('#market-items').parentElement).display,
+    ancestorLayout: (() => { const rows=[]; let node=document.querySelector('#market-items'); while(node&&rows.length<7){const rect=node.getBoundingClientRect(),style=getComputedStyle(node);rows.push({tag:node.tagName,id:node.id,className:node.className,display:style.display,visibility:style.visibility,width:rect.width,height:rect.height});node=node.parentElement;} return rows; })(),
     itemButtonDisabled: document.querySelector('#market-category-grid [data-market-category="items"]')?.disabled,
     activePanels: [...document.querySelectorAll('.panel.active')].map(node => node.id)
   }));
