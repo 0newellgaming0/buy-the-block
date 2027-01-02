@@ -1,4 +1,4 @@
-# BUY THE BLOCK 1.2.67
+# BUY THE BLOCK 1.2.68
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
@@ -618,6 +618,17 @@ Release history is kept here so the README introduction and player instructions 
 <summary><strong>Version history</strong></summary>
 
 <details>
+<summary><strong>1.2.68 Consistent Marketplace Catalogue Cards</strong></summary>
+
+- Standardized categorized item and weapon listings as one-column stacked linked cards.
+- Moved purchase and quantity controls to each item's dedicated profile page.
+- Applied the same stacked-card and dedicated-profile navigation to Machinery & Work Equipment, preserving player work-equipment and industrial-facility ownership rules.
+- Updated in-game System Library and Wiki guidance, developer documentation and the Game Design Document.
+
+</details>
+
+
+<details>
 <summary><strong>1.2.66 Home upgrade navigation, forestry artwork & underground bulk products</strong></summary>
 
 - Rebuilt Home Upgrades as vertically stacked linked category cards. Each category opens its own item-and-upgrade page, with the existing item profiles, installation actions, tier requirements and property-specific ownership preserved.
@@ -797,3 +808,8 @@ Every successful main-branch Pages release also publishes a downloadable `buy-th
 ### Configurable forestry scene artwork
 
 Forestry scene backgrounds are configured in `src/systems/forestry-preview.js`. Add your own WebP artwork under `assets/environments/forestry/` using the documented filenames, then paste its relative path into the Forestry preview's **Adjust scene image** field. The default paths are intentionally blank so the app does not request missing assets before you add them. You can also edit each scene's `focalX`, `focalY`, and `zoom` values to set initial framing. The preview uses a high-DPI canvas and never stretches the source image.
+
+
+## 1.2.68 Marketplace catalogue consistency
+
+Marketplace item and weapon categories now use a consistent single-column stack of linked cards. Each card opens its dedicated item profile; purchasing happens from that profile rather than inline in a multi-column tile. Machinery & Work Equipment uses the same stacked-card navigation and dedicated profile, with work-equipment and industrial-facility purchase rules preserved.
