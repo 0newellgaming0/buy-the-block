@@ -56,3 +56,10 @@ test('production factories are excluded from machinery and remain dedicated busi
   assert.ok(INDUSTRIAL_BUSINESS_LISTINGS.some(x=>x.assetId===asset.id&&x.productionType),file+' has a production business listing');
  }
 });
+
+test('factories and the residential Wood Planer are excluded from machinery listings',()=>{
+ assert.equal(MACHINERY_ASSETS.some(x=>/cementFactory|oilPlant|refinery|stoneCrusher|debrisCrusher|sawmill/i.test(x.file)),false);
+ assert.equal(MACHINERY_ASSETS.some(x=>x.file==='store_tableSaw_PREFAB.png'),false);
+ assert.ok(BUSINESS_LISTINGS.some(x=>x.id==='newell-sawmill'),'Lumber Mill remains a business');
+ assert.ok(BUSINESS_LISTINGS.some(x=>/cement/i.test(x.name)),'cement production remains in Businesses and Factories');
+});
