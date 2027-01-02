@@ -55,7 +55,7 @@ test('each timber stand has its own real environment image and a stacked destina
 test('purchased machinery persists separately while its configured harvest bonus remains available',()=>{
  const asset=MACHINERY_ASSETS.find(x=>x.folder==='machinery'&&/fellerBuncher/i.test(x.file));
  assert.ok(asset);
- const state=createInitialState();state.player.cash=50000;state.player.stamina=100;
+ const state=createInitialState();state.player.cash=50000;state.player.stamina=100;state.player.progression.level=99;
  assert.match(buyMachinery(state,asset.id),/added to your machinery inventory/);
  assert.ok(state.machinery.owned.some(x=>x.assetId===asset.id));
  assert.ok(state.forestry.equipment.some(x=>x.assetId===asset.id));
