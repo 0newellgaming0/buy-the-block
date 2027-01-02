@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101713"><link rel="icon" type="image/png" sizes="256x256" href="assets/icons/buy-the-block-256.png"><link rel="apple-touch-icon" sizes="256x256" href="assets/icons/buy-the-block-256.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="format-detection" content="telephone=no"><title>BUY THE BLOCK 1.2.73</title>
+<meta name="theme-color" content="#101713"><link rel="icon" type="image/png" sizes="256x256" href="assets/icons/buy-the-block-256.png"><link rel="apple-touch-icon" sizes="256x256" href="assets/icons/buy-the-block-256.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="format-detection" content="telephone=no"><title>BUY THE BLOCK 1.2.77</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
 <script type="importmap">{"imports":{"three":"./assets/vendor/three/build/three.module.js"}}</script>
 </head>
@@ -77,21 +77,12 @@
 </section>
 <section class="city-destination" id="city-satellite-map" data-city-page="satellite-map">
  <div class="subpage-back-row"><button class="secondary subpage-back-button" type="button" data-city-back="home"><span class="back-arrow" aria-hidden="true">←</span><span>Back to Newell Metro</span></button></div>
- <div class="section-head"><div><span class="eyebrow">NEWELL METRO · CITY GEOGRAPHY</span><h2>Satellite Overview Maps</h2><p class="muted">Review all three preserved city maps, then use the live district and mission directories to travel, explore and search. Exact landmark pins are withheld until their map positions are verified.</p></div></div>
+ <div class="section-head"><div><span class="eyebrow">NEWELL METRO · CITY GEOGRAPHY</span><h2>Satellite Overview Maps</h2><p class="muted">Review the three preserved city satellite maps.</p></div></div>
  <div class="satellite-overview-grid">
   <article class="card satellite-overview-card"><h3>Satellite Overview 01</h3><img src="assets/maps/satellite_overview01.png" alt="Newell Metro satellite overview map 01" loading="lazy" decoding="async"><a class="satellite-map-fullsize" href="assets/maps/satellite_overview01.png" target="_blank" rel="noopener">Open full-size map</a><p class="small-note">Source map 01 · original repository image preserved</p></article>
   <article class="card satellite-overview-card"><h3>Satellite Overview 02</h3><img src="assets/maps/satellite_overview02.png" alt="Newell Metro satellite overview map 02" loading="lazy" decoding="async"><a class="satellite-map-fullsize" href="assets/maps/satellite_overview02.png" target="_blank" rel="noopener">Open full-size map</a><p class="small-note">Source map 02 · original repository image preserved</p></article>
   <article class="card satellite-overview-card"><h3>Satellite Overview 05</h3><img src="assets/maps/satellite_overview05.png" alt="Newell Metro satellite overview map 05" loading="lazy" decoding="async"><a class="satellite-map-fullsize" href="assets/maps/satellite_overview05.png" target="_blank" rel="noopener">Open full-size map</a><p class="small-note">Source map 05 · original repository image preserved</p></article>
  </div>
- <section class="card satellite-exploration-panel">
-  <div class="section-head"><div><span class="eyebrow">MISSION-FIRST CITY EXPLORATION</span><h3>District activity</h3><p class="muted">Travel and search actions use your current career, district unlocks, stamina, cash and existing loot rewards. Opening this page does not grant loot or progression.</p></div></div>
-  <p id="satellite-exploration-summary" class="small-note"></p>
-  <div id="satellite-district-directory" class="satellite-district-grid" aria-live="polite"></div>
- </section>
- <section class="card satellite-exploration-panel">
-  <div class="section-head"><div><span class="eyebrow">MISSION DESTINATIONS</span><h3>Local leads and landmarks</h3><p class="muted">Mission destinations are shown with their recorded location names and destination areas. They are not drawn as map pins until their positions are verified against the source imagery.</p></div></div>
-  <div id="satellite-mission-destinations" class="satellite-mission-area-list" aria-live="polite"></div>
- </section>
 </section>
 <section class="city-destination" id="city-neighborhood" data-city-page="community"><div class="subpage-back-row"><button class="secondary subpage-back-button" type="button" data-city-back><span class="back-arrow" aria-hidden="true">←</span><span>City</span></button></div><div class="section-head"><div><span class="eyebrow">THE BLOCK IS ALWAYS CHANGING</span><h2>Community</h2></div></div>
 <div class="card" id="panel-city-standing"><div class="metric-line"><span>Community condition</span><b id="community-value">35 / 100</b></div><div class="meter"><span id="community-meter"></span></div><div class="metric-line"><span>Your local reputation</span><b id="reputation-value">10 / 100</b></div><div class="meter reputation"><span id="reputation-meter"></span></div><p class="muted">Local investment can strengthen the neighborhood, but meaningful change takes time and resources.</p><button class="secondary" id="invest-community">Invest <span id="community-investment-cost">$100</span> in the community</button></div><div class="card"><h3>Community personnel</h3><p class="muted">Every city location has its own persistent team of ten local people, including financial, medical, retail and neighborhood services.</p><label for="community-location-select">Choose a location</label><select id="community-location-select"></select><div id="community-personnel-list" class="opportunity-list"></div></div><div class="card" id="city-world-assets"></div>
@@ -179,7 +170,7 @@
  <section class="card"><details class="help-disclosure"><summary>FS25 Companion integration boundaries</summary><div class="help-disclosure-content"><ul><li>FS25 save files are read-only. BUY THE BLOCK does not write changes back into an FS25 save.</li><li>Farm identity, map metadata, finances, farmland, field observations, production references and storage observations can be imported as companion context.</li><li>Vehicles, implements and vehicle ownership are deliberately excluded. No vehicle or implement is matched, linked, transferred or controlled between games.</li><li>Imported FS25 money is shown as a separate farm financial baseline; it is not converted into BUY THE BLOCK cash or bank funds.</li><li>Missing ownership metadata remains unverified. The bridge does not invent field ownership, storage capacity, production recipes or placeable behavior.</li></ul></div></details></section>
 </section>
 </main>
-<footer><span>BUY THE BLOCK · <a href="https://github.com/0newellgaming0/buy-the-block/blob/main/docs/GAME_DESIGN_DOCUMENT.md#1272-addendum" target="_blank" rel="noopener noreferrer" aria-label="Read the BUY THE BLOCK version 1.2.73 Game Design Document addendum">1.2.73</a></span></footer>
+<footer><span>BUY THE BLOCK · <a href="https://github.com/0newellgaming0/buy-the-block/blob/main/docs/GAME_DESIGN_DOCUMENT.md#1277-addendum" target="_blank" rel="noopener noreferrer" aria-label="Read the BUY THE BLOCK version 1.2.77 Game Design Document addendum">1.2.77</a></span></footer>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script type="module">import {restoreIndexedDbSave} from "./src/core/persistence.js";await restoreIndexedDbSave();if(location.protocol==="https:"&&"serviceWorker" in navigator){navigator.serviceWorker.register("./sw.js").catch(()=>{});}</script><script type="module" src="src/app.js"></script>
 </body></html>

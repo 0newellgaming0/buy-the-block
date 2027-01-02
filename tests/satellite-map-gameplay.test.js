@@ -49,27 +49,32 @@ import {readFileSync} from 'node:fs';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
 
-test('satellite viewer preserves all three source maps and provides live district and mission hosts',()=>{
+test('satellite viewer preserves all three source maps without adding directory cards',()=>{
  const start=html.indexOf('id="city-satellite-map"');
  const end=html.indexOf('id="city-neighborhood"',start);
  assert.ok(start>=0&&end>start);
  const page=html.slice(start,end);
  for(const file of ['satellite_overview01.png','satellite_overview02.png','satellite_overview05.png']){assert.ok(page.includes('assets/maps/'+file));assert.ok(page.includes('class=\"satellite-map-fullsize\" href=\"assets/maps/'+file+'\"'));}
- assert.match(page,/id="satellite-district-directory"/);
- assert.match(page,/id="satellite-mission-destinations"/);
- assert.match(page,/landmark pins are withheld|not drawn as map pins/i);
+ assert.doesNotMatch(page,/satellite-exploration-panel|satellite-district-directory|satellite-mission-destinations/);
+ assert.match(page,/Satellite Overview Maps/);
 });
 
-test('satellite viewer renders existing travel, explore, loot and mission actions from career state',()=>{
- assert.match(app,/function renderSatelliteDistrictDirectory\(s\)/);
- assert.match(app,/getCityExplorationOverview\(s\)/);
- assert.match(app,/data-action="travel"/);
- assert.match(app,/data-action="explore"/);
- assert.match(app,/data-action="searchCityLoot"/);
- assert.match(app,/data-action="acceptMission"/);
- assert.match(app,/renderSatelliteDistrictDirectory\(s\);/);
+test('satellite map page does not render extra district or mission directory cards',()=>{
+ assert.doesNotMatch(app,/renderSatelliteDistrictDirectory|satellite-exploration-summary|satellite-mission-destinations/);
 });
-
 test('satellite map presentation does not invent image-relative landmark coordinates',()=>{
  assert.doesNotMatch(html,/data-map-(?:x|y|lng|lat)=/i);
+});
+
+test('player README and application metadata identify satellite overview version 1.2.77',async()=>{
+ const readme=readFileSync(new URL('../README.md',import.meta.url),'utf8');
+ const pkg=JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8'));
+ const lock=JSON.parse(readFileSync(new URL('../package-lock.json',import.meta.url),'utf8'));
+ assert.match(readme,/^# BUY THE BLOCK 1\.2\.77/m);
+ assert.match(readme,/Satellite overview maps/);
+ assert.equal(pkg.version,'1.2.77');
+ assert.equal(lock.version,'1.2.77');
+ assert.equal(lock.packages[''].version,'1.2.77');
+ assert.match(html,/<title>BUY THE BLOCK 1\.2\.77<\/title>/);
+ assert.match(html,/BUY THE BLOCK · <a[^>]*>1\.2\.77<\/a>/);
 });

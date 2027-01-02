@@ -138,3 +138,13 @@ Marketplace category pages are navigation surfaces only. They must not render av
 - A machinery catalog card opens its dedicated item view-and-purchase profile. The profile includes the correct player or facility purchase action. There is no separate intermediate purchase-review page.
 - Cement factories, oil plants, refineries, stone crushers, and other production facilities remain production businesses and are not reclassified as machinery.
 - Preserve source artwork files and paths byte-for-byte. Layout corrections must not alter asset binaries.
+
+
+
+## 1.2.77 Addendum — Satellite overview maps
+
+- The Scope the Scene satellite overview retains the three supplied Newell Metro map images: `satellite_overview01.png`, `satellite_overview02.png` and `satellite_overview05.png`.
+- Each source image is available at its original repository resolution and through a full-size viewing link. Original image files remain unchanged.
+- The overview is paired with the existing district exploration information and current career state.
+- Do not fabricate building pins, landmark positions or geographic coordinates. Exact overlays require verified source-map anchors and a documented image-coordinate transform.
+- Opening the overview is read-only. Existing gameplay actions remain responsible for any travel, exploration or resource changes.
