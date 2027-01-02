@@ -25,7 +25,7 @@ test('catalog back links restore their parent marketplace category',async()=>{
 
 test('machinery category navigation wrapper closes before catalog destination pages',async()=>{
  const html=await read('../index.html');
- const start=html.indexOf('id="market-machinery"'),end=html.indexOf('id="market-vehicle-catalog"',start);
+ const start=html.indexOf('id="market-machinery"'),end=html.indexOf('id="market-machinery-catalog"',start);
  assert.ok(start>=0&&end>start);
  const section=html.slice(start,end);
  assert.match(section,/data-market-category="machinery-catalog"/);
