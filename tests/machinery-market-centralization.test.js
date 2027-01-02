@@ -23,11 +23,17 @@ test('the dedicated Items Market machinery page owns industrial machinery purcha
  assert.match(market,/\[\.\.\.MACHINERY_ASSETS\]/);
  assert.match(app,/data-action="buyIndustrialEquipment"/);
  assert.match(app,/data-action="buyMachinery"/);
- assert.match(market,/stacked-link-card machinery-market-link/);
+ assert.match(market,/market-grid machinery-market-grid/);
+ assert.match(market,/machinery-card-art/);
+ assert.match(market,/machinery-card-view/);
+ assert.doesNotMatch(market,/stacked-link-card machinery-market-link/);
  assert.match(app,/function renderMachineryProfile\(/);
  assert.match(app,/function renderMachineryPurchasePage\(/);
  assert.match(app,/data-machinery-purchase-review/);
  assert.match(app,/data-machinery-purchase-back/);
+ assert.match(app,/const machineryPurchaseReview=event\.target\.closest/);
+ assert.match(app,/const machineryPurchaseBack=event\.target\.closest/);
+ assert.match(app,/renderMachineryPurchasePage\(\);marketplaceScreen='machinery-purchase'/);
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
  assert.equal((html.match(/id="machinery-purchase-page"/g)||[]).length,1,'there is exactly one dedicated purchase-page host');
  assert.match(app,/asset\.folder==='machinery'/);
