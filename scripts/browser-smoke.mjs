@@ -37,7 +37,7 @@ try {
   if (await page.locator('#gang-vehicle-management').count() !== 0) throw new Error('Gang vehicle assignment must not appear on the fighting characters page.');
   // Exercise Marketplace navigation in Chromium, not just source-text assertions.
   const marketplaceTab = page.locator('[data-tab="marketplace"]').first();
-  if (await marketplaceTab.count() !== 1) throw new Error('The Marketplace navigation entry is missing or duplicated.');
+  if (!(await marketplaceTab.count())) throw new Error('The Marketplace navigation entry is missing or duplicated.');
   const assertMarketplaceDirectory = async label => {
     await page.waitForFunction(() => {
       const panel = document.querySelector('#panel-marketplace');
@@ -65,10 +65,10 @@ try {
   if (!(await page.locator('#market-machinery').isVisible())) throw new Error('Machinery catalog back navigation did not restore its category page.');
   // The Crafting shortcut uses data-open-tab, a separate event path from the top navigation.
   const craftingTab = page.locator('[data-tab="crafting"]').first();
-  if (await craftingTab.count() !== 1) throw new Error('Crafting navigation entry is missing.');
+  if (!(await craftingTab.count())) throw new Error('Crafting navigation entry is missing.');
   await craftingTab.evaluate(element => element.click());
   const marketplaceShortcut = page.locator('#panel-crafting [data-open-tab="marketplace"]').first();
-  if (await marketplaceShortcut.count() !== 1) throw new Error('The Crafting-to-Marketplace shortcut is missing.');
+  if (!(await marketplaceShortcut.count())) throw new Error('The Crafting-to-Marketplace shortcut is missing.');
   await marketplaceShortcut.evaluate(element => element.click());
   await assertMarketplaceDirectory('Direct Crafting shortcut');
   const artwork = await page.evaluate(async () => {
