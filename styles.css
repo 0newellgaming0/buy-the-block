@@ -459,3 +459,16 @@ input,select,textarea{font-size:16px}
 @media(max-width:520px){.job-card-heading{grid-template-columns:82px minmax(0,1fr);gap:9px}.job-card-artwork{width:82px;height:76px}.job-progress-grid{grid-template-columns:1fr}.subpage-back-button{min-height:40px;padding:9px 12px}}
 
 .page-pagination-button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:7px 11px;border-radius:9px}
+
+
+/* Business directory stacked category and listing cards */
+.stacked-link-list{display:flex;flex-direction:column;gap:10px;width:100%;margin-top:12px}
+.stacked-link-card{display:grid;grid-template-columns:72px minmax(0,1fr) 24px;align-items:center;gap:12px;width:100%;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:var(--surface,rgba(255,255,255,.035));color:var(--text);text-align:left;cursor:pointer;transition:border-color .16s ease,background .16s ease,transform .16s ease}
+.stacked-link-card:hover,.stacked-link-card:focus-visible{border-color:var(--green);background:rgba(120,170,105,.09);outline:none}
+.stacked-link-art{display:grid;place-items:center;width:72px;height:62px;overflow:hidden;padding:4px;border-radius:10px;background:rgba(8,14,11,.34)}
+.stacked-link-art .catalog-icon-wrap,.stacked-link-art .catalog-item-image{display:grid;width:100%;height:100%;max-width:100%;max-height:100%;place-items:center;object-fit:contain}
+.stacked-link-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.stacked-link-copy strong{font-size:14px;line-height:1.25}
+.stacked-link-copy small{color:var(--muted);font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+.stacked-link-arrow{justify-self:end;color:var(--green);font-size:22px;font-weight:800}
+@media(max-width:520px){.stacked-link-card{grid-template-columns:58px minmax(0,1fr) 20px;gap:9px;padding:10px}.stacked-link-art{width:58px;height:54px}.crafting-recipe-hero{grid-template-columns:76px minmax(0,1fr);gap:10px}.crafting-recipe-hero-art{width:76px;height:76px}}
