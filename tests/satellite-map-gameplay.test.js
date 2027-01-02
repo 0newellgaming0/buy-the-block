@@ -50,6 +50,7 @@ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
 
 import {MAPS} from '../src/systems/satellite-map.js';
+import {RACE_TRACKS} from '../src/systems/racing.js';
 
 test('satellite map engine provides three distinct geographic configurations over the original images',()=>{
  assert.deepEqual(Object.keys(MAPS),['antelope-valley','talladega','transylvania']);
@@ -84,7 +85,11 @@ test('satellite viewer exposes one map canvas, map switching, zoom and generic g
 test('map configurations use generic gameplay geography and contain no real-world business or venue listings',()=>{
  const serialized=JSON.stringify(MAPS).toLowerCase();
  assert.doesNotMatch(serialized,/business|commercial|store|shop|venue|company|restaurant|landmark/);
- assert.ok(MAPS.talladega.features.some(x=>x.type==='roads'&&x.label==='Racing circuit'));
+ assert.ok(MAPS.talladega.features.some(x=>x.type==='roads'&&x.label==='Racing circuit'&&x.interaction==='car-race-entry'));
+ const talladega=RACE_TRACKS.find(x=>x.id==='talladega-superspeedway');
+ assert.ok(talladega,'Talladega map track must use the existing racing catalog');
+ assert.equal(talladega.length,2.66);
+ assert.equal(talladega.surface,'asphalt');
  assert.ok(MAPS['antelope-valley'].features.some(x=>x.type==='fields'));
  assert.ok(MAPS.transylvania.features.some(x=>x.type==='water'));
 });
@@ -94,6 +99,8 @@ test('satellite map selection emits a stable generic feature event without chang
  assert.match(source,/btb:satellite-map-select/);
  assert.match(source,/featureType:feature.type/);
  assert.match(source,/mapId:activeMap/);
+ assert.match(source,/interaction:feature\.interaction\|\|null/);
+ assert.match(app,/detail\.mapId==='talladega'&&detail\.interaction==='car-race-entry'/);
  assert.doesNotMatch(source,/engine\.state|localStorage|indexedDB|fetch\(/);
 });
 
