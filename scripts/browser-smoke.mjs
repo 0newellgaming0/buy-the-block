@@ -28,6 +28,38 @@ try {
   const response = await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle' });
   if (!response?.ok()) throw new Error(`Homepage returned HTTP ${response?.status()}`);
   await page.waitForTimeout(800);
+  // Start a clean game so the creation dialog does not intercept Marketplace clicks.
+  const creationDialog = page.locator('#character-creation');
+  if (await creationDialog.isVisible()) {
+    await page.locator('#creation-name').evaluate(element => {
+      element.value = 'Marketplace Regression';
+      element.dispatchEvent(new Event('change', { bubbles: true }));
+    });
+    await page.locator('[data-create-class]').first().evaluate(element => element.click());
+    await page.locator('[data-create-next="2"]').evaluate(element => element.click());
+    await page.waitForFunction(() => !!document.querySelector('[data-create-trait]'), null, { timeout: 5000 });
+    await page.locator('[data-create-trait]').first().click();
+    const skillCount = await page.locator('.creation-skill').count();
+    let allocationAttempts = 0;
+    while (true) {
+      const remainingText = await page.locator('.creation-skill-head strong').innerText();
+      const remaining = Number.parseInt(remainingText, 10);
+      if (remaining === 0) break;
+      if (!Number.isFinite(remaining) || allocationAttempts++ > 40) throw new Error('Could not allocate all starting skill points for browser smoke test.');
+      let allocated = false;
+      for (let i = 0; i < skillCount; i++) {
+        const plus = page.locator('.creation-skill').nth(i).locator('[data-skill-adjust][data-delta="1"]');
+        if (await plus.isEnabled()) { await plus.click(); allocated = true; break; }
+      }
+      if (!allocated) throw new Error('Starting skill allocation has no enabled increment controls.');
+    }
+    await page.locator('[data-create-next="3"]').click();
+    await page.locator('[data-create-difficulty]').first().click();
+    await page.locator('[data-create-finish]').click();
+    await page.waitForFunction(() => document.querySelector('#character-creation')?.classList.contains('hidden'), null, { timeout: 5000 });
+  }
+  const categoryParentCount = await page.locator('.market-category-page').evaluateAll(pages => new Set(pages.map(page => page.parentElement)).size);
+  if (categoryParentCount !== 1) throw new Error('Marketplace category pages must be sibling destinations, not nested inside one another.');
   const title = await page.title();
   const bodyText = await page.locator('body').innerText();
   if (!title || !bodyText.trim()) throw new Error('Application shell did not render meaningful content.');
@@ -35,6 +67,55 @@ try {
   if (await page.locator('footer #reset-game').count() !== 0) throw new Error('Save reset must not appear in the global footer.');
   if (await page.locator('#specialty-store-listings').count() !== 1) throw new Error('Bus Token specialty store is missing from the marketplace.');
   if (await page.locator('#gang-vehicle-management').count() !== 0) throw new Error('Gang vehicle assignment must not appear on the fighting characters page.');
+  // Exercise real Marketplace entry links and nested navigation in Chromium.
+  const craftingTab = page.locator('[data-tab="crafting"]').first();
+  if (!(await craftingTab.count())) throw new Error('Crafting navigation entry is missing.');
+  const marketplaceShortcut = page.locator('#panel-crafting [data-open-tab="marketplace"]').first();
+  if (!(await marketplaceShortcut.count())) throw new Error('The Crafting-to-Marketplace shortcut is missing.');
+  const assertMarketplaceDirectory = async label => {
+    await page.waitForFunction(() => {
+      const panel = document.querySelector('#panel-marketplace');
+      const directory = document.querySelector('#market-category-grid');
+      return panel?.classList.contains('active') && directory && !directory.classList.contains('hidden');
+    }, null, { timeout: 5000 }).catch(() => { throw new Error(label + ': Marketplace directory did not become visible.'); });
+    if (await page.locator('#market-items').isVisible()) throw new Error(label + ': stale item category remained visible.');
+    if (await page.locator('#market-machinery').isVisible()) throw new Error(label + ': stale machinery category remained visible.');
+  };
+  await craftingTab.evaluate(element => element.click());
+  await marketplaceShortcut.evaluate(element => element.click());
+  await assertMarketplaceDirectory('Initial Crafting shortcut');
+  await page.locator('#market-category-grid [data-market-category="items"]').click();
+  if (!(await page.locator('#market-items').isVisible())) throw new Error('Items category did not open from the Marketplace directory.');
+  await page.locator('#market-items [data-market-filter="all"]').click();
+  if (!(await page.locator('#market-items-catalog').isVisible())) throw new Error('Dedicated items catalog did not open.');
+  await page.locator('#market-items-catalog [data-market-back]').click();
+  if (!(await page.locator('#market-items').isVisible())) throw new Error('Items catalog did not return to its parent category.');
+  await page.locator('#market-items [data-market-back]').first().click();
+  await assertMarketplaceDirectory('Items category back navigation');
+  await page.locator('#market-category-grid [data-market-category="vehicles"]').click();
+  if (!(await page.locator('#market-vehicles').isVisible())) throw new Error('Vehicle category did not open from the Marketplace directory.');
+  await page.locator('#market-vehicles [data-vehicle-filter="cars"]').click();
+  await page.waitForFunction(() => { const panel = document.querySelector('#market-vehicle-catalog'); return panel && !panel.classList.contains('hidden'); }, null, { timeout: 3000 }).catch(async () => {
+    const state = await page.evaluate(() => ({ marketplace: document.querySelector('#panel-marketplace')?.className, vehicles: document.querySelector('#market-vehicles')?.className, catalog: document.querySelector('#market-vehicle-catalog')?.className, title: document.querySelector('#vehicle-catalog-title')?.textContent }));
+    throw new Error('Dedicated vehicle catalog did not open: ' + JSON.stringify(state));
+  });
+  await page.locator('#market-vehicle-catalog [data-market-back]').click();
+  if (!(await page.locator('#market-vehicles').isVisible())) throw new Error('Vehicle catalog did not return to its parent category.');
+  await page.locator('#market-vehicles [data-market-back]').first().click();
+  await assertMarketplaceDirectory('Vehicle category back navigation');
+  await page.locator('#market-category-grid [data-market-category="machinery"]').click();
+  if (!(await page.locator('#market-machinery').isVisible())) throw new Error('Machinery category did not open from the Marketplace directory.');
+  await page.locator('#market-machinery [data-market-category="machinery-catalog"]').click();
+  if (!(await page.locator('#market-machinery-catalog').isVisible())) throw new Error('Dedicated machinery catalog did not open.');
+  await page.locator('#market-machinery-catalog [data-market-back]').click();
+  if (!(await page.locator('#market-machinery').isVisible())) throw new Error('Machinery catalog did not return to its parent category.');
+  await page.locator('#market-machinery [data-market-back]').first().click();
+  await assertMarketplaceDirectory('Machinery category back navigation');
+  // Leave Marketplace in a nested state and re-enter through a different subsystem shortcut.
+  await page.locator('#market-category-grid [data-market-category="items"]').click();
+  await craftingTab.evaluate(element => element.click());
+  await marketplaceShortcut.evaluate(element => element.click());
+  await assertMarketplaceDirectory('Direct Crafting shortcut after nested navigation');
   const artwork = await page.evaluate(async () => {
     const paths = [
       '/assets/catalog/phone-basic.webp',

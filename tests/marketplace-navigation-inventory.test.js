@@ -4,6 +4,11 @@ import {readFile} from 'node:fs/promises';
 
 const read=path=>readFile(new URL(path,import.meta.url),'utf8');
 
+test('every direct Marketplace entry restores the root directory before showing the panel',async()=>{
+ const app=await read('../src/app.js');
+ assert.match(app,/const openTab=event\.target\.closest\('\[data-open-tab\]'\);if\(openTab\)\{if\(openTab\.dataset\.openTab==='marketplace'\)showMarketplaceDirectory\(\);showTab\(openTab\.dataset\.openTab\);/);
+});
+
 test('direct Marketplace shortcuts reset nested navigation before opening the panel',async()=>{
  const app=await read('../src/app.js');
  assert.ok(app.includes("const openTab=event.target.closest('[data-open-tab]');if(openTab){if(openTab.dataset.openTab==='marketplace')showMarketplaceDirectory();showTab(openTab.dataset.openTab);"));
@@ -12,6 +17,23 @@ test('direct Marketplace shortcuts reset nested navigation before opening the pa
 test('primary Marketplace tab route also clears nested navigation state',async()=>{
  const app=await read('../src/app.js');
  assert.ok(app.includes("const tab=event.target.closest('[data-tab]');if(tab){if(tab.dataset.tab==='marketplace')showMarketplaceDirectory();showTab(tab.dataset.tab);"));
+});
+
+test('all Marketplace category pages are sibling destinations in the DOM',async()=>{
+ const html=await read('../index.html');
+ const start=html.indexOf('id="panel-marketplace"'),end=html.indexOf('id="panel-inventory"',start);
+ assert.ok(start>=0&&end>start,'Marketplace panel bounds exist');
+ const section=html.slice(start,end),stack=[],parents=[];
+ for(const match of section.matchAll(/<[^>]+>/g)){
+  const tag=match[0];
+  if(tag.startsWith('</div')){stack.pop();continue;}
+  if(!tag.startsWith('<div'))continue;
+  const id=tag.match(/id="([^"]+)"/)?.[1];
+  if(id&&id.startsWith('market-')&&tag.includes('market-category-page'))parents.push(stack.at(-1)||null);
+  stack.push(id||null);
+ }
+ assert.ok(parents.length>=8,'Marketplace category destinations are present');
+ assert.equal(new Set(parents).size,1,'Marketplace category pages must not be nested under another category page');
 });
 
 test('catalog back links restore their parent marketplace category',async()=>{
