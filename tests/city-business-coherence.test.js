@@ -102,7 +102,7 @@ test('Search the City costs four stamina and does not display or append search h
  assert.match(html,/Search the City · 4 Stamina/);
  assert.doesNotMatch(html,/city-search-results|city-loot-history|Search history below/i);
  assert.doesNotMatch(app,/city-search-results|city-loot-history|worldSearch\.history/);
- const actLine=app.split('\\n').find(x=>x.startsWith('function act('));
+ const actLine=app.split('\n').find(x=>x.startsWith('function act('));
  assert.ok(actLine);
  assert.doesNotMatch(actLine,/\\['travel','explore','searchDistrict','searchCityLoot'/);
 });
