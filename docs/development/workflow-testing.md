@@ -54,3 +54,11 @@ Navigation and subsystem cards use pictograms in icon-only slots; visible labels
 - Lumber output scales from 3 planks + 2 boards at Forestry rank 1 to 12 planks + 11 boards at rank 10.
 - Automated processing pauses safely if the resulting new material types would exceed inventory capacity.
 - Verify existing save normalization and equipment loadouts continue to preserve stacked item quantities.
+
+
+## Pages service-worker cache refresh
+
+- `npm run build:pages` must invoke `npm run build:pwa -- --force-cache-refresh` before preparing the Pages artifact.
+- Do not rely only on precache path changes to rotate the service-worker cache. Existing files can change contents without changing their URL paths.
+- Verify the generated `sw.js` shell cache version advances when `build:pages` runs, including when only existing same-path assets changed.
+- Regression test: `tests/pwa-cache-refresh.test.js`.
