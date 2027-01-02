@@ -60,15 +60,8 @@ test('satellite viewer preserves all three source maps without adding directory 
 });
 
 test('satellite map page does not render extra district or mission directory cards',()=>{
- assert.match(app,/function renderSatelliteDistrictDirectory\(s\)/);
- assert.match(app,/getCityExplorationOverview\(s\)/);
- assert.match(app,/data-action="travel"/);
- assert.match(app,/data-action="explore"/);
- assert.match(app,/data-action="searchCityLoot"/);
- assert.match(app,/data-action="acceptMission"/);
- assert.match(app,/renderSatelliteDistrictDirectory\(s\);/);
+ assert.doesNotMatch(app,/renderSatelliteDistrictDirectory|satellite-exploration-summary|satellite-mission-destinations/);
 });
-
 test('satellite map presentation does not invent image-relative landmark coordinates',()=>{
  assert.doesNotMatch(html,/data-map-(?:x|y|lng|lat)=/i);
 });
