@@ -96,6 +96,7 @@ The existing development store-image request list remains the single artwork req
 - Mission destinations are surfaced separately using each mission's recorded `location`, `locationId` and destination-area field. The mission destination-area vocabulary is not silently conflated with the six progression district names.
 - Exact landmark pins and pixel coordinates remain disabled until the source images have verified landmark anchors and a documented image-coordinate transform. Venue names alone are not proof of a visible map position.
 - Opening the map is read-only: it does not grant loot, generate missions, spend resources or mutate a save. Gameplay buttons call the existing action registry and retain existing resource, economy and progression rules.
+- Ordinary city loot may prioritize missing items from offered mission supply requirements, allowing scavenging to support mission preparation without changing mission acceptance or reward rules.
 - A canonical SHA-1 Git-blob baseline records the existing 762 image assets. Tests fail when a baseline image is missing or modified without an intentional baseline update.
 - Navigation, page-section and system icon references must resolve to registered icon assets. Every neighborhood must resolve to its mapped source artwork.
 
