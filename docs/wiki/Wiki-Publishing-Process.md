@@ -1,6 +1,6 @@
 # Wiki Publishing Process
 
-**Game version: 1.2.55**
+**Game version: 1.2.67**
 
 Edit Wiki pages in the repository's `docs/wiki/` directory. Do not make undocumented manual-only Wiki edits. Keep `Home.md` and `_Sidebar.md` aligned with the page set.
 
