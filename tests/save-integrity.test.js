@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createInitialState, normalizeState } from '../src/core/state.js';
 import { SAVE_VERSION } from '../src/core/constants.js';
-import { decodeSave, encodeSave } from '../src/core/persistence.js';
+import { decodeSave, encodeSave, loadGame, saveGame } from '../src/core/persistence.js';
+import { GameEngine } from '../src/core/game.js';
 
 test('current saves round-trip without losing gameplay state', () => {
   const state=createInitialState();
@@ -32,4 +33,27 @@ test('legacy partial saves receive safe defaults while preserving known progress
 test('save import rejects malformed and unrelated JSON', () => {
   assert.throws(()=>decodeSave('{not json'),/valid JSON/);
   assert.throws(()=>decodeSave(JSON.stringify({hello:'world'})),/valid BUY THE BLOCK save/);
+});
+
+function memoryStorage(seed={}){const values=new Map(Object.entries(seed));return {getItem:key=>values.get(key)??null,setItem:(key,value)=>values.set(key,String(value)),removeItem:key=>values.delete(key),values};}
+test('save writes validate the candidate and retain the previous valid save before replacement',()=>{
+ const storage=memoryStorage(),first=createInitialState();first.player.cash=1400;saveGame(first,storage);
+ const second=structuredClone(first);second.player.cash=2800;saveGame(second,storage);
+ assert.equal(JSON.parse(storage.getItem('buy-the-block.save.v12')).player.cash,2800);
+ assert.equal(JSON.parse(storage.getItem('buy-the-block.save.v12.previous')).player.cash,1400);
+ assert.throws(()=>saveGame({player:{},settings:{}},storage),/integrity check/i);
+});
+test('corrupt primary save is never overwritten by a new game session',()=>{
+ const damaged='{broken save bytes}',storage=memoryStorage({'buy-the-block.save.v12':damaged});
+ const engine=new GameEngine({storage});
+ assert.ok(engine.lastError);
+ assert.throws(()=>engine.save(),/Save protection is active/);
+ assert.equal(storage.getItem('buy-the-block.save.v12'),damaged);
+});
+test('load recovers a valid previous save without accepting malformed or newer-version saves',()=>{
+ const state=createInitialState();state.player.cash=7654;
+ const storage=memoryStorage({'buy-the-block.save.v12':'{bad','buy-the-block.save.v12.previous':JSON.stringify(state)});
+ assert.equal(loadGame(storage).player.cash,7654);
+ const future=memoryStorage({'buy-the-block.save.v12':JSON.stringify({...state,schemaVersion:SAVE_VERSION+1})});
+ assert.match(loadGame(future).error,/newer game version/i);
 });
