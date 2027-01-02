@@ -22,12 +22,18 @@ test('the dedicated Items Market machinery page owns industrial machinery purcha
  const market=app.slice(start,end);
  assert.match(market,/\[\.\.\.MACHINERY_ASSETS\]/);
  assert.match(app,/data-action="buyIndustrialEquipment"/);
- assert.match(app,/data-action="buyForestryEquipment"/);
+ assert.match(app,/data-action="buyMachinery"/);
  assert.match(market,/stacked-link-card machinery-market-link/);
+ assert.match(app,/function renderMachineryProfile\(/);
+ assert.match(app,/function renderMachineryPurchasePage\(/);
+ assert.match(app,/data-machinery-purchase-review/);
+ assert.match(app,/data-machinery-purchase-back/);
+ const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
+ assert.equal((html.match(/id="machinery-purchase-page"/g)||[]).length,1,'there is exactly one dedicated purchase-page host');
  assert.match(app,/asset\.folder==='machinery'/);
 });
 
-test('machinery catalog includes only actual forestry and industrial work machines',()=>{
+test('machinery catalog includes player machines and facility machinery but excludes production factories',()=>{
  assert.match(catalog,/FORESTRY_MACHINE_FILE/);
  assert.match(catalog,/INDUSTRIAL_MACHINE_FILE/);
  assert.ok(MACHINERY_ASSETS.some(x=>x.folder==='forestry-lumber'));
