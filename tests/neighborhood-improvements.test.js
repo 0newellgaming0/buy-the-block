@@ -66,6 +66,6 @@ test('neighborhood projects are mission-first and cannot be purchased before exi
  const state=createInitialState();state.player.cash=100000;state.player.progression.level=99;state.player.progression.streetRep=100;state.missions={mastery:{}};
  assert.throws(()=>purchaseNeighborhoodImprovement(state,'the-bottom|street-lighting'),/Hustle & Opportunity/i);
  assert.equal(state.player.cash,100000);
- state.missions.mastery.community_contract.completed=1;
+ state.missions.mastery.community_contract={completed:1};
  assert.match(purchaseNeighborhoodImprovement(state,'the-bottom|street-lighting'),/installed/i);
 });
