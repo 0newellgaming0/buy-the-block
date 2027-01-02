@@ -51,7 +51,7 @@ test('Newell Lumber Mill is a production factory with a multi-output recipe and 
  const state=createInitialState();state.player.cash=1000000;state.player.progression.level=99;
  buyBusinessAsset(state,'newell-sawmill');
  assert.ok(state.businessAssets.some(x=>x.id==='newell-sawmill'));
- assert.equal(state.forestry.lumberMill?.owned,undefined,'commercial ownership belongs to the business portfolio, not Forestry');
+ assert.equal(state.forestry.lumberMill?.owned,false,'commercial ownership belongs to the business portfolio, not Forestry');
  state.inventory.items=[{id:'wood-logs',qty:2}];
  assert.match(startBusinessProduction(state,'newell-sawmill',recipe.id,{now:1000}),/started/);
  assert.match(collectBusinessProduction(state,'newell-sawmill',{now:1000+recipe.seconds*1000+1}),/wood-planks/i);
