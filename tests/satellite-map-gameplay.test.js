@@ -16,14 +16,16 @@ test('city exploration overview reflects unlocks, current district and unique ca
  assert.equal(overview.districts.find(x=>x.id==='market-row').canTravel,false);
 });
 
-test('city exploration overview surfaces mission locations by their authoritative district fields',()=>{
+test('mission destinations retain their own area vocabulary and exact location identifiers',()=>{
  const state=createInitialState();
- state.missions.active={id:'active-1',district:'The Bottom',location:'Grandma\'s House',locationId:'location-001',requester:'A. Brooks',task:'Check the property',risk:'low'};
- state.missions.offers=[{id:'offer-1',district:'The Bottom',location:'The Bottom Bus Stop',locationId:'location-003',requester:'M. Reed',summary:'Help with a community request',risk:'moderate'}];
- const bottom=getCityExplorationOverview(state).districts.find(x=>x.id==='the-bottom');
- assert.deepEqual(bottom.missionLeads.map(x=>x.status),['active','offered']);
- assert.equal(bottom.missionLeads[1].location,'The Bottom Bus Stop');
- assert.equal(getCityExplorationOverview(state).summary.missionLeads,2);
+ state.missions.active={id:'active-1',district:'Cedar Park',location:'The Bottom Bus Stop',locationId:'location-003',requester:'A. Brooks',task:'Check the property',risk:'low'};
+ state.missions.offers=[{id:'offer-1',district:'East Junction',location:'Juniper Court',locationId:'location-002',requester:'M. Reed',summary:'Help with a community request',risk:'moderate'}];
+ const overview=getCityExplorationOverview(state);
+ assert.deepEqual(overview.missionAreas.map(x=>x.name),['Cedar Park','East Junction']);
+ assert.equal(overview.missionAreas[0].leads[0].location,'The Bottom Bus Stop');
+ assert.equal(overview.missionAreas[0].leads[0].locationId,'location-003');
+ assert.equal(overview.summary.missionLeads,2);
+ assert.equal(overview.districts.find(x=>x.id==='the-bottom').missionLeads,undefined);
 });
 
 test('city exploration overview is read-only and does not mutate career progress or missions',()=>{
