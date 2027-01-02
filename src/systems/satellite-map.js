@@ -74,7 +74,12 @@ if(workspace){
   }
  }
  function select(feature){
-  selected=feature;selection.textContent=`${feature.label} · ${MAPS[activeMap].name}`;
+  selected=feature;selection.replaceChildren(document.createTextNode(`${feature.label} · ${MAPS[activeMap].name}`));
+  if(feature.type==='buildings'){
+   const search=document.createElement('button');search.type='button';search.className='satellite-map-search-action';search.textContent='Search this area · 4 Stamina';
+   search.dataset.action='searchCityLoot';search.dataset.value='current';search.dataset.mapSearch='true';search.dataset.mapId=activeMap;search.dataset.mapName=MAPS[activeMap].name;search.dataset.mapFeatureId=feature.id;search.dataset.mapFeatureType=feature.type;search.dataset.mapLabel=feature.label;
+   selection.append(document.createTextNode(' '),search);
+  }
   workspace.dispatchEvent(new CustomEvent('btb:satellite-map-select',{bubbles:true,detail:{mapId:activeMap,featureId:feature.id,featureType:feature.type,label:feature.label,interaction:feature.interaction||null}}));
   overlay.querySelectorAll('[data-map-feature]').forEach(node=>node.classList.toggle('is-selected',node.dataset.mapFeature===feature.id));
  }

@@ -123,6 +123,12 @@ try {
   await page.waitForFunction(() => document.querySelector('#city-satellite-map')?.classList.contains('active'), null, { timeout: 5000 });
   const mapImage = page.locator('[data-satellite-image]');
   if (!(await mapImage.getAttribute('src')).endsWith('satellite_overview01.png')) throw new Error('Satellite map 01 did not load.');
+  await page.locator('[data-map-feature="av-buildings-east"]').focus();
+  await page.keyboard.press('Enter');
+  const mapSearch = page.locator('[data-map-search="true"]');
+  if (!(await mapSearch.count())) throw new Error('Generic building areas must expose the existing map-area loot search action.');
+  await mapSearch.evaluate(element => element.click());
+  await page.waitForFunction(() => document.querySelector('#toast')?.textContent.includes('Map area search at'), null, { timeout: 5000 });
   await page.locator('[data-satellite-map="talladega"]').evaluate(element => element.click());
   if (!(await mapImage.getAttribute('src')).endsWith('satellite_overview02.png')) throw new Error('Talladega map configuration did not switch the source image.');
   if (!(await mapImage.getAttribute('alt')).includes('oval motorsports circuit')) throw new Error('Talladega map alt text was not updated.');
