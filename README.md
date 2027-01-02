@@ -133,7 +133,7 @@ Explore the available locations to discover the systems and opportunities they p
 
 ### Satellite overview maps
 
-Open **Locations → Newell Metro → Satellite overview maps** to use one interactive map workspace for the three supplied environments: Antelope Valley, Talladega and Transylvania. Switch between the original satellite images, zoom and pan, and toggle generic field, road/track, building-area, water/drainage and wooded-area overlays. Selecting the Talladega circuit opens the existing car-racing registration workspace. Map areas are generic geographic features, not real-world business listings or ownership claims.
+Open **Locations → Newell Metro → Satellite overview maps** to use one interactive map workspace for the three supplied environments: Antelope Valley, Talladega and Transylvania. Switch between the original satellite images, zoom and pan, and toggle generic field, road/track, building-area, water/drainage and wooded-area overlays. Generic building areas offer a search action using the existing city loot system and its 4-stamina cost. Selecting the Talladega circuit opens the existing car-racing registration workspace. Map areas are generic geographic features, not real-world business listings or ownership claims.
 
 </details>
 

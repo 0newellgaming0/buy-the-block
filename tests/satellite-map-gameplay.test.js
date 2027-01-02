@@ -51,6 +51,7 @@ const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
 
 import {MAPS} from '../src/systems/satellite-map.js';
 import {RACE_TRACKS} from '../src/systems/racing.js';
+import {searchCityLoot} from '../src/systems/world-progression.js';
 
 test('satellite map engine provides three distinct geographic configurations over the original images',()=>{
  assert.deepEqual(Object.keys(MAPS),['antelope-valley','talladega','transylvania']);
@@ -92,6 +93,25 @@ test('map configurations use generic gameplay geography and contain no real-worl
  assert.equal(talladega.surface,'asphalt');
  assert.ok(MAPS['antelope-valley'].features.some(x=>x.type==='fields'));
  assert.ok(MAPS.transylvania.features.some(x=>x.type==='water'));
+});
+
+
+test('generic map building-area searches reuse the existing loot and inventory progression system',()=>{
+ const state=createInitialState();state.player.stamina=20;
+ const beforeUnique=[...state.player.statistics.exploration.uniqueLocations];
+ const message=searchCityLoot(state,{locationId:'current',method:'local',mapLocation:{mapId:'antelope-valley',mapName:'Antelope Valley',featureId:'av-buildings-east',featureType:'buildings',label:'Building area'}},undefined,()=>.4);
+ assert.equal(state.player.stamina,16);
+ assert.match(message,/Map area search at Antelope Valley · Building area/);
+ assert.equal(state.player.statistics.exploration.mapSearches.length,1);
+ assert.equal(state.player.statistics.exploration.mapSearches[0].featureId,'av-buildings-east');
+ assert.deepEqual(state.player.statistics.exploration.uniqueLocations,beforeUnique);
+ assert.ok(state.inventory.items.some(item=>item.foundAt==='Antelope Valley · Building area'||item.lastFoundAt==='Antelope Valley · Building area'));
+});
+
+test('map loot search rejects non-building map features before spending stamina',()=>{
+ const state=createInitialState();state.player.stamina=20;
+ assert.throws(()=>searchCityLoot(state,{locationId:'current',mapLocation:{mapId:'transylvania',featureId:'tr-field-1',featureType:'fields',label:'Field area 01'}},undefined,()=>.4),/generic building area/);
+ assert.equal(state.player.stamina,20);
 });
 
 test('satellite map selection emits a stable generic feature event without changing career state',()=>{

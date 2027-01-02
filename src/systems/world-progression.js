@@ -14,7 +14,12 @@ export function payGangHospitalBill(s,memberId){const m=s.gangs?.roster?.find(x=
 export function searchCityLoot(s,locationId='current',method='local',random=Math.random){
  ensure(s);
  if(locationId==='unique'){method='unique';locationId='current';}
- if(locationId&&typeof locationId==='object'){method=locationId.method||'local';locationId=locationId.locationId||'current';}
+ let mapLocation=null;
+ if(locationId&&typeof locationId==='object'){method=locationId.method||'local';mapLocation=locationId.mapLocation&&typeof locationId.mapLocation==='object'?locationId.mapLocation:null;locationId=locationId.locationId||'current';}
+ if(mapLocation){
+  mapLocation={mapId:String(mapLocation.mapId||'').slice(0,64),mapName:String(mapLocation.mapName||'').slice(0,64),featureId:String(mapLocation.featureId||'').slice(0,100),featureType:String(mapLocation.featureType||''),label:String(mapLocation.label||'').slice(0,100)};
+  if(!mapLocation.mapId||!mapLocation.featureId||mapLocation.featureType!=='buildings')throw new Error('Map loot searches require a generic building area.');
+ }
  const requestedDistrict=locationId==='current'?null:DISTRICTS.find(d=>d.id===locationId||d.name===locationId);
  if(locationId!=='current'&&!requestedDistrict)throw new Error('District not found.');
  const district=requestedDistrict||DISTRICTS.find(d=>d.name===s.player.district)||DISTRICTS[0];
@@ -55,10 +60,17 @@ export function searchCityLoot(s,locationId='current',method='local',random=Math
   if(!item)throw new Error('No eligible city loot is available for this search.');
   reward={id:`random-${Date.now()}`,items:[[item.id,needed?Math.min(needed.remaining,1+Math.floor(random()*2)):1+Math.floor(random()*2)]],cash:Math.floor(10+random()*65),xp:3};
  }
- for(const [id,qty] of reward.items){const row=s.inventory.items.find(x=>x.id===id);if(row)row.qty+=qty;else s.inventory.items.push({id,qty,foundAt:district.name});}
- if(reward.cash)earn(s,reward.cash,`City search: ${district.name}`);
+ const foundAt=mapLocation?`${mapLocation.mapName} · ${mapLocation.label}`:district.name;
+ for(const [id,qty] of reward.items){const row=s.inventory.items.find(x=>x.id===id);if(row){row.qty+=qty;if(mapLocation)row.lastFoundAt=foundAt;}else s.inventory.items.push({id,qty,foundAt,lastFoundAt:mapLocation?foundAt:undefined});}
+ if(reward.cash)earn(s,reward.cash,mapLocation?`Map area search: ${foundAt}`:`City search: ${district.name}`);
  awardXp(s,reward.xp);
- return `${isUniqueDiscovery?'Unique location discovery':'City search'} in ${district.name}: ${reward.items.map(([id,n])=>`${id} ×${n}`).join(', ')}${reward.cash?`, $${reward.cash}`:''}, +${reward.xp} XP.`;
+ if(mapLocation){
+  exploration.mapSearches=Array.isArray(exploration.mapSearches)?exploration.mapSearches:[];
+  exploration.mapSearches.push({...mapLocation,districtId:district.id||district.name,searchedAt:Date.now()});
+  if(exploration.mapSearches.length>100)exploration.mapSearches=exploration.mapSearches.slice(-100);
+ }
+ const where=mapLocation?`Map area search at ${foundAt}`:`${isUniqueDiscovery?'Unique location discovery':'City search'} in ${district.name}`;
+ return `${where}: ${reward.items.map(([id,n])=>`${id} ×${n}`).join(', ')}${reward.cash?`, ${reward.cash}`:''}, +${reward.xp} XP.`;
 }
 export function acceptLabOutputMission(s,id){ensure(s);const missions=[{id:'catalyst-contract',name:'Catalyst supply contract',outputs:{'lab-catalyst':3},cash:650,xp:35,rep:2},{id:'sealed-case-order',name:'Sealed case procurement',outputs:{'sealed-cases':5},cash:500,xp:28,rep:1},{id:'blue-tabs-wholesale',name:'Wholesale production delivery',outputs:{'blue-tabs':20},cash:1800,xp:80,rep:5},{id:'night-dust-special',name:'Specialist batch delivery',outputs:{'night-dust':12},cash:2600,xp:115,rep:7},{id:'red-crystal-premium',name:'Premium research materials delivery',outputs:{'red-crystal':6},cash:4200,xp:180,rep:10}];const m=missions.find(x=>x.id===id);if(!m)throw new Error('Lab contract not found.');s.labContracts??={active:[],completed:[]};if(s.labContracts.completed.includes(id)||s.labContracts.active.some(x=>x.id===id))throw new Error('This lab contract is already accepted or completed.');s.labContracts.active.push({...m,acceptedAt:Date.now()});return `${m.name} accepted. Deliver the required lab outputs to complete it.`;}
 export function completeLabOutputMission(s,id){ensure(s);const active=s.labContracts?.active||[],m=active.find(x=>x.id===id);if(!m)throw new Error('Accept this lab contract first.');for(const [item,qty] of Object.entries(m.outputs)){if((s.inventory.items.find(x=>x.id===item)?.qty||0)<qty)throw new Error(`Requires ${qty} × ${item}.`);}for(const [item,qty] of Object.entries(m.outputs)){const row=s.inventory.items.find(x=>x.id===item);row.qty-=qty;}s.inventory.items=s.inventory.items.filter(x=>x.qty>0);earn(s,m.cash,`Lab contract: ${m.name}`);awardXp(s,m.xp);s.player.progression.streetRep=(s.player.progression.streetRep||0)+m.rep;s.labContracts.active=active.filter(x=>x.id!==id);s.labContracts.completed.push(id);return `${m.name} delivered. +$${m.cash}, +${m.xp} XP and +${m.rep} street reputation.`;}
