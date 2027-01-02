@@ -13,7 +13,7 @@ const RECIPES=Object.freeze({
   {id:'fruit-cup',name:'Fresh fruit cups',output:'fruit-cup',quantity:3,seconds:600,inputs:{apple:2,'food-stock':1,packaging:1}},
   {id:'family-meal',name:'Chilled family meal packs',output:'family-meal',quantity:2,seconds:1200,inputs:{'food-stock':4,packaging:2}}
  ],
- cement:[{id:'concrete-mix-batch',name:'Ready-mix concrete batch',output:'concrete-mix',quantity:8,seconds:1800,inputs:{'crushed-aggregate':5,'salvaged-metal-offcuts-pallet':2,packaging:2}}],
+ cement:[{id:'concrete-mix-batch',name:'Ready-mix concrete batch',output:'concrete-mix',quantity:8,seconds:1800,requiredEquipment:['store_cementMixer.png'],inputs:{'crushed-aggregate':5,'salvaged-metal-offcuts-pallet':2,packaging:2}}],
  metal:[{id:'steel-beam-batch',name:'Fabricated steel beam batch',output:'steel-beams',quantity:6,seconds:2100,inputs:{'salvaged-steel-pallet':3,'fastener-kit':2}}],
  oil:[{id:'crude-oil-extraction',name:'Crude oil extraction run',output:'raw-crude-oil',quantity:8,seconds:1800,inputs:{'repair-parts':2,'fastener-kit':1}}],
  refinery:[{id:'refined-fuel-batch',name:'Refined fuel batch',output:'refined-fuel',quantity:6,seconds:2400,inputs:{'raw-crude-oil':6,packaging:2}},{id:'industrial-lubricant-batch',name:'Industrial lubricant batch',output:'industrial-lubricant',quantity:4,seconds:1800,inputs:{'raw-crude-oil':3,'repair-parts':1,packaging:1}}],
@@ -37,11 +37,12 @@ const itemById=id=>ITEMS.find(x=>x.id===id);
 const ownedBusiness=(s,id)=>{const owned=(s.businessAssets||[]).find(x=>x.id===id);if(!owned)throw new Error('Acquire this business before using its production or supply systems.');const definition=BUSINESS_LISTINGS.find(x=>x.id===id);if(!definition)throw new Error('Business definition not found.');return {owned,definition};};
 export function businessProductionRecipes(definition){
  const type=definition?.productionType;
- return (RECIPES[type]||[]).map(recipe=>({...recipe,inputs:{...recipe.inputs},...(recipe.outputs?{outputs:{...recipe.outputs}}:{})}));
+ return (RECIPES[type]||[]).map(recipe=>({...recipe,inputs:{...recipe.inputs},...(recipe.outputs?{outputs:{...recipe.outputs}}:{}),...(recipe.requiredEquipment?{requiredEquipment:[...recipe.requiredEquipment]}:{})}));
 }
 export function startBusinessProduction(s,businessId,recipeId,{now=Date.now()}={}){
  const {owned,definition}=ownedBusiness(s,businessId),recipe=businessProductionRecipes(definition).find(x=>x.id===recipeId);
  if(!recipe)throw new Error('This business does not offer that production recipe.');
+ for(const file of recipe.requiredEquipment||[]){const required=INDUSTRIAL_ASSETS.find(asset=>asset.file===file),installed=(owned.equipment||[]).some(row=>row.assetId===required?.id);if(!required||!installed)throw new Error(`${definition.name} production requires ${required?.name||file}. Purchase the required facility machinery before starting this recipe.`);}
  owned.productionBatches??=[];
  if(owned.productionBatches.some(x=>x.recipeId===recipeId&&x.status==='running'))throw new Error('That recipe is already running at this production point.');
  const rows=ensureInventory(s);
