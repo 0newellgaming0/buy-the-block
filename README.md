@@ -2,13 +2,6 @@
 
 **Build your life. Develop your skills. Earn your money. Own the block.**
 
-## 1.2.69 Business directory and save protection
-
-- Business browsing now starts with categorized, vertically stacked linked cards. Each category opens its own business listing cards, and each listing opens its existing dedicated business profile.
-- Player saves are validated before writes, protected by a previous known-good copy, recovered only from validated backups, and protected from automatic overwrite when the primary save is damaged or incompatible.
-- Explicit game reset uses a persistence tombstone to prevent stale IndexedDB snapshots from restoring deleted progress.
-- The existing Game Design Document and canonical store-image request list contain the design and artwork details for this update.
-
 BUY THE BLOCK is an offline-first, modular browser RPG where your decisions shape your character, finances, businesses, properties, crew, reputation, and future in a living city.
 
 The game brings together career development, education, entrepreneurship, property ownership, vehicle customization, racing, exploration, underground markets, gang management, combat, missions, and criminal progression in one connected experience.
@@ -623,6 +616,16 @@ Release history is kept here so the README introduction and player instructions 
 
 <details>
 <summary><strong>Version history</strong></summary>
+
+<details>
+<summary><strong>1.2.69 Business categories and save integrity</strong></summary>
+
+- Replaced the flat business portfolio list with vertically stacked category cards that open category-specific business listings; each listing opens its existing dedicated business profile.
+- Grouped passive investment properties separately from operating businesses while preserving business IDs, artwork, ownership and pricing.
+- Added save structure and schema validation, previous-known-good save preservation, validated backup recovery, fail-closed protection for damaged or newer saves, and a reset tombstone to prevent stale IndexedDB restoration.
+- Updated the existing Game Design Document addendum, in-game Wiki version history and canonical store-image request inventory. The three salvaged-metal pallets remain distinct catalog items with separate supplied images.
+
+</details>
 
 <details>
 <summary><strong>1.2.68 Consistent Marketplace Catalogue Cards</strong></summary>
