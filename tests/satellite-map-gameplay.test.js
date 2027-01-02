@@ -49,21 +49,52 @@ import {readFileSync} from 'node:fs';
 const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
 
-test('satellite viewer preserves all three source maps without adding directory cards',()=>{
+import {MAPS} from '../src/systems/satellite-map.js';
+
+test('satellite map engine provides three distinct geographic configurations over the original images',()=>{
+ assert.deepEqual(Object.keys(MAPS),['antelope-valley','talladega','transylvania']);
+ assert.equal(MAPS['antelope-valley'].image,'assets/maps/satellite_overview01.png');
+ assert.equal(MAPS.talladega.image,'assets/maps/satellite_overview02.png');
+ assert.equal(MAPS.transylvania.image,'assets/maps/satellite_overview05.png');
+ for(const map of Object.values(MAPS)){
+  assert.ok(map.features.length>0);
+  assert.ok(map.alt.length>20);
+  assert.ok(map.caption.length>10);
+  for(const feature of map.features){
+   assert.ok(['fields','roads','buildings','water','woodland'].includes(feature.type));
+   assert.ok(feature.id&&feature.label&&feature.shape);
+  }
+ }
+});
+
+test('satellite viewer exposes one map canvas, map switching, zoom and generic geographic layers',()=>{
  const start=html.indexOf('id="city-satellite-map"');
  const end=html.indexOf('id="city-neighborhood"',start);
  assert.ok(start>=0&&end>start);
  const page=html.slice(start,end);
- for(const file of ['satellite_overview01.png','satellite_overview02.png','satellite_overview05.png']){assert.ok(page.includes('assets/maps/'+file));assert.ok(page.includes('class=\"satellite-map-fullsize\" href=\"assets/maps/'+file+'\"'));}
- assert.doesNotMatch(page,/satellite-exploration-panel|satellite-district-directory|satellite-mission-destinations/);
- assert.match(page,/Satellite Overview Maps/);
+ assert.match(page,/id="satellite-map-workspace"/);
+ assert.match(page,/data-satellite-viewport/);
+ assert.match(page,/data-satellite-stage/);
+ assert.match(page,/data-satellite-overlay/);
+ for(const id of ['antelope-valley','talladega','transylvania'])assert.ok(page.includes('data-satellite-map="'+id+'"'));
+ for(const layer of ['fields','roads','buildings','water','woodland'])assert.ok(page.includes('data-satellite-layer="'+layer+'"'));
+ assert.doesNotMatch(page,/satellite-overview-card|satellite-exploration-panel|satellite-district-directory|satellite-mission-destinations/);
 });
 
-test('satellite map page does not render extra district or mission directory cards',()=>{
- assert.doesNotMatch(app,/renderSatelliteDistrictDirectory|satellite-exploration-summary|satellite-mission-destinations/);
+test('map configurations use generic gameplay geography and contain no real-world business or venue listings',()=>{
+ const serialized=JSON.stringify(MAPS).toLowerCase();
+ assert.doesNotMatch(serialized,/business|commercial|store|shop|venue|company|restaurant|landmark/);
+ assert.ok(MAPS.talladega.features.some(x=>x.type==='roads'&&x.label==='Racing circuit'));
+ assert.ok(MAPS['antelope-valley'].features.some(x=>x.type==='fields'));
+ assert.ok(MAPS.transylvania.features.some(x=>x.type==='water'));
 });
-test('satellite map presentation does not invent image-relative landmark coordinates',()=>{
- assert.doesNotMatch(html,/data-map-(?:x|y|lng|lat)=/i);
+
+test('satellite map selection emits a stable generic feature event without changing career state',()=>{
+ const source=readFileSync(new URL('../src/systems/satellite-map.js',import.meta.url),'utf8');
+ assert.match(source,/btb:satellite-map-select/);
+ assert.match(source,/featureType:feature.type/);
+ assert.match(source,/mapId:activeMap/);
+ assert.doesNotMatch(source,/engine\.state|localStorage|indexedDB|fetch\(/);
 });
 
 test('player README and application metadata identify satellite overview version 1.2.77',async()=>{
