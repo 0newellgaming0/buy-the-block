@@ -23,8 +23,8 @@ try {
   browser = await chromium.launch({ headless: true });
   const page = await browser.newPage();
   const errors = [];
-  page.on('pageerror', error => errors.push(error.message));
-  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('pageerror', error => errors.push(error.stack || error.message));
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text() + ' @ ' + JSON.stringify(message.location())); });
   const response = await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'networkidle' });
   if (!response?.ok()) throw new Error(`Homepage returned HTTP ${response?.status()}`);
   await page.waitForTimeout(800);
