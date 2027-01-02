@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import {createInitialState} from '../src/core/state.js';
 import {getNeighborhoodImprovementCatalog,getNeighborhoodImprovementEffects,purchaseNeighborhoodImprovement} from '../src/systems/neighborhood-improvements.js';
 import {travel,explore} from '../src/systems/districts.js';
@@ -46,4 +47,17 @@ test('locked neighborhoods cannot receive improvements before their progression 
  const state=createInitialState();state.player.cash=100000;
  assert.throws(()=>purchaseNeighborhoodImprovement(state,'uptown|street-lighting'),/Unlock Uptown/i);
  assert.equal(state.player.cash,100000);
+});
+
+test('neighborhood improvements use separate stacked directory, item view and purchase pages',async()=>{
+ const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+ const app=await readFile(new URL('../src/app.js',import.meta.url),'utf8');
+ assert.match(html,/id="city-neighborhood-improvements" data-city-page="neighborhood-improvements"/);
+ assert.match(html,/id="city-neighborhood-improvement-detail" data-city-page="neighborhood-improvement-detail"/);
+ assert.match(html,/id="city-neighborhood-improvement-purchase" data-city-page="neighborhood-improvement-purchase"/);
+ assert.match(app,/data-neighborhood-improvements=/);
+ assert.match(app,/data-neighborhood-improvement-view=/);
+ assert.match(app,/data-neighborhood-improvement-purchase/);
+ assert.match(app,/data-action="purchaseNeighborhoodImprovement"/);
+ assert.doesNotMatch(html,/id="neighborhood-improvement-directory"[^>]*><details/);
 });
