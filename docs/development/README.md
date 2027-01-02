@@ -14,7 +14,8 @@ This directory contains implementation-level design notes and the development wo
 - [Bus Token Specialty Store](bus-token-specialty-store.md) — specialty store implementation.
 - [Workflow Testing](workflow-testing.md) — automated validation and release workflow.
 - [Marketplace Navigation and Inventory 1.2.73](marketplace-navigation-inventory-1.2.73.md) — navigation-only category pages, supplied artwork, owned vehicle placement and direct machinery purchase profiles.
-- [Satellite Map Engine Foundation](satellite-map-engine-foundation.md) — shared map workspace, geographic configurations, generic overlay boundaries and existing racing integration.
+- [Satellite Map Engine Foundation](satellite-map-engine-foundation.md) — shared map workspace, geographic configurations, generic overlay boundaries, existing racing integration and map-area loot search.
+- [Satellite Farming Lifecycle Research](satellite-farming-lifecycle-research.md) — regional crop evidence and recommended field/crop lifecycle architecture for Antelope Valley and Transylvania.
 
 The top-level [Development README](../../DEVELOPMENT_README.md) explains the complete workspace, local build commands and the no-developer-merge rule. The [Game Design Document](../GAME_DESIGN_DOCUMENT.md) describes the overall product and gameplay systems.
 
@@ -70,5 +71,6 @@ The monthly promotional-code workflow runs the existing PWA builder with a force
 - Original image preservation and viewer source references: `tests/qa/content-integrity.test.js`.
 - Browser interaction coverage: `scripts/browser-smoke.mjs`.
 - Map overlays are generic image-space geographic features only. No real businesses, business listings, commercial profiles, ownership claims or business-specific map markers.
-- The current general farming-field lifecycle and map-aware loot interaction are not implemented. Future work must extend existing authoritative systems rather than create parallel gameplay systems.
+- Generic building-area loot search is implemented through the existing loot/inventory/progression action; it uses the current district-weighted pool and records map/feature context. No map-specific reward table or parallel loot system exists.
+- Regional farming research is documented. The general farming-field lifecycle and ownership/access model are not implemented; future work must extend the existing authoritative game architecture rather than create a parallel farming simulation.
 - Main implementation: PR [#90](https://github.com/0newellgaming0/buy-the-block/pull/90), merge commit `f00eba963d9597158c8fe19fae438d41bdbd179b`.
