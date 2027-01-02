@@ -13,6 +13,8 @@ export function normalizeState(raw){
  normalized.machinery={owned:Array.isArray(raw.machinery?.owned)?raw.machinery.owned.filter(x=>x&&typeof x.assetId==='string').map(x=>({...x})):[]};
  const legacyMachinery=Array.isArray(raw.forestry?.equipment)?raw.forestry.equipment:[];
  for(const row of legacyMachinery)if(row?.assetId&&!normalized.machinery.owned.some(x=>x.assetId===row.assetId))normalized.machinery.owned.push({assetId:row.assetId,purchasedAt:Number(row.ownedAt)||null,legacy:true});
+ const legacyLumberMill=raw.forestry?.lumberMill;
+ if(legacyLumberMill?.owned&&!normalized.businessAssets.some(x=>x.id==='newell-sawmill'))normalized.businessAssets.push({id:'newell-sawmill',owner:oldPlayer.name||'Jordan Brooks',condition:100,efficiency:0,lastAccruedAt:Date.now(),uncollected:0,guards:[],controlled:true,equipment:[],installedAssets:[],productionBatches:[],legacyLumberMillTier:Math.max(1,Math.min(5,Number(legacyLumberMill.tier)||1)),migratedFromLegacyLumberMill:true});
  const priorNgNcm=raw.ngncm&&typeof raw.ngncm==='object'?raw.ngncm:{};
  normalized.ngncm={name:'ngncm',cheatEnabled:!!priorNgNcm.cheatEnabled,status:priorNgNcm.cheatEnabled?'cheat enabled':null,playerLevelAtEnable:Number.isFinite(Number(priorNgNcm.playerLevelAtEnable))?Math.max(1,Math.floor(Number(priorNgNcm.playerLevelAtEnable))):null,enabledAt:priorNgNcm.enabledAt||null};
  if(normalized.settings?.cheatMode&&!normalized.ngncm.cheatEnabled){normalized.ngncm={name:'ngncm',cheatEnabled:true,status:'cheat enabled',playerLevelAtEnable:Math.max(1,Math.floor(Number(normalized.player?.progression?.level)||1)),enabledAt:new Date().toISOString()};}
