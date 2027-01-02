@@ -14,3 +14,4 @@
 - [x] Remove the redundant machinery purchase-review transition; the dedicated machinery profile owns the purchase action.
 - [x] Run content validation, complete test suite, deterministic simulation, browser smoke test, Pages build, workspace build and packaged standalone Chromium verification.
 - [x] Merge validated request changes into main and synchronize the complete developer workspace.
+- [x] Update the in-game Player Wiki for Marketplace, Inventory and Vehicles; validate the new guide rules in regression tests.
