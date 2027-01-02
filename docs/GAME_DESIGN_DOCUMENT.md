@@ -29,6 +29,7 @@ Business portfolio navigation is a two-level directory. The first level presents
 - Preserve the previous known-good save before replacing the current save.
 - Never overwrite a corrupt or incompatible primary save with a newly initialized game state. Keep the original bytes intact and require an explicit recovery, import, or Reset Game action.
 - On load, recover from the validated previous save when the primary save is damaged; do not downgrade a save created by a newer game version.
+- An explicit Reset Game action writes a reset tombstone so stale IndexedDB snapshots cannot resurrect deleted progress. The tombstone clears only after a new valid save is committed.
 - Apply the same validation to IndexedDB recovery, save import, and export.
 - Autosave, XP-triggered saves, setting changes, and page lifecycle saves must all pass through the same guarded write path.
 
