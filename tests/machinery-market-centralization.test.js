@@ -24,10 +24,10 @@ test('the dedicated Items Market machinery page owns industrial machinery purcha
  assert.match(market,/\[\.\.\.MACHINERY_ASSETS\]/);
  assert.match(app,/data-action="buyIndustrialEquipment"/);
  assert.match(app,/data-action="buyMachinery"/);
- assert.match(market,/market-grid machinery-market-grid/);
- assert.match(market,/machinery-card-art/);
- assert.match(market,/machinery-card-view/);
- assert.doesNotMatch(market,/stacked-link-card machinery-market-link/);
+ assert.match(market,/stacked-link-list machinery-market-list/);
+ assert.match(market,/stacked-link-card machinery-market-link/);
+ assert.match(market,/data-item-profile=/);
+ assert.doesNotMatch(market,/market-card machinery-market-card/);
  assert.match(app,/function renderMachineryProfile\(/);
  assert.doesNotMatch(app,/data-machinery-purchase-review/,'no redundant purchase-review step remains');
  assert.match(app,/data-action="buyMachinery"/,'dedicated machinery profile contains player purchase action');

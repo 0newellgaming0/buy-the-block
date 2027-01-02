@@ -19,9 +19,10 @@ test('inventory and specialty listings use the shared marketplace card and image
  const app=await read('../src/app.js');
  const css=await read('../styles.css');
  assert.match(app,/market-card inventory-market-card/);
- assert.match(app,/market-card specialty-market-card/);
- assert.match(app,/data-item-profile="\$\{item\.itemId\}"/);
- assert.match(app,/data-vehicle-profile="\$\{item\.vehicle\.id\}"/);
+ assert.match(app,/stacked-link-list specialty-market-list/);
+ assert.match(app,/stacked-link-card specialty-market-link/);
+ assert.match(app,/data-item-profile="'\+item\.itemId\+'"/);
+ assert.match(app,/data-vehicle-profile="'\+item\.vehicle\.id\+'"/);
  assert.match(css,/\.market-card-icon:has\(\.catalog-icon-wrap\)\{[^}]*aspect-ratio:1\/1/);
  assert.match(css,/\.inventory-market-card \.market-card-icon\{[^}]*aspect-ratio:1\/1/);
 });
