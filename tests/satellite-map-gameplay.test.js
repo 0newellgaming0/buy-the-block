@@ -51,7 +51,7 @@ const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
 
 test('satellite viewer preserves all three source maps and provides live district and mission hosts',()=>{
  const start=html.indexOf('id="city-satellite-map"');
- const end=html.indexOf('</section>',start);
+ const end=html.indexOf('id="city-neighborhood"',start);
  assert.ok(start>=0&&end>start);
  const page=html.slice(start,end);
  for(const file of ['satellite_overview01.png','satellite_overview02.png','satellite_overview05.png'])assert.ok(page.includes('assets/maps/'+file));
