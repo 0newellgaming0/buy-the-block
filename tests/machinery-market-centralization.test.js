@@ -20,10 +20,10 @@ test('the dedicated Items Market machinery page owns industrial machinery purcha
  assert.ok(start>=0&&end>start,'machinery market renderer exists');
  const market=app.slice(start,end);
  assert.match(market,/\[\.\.\.MACHINERY_ASSETS\]/);
- assert.match(market,/data-action="buyIndustrialEquipment"/);
- assert.match(market,/data-action="buyForestryEquipment"/);
- assert.match(market,/machinery-card-art/);
- assert.match(market,/asset\.folder==='machinery'/);
+ assert.match(app,/data-action="buyIndustrialEquipment"/);
+ assert.match(app,/data-action="buyForestryEquipment"/);
+ assert.match(market,/stacked-link-card machinery-market-link/);
+ assert.match(app,/asset\.folder==='machinery'/);
 });
 
 test('machinery catalog includes industrial utility and work-machine families',()=>{

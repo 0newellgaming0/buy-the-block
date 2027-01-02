@@ -34,3 +34,8 @@
 - Corrected the stale toolbox request: `store_toolBox.png` exists and is registered.
 - Corrected Newell Timber & Sawmill to use `store_sawmillUS.png`; `store_sawmill.png` is stack-of-logs artwork.
 - Added Library seed documentation for the asset registry and Wiki publishing process.
+
+
+## 1.2.68 — Marketplace catalogue cards
+
+All categorized item and weapon listings use vertically stacked linked cards that open dedicated item profiles. Machinery & Work Equipment follows the same standard; purchase actions remain on the profile and preserve work-equipment versus industrial-facility ownership rules.
