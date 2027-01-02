@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createInitialState, normalizeState } from '../src/core/state.js';
 import { SAVE_VERSION } from '../src/core/constants.js';
-import { decodeSave, encodeSave, loadGame, saveGame } from '../src/core/persistence.js';
+import { decodeSave, encodeSave, loadGame, saveGame, deleteSave } from '../src/core/persistence.js';
 import { GameEngine } from '../src/core/game.js';
 
 test('current saves round-trip without losing gameplay state', () => {
@@ -58,4 +58,11 @@ test('load recovers a valid previous save without accepting malformed or newer-v
  assert.equal(storage.getItem('buy-the-block.save.v12.corrupt'),'{bad');
  const future=memoryStorage({'buy-the-block.save.v12':JSON.stringify({...state,schemaVersion:SAVE_VERSION+1})});
  assert.match(loadGame(future).error,/newer game version/i);
+});
+
+test('explicit reset prevents stale IndexedDB restoration until a new save is committed',()=>{
+ const storage=memoryStorage();deleteSave(storage);
+ assert.equal(storage.getItem('buy-the-block.save.v12.reset'),'1');
+ const fresh=createInitialState();saveGame(fresh,storage);
+ assert.equal(storage.getItem('buy-the-block.save.v12.reset'),null);
 });
